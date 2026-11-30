@@ -9,6 +9,7 @@ import { useMaquinas } from "@/hooks/useMaquinas";
 import { useProdutos } from "@/hooks/useProdutos";
 import { useModelosCanonicos } from "@/hooks/useModelosCanonicos";
 import RotasDoProduto from "@/features/produto-canonico/components/RotasDoProduto";
+import ValoresPorRota, { melhorLucroHora } from "@/features/produto-canonico/components/ValoresPorRota";
 import { margemPorRota } from "@/features/produto-canonico/margemRotas";
 import { usePrevisoes } from "@/hooks/usePrevisoes";
 import { useCustos } from "@/hooks/useCustos";
@@ -111,9 +112,15 @@ export default function ProdutosPage() {
   const metaSemanalFinal = metaSemanalUsaPrevisto ? resumoSemana.valorPrevisto : faturamentoSemanalNecessario;
 
   // ---- listagem ----
+  // produto único com rotas entra na ordenação pelo lucro/hora da MELHOR rota (o roteiro inteiro em série não é um caminho real)
   const produtosOrdenados = useMemo(
-    () => ordenarProdutosPorLucroHora(produtos, (p) => calcularMargem(p).lucroHora),
-    [produtos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
+    () => ordenarProdutosPorLucroHora(produtos, (p) => {
+      const modelo = modelosCanonicos.find((m) => m.produtoCanonicoId === p.id);
+      return modelo
+        ? melhorLucroHora(margemPorRota(p, modelo, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao))
+        : calcularMargemProduto(p, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao).lucroHora;
+    }),
+    [produtos, modelosCanonicos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
   );
 
   // ---- formulário ----
@@ -333,7 +340,9 @@ export default function ProdutosPage() {
                   <span></span>
                 </div>
                 {produtosOrdenados.map((p) => {
-                  const canonico = !!modeloDe(p.id); // produto único com rotas: custo/margem são POR ROTA (RotasDoProduto), nunca o roteiro inteiro em série
+                  const modelo = modeloDe(p.id);
+                  const canonico = !!modelo; // produto único com rotas: custo/margem/lucro-hora são POR ROTA (uma linha por rota nas colunas), nunca o roteiro inteiro em série
+                  const rotas = modelo ? margemPorRota(p, modelo, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao) : [];
                   const temRoteiro = produtoTemRoteiro(p) && !canonico;
                   const { custo, margemRS, margemPct, lucroHora } = calcularMargem(p);
                   return (
@@ -344,9 +353,9 @@ export default function ProdutosPage() {
                           {p.referencia && <span className="stx-prod-ref">{p.referencia}</span>}
                           {!p.ativo && <span className="stx-prod-ref">· pausado</span>}
                         </p>
-                        {modeloDe(p.id) ? (
+                        {canonico ? (
                           <RotasDoProduto
-                            rotas={margemPorRota(p, modeloDe(p.id)!, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao)}
+                            rotas={rotas}
                             maquinas={maquinas}
                             formatarMoeda={formatBRL}
                           />
@@ -363,13 +372,23 @@ export default function ProdutosPage() {
                         )}
                       </div>
                       <span className="num">{formatBRL(p.valorUnitario)}</span>
-                      <span className="num" style={{ color: "var(--text-2)" }}>{temRoteiro ? formatBRL(custo) : "—"}</span>
-                      <span className="num" style={temRoteiro ? { color: corPorMargemPct(margemPct) } : undefined}>
-                        {temRoteiro ? `${margemPct.toFixed(0)}%` : "—"}
-                      </span>
-                      <span className="num" style={temRoteiro ? { color: corPorLucroHora(lucroHora) } : undefined}>
-                        {temRoteiro ? formatBRL(lucroHora) : "—"}
-                      </span>
+                      {canonico && rotas.length > 0 ? (
+                        <>
+                          <ValoresPorRota rotas={rotas} campo="custo" formatarMoeda={formatBRL} />
+                          <ValoresPorRota rotas={rotas} campo="margem" formatarMoeda={formatBRL} cor={corPorMargemPct} />
+                          <ValoresPorRota rotas={rotas} campo="lucroHora" formatarMoeda={formatBRL} cor={corPorLucroHora} />
+                        </>
+                      ) : (
+                        <>
+                          <span className="num" style={{ color: "var(--text-2)" }}>{temRoteiro ? formatBRL(custo) : "—"}</span>
+                          <span className="num" style={temRoteiro ? { color: corPorMargemPct(margemPct) } : undefined}>
+                            {temRoteiro ? `${margemPct.toFixed(0)}%` : "—"}
+                          </span>
+                          <span className="num" style={temRoteiro ? { color: corPorLucroHora(lucroHora) } : undefined}>
+                            {temRoteiro ? formatBRL(lucroHora) : "—"}
+                          </span>
+                        </>
+                      )}
                       <span className="stx-prod-actions">
                         <button
                           className={`stx-icon-btn ${p.ativo ? "on" : ""}`}
