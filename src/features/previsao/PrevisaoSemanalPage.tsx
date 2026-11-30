@@ -10,6 +10,7 @@ import { useOperacoesComId } from "@/hooks/useOperacoesComId";
 import { useMaquinas } from "@/hooks/useMaquinas";
 import { useProdutos } from "@/hooks/useProdutos";
 import { useModelosCanonicos } from "@/hooks/useModelosCanonicos";
+import { useImagensProdutos } from "@/hooks/useImagensProdutos";
 import { useGuardaProdutos } from "@/hooks/useGuardaProdutos";
 import { useModelosRotasAlternativas } from "@/hooks/useModelosRotasAlternativas";
 import { usePrevisoes } from "@/hooks/usePrevisoes";
@@ -96,6 +97,7 @@ export default function PrevisaoSemanalPage() {
   const { produtos } = produtosHook;
   const guardaProdutos = useGuardaProdutos(!!auth.autenticado && !produtosHook.loading);
   const modelosCanonicos = useModelosCanonicos(!!auth.autenticado && !produtosHook.loading); // [] antes do cutover/backfill: nada muda
+  const fotosProdutos = useImagensProdutos(!!auth.autenticado && !produtosHook.loading).urls; // foto de cada produto nos itens (sem foto: quadro neutro)
   const modelosRotas = useModelosRotasAlternativas(!!auth.autenticado && !produtosHook.loading); // vigentes (planejamento OU cutover): decidem os indicadores consultivos
   const previsoesHook = usePrevisoes(
     auth.autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading
@@ -681,6 +683,7 @@ export default function PrevisaoSemanalPage() {
                   formatBRL={formatBRL}
                   modelosCanonicos={modelosCanonicos}
                   guardaProdutos={guardaProdutos}
+                  fotos={fotosProdutos}
                 />
 
                 {metodologia === "apontado_real" ? (
