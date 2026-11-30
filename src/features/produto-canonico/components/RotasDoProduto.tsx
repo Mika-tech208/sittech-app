@@ -11,7 +11,17 @@ export interface RotasDoProdutoProps {
   formatarMoeda: (v: number) => string;
 }
 
+/** Máquinas das etapas presentes em TODAS as rotas (trecho comum), na ordem do fluxo. */
+function maquinasComuns(rotas: MargemRota[], maquinas: Pick<Maquina, "id" | "nome">[]): string[] {
+  if (rotas.length < 2) return [];
+  const comuns = rotas[0].roteiro.filter((e) => rotas.every((r) => r.roteiro.some((x) => x.id === e.id)));
+  const nomes = comuns.flatMap((e) => maquinas.filter((m) => (e.maquinasIds || []).includes(m.id)).map((m) => m.nome.trim()));
+  return [...new Set(nomes)];
+}
+
 export default function RotasDoProduto({ rotas, maquinas, formatarMoeda }: RotasDoProdutoProps) {
+  const comuns = maquinasComuns(rotas, maquinas);
+  const listaComuns = comuns.length <= 1 ? comuns.join("") : `${comuns.slice(0, -1).join(", ")} e ${comuns[comuns.length - 1]}`;
   return (
     <div data-testid="rotas-do-produto">
       {rotas.map(({ rota, roteiro, margem }) => (
@@ -25,7 +35,9 @@ export default function RotasDoProduto({ rotas, maquinas, formatarMoeda }: Rotas
           {` · custo ${formatarMoeda(margem.custo)} · margem ${margem.margemPct.toFixed(0)}%`}
         </p>
       ))}
-      <p className="stx-prod-ref">O sistema escolhe quanto produzir em cada rota; Etiquetadora 15 e Embalagem 17 são comuns às duas.</p>
+      <p className="stx-prod-ref">
+        O sistema escolhe quanto produzir em cada rota{comuns.length ? `; ${listaComuns} ${comuns.length === 1 ? "é comum" : "são comuns"} às rotas.` : "."}
+      </p>
     </div>
   );
 }
