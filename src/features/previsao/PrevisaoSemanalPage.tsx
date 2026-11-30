@@ -60,7 +60,7 @@ import type { Produto, PrevisaoItem, Previsao } from "@/types/domain";
 import { supabase } from "@/services/supabase-client";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
 import UnificarConectorBanner from "@/features/produto-canonico/components/UnificarConectorBanner";
-import { mensagemErroUnificar, ofertaUnificar } from "@/features/produto-canonico/unificarPrevisao";
+import { mensagemErroUnificar, ofertasUnificar } from "@/features/produto-canonico/unificarPrevisao";
 import { algumProdutoComRotasAlternativas, ehIndisponivel, indicadorOuIndisponivel } from "@/features/produto-canonico/indicadores";
 
 const emptyPrevItemForm: PrevItemFormState = { produtoId: "", quantidade: "", maquinasPorEtapa: {} };
@@ -298,15 +298,16 @@ export default function PrevisaoSemanalPage() {
     setEditingPrevItemId(it.id);
     setShowPrevItemForm(true);
   }
-  // Produto único (Conector 3/4): semana >= cutover com itens dos legados -> botão EXPLÍCITO que soma (nunca automático). Sem cutover/legados a oferta é null e nada aparece.
-  const ofertaUnificarSemana = useMemo(
-    () => ofertaUnificar(semanaAtualRec.itens, guardaProdutos, semanaAtual),
+  // Produto único (Conector 3/4, Conector 1"…): semana de planejamento/cutover com itens dos legados -> UM botão EXPLÍCITO por produto que soma só os legados DELE (nunca automático).
+  // Sem planejamento/legados não há oferta e nada aparece.
+  const ofertasUnificarSemana = useMemo(
+    () => ofertasUnificar(semanaAtualRec.itens, guardaProdutos, semanaAtual),
     [semanaAtualRec.itens, guardaProdutos, semanaAtual]
   );
-  async function unificarConector(): Promise<string | null> {
+  async function unificarConector(produtoCanonicoId?: string): Promise<string | null> {
     const { data: prev, error: e1 } = await supabase.from("previsoes").select("id").eq("semana_inicio", semanaAtual).maybeSingle();
     if (e1 || !prev) return "Não foi possível localizar a Previsão desta semana.";
-    const { error } = await supabase.rpc("produto_unico_unificar_previsao", { p_previsao: prev.id });
+    const { error } = await supabase.rpc("produto_unico_unificar_previsao", produtoCanonicoId ? { p_previsao: prev.id, p_produto: produtoCanonicoId } : { p_previsao: prev.id });
     if (error) return mensagemErroUnificar(error.message || "");
     window.location.reload(); // recarrega a Previsão com o item único (o recálculo da Escala já foi enfileirado pelo banco)
     return null;
@@ -650,7 +651,9 @@ export default function PrevisaoSemanalPage() {
 
                 <EstoqueIntermediario semanaInicio={semanaAtual} produtos={produtos} modelosRotas={modelosRotas} />
 
-                {ofertaUnificarSemana && <UnificarConectorBanner oferta={ofertaUnificarSemana} onUnificar={unificarConector} formatarQuantidade={(v) => v.toLocaleString("pt-BR")} />}
+                {ofertasUnificarSemana.map((oferta) => (
+                  <UnificarConectorBanner key={oferta.produtoCanonicoId ?? "unico"} oferta={oferta} onUnificar={() => unificarConector(oferta.produtoCanonicoId)} formatarQuantidade={(v) => v.toLocaleString("pt-BR")} />
+                ))}
 
                 <ItensPrevistos
                   loading={previsoesHook.loading}
