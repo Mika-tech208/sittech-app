@@ -13,6 +13,7 @@ import type { Produto, Maquina, Previsao, PrevisaoItem, PeriodoComDuracao } from
 import type { AnaliseCapacidadeSemanal } from "@/features/capacidade/types";
 import { ehIndisponivel, type Indisponivel } from "@/features/produto-canonico/indicadores";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
+import ImagemProduto from "@/features/produtos/components/ImagemProduto";
 
 export interface PrevItemFormState {
   produtoId: string;
@@ -51,14 +52,18 @@ export interface ItensPrevistosProps {
   modelosCanonicos?: ModeloCanonico[];
   /** canônicos/legados/cutover: o seletor de produto da semana mostra só o espaço certo (semana >= cutover: o canônico; antes: os legados). Ausente = lista de hoje */
   guardaProdutos?: GuardaProdutos;
+  /** foto de cada produto (produtoId -> URL assinada); ausente = sem fotos (quadro neutro) */
+  fotos?: Record<string, string>;
 }
+
+const ESTILO_COM_FOTO = { display: "flex", gap: 12, alignItems: "flex-start", minWidth: 0 } as const;
 
 // "Itens previstos" — formulário (com viabilidade ao vivo, seleção de
 // máquina por etapa) + lista dos itens já lançados na semana.
 export default function ItensPrevistos({
   loading, produtos, maquinas, periodosComDuracao, horasPorMaquinaSemana, semana,
   showForm, setShowForm, editingId, form, onSelecionarProduto, onQuantidadeChange, onToggleMaquina,
-  onSubmit, salvando, onCancelar, onEditar, onExcluir, onEncerrar, analise, valorPrevistoSemana, equipeProdutivaCount, formatBRL, modelosCanonicos = [], guardaProdutos,
+  onSubmit, salvando, onCancelar, onEditar, onExcluir, onEncerrar, analise, valorPrevistoSemana, equipeProdutivaCount, formatBRL, modelosCanonicos = [], guardaProdutos, fotos = {},
 }: ItensPrevistosProps) {
   const produtosAtivos = guardaProdutos && guardaProdutos.canonicos.size > 0
     ? produtosSelecionaveisPrevisao(produtos.filter((p) => p.ativo), guardaProdutos, semana.semanaInicio)
@@ -206,7 +211,9 @@ export default function ItensPrevistos({
           if (it.encerrado) {
             return (
               <div className="stx-entry" key={it.id}>
-                <div>
+                <div style={ESTILO_COM_FOTO}>
+                <ImagemProduto url={fotos[it.produtoId]} nome={it.produtoNome} tamanho={40} />
+                <div style={{ minWidth: 0 }}>
                   <p className="stx-entry-desc">
                     {it.produtoNome}
                     <span className="stx-badge" style={{ background: "rgba(150,150,150,0.18)", color: "var(--text-2)", marginLeft: 8 }}>ENCERRADO</span>
@@ -216,6 +223,7 @@ export default function ItensPrevistos({
                     {it.encerrado.encerradoEm ? ` · encerrado em ${new Date(it.encerrado.encerradoEm).toLocaleDateString("pt-BR")}` : ""}
                   </p>
                   {it.encerrado.motivo && <p className="stx-entry-meta">{it.encerrado.motivo}</p>}
+                </div>
                 </div>
                 <div className="stx-entry-right"><span className="stx-entry-value">{formatBRL(it.encerrado.quantidadeOriginal * it.valorUnitario)}</span></div>
               </div>
@@ -230,7 +238,9 @@ export default function ItensPrevistos({
             : [];
           return (
             <div className="stx-entry" key={it.id}>
-              <div>
+              <div style={ESTILO_COM_FOTO}>
+              <ImagemProduto url={fotos[it.produtoId]} nome={it.produtoNome} tamanho={40} />
+              <div style={{ minWidth: 0 }}>
                 <p className="stx-entry-desc">
                   {it.produtoNome}
                   {viab.atingivel === true && <span className="stx-badge blueprint">✓ atinge sozinho</span>}
@@ -259,6 +269,7 @@ export default function ItensPrevistos({
                     Adicional (camada separada): +{(it.quantidadeAdicional ?? 0).toLocaleString("pt-BR")} · Total programado: {(it.quantidade + (it.quantidadeAdicional ?? 0)).toLocaleString("pt-BR")} — o previsto acima não muda.
                   </p>
                 )}
+              </div>
               </div>
               <div className="stx-entry-right">
                 <span className="stx-entry-value">{formatBRL(it.quantidade * it.valorUnitario)}</span>
