@@ -16,6 +16,10 @@ export interface GuardaProdutos {
   planejamentoDesde?: string | null;
   /** linhas dos parâmetros para `modoProdutoUnicoDaSemana`; ausente = derivadas de `cutover`/`planejamentoDesde` */
   parametros?: LinhaParametro[];
+  /** legado -> produto único (há mais de um produto único: Conector 3/4, Conector 1"…); ausente = guarda antiga, sem o vínculo */
+  canonicoDoLegado?: Map<string, string>;
+  /** produto único -> nome de exibição ("Conector 3/4\"") */
+  nomesCanonicos?: Map<string, string>;
 }
 export const GUARDA_VAZIA = (): GuardaProdutos => ({ canonicos: new Set(), legados: new Set(), cutover: null, planejamentoDesde: null, parametros: [] });
 
@@ -61,15 +65,19 @@ export async function lerParametrosProdutoUnico(client: Pick<ClienteGuarda, "rpc
 
 export async function lerGuardaProdutos(client: ClienteGuarda): Promise<GuardaProdutos> {
   try {
-    const c = await client.from("produto_canonico").select("produto_id");
+    const c = await client.from("produto_canonico").select("produto_id, nome_exibicao");
     if (c.error || !c.data || c.data.length === 0) return GUARDA_VAZIA();
-    const canonicos = new Set((c.data as { produto_id: string }[]).map((x) => x.produto_id));
-    const l = await client.from("produto_legado_mapa").select("produto_legado_id");
-    const legados = new Set(l.error || !l.data ? [] : (l.data as { produto_legado_id: string }[]).map((x) => x.produto_legado_id));
+    const linhasC = c.data as { produto_id: string; nome_exibicao?: string | null }[];
+    const canonicos = new Set(linhasC.map((x) => x.produto_id));
+    const nomesCanonicos = new Map(linhasC.filter((x) => x.nome_exibicao).map((x) => [x.produto_id, x.nome_exibicao as string]));
+    const l = await client.from("produto_legado_mapa").select("produto_legado_id, produto_canonico_id");
+    const linhasL = l.error || !l.data ? [] : (l.data as { produto_legado_id: string; produto_canonico_id?: string | null }[]);
+    const legados = new Set(linhasL.map((x) => x.produto_legado_id));
+    const canonicoDoLegado = new Map(linhasL.filter((x) => x.produto_canonico_id).map((x) => [x.produto_legado_id, x.produto_canonico_id as string]));
     const parametros = await lerParametrosProdutoUnico(client);
     const cutover = parametros.find((p) => p.chave === CHAVE_PRODUTO_UNICO_CUTOVER)?.valor as string | undefined;
     const planejamentoDesde = parametros.find((p) => p.chave === CHAVE_PRODUTO_UNICO_PLANEJAMENTO)?.valor as string | undefined;
-    return { canonicos, legados, cutover: cutover ?? null, planejamentoDesde: planejamentoDesde ?? null, parametros };
+    return { canonicos, legados, cutover: cutover ?? null, planejamentoDesde: planejamentoDesde ?? null, parametros, canonicoDoLegado, nomesCanonicos };
   } catch {
     return GUARDA_VAZIA();
   }

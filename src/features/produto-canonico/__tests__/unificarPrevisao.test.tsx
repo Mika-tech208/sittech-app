@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import UnificarConectorBanner from "../components/UnificarConectorBanner";
-import { mensagemErroUnificar, ofertaUnificar } from "../unificarPrevisao";
+import { mensagemErroUnificar, ofertaUnificar, ofertasUnificar } from "../unificarPrevisao";
 import { produtosSelecionaveis, produtosVisiveis } from "../guard";
 import type { GuardaProdutos } from "../guardaDb";
 
@@ -45,6 +45,40 @@ describe("ofertaUnificar (soma só por ação do usuário)", () => {
   it("traduz erros do banco", () => {
     expect(mensagemErroUnificar("F2_ADICIONAL_NAO_SUPORTADO: x")).toContain("carga adicional");
     expect(mensagemErroUnificar("qualquer")).toContain("Nada foi alterado");
+  });
+});
+
+describe("ofertasUnificar — mais de um produto único (Conector 3/4 e Conector 1\")", () => {
+  const C1_CONV = "447e23d7", C1_AUTO = "c933d6da", UNICO_1 = "u1000000";
+  const guarda2 = (): GuardaProdutos => ({
+    canonicos: new Set([UNICO, UNICO_1]), legados: new Set([CONV, AUTO, C1_CONV, C1_AUTO]), cutover: null, planejamentoDesde: "2026-11-09",
+    canonicoDoLegado: new Map([[CONV, UNICO], [AUTO, UNICO], [C1_CONV, UNICO_1], [C1_AUTO, UNICO_1]]),
+    nomesCanonicos: new Map([[UNICO, 'Conector 3/4"'], [UNICO_1, 'Conector 1"']]),
+  });
+  const itens2 = [...itens,
+    { id: "4", produtoId: C1_CONV, produtoNome: 'Conector 1"', quantidade: 20000 },
+    { id: "5", produtoId: C1_AUTO, produtoNome: 'Conector 1" - Maquina Automatíca', quantidade: 5000 },
+  ];
+  it("uma oferta por produto, NUNCA somando legados de produtos diferentes", () => {
+    const os = ofertasUnificar(itens2, guarda2(), "2026-11-30");
+    expect(os.map((o) => [o.nome, o.produtoCanonicoId, o.total])).toEqual([['Conector 1"', UNICO_1, 25000], ['Conector 3/4"', UNICO, 93300]]);
+  });
+  it("só o produto que tem legados na semana aparece; jaTemUnico é do próprio produto", () => {
+    const os = ofertasUnificar([itens2[3], itens2[4], { id: "9", produtoId: UNICO, produtoNome: "Conector 3/4", quantidade: 1 }], guarda2(), "2026-11-30");
+    expect(os).toHaveLength(1);
+    expect(os[0]).toMatchObject({ produtoCanonicoId: UNICO_1, total: 25000, jaTemUnico: false });
+  });
+  it("guarda antiga (sem vínculo legado -> único): cai na oferta agregada de antes", () => {
+    expect(ofertasUnificar(itens, guarda("2026-11-09"), "2026-11-09")).toEqual([ofertaUnificar(itens, guarda("2026-11-09"), "2026-11-09")]);
+  });
+  it("sem planejamento: nenhuma oferta", () => {
+    expect(ofertasUnificar(itens2, { ...guarda2(), planejamentoDesde: null }, "2026-11-30")).toEqual([]);
+  });
+  it("o aviso usa o nome do produto da oferta", () => {
+    const [c1] = ofertasUnificar(itens2, guarda2(), "2026-11-30");
+    render(<UnificarConectorBanner oferta={c1} onUnificar={async () => null} />);
+    expect(screen.getByText('Unificar em Conector 1"')).toBeTruthy();
+    expect(screen.queryByText(/Conector 3\/4/)).toBeNull();
   });
 });
 

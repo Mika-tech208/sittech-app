@@ -1,6 +1,7 @@
 "use client";
 
-// Aviso + botão EXPLÍCITO "Unificar em Conector 3/4" na Previsão (semana de PLANEJAMENTO ou OPERACIONAL com itens dos legados). Apresentação pura: o chamador faz a RPC.
+// Aviso + botão EXPLÍCITO "Unificar em <produto único>" na Previsão (semana de PLANEJAMENTO ou OPERACIONAL com itens dos legados). Apresentação pura: o chamador faz a RPC.
+// Um aviso por produto único (Conector 3/4, Conector 1"…); sem `oferta.nome` (guarda antiga) o texto é o do Conector 3/4.
 import { useState } from "react";
 import type { OfertaUnificar } from "../unificarPrevisao";
 
@@ -16,6 +17,7 @@ export default function UnificarConectorBanner({ oferta, onUnificar, formatarQua
   const [executando, setExecutando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const planejamento = oferta.modo === "PLANEJAMENTO";
+  const nome = oferta.nome ?? "Conector 3/4";
   const partes = oferta.itensLegados.map((i) => `${i.produtoNome}: ${formatarQuantidade(i.quantidade)}`).join(" + ");
 
   async function confirmar() {
@@ -28,19 +30,19 @@ export default function UnificarConectorBanner({ oferta, onUnificar, formatarQua
 
   return (
     <div className="stx-panel" data-testid="unificar-conector">
-      <p className="stx-panel-title">{planejamento ? "Conector 3/4: esta semana é de PLANEJAMENTO com o produto único" : "Conector 3/4: esta semana usa o produto único"}</p>
+      <p className="stx-panel-title">{planejamento ? `${nome}: esta semana é de PLANEJAMENTO com o produto único` : `${nome}: esta semana usa o produto único`}</p>
       {planejamento && (
         <p className="stx-panel-sub" data-testid="unificar-planejamento">
           Plano futuro, ainda não liberado para produção: a operação de hoje (apontamento, fechamento, Escala liberada) continua como está. Unificar mexe só na Previsão desta semana.
         </p>
       )}
       <p className="stx-panel-sub">
-        A semana ainda tem os itens antigos ({partes}). {planejamento ? "Ao unificar, os itens antigos são retirados da Previsão desta semana (a RPC guarda um backup) e entra um único item de Conector 3/4." : "Eles não podem ser salvos de novo depois do cutover."}
-        {oferta.jaTemUnico ? " Já existe um item do Conector 3/4 nesta semana: exclua um dos dois antes de unificar." : ` Unificar cria UM item de Conector 3/4 com ${formatarQuantidade(oferta.total)} peças e leva junto as máquinas escolhidas. Você pode ajustar depois.`}
+        A semana ainda tem os itens antigos ({partes}). {planejamento ? `Ao unificar, os itens antigos são retirados da Previsão desta semana (a RPC guarda um backup) e entra um único item de ${nome}.` : "Eles não podem ser salvos de novo depois do cutover."}
+        {oferta.jaTemUnico ? ` Já existe um item do ${nome} nesta semana: exclua um dos dois antes de unificar.` : ` Unificar cria UM item de ${nome} com ${formatarQuantidade(oferta.total)} peças e leva junto as máquinas escolhidas. Você pode ajustar depois.`}
       </p>
       {erro && <p className="stx-panel-sub" role="alert" style={{ color: "var(--danger, #b00020)" }}>{erro}</p>}
       {!oferta.jaTemUnico && !confirmando && (
-        <button className="stx-add-btn blueprint" onClick={() => setConfirmando(true)}>Unificar em Conector 3/4</button>
+        <button className="stx-add-btn blueprint" onClick={() => setConfirmando(true)}>Unificar em {nome}</button>
       )}
       {!oferta.jaTemUnico && confirmando && (
         <div>
