@@ -10,6 +10,9 @@ import { useProdutos } from "@/hooks/useProdutos";
 import { useModelosCanonicos } from "@/hooks/useModelosCanonicos";
 import RotasDoProduto from "@/features/produto-canonico/components/RotasDoProduto";
 import ValoresPorRota, { melhorLucroHora } from "@/features/produto-canonico/components/ValoresPorRota";
+import ImagemProduto from "@/features/produtos/components/ImagemProduto";
+import CampoImagemProduto, { type EscolhaImagem } from "@/features/produtos/components/CampoImagemProduto";
+import { useImagensProdutos } from "@/hooks/useImagensProdutos";
 import { margemPorRota } from "@/features/produto-canonico/margemRotas";
 import { usePrevisoes } from "@/hooks/usePrevisoes";
 import { useCustos } from "@/hooks/useCustos";
@@ -78,6 +81,7 @@ export default function ProdutosPage() {
   const produtosHook = useProdutos(auth.autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading);
   const { produtos } = produtosHook;
   const modelosCanonicos = useModelosCanonicos(auth.autenticado && !produtosHook.loading); // [] antes do cutover/backfill: a tela fica idêntica
+  const imagensHook = useImagensProdutos(auth.autenticado && !produtosHook.loading); // fotos dos produtos (sem a migration: nenhuma foto, tela igual)
   const previsoesHook = usePrevisoes(
     auth.autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading
   );
@@ -142,8 +146,10 @@ export default function ProdutosPage() {
   const [produtoRoteiro, setProdutoRoteiro] = useState<RoteiroEtapaForm[]>([]);
   const [novaOperacaoEtapaId, setNovaOperacaoEtapaId] = useState<string | null>(null);
   const [textoNovaOperacaoEtapa, setTextoNovaOperacaoEtapa] = useState("");
+  const [escolhaImagem, setEscolhaImagem] = useState<EscolhaImagem>({ tipo: "manter" });
 
   function resetProdutoForm() {
+    setEscolhaImagem({ tipo: "manter" });
     setProdutoForm(EMPTY_PRODUTO_FORM);
     setProdutoRoteiro([]);
     setEditingProdutoId(null);
@@ -165,11 +171,15 @@ export default function ProdutosPage() {
       nome: produtoForm.nome, referencia: produtoForm.referencia, valorUnitario: toNumber(produtoForm.valorUnitario),
       prioridade: produtoForm.prioridade, roteiro: roteiroParaPersistencia(produtoRoteiro),
     };
+    let produtoId: string | null = null;
     if (editingProdutoId) {
-      await produtosHook.atualizarProduto(editingProdutoId, dados);
+      if (await produtosHook.atualizarProduto(editingProdutoId, dados)) produtoId = editingProdutoId;
     } else {
-      await produtosHook.criarProduto(dados);
+      produtoId = (await produtosHook.criarProduto(dados))?.id ?? null;
     }
+    // foto: só depois que o produto existe (id); a falha da foto não desfaz o produto (o erro aparece na tela)
+    if (produtoId && escolhaImagem.tipo === "nova") await imagensHook.salvarImagem(produtoId, escolhaImagem.arquivo);
+    if (produtoId && escolhaImagem.tipo === "remover") await imagensHook.removerImagem(produtoId);
     resetProdutoForm();
   }
 
@@ -308,6 +318,7 @@ export default function ProdutosPage() {
           {produtosHook.erro && <p className="stx-save-error">{produtosHook.erro}</p>}
           {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
           {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
+          {imagensHook.erro && <p className="stx-save-error">{imagensHook.erro}</p>}
 
           {showProdutoForm && (
             <div className="stx-section" style={{ marginTop: 28 }}>
@@ -332,6 +343,13 @@ export default function ProdutosPage() {
                 onAlternarMaquinaNaEtapa={(etapaId, maquinaId) => setProdutoRoteiro(alternarMaquinaNaEtapa(produtoRoteiro, etapaId, maquinaId))}
                 onSubmit={submitProduto}
                 onCancelar={resetProdutoForm}
+                campoImagem={
+                  <CampoImagemProduto
+                    urlAtual={editingProdutoId ? imagensHook.urls[editingProdutoId] : undefined}
+                    escolha={escolhaImagem}
+                    onEscolha={setEscolhaImagem}
+                  />
+                }
               />
             </div>
           )}
@@ -363,7 +381,9 @@ export default function ProdutosPage() {
                   const corLucro = pausado ? undefined : corPorLucroHora;
                   return (
                     <div className="stx-prod-table-row" key={p.id} data-pausado={pausado || undefined} style={pausado ? ESTILO_PAUSADO : undefined}>
-                      <div>
+                      <div style={{ display: "flex", gap: 12, alignItems: "flex-start", minWidth: 0 }}>
+                      <ImagemProduto url={imagensHook.urls[p.id]} nome={p.nome} />
+                      <div style={{ minWidth: 0 }}>
                         <p className="stx-prod-nome">
                           {p.nome}
                           {p.referencia && <span className="stx-prod-ref">{p.referencia}</span>}
@@ -386,6 +406,7 @@ export default function ProdutosPage() {
                             : "sem fluxo de produção cadastrado"}
                         </p>
                         )}
+                      </div>
                       </div>
                       <span className="num">{formatBRL(p.valorUnitario)}</span>
                       {canonico && rotas.length > 0 ? (

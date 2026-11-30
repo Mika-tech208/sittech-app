@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { Maquina, Periodo } from "@/types/domain";
 import type { ProdutoForm as ProdutoFormState, RoteiroEtapaForm } from "@/features/produtos/types";
 
@@ -24,6 +25,8 @@ export interface ProdutoFormProps {
   onAlternarMaquinaNaEtapa: (etapaId: string, maquinaId: string) => void;
   onSubmit: () => void;
   onCancelar: () => void;
+  /** campo "Foto do produto" (opcional; renderizado logo após a prioridade) */
+  campoImagem?: ReactNode;
 }
 
 // Formulário de criação/edição de produto — nome, referência, valor
@@ -34,7 +37,7 @@ export default function ProdutoForm({
   novaOperacaoEtapaId, textoNovaOperacaoEtapa, setTextoNovaOperacaoEtapa,
   onIniciarNovaOperacao, onConfirmarNovaOperacao, onCancelarNovaOperacao,
   onTrocarOperacaoEtapa, onRemoverEtapa, onAdicionarEtapa, onAtualizarMetaEtapa, onAlternarMaquinaNaEtapa,
-  onSubmit, onCancelar,
+  onSubmit, onCancelar, campoImagem,
 }: ProdutoFormProps) {
   return (
     <div className="stx-form">
@@ -80,6 +83,8 @@ export default function ProdutoForm({
         </select>
         <p className="stx-panel-sub" style={{ margin: "4px 0 0 0", fontSize: 11 }}>Ainda não afeta os cálculos — fica pronta pra quando formos priorizar entre produtos.</p>
       </div>
+
+      {campoImagem}
 
       <div className="stx-custos-builder">
         <p className="stx-custos-builder-title">Fluxo de produção (etapas até a peça pronta)</p>
