@@ -127,12 +127,17 @@ export function removerProduto(produtos: Produto[], id: string): Produto[] {
 // pra calcular lucro/hora — ficam depois, ordenados por nome. `getLucroHora`
 // vem de fora (features/custo-hora) pra não duplicar a fórmula de margem
 // aqui — este arquivo não conhece custo/hora, só ordena.
+// Produtos PAUSADOS (ativo=false) vão sempre para o fim da lista (pedido de 30/11/2026), com a mesma ordem
+// interna (lucro/hora, depois sem roteiro por nome).
 export function ordenarProdutosPorLucroHora(produtos: Produto[], getLucroHora: (p: Produto) => number): Produto[] {
-  const comRoteiro = produtos.filter((p) => (p.roteiro || []).length > 0);
-  const semRoteiro = produtos.filter((p) => !(p.roteiro || []).length);
-  comRoteiro.sort((a, b) => getLucroHora(b) - getLucroHora(a));
-  semRoteiro.sort((a, b) => a.nome.localeCompare(b.nome));
-  return [...comRoteiro, ...semRoteiro];
+  const ordenar = (lista: Produto[]) => {
+    const comRoteiro = lista.filter((p) => (p.roteiro || []).length > 0);
+    const semRoteiro = lista.filter((p) => !(p.roteiro || []).length);
+    comRoteiro.sort((a, b) => getLucroHora(b) - getLucroHora(a));
+    semRoteiro.sort((a, b) => a.nome.localeCompare(b.nome));
+    return [...comRoteiro, ...semRoteiro];
+  };
+  return [...ordenar(produtos.filter((p) => p.ativo !== false)), ...ordenar(produtos.filter((p) => p.ativo === false))];
 }
 
 export function produtoTemRoteiro(produto: Pick<Produto, "roteiro">): boolean {

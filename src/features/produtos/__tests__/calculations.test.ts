@@ -167,6 +167,20 @@ describe("Caso I — referência a máquina inexistente, conforme comportamento 
 
 // ---- Caso J — alteração de valor unitário refletindo nos cálculos que dependem dele ----
 describe("Caso J — alteração de valor unitário", () => {
+  it("ordenarProdutosPorLucroHora: produtos PAUSADOS vão sempre para o fim, mesmo com lucro/hora maior", () => {
+    const r = [{ id: "e", operacao: "Rosquear", metas: {}, maquinasIds: [] }] as unknown as Produto["roteiro"];
+    const ps = [
+      { id: "pausadoBom", nome: "Z", valorUnitario: 1, ativo: false, roteiro: r },
+      { id: "ativoFraco", nome: "B", valorUnitario: 1, ativo: true, roteiro: r },
+      { id: "ativoSemRoteiro", nome: "A", valorUnitario: 1, ativo: true, roteiro: [] },
+      { id: "ativoBom", nome: "C", valorUnitario: 1, ativo: true, roteiro: r },
+      { id: "pausadoSemRoteiro", nome: "Y", valorUnitario: 1, ativo: false, roteiro: [] },
+    ] as unknown as Produto[];
+    const lucro: Record<string, number> = { pausadoBom: 999, ativoFraco: 10, ativoBom: 50 };
+    expect(ordenarProdutosPorLucroHora(ps, (p) => lucro[p.id] ?? 0).map((p) => p.id))
+      .toEqual(["ativoBom", "ativoFraco", "ativoSemRoteiro", "pausadoBom", "pausadoSemRoteiro"]);
+  });
+
   it("atualizarProduto troca o valorUnitario, e ordenarProdutosPorLucroHora reordena de acordo com um getLucroHora que depende dele", () => {
     const produtos = [
       produto({ id: "a", nome: "A", valorUnitario: 10, roteiro: [{ id: "e1", operacao: "X", metas: { m1: 1, m2: 0, m3: 0, t1: 0, t2: 0, t3: 0 }, maquinasIds: [] }] }),

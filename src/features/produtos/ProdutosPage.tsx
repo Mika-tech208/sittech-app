@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { useCadastrosBase } from "@/hooks/useCadastrosBase";
@@ -40,6 +40,18 @@ import {
 import { EMPTY_PRODUTO_FORM, type ProdutoForm as ProdutoFormState, type RoteiroEtapaForm } from "@/features/produtos/types";
 import ProdutoForm from "@/features/produtos/components/ProdutoForm";
 import type { Produto } from "@/types/domain";
+
+// Produto PAUSADO: linha inteira em vermelho acinzentado (derivado do --danger do tema, misturado a um cinza neutro), com um fundo levemente avermelhado.
+// As variáveis de texto do tema são sobrescritas só dentro da linha, para nome, referência, fluxo e números herdarem a mesma cor.
+const COR_PAUSADO = "color-mix(in srgb, var(--danger) 40%, #8a8a8a)";
+const ESTILO_PAUSADO = {
+  background: "color-mix(in srgb, var(--danger) 7%, transparent)",
+  color: COR_PAUSADO,
+  "--text": COR_PAUSADO,
+  "--text-2": COR_PAUSADO,
+  "--text-3": COR_PAUSADO,
+  "--label": COR_PAUSADO,
+} as CSSProperties;
 
 export default function ProdutosPage() {
   const router = useRouter();
@@ -345,8 +357,12 @@ export default function ProdutosPage() {
                   const rotas = modelo ? margemPorRota(p, modelo, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao) : [];
                   const temRoteiro = produtoTemRoteiro(p) && !canonico;
                   const { custo, margemRS, margemPct, lucroHora } = calcularMargem(p);
+                  const pausado = !p.ativo;
+                  // cores de destaque (margem/lucro-hora) só para produto ativo; o pausado fica todo em vermelho acinzentado
+                  const corMargem = pausado ? undefined : corPorMargemPct;
+                  const corLucro = pausado ? undefined : corPorLucroHora;
                   return (
-                    <div className="stx-prod-table-row" key={p.id} style={!p.ativo ? { opacity: .55 } : undefined}>
+                    <div className="stx-prod-table-row" key={p.id} data-pausado={pausado || undefined} style={pausado ? ESTILO_PAUSADO : undefined}>
                       <div>
                         <p className="stx-prod-nome">
                           {p.nome}
@@ -375,16 +391,16 @@ export default function ProdutosPage() {
                       {canonico && rotas.length > 0 ? (
                         <>
                           <ValoresPorRota rotas={rotas} campo="custo" formatarMoeda={formatBRL} />
-                          <ValoresPorRota rotas={rotas} campo="margem" formatarMoeda={formatBRL} cor={corPorMargemPct} />
-                          <ValoresPorRota rotas={rotas} campo="lucroHora" formatarMoeda={formatBRL} cor={corPorLucroHora} />
+                          <ValoresPorRota rotas={rotas} campo="margem" formatarMoeda={formatBRL} cor={corMargem} />
+                          <ValoresPorRota rotas={rotas} campo="lucroHora" formatarMoeda={formatBRL} cor={corLucro} />
                         </>
                       ) : (
                         <>
                           <span className="num" style={{ color: "var(--text-2)" }}>{temRoteiro ? formatBRL(custo) : "—"}</span>
-                          <span className="num" style={temRoteiro ? { color: corPorMargemPct(margemPct) } : undefined}>
+                          <span className="num" style={temRoteiro && corMargem ? { color: corMargem(margemPct) } : undefined}>
                             {temRoteiro ? `${margemPct.toFixed(0)}%` : "—"}
                           </span>
-                          <span className="num" style={temRoteiro ? { color: corPorLucroHora(lucroHora) } : undefined}>
+                          <span className="num" style={temRoteiro && corLucro ? { color: corLucro(lucroHora) } : undefined}>
                             {temRoteiro ? formatBRL(lucroHora) : "—"}
                           </span>
                         </>
