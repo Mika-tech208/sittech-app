@@ -581,12 +581,14 @@ export default function PrevisaoSemanalPage() {
                     naoPrevistos={produtosNaoPrevistos}
                     resumoPecas={resumoProgramacaoPecas}
                     apontadoIndisponivel={apontadoRealHook.erro}
+                    fotos={fotosProdutos}
                   />
                 ) : (
                   <ProdutosProgramadosLegado
                     produtos={produtosProgramadosLegado}
                     naoPrevistos={produtosNaoPrevistosLegado}
                     resumoPecas={resumoProgramacaoPecasLegado}
+                    fotos={fotosProdutos}
                   />
                 )}
 

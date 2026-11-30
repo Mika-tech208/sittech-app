@@ -13,17 +13,20 @@ import type { ProdutoProgramado, ProdutoNaoPrevisto, ResumoProgramacaoPecas } fr
 import { formatQtd } from "@/lib/format";
 import { formatPct } from "@/features/previsao/formatPct";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
+import { NomeComFoto } from "@/features/produtos/components/ImagemProduto";
 
 export interface ProdutosProgramadosProps {
   produtos: ProdutoProgramado[];
   naoPrevistos: ProdutoNaoPrevisto[];
   resumoPecas: ResumoProgramacaoPecas;
   apontadoIndisponivel?: string | null; // mensagem quando o apontado real não pôde ser carregado
+  /** foto de cada produto (produtoId -> URL assinada); ausente = quadro neutro */
+  fotos?: Record<string, string>;
 }
 
 const qtdOuTraco = (v: number | null) => (v === null ? "—" : formatQtd(v));
 
-export default function ProdutosProgramados({ produtos, naoPrevistos, resumoPecas, apontadoIndisponivel }: ProdutosProgramadosProps) {
+export default function ProdutosProgramados({ produtos, naoPrevistos, resumoPecas, apontadoIndisponivel, fotos = {} }: ProdutosProgramadosProps) {
   if (produtos.length === 0) return null;
 
   return (
@@ -48,7 +51,7 @@ export default function ProdutosProgramados({ produtos, naoPrevistos, resumoPeca
           const titulo = `${formatQtd(p.previsto)} previstos originalmente · ${qtdOuTraco(p.apontadoReal)} produzidas antes do encerramento · ${qtdOuTraco(p.cancelado)} canceladas (não é falta)`;
           return (
             <div className="stx-prev-table-row" key={p.itemId} title={titulo}>
-              <span>{p.produtoNome}</span>
+              <NomeComFoto nome={p.produtoNome} url={fotos[p.produtoId]} />
               <span className="num">{formatQtd(p.previsto)}</span>
               <span className="num" style={{ color: "var(--text-3)" }}>—</span>
               <span className="num" style={{ color: "var(--accent)" }}>
@@ -62,7 +65,7 @@ export default function ProdutosProgramados({ produtos, naoPrevistos, resumoPeca
         }
         return (
           <div className="stx-prev-table-row" key={p.itemId}>
-            <span>{p.produtoNome}</span>
+            <NomeComFoto nome={p.produtoNome} url={fotos[p.produtoId]} />
             <span className="num">{formatQtd(p.previsto)}</span>
             <span className="num">{qtdOuTraco(p.possivel)}</span>
             <span className="num" style={{ color: "var(--accent)" }}>
@@ -116,7 +119,7 @@ export default function ProdutosProgramados({ produtos, naoPrevistos, resumoPeca
           </p>
           {naoPrevistos.map((p) => (
             <div className="stx-prev-table-row" key={p.produtoId} style={{ gridTemplateColumns: "1.7fr 90px" }}>
-              <span>{p.produtoNome}</span>
+              <NomeComFoto nome={p.produtoNome} url={fotos[p.produtoId]} />
               <span className="num">{formatQtd(p.apontadoReal)}</span>
             </div>
           ))}

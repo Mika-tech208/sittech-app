@@ -25,14 +25,17 @@
 
 import type { ProdutoProgramadoLegado, ProdutoNaoPrevistoLegado, ResumoProgramacaoPecasLegado } from "@/features/previsao/progressoLegado";
 import { formatQtd } from "@/lib/format";
+import { NomeComFoto } from "@/features/produtos/components/ImagemProduto";
 
 export interface ProdutosProgramadosLegadoProps {
   produtos: ProdutoProgramadoLegado[];
   naoPrevistos: ProdutoNaoPrevistoLegado[];
   resumoPecas: ResumoProgramacaoPecasLegado;
+  /** foto de cada produto (produtoId -> URL); ausente = quadro neutro */
+  fotos?: Record<string, string>;
 }
 
-export default function ProdutosProgramadosLegado({ produtos, naoPrevistos, resumoPecas }: ProdutosProgramadosLegadoProps) {
+export default function ProdutosProgramadosLegado({ produtos, naoPrevistos, resumoPecas, fotos = {} }: ProdutosProgramadosLegadoProps) {
   if (produtos.length === 0) return null;
 
   return (
@@ -56,7 +59,7 @@ export default function ProdutosProgramadosLegado({ produtos, naoPrevistos, resu
         const pctBarra = p.concluidoPct === null ? 0 : Math.min(100, Math.max(0, p.concluidoPct));
         return (
           <div className="stx-prev-table-row" key={p.itemId}>
-            <span>{p.produtoNome}</span>
+            <NomeComFoto nome={p.produtoNome} url={fotos[p.produtoId]} />
             <span className="num">{formatQtd(p.previsto)}</span>
             <span className="num">{formatQtd(p.possivel)}</span>
             <span className="num" style={{ color: "var(--accent)" }}>{formatQtd(p.realizado)}</span>
@@ -97,7 +100,7 @@ export default function ProdutosProgramadosLegado({ produtos, naoPrevistos, resu
           </p>
           {naoPrevistos.map((p) => (
             <div className="stx-prev-table-row" key={p.produtoId} style={{ gridTemplateColumns: "1.7fr 90px" }}>
-              <span>{p.produtoNome}</span>
+              <NomeComFoto nome={p.produtoNome} url={fotos[p.produtoId]} />
               <span className="num">{formatQtd(p.realizado)}</span>
             </div>
           ))}

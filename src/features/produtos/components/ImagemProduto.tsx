@@ -29,6 +29,16 @@ export function VisualizadorImagem({ url, nome, onFechar }: { url: string; nome:
   );
 }
 
+/** Célula de tabela "foto + nome do produto" (Previsão: Itens previstos / Produzido fora da previsão). */
+export function NomeComFoto({ nome, url, tamanho = 28 }: { nome: string; url?: string; tamanho?: number }) {
+  return (
+    <span style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+      <ImagemProduto url={url} nome={nome} tamanho={tamanho} />
+      <span style={{ minWidth: 0 }}>{nome}</span>
+    </span>
+  );
+}
+
 export default function ImagemProduto({ url, nome, tamanho = 44 }: ImagemProdutoProps) {
   const [aberta, setAberta] = useState(false);
   const quadro = { width: tamanho, height: tamanho, borderRadius: 6, flex: "0 0 auto", border: "1px solid var(--line)" } as const;

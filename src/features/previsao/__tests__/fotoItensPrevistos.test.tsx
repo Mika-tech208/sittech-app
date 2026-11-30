@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import ItensPrevistos from "../components/ItensPrevistos";
+import ProdutosProgramados from "../components/ProdutosProgramados";
+import type { ProdutoProgramado, ResumoProgramacaoPecas } from "../progressoSemana";
 import type { Previsao, PeriodoComDuracao, Produto } from "@/types/domain";
 
 const PER = [{ id: "m1", nome: "M1", duracaoHoras: 1.5 }] as unknown as PeriodoComDuracao[];
@@ -25,6 +27,28 @@ function renderItens(fotos?: Record<string, string>) {
     />,
   );
 }
+
+describe("Previsão: foto na tabela Apontado real / Falta / %", () => {
+  const linha = (produtoId: string, produtoNome: string) => ({
+    itemId: `i-${produtoId}`, produtoId, produtoNome, previsto: 100, possivel: 100, valorUnitario: 1, apontadoReal: 40, apontadoAmbiguoPecas: 0,
+    falta: 60, concluidoPct: 40, excedente: 0, encerrado: null, cancelado: null,
+  });
+  const resumo = { totalPrevisto: 0 } as unknown as ResumoProgramacaoPecas;
+  it("cada produto da tabela e do 'Produzido fora da previsão' mostra a foto (ou o quadro neutro)", () => {
+    render(
+      <ProdutosProgramados
+        produtos={[linha("p1", "Luva 3/4\""), linha("p2", "Plug")] as unknown as ProdutoProgramado[]}
+        naoPrevistos={[{ produtoId: "p3", produtoNome: "Caixa", apontadoReal: 5 }]}
+        resumoPecas={resumo}
+        fotos={{ p1: "https://x/luva.webp", p3: "https://x/caixa.webp" }}
+      />,
+    );
+    expect((screen.getByAltText("Luva 3/4\"") as HTMLImageElement).src).toBe("https://x/luva.webp");
+    expect((screen.getByAltText("Caixa") as HTMLImageElement).src).toBe("https://x/caixa.webp");
+    expect(screen.getAllByTestId("sem-imagem")).toHaveLength(1);
+    expect(screen.getByText("Plug")).toBeTruthy();
+  });
+});
 
 describe("Previsão: foto do produto em cada item", () => {
   it("item com foto mostra a miniatura do produto; item sem foto mostra o quadro neutro", () => {
