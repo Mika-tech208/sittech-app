@@ -1,0 +1,8 @@
+GM|obter_paradas_producao|2026-10-26..11-01|linhas=4|minutos=197|valor_atribuido=0.2833|md5=5cdc2617a40646947a2e50e212e6ec02
+GM|obter_indicadores_producao|2026-11-16..22|linhas=525|produzido=268105|refugo=0|min_parados=0|custo_op=14192.0380|md5=fe1449e90a116f70ffade2888eb3f4b4
+GM|obter_realizado_previsao_por_semana|2026-11-16|linhas=12|qtd_boa=268105|md5=647fdb029661b370fd52b3ba9db52dc8
+GM|obter_apontado_real_previsao_por_semana|2026-11-16|linhas=23|qtd_boa=268105|n_apont=299|md5=91ee8ba3ef61ab326474d63e887a6676
+GM|obter_trechos_ocorrencia_sem_apontamento|2026-10-26..11-01|linhas=8|minutos=570|md5=00de135566034806fe4128bdc9a0aefb
+GM|comum|obter_indicadores_producao|ERRO[P0001]: Usuário não tem permissão para consultar indicadores de produção
+GM|comum|obter_paradas_producao|ERRO[P0001]: Usuário não tem permissão para consultar paradas de produção
+GM|anon|obter_indicadores_producao|ERRO[42501]: permission denied for function obter_indicadores_producao

@@ -1,0 +1,939 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden: capacidade do produto único (rotas) e divisão de demanda > capacidadeProdutoUnico: normal, rota automática sem M8, sem nenhuma rota 1`] = `
+{
+  "normal": {
+    "entradaComum": 59385,
+    "gargalo": "Rotas (soma)",
+    "maxPecas": 59385,
+    "porRota": [
+      {
+        "disponivel": true,
+        "gargalo": "Parafusar",
+        "maxPecas": 31594,
+        "rota": {
+          "ativa": true,
+          "codigo": "CONVENCIONAL",
+          "id": "c2000000-0000-4000-8000-000000000001",
+          "nome": "ROTA 1 — Convencional",
+          "ordem": 1,
+          "tipo": "convencional",
+        },
+      },
+      {
+        "disponivel": true,
+        "gargalo": "Rosquear + Parafusar",
+        "maxPecas": 27791,
+        "rota": {
+          "ativa": true,
+          "codigo": "AUTOMATICA",
+          "id": "c2000000-0000-4000-8000-000000000002",
+          "nome": "ROTA 2 — Automática",
+          "ordem": 2,
+          "tipo": "automatica",
+        },
+      },
+    ],
+    "trechoComum": {
+      "gargalo": "Etiquetar",
+      "maxPecas": 76061,
+    },
+  },
+  "semM8": {
+    "entradaComum": 31594,
+    "gargalo": "Parafusar",
+    "maxPecas": 31594,
+    "porRota": [
+      {
+        "disponivel": true,
+        "gargalo": "Parafusar",
+        "maxPecas": 31594,
+        "rota": {
+          "ativa": true,
+          "codigo": "CONVENCIONAL",
+          "id": "c2000000-0000-4000-8000-000000000001",
+          "nome": "ROTA 1 — Convencional",
+          "ordem": 1,
+          "tipo": "convencional",
+        },
+      },
+      {
+        "disponivel": false,
+        "gargalo": "Rosquear + Parafusar",
+        "maxPecas": 0,
+        "rota": {
+          "ativa": true,
+          "codigo": "AUTOMATICA",
+          "id": "c2000000-0000-4000-8000-000000000002",
+          "nome": "ROTA 2 — Automática",
+          "ordem": 2,
+          "tipo": "automatica",
+        },
+      },
+    ],
+    "trechoComum": {
+      "gargalo": "Etiquetar",
+      "maxPecas": 76061,
+    },
+  },
+  "semNenhumaRota": {
+    "entradaComum": 0,
+    "gargalo": "Rotas",
+    "maxPecas": 0,
+    "porRota": [
+      {
+        "disponivel": false,
+        "gargalo": "Rosquear",
+        "maxPecas": 0,
+        "rota": {
+          "ativa": true,
+          "codigo": "CONVENCIONAL",
+          "id": "c2000000-0000-4000-8000-000000000001",
+          "nome": "ROTA 1 — Convencional",
+          "ordem": 1,
+          "tipo": "convencional",
+        },
+      },
+      {
+        "disponivel": false,
+        "gargalo": "Rosquear + Parafusar",
+        "maxPecas": 0,
+        "rota": {
+          "ativa": true,
+          "codigo": "AUTOMATICA",
+          "id": "c2000000-0000-4000-8000-000000000002",
+          "nome": "ROTA 2 — Automática",
+          "ordem": 2,
+          "tipo": "automatica",
+        },
+      },
+    ],
+    "trechoComum": {
+      "gargalo": "Etiquetar",
+      "maxPecas": 76061,
+    },
+  },
+  "semRosqueadeira": {
+    "entradaComum": 27791,
+    "gargalo": "Rosquear + Parafusar",
+    "maxPecas": 27791,
+    "porRota": [
+      {
+        "disponivel": false,
+        "gargalo": "Rosquear",
+        "maxPecas": 0,
+        "rota": {
+          "ativa": true,
+          "codigo": "CONVENCIONAL",
+          "id": "c2000000-0000-4000-8000-000000000001",
+          "nome": "ROTA 1 — Convencional",
+          "ordem": 1,
+          "tipo": "convencional",
+        },
+      },
+      {
+        "disponivel": true,
+        "gargalo": "Rosquear + Parafusar",
+        "maxPecas": 27791,
+        "rota": {
+          "ativa": true,
+          "codigo": "AUTOMATICA",
+          "id": "c2000000-0000-4000-8000-000000000002",
+          "nome": "ROTA 2 — Automática",
+          "ordem": 2,
+          "tipo": "automatica",
+        },
+      },
+    ],
+    "trechoComum": {
+      "gargalo": "Etiquetar",
+      "maxPecas": 76061,
+    },
+  },
+}
+`;
+
+exports[`golden: capacidade do produto único (rotas) e divisão de demanda > dividirDemandaPorCapacidade + itensParaAnalise + horas por máquina + Possível com desdobramento 1`] = `
+{
+  "capacidadeMaxima": {
+    "capacidadeEstimadaReais": 14582.6425,
+    "maquinaLimitante": {
+      "nome": "r3",
+      "pct": 221.4165404040404,
+    },
+    "maximoTotalReais": 14582.6425,
+    "previstoTotalReais": 29027.25,
+    "resultadosPorItem": [
+      {
+        "etapaLimitante": "Rosquear",
+        "itemId": "it-can#CONVENCIONAL",
+        "maximoPossivel": 22418,
+        "previsto": 49638,
+        "produtoNome": "Conector — ROTA 1 — Convencional",
+        "valorUnitario": 0.1825,
+      },
+      {
+        "etapaLimitante": "Rosquear + Parafusar",
+        "itemId": "it-can#AUTOMATICA",
+        "maximoPossivel": 27791,
+        "previsto": 43662,
+        "produtoNome": "Conector — ROTA 2 — Automática",
+        "valorUnitario": 0.1825,
+      },
+      {
+        "etapaLimitante": "Rosquear",
+        "itemId": "it-l",
+        "maximoPossivel": 18065,
+        "previsto": 40000,
+        "produtoNome": "Niple linear",
+        "valorUnitario": 0.3,
+      },
+    ],
+    "temDados": true,
+    "temGargalo": true,
+  },
+  "divisao": {
+    "it-can": [
+      {
+        "quantidade": 49638,
+        "rotaId": "c2000000-0000-4000-8000-000000000001",
+        "rotulo": "ROTA 1 — Convencional",
+      },
+      {
+        "quantidade": 43662,
+        "rotaId": "c2000000-0000-4000-8000-000000000002",
+        "rotulo": "ROTA 2 — Automática",
+      },
+    ],
+  },
+  "divisoes": {
+    "arredondamento": [
+      5001,
+      5000,
+    ],
+    "proporcional": [
+      7500,
+      2500,
+    ],
+    "semCapacidade": [
+      100,
+      0,
+    ],
+    "soSegunda": [
+      0,
+      100,
+    ],
+    "tresRotas": [
+      3,
+      2,
+      2,
+    ],
+  },
+  "horasPorMaquina": {
+    "49472af4-f5af-4427-992b-17a3f00a6c38": {
+      "horasNecessarias": 41.70589743589744,
+      "produtos": {
+        "c0000000-0000-4000-8000-000000000001#AUTOMATICA": {
+          "horas": 19.51728717948718,
+          "produtoId": "c0000000-0000-4000-8000-000000000001#AUTOMATICA",
+          "produtoNome": "Conector — ROTA 2 — Automática",
+        },
+        "c0000000-0000-4000-8000-000000000001#CONVENCIONAL": {
+          "horas": 22.188610256410257,
+          "produtoId": "c0000000-0000-4000-8000-000000000001#CONVENCIONAL",
+          "produtoNome": "Conector — ROTA 1 — Convencional",
+        },
+      },
+    },
+    "4b48df30-62cb-4763-8749-1b2abae1b451": {
+      "horasNecessarias": 75.28162373737374,
+      "produtos": {
+        "c0000000-0000-4000-8000-000000000001#CONVENCIONAL": {
+          "horas": 40.06276851851852,
+          "produtoId": "c0000000-0000-4000-8000-000000000001#CONVENCIONAL",
+          "produtoNome": "Conector — ROTA 1 — Convencional",
+        },
+        "pL": {
+          "horas": 35.21885521885522,
+          "produtoId": "pL",
+          "produtoNome": "Niple linear",
+        },
+      },
+    },
+    "a118f430-f854-4e89-9e3c-ce6fcbbc52cf": {
+      "horasNecessarias": 53.41573333333333,
+      "produtos": {
+        "c0000000-0000-4000-8000-000000000001#AUTOMATICA": {
+          "horas": 53.41573333333333,
+          "produtoId": "c0000000-0000-4000-8000-000000000001#AUTOMATICA",
+          "produtoNome": "Conector — ROTA 2 — Automática",
+        },
+      },
+    },
+    "ba7adcbd-835c-45a3-92c6-f93fa87d3775": {
+      "horasNecessarias": 43.82801169590643,
+      "produtos": {
+        "c0000000-0000-4000-8000-000000000001#AUTOMATICA": {
+          "horas": 13.353933333333332,
+          "produtoId": "c0000000-0000-4000-8000-000000000001#AUTOMATICA",
+          "produtoNome": "Conector — ROTA 2 — Automática",
+        },
+        "c0000000-0000-4000-8000-000000000001#CONVENCIONAL": {
+          "horas": 15.181680701754384,
+          "produtoId": "c0000000-0000-4000-8000-000000000001#CONVENCIONAL",
+          "produtoNome": "Conector — ROTA 1 — Convencional",
+        },
+        "pL": {
+          "horas": 15.292397660818713,
+          "produtoId": "pL",
+          "produtoNome": "Niple linear",
+        },
+      },
+    },
+    "ddb9fd47-614d-467a-980f-88b4b89c708c": {
+      "horasNecessarias": 53.41702469135803,
+      "produtos": {
+        "c0000000-0000-4000-8000-000000000001#CONVENCIONAL": {
+          "horas": 53.41702469135803,
+          "produtoId": "c0000000-0000-4000-8000-000000000001#CONVENCIONAL",
+          "produtoNome": "Conector — ROTA 1 — Convencional",
+        },
+      },
+    },
+  },
+  "itensVirtuais": [
+    {
+      "id": "it-can#CONVENCIONAL",
+      "maquinasPorEtapa": {
+        "c1000000-0000-4000-8000-000000000001": [
+          "4b48df30-62cb-4763-8749-1b2abae1b451",
+        ],
+        "c1000000-0000-4000-8000-000000000002": [
+          "ddb9fd47-614d-467a-980f-88b4b89c708c",
+        ],
+        "c1000000-0000-4000-8000-000000000003": [
+          "49472af4-f5af-4427-992b-17a3f00a6c38",
+        ],
+        "c1000000-0000-4000-8000-000000000004": [
+          "ba7adcbd-835c-45a3-92c6-f93fa87d3775",
+        ],
+      },
+      "produtoId": "c0000000-0000-4000-8000-000000000001#CONVENCIONAL",
+      "quantidade": 49638,
+    },
+    {
+      "id": "it-can#AUTOMATICA",
+      "maquinasPorEtapa": {
+        "c1000000-0000-4000-8000-000000000000": [
+          "a118f430-f854-4e89-9e3c-ce6fcbbc52cf",
+        ],
+        "c1000000-0000-4000-8000-000000000003": [
+          "49472af4-f5af-4427-992b-17a3f00a6c38",
+        ],
+        "c1000000-0000-4000-8000-000000000004": [
+          "ba7adcbd-835c-45a3-92c6-f93fa87d3775",
+        ],
+      },
+      "produtoId": "c0000000-0000-4000-8000-000000000001#AUTOMATICA",
+      "quantidade": 43662,
+    },
+    {
+      "id": "it-l",
+      "maquinasPorEtapa": {
+        "pL-emb": [
+          "ba7adcbd-835c-45a3-92c6-f93fa87d3775",
+        ],
+        "pL-ros": [
+          "4b48df30-62cb-4763-8749-1b2abae1b451",
+        ],
+      },
+      "produtoId": "pL",
+      "quantidade": 40000,
+    },
+  ],
+  "produtosVirtuais": [
+    {
+      "etapas": [
+        "pL-ros",
+        "pL-emb",
+      ],
+      "id": "pL",
+      "nome": "Niple linear",
+    },
+    {
+      "etapas": [
+        "c1000000-0000-4000-8000-000000000001",
+        "c1000000-0000-4000-8000-000000000002",
+        "c1000000-0000-4000-8000-000000000003",
+        "c1000000-0000-4000-8000-000000000004",
+      ],
+      "id": "c0000000-0000-4000-8000-000000000001#CONVENCIONAL",
+      "nome": "Conector 3/4" (Final) — ROTA 1 — Convencional",
+    },
+    {
+      "etapas": [
+        "c1000000-0000-4000-8000-000000000000",
+        "c1000000-0000-4000-8000-000000000003",
+        "c1000000-0000-4000-8000-000000000004",
+      ],
+      "id": "c0000000-0000-4000-8000-000000000001#AUTOMATICA",
+      "nome": "Conector 3/4" (Final) — ROTA 2 — Automática",
+    },
+  ],
+}
+`;
+
+exports[`golden: capacidade do produto único (rotas) e divisão de demanda > divisaoEntreRotas lida do plano (saída de cada rota) + casos sem dados 1`] = `
+{
+  "divisao": {
+    "porDia": {
+      "2026-11-30": {
+        "c2000000-0000-4000-8000-000000000001": 6000,
+        "c2000000-0000-4000-8000-000000000002": 4200,
+      },
+      "2026-12-01": {
+        "c2000000-0000-4000-8000-000000000001": 5500,
+        "c2000000-0000-4000-8000-000000000002": 0,
+      },
+    },
+    "rotas": [
+      {
+        "etapaSaidaId": "c1000000-0000-4000-8000-000000000002",
+        "rotaId": "c2000000-0000-4000-8000-000000000001",
+        "rotulo": "ROTA 1 — Convencional",
+        "tipo": "convencional",
+      },
+      {
+        "etapaSaidaId": "c1000000-0000-4000-8000-000000000000",
+        "rotaId": "c2000000-0000-4000-8000-000000000002",
+        "rotulo": "ROTA 2 — Automática",
+        "tipo": "automatica",
+      },
+    ],
+    "temDados": true,
+    "total": {
+      "c2000000-0000-4000-8000-000000000001": 11500,
+      "c2000000-0000-4000-8000-000000000002": 4200,
+    },
+    "totalGeral": 15700,
+  },
+  "saidas": [
+    {
+      "etapaSaidaId": "c1000000-0000-4000-8000-000000000002",
+      "rotaId": "c2000000-0000-4000-8000-000000000001",
+      "rotulo": "ROTA 1 — Convencional",
+      "tipo": "convencional",
+    },
+    {
+      "etapaSaidaId": "c1000000-0000-4000-8000-000000000000",
+      "rotaId": "c2000000-0000-4000-8000-000000000002",
+      "rotulo": "ROTA 2 — Automática",
+      "tipo": "automatica",
+    },
+  ],
+  "semLinhas": {
+    "porDia": {},
+    "rotas": [
+      {
+        "etapaSaidaId": "c1000000-0000-4000-8000-000000000002",
+        "rotaId": "c2000000-0000-4000-8000-000000000001",
+        "rotulo": "ROTA 1 — Convencional",
+        "tipo": "convencional",
+      },
+      {
+        "etapaSaidaId": "c1000000-0000-4000-8000-000000000000",
+        "rotaId": "c2000000-0000-4000-8000-000000000002",
+        "rotulo": "ROTA 2 — Automática",
+        "tipo": "automatica",
+      },
+    ],
+    "temDados": false,
+    "total": {
+      "c2000000-0000-4000-8000-000000000001": 0,
+      "c2000000-0000-4000-8000-000000000002": 0,
+    },
+    "totalGeral": 0,
+  },
+  "semModelo": {
+    "porDia": {},
+    "rotas": [],
+    "temDados": false,
+    "total": {},
+    "totalGeral": 0,
+  },
+}
+`;
+
+exports[`golden: capacidade do produto único (rotas) e divisão de demanda > produção final boa, demanda restante, rota da máquina e problemas do modelo 1`] = `
+{
+  "maquinaDesconhecida": null,
+  "problemas": [],
+  "producaoFinal": 31500,
+  "restante": 61800,
+  "restanteExcedente": 0,
+  "rotaDaMaquina": {
+    "em17": {
+      "etapaId": "c1000000-0000-4000-8000-000000000004",
+      "papel": "FINAL",
+      "rotaId": null,
+    },
+    "et15": {
+      "etapaId": "c1000000-0000-4000-8000-000000000003",
+      "papel": "COMUM",
+      "rotaId": null,
+    },
+    "m8": {
+      "etapaId": "c1000000-0000-4000-8000-000000000000",
+      "papel": "ROTA",
+      "rotaId": "c2000000-0000-4000-8000-000000000002",
+    },
+    "p9": {
+      "etapaId": "c1000000-0000-4000-8000-000000000002",
+      "papel": "ROTA",
+      "rotaId": "c2000000-0000-4000-8000-000000000001",
+    },
+    "r3": {
+      "etapaId": "c1000000-0000-4000-8000-000000000001",
+      "papel": "ROTA",
+      "rotaId": "c2000000-0000-4000-8000-000000000001",
+    },
+  },
+}
+`;
+
+exports[`golden: capacidade do produto único (rotas) e divisão de demanda > viabilidadeItemComRotas: canônico × produto linear (função de sempre) 1`] = `
+{
+  "canonico": {
+    "atingivel": false,
+    "funcionariosNecessarios": 5,
+    "gargalo": "Rotas (soma)",
+    "maxPecas": 59385,
+  },
+  "linear": {
+    "atingivel": false,
+    "funcionariosNecessarios": 2,
+    "gargalo": "Rosquear",
+    "maxPecas": 38615,
+  },
+}
+`;
+
+exports[`golden: custo, margem e lucro/hora por produto > indicadores + margem de cada produto (inclui prejuízo, sem roteiro e valor 0) 1`] = `
+[
+  {
+    "id": "pL",
+    "indicadores": {
+      "custo": 0.023091309828750017,
+      "tempoTotalHoras": 0.0012627813219918483,
+    },
+    "margem": {
+      "custo": 0.023091309828750017,
+      "lucroHora": 219.28475290913238,
+      "margemPct": 92.30289672375,
+      "margemRS": 0.27690869017124997,
+      "tempoTotalHoras": 0.0012627813219918483,
+    },
+  },
+  {
+    "id": "c0000000-0000-4000-8000-000000000001",
+    "indicadores": {
+      "custo": 0.0697371455407274,
+      "tempoTotalHoras": 0.0038594787657653153,
+    },
+    "margem": {
+      "custo": 0.0697371455407274,
+      "lucroHora": 29.21712005763874,
+      "margemPct": 61.78786545713567,
+      "margemRS": 0.1127628544592726,
+      "tempoTotalHoras": 0.0038594787657653153,
+    },
+  },
+  {
+    "id": "pP",
+    "indicadores": {
+      "custo": 0.2707449494949495,
+      "tempoTotalHoras": 0.014527777777777778,
+    },
+    "margem": {
+      "custo": 0.2707449494949495,
+      "lucroHora": -17.948027116287154,
+      "margemPct": -2607.4494949494947,
+      "margemRS": -0.2607449494949495,
+      "tempoTotalHoras": 0.014527777777777778,
+    },
+  },
+  {
+    "id": "pS",
+    "indicadores": {
+      "custo": 0,
+      "tempoTotalHoras": 0,
+    },
+    "margem": {
+      "custo": 0,
+      "lucroHora": 0,
+      "margemPct": 100,
+      "margemRS": 5,
+      "tempoTotalHoras": 0,
+    },
+  },
+  {
+    "id": "pZ",
+    "indicadores": {
+      "custo": 0.023091309828750017,
+      "tempoTotalHoras": 0.0012627813219918483,
+    },
+    "margem": {
+      "custo": 0.023091309828750017,
+      "lucroHora": -18.2860717264387,
+      "margemPct": 0,
+      "margemRS": -0.023091309828750017,
+      "tempoTotalHoras": 0.0012627813219918483,
+    },
+  },
+]
+`;
+
+exports[`golden: custo, margem e lucro/hora por produto > margem POR ROTA do produto canônico × soma serial (errada) do roteiro inteiro 1`] = `
+{
+  "porRota": [
+    {
+      "etapas": 4,
+      "margem": {
+        "custo": 0.04782731034668168,
+        "lucroHora": 51.08810599178911,
+        "margemPct": 73.79325460455797,
+        "margemRS": 0.1346726896533183,
+        "tempoTotalHoras": 0.0026360869528998182,
+      },
+      "rota": "CONVENCIONAL",
+    },
+    {
+      "etapas": 3,
+      "margem": {
+        "custo": 0.03409028340080971,
+        "lucroHora": 75.09669489210599,
+        "margemPct": 81.32039265709057,
+        "margemRS": 0.14840971659919028,
+        "tempoTotalHoras": 0.001976248313090418,
+      },
+      "rota": "AUTOMATICA",
+    },
+  ],
+  "rotaInativa": [
+    "CONVENCIONAL",
+  ],
+  "roteiroRota1": [
+    "c1000000-0000-4000-8000-000000000001",
+    "c1000000-0000-4000-8000-000000000002",
+    "c1000000-0000-4000-8000-000000000003",
+    "c1000000-0000-4000-8000-000000000004",
+  ],
+  "roteiroRota2": [
+    "c1000000-0000-4000-8000-000000000000",
+    "c1000000-0000-4000-8000-000000000003",
+    "c1000000-0000-4000-8000-000000000004",
+  ],
+  "serialRoteiroInteiro": {
+    "custo": 0.0697371455407274,
+    "lucroHora": 29.21712005763874,
+    "margemPct": 61.78786545713567,
+    "margemRS": 0.1127628544592726,
+    "tempoTotalHoras": 0.0038594787657653153,
+  },
+}
+`;
+
+exports[`golden: custo, margem e lucro/hora por produto > ordenação por lucro/hora e integridade de roteiro 1`] = `
+{
+  "integridadeLinear": [
+    {
+      "etapaId": "pL-ros",
+      "maquinasInativas": [],
+      "maquinasInexistentes": [],
+      "maquinasOperacaoDivergente": [],
+      "operacao": "Rosquear",
+      "semMaquinas": false,
+      "semOperacao": false,
+    },
+    {
+      "etapaId": "pL-emb",
+      "maquinasInativas": [
+        "ba7adcbd-835c-45a3-92c6-f93fa87d3775",
+      ],
+      "maquinasInexistentes": [],
+      "maquinasOperacaoDivergente": [],
+      "operacao": "Embalar",
+      "semMaquinas": false,
+      "semOperacao": false,
+    },
+  ],
+  "ordem": [
+    "pL",
+    "c0000000-0000-4000-8000-000000000001",
+    "pP",
+    "pZ",
+    "pS",
+  ],
+}
+`;
+
+exports[`golden: custo/hora da empresa e por operação > calcularCustoHoraEOperacoes (220h/mês: 8,8h × 25 dias) + meta de faturamento 1`] = `
+{
+  "custoHoraEmpresa": 17.909090909090907,
+  "custoHoraPorOperacao": {
+    "Embalar": 15.909090909090907,
+    "Etiquetar": 16.36363636363636,
+    "Parafusar": 18.636363636363633,
+    "Rosquear": 19.318181818181813,
+  },
+  "custoMedioFuncionarioMensal": 2240,
+  "custoMensalPorFuncionario": [
+    [
+      "f1",
+      2800,
+    ],
+    [
+      "f2",
+      2300,
+    ],
+    [
+      "f3",
+      2400,
+    ],
+    [
+      "f4",
+      1900,
+    ],
+    [
+      "f5",
+      1800,
+    ],
+    [
+      "f6",
+      2500,
+    ],
+  ],
+  "horasProdutivasFuncionario": 220.00000000000003,
+  "metaFaturamento20": {
+    "faturamentoMensalNecessario": 27746.478873239437,
+    "faturamentoSemanalNecessario": 6403.033586132178,
+    "impostoMeta": 2497.1830985915494,
+    "lucroMeta": 5549.295774647886,
+    "metaInvalida": false,
+  },
+  "metaFaturamentoInvalida": {
+    "faturamentoMensalNecessario": 0,
+    "faturamentoSemanalNecessario": 0,
+    "impostoMeta": 0,
+    "lucroMeta": -19700,
+    "metaInvalida": true,
+  },
+  "rateioPorHora": 7.727272727272726,
+  "resumoPorOperacao": [
+    {
+      "ativosGrupo": [
+        {
+          "ativo": true,
+          "custos": [
+            {
+              "descricao": "VT",
+              "id": "c1",
+              "valor": 220,
+            },
+            {
+              "descricao": "VR",
+              "id": "c2",
+              "valor": 480,
+            },
+          ],
+          "id": "f1",
+          "nome": "Ana",
+          "operacao": "Rosquear",
+          "salarioBase": 2100,
+        },
+        {
+          "ativo": true,
+          "custos": [],
+          "id": "f2",
+          "nome": "Beto",
+          "operacao": "Rosquear",
+          "salarioBase": 2300,
+        },
+      ],
+      "funcionarios": [
+        {
+          "ativo": true,
+          "custos": [
+            {
+              "descricao": "VT",
+              "id": "c1",
+              "valor": 220,
+            },
+            {
+              "descricao": "VR",
+              "id": "c2",
+              "valor": 480,
+            },
+          ],
+          "id": "f1",
+          "nome": "Ana",
+          "operacao": "Rosquear",
+          "salarioBase": 2100,
+        },
+        {
+          "ativo": true,
+          "custos": [],
+          "id": "f2",
+          "nome": "Beto",
+          "operacao": "Rosquear",
+          "salarioBase": 2300,
+        },
+      ],
+      "mediaHora": 19.318181818181813,
+      "mediaMensal": 2550,
+      "operacao": "Rosquear",
+      "totalHoraGrupo": 38.636363636363626,
+      "totalHorasGrupo": 440.00000000000006,
+      "totalMensalGrupo": 5100,
+    },
+    {
+      "ativosGrupo": [
+        {
+          "ativo": true,
+          "custos": [
+            {
+              "descricao": "INSS",
+              "id": "c3",
+              "valor": 400,
+            },
+          ],
+          "id": "f3",
+          "nome": "Caio",
+          "operacao": "Parafusar",
+          "salarioBase": 2000,
+        },
+      ],
+      "funcionarios": [
+        {
+          "ativo": true,
+          "custos": [
+            {
+              "descricao": "INSS",
+              "id": "c3",
+              "valor": 400,
+            },
+          ],
+          "id": "f3",
+          "nome": "Caio",
+          "operacao": "Parafusar",
+          "salarioBase": 2000,
+        },
+      ],
+      "mediaHora": 18.636363636363633,
+      "mediaMensal": 2400,
+      "operacao": "Parafusar",
+      "totalHoraGrupo": 18.636363636363633,
+      "totalHorasGrupo": 220.00000000000003,
+      "totalMensalGrupo": 2400,
+    },
+    {
+      "ativosGrupo": [
+        {
+          "ativo": true,
+          "custos": [],
+          "id": "f4",
+          "nome": "Dani",
+          "operacao": "Etiquetar",
+          "salarioBase": 1900,
+        },
+      ],
+      "funcionarios": [
+        {
+          "ativo": true,
+          "custos": [],
+          "id": "f4",
+          "nome": "Dani",
+          "operacao": "Etiquetar",
+          "salarioBase": 1900,
+        },
+      ],
+      "mediaHora": 16.36363636363636,
+      "mediaMensal": 1900,
+      "operacao": "Etiquetar",
+      "totalHoraGrupo": 16.36363636363636,
+      "totalHorasGrupo": 220.00000000000003,
+      "totalMensalGrupo": 1900,
+    },
+    {
+      "ativosGrupo": [
+        {
+          "ativo": true,
+          "custos": [],
+          "id": "f5",
+          "nome": "Edu",
+          "operacao": "Embalar",
+          "salarioBase": 1800,
+        },
+      ],
+      "funcionarios": [
+        {
+          "ativo": true,
+          "custos": [],
+          "id": "f5",
+          "nome": "Edu",
+          "operacao": "Embalar",
+          "salarioBase": 1800,
+        },
+      ],
+      "mediaHora": 15.909090909090907,
+      "mediaMensal": 1800,
+      "operacao": "Embalar",
+      "totalHoraGrupo": 15.909090909090907,
+      "totalHorasGrupo": 220.00000000000003,
+      "totalMensalGrupo": 1800,
+    },
+    {
+      "ativosGrupo": [],
+      "funcionarios": [
+        {
+          "ativo": false,
+          "custos": [],
+          "id": "f6",
+          "nome": "Fabi",
+          "operacao": "Rosquear + Parafusar",
+          "salarioBase": 2500,
+        },
+      ],
+      "mediaHora": 0,
+      "mediaMensal": 0,
+      "operacao": "Rosquear + Parafusar",
+      "totalHoraGrupo": 0,
+      "totalHorasGrupo": 0,
+      "totalMensalGrupo": 0,
+    },
+  ],
+  "totalCustoFuncionariosAtivos": 11200,
+  "totalFixo": 8500,
+  "totalHorasProdutivasEmpresa": 1100.0000000000002,
+}
+`;
+
+exports[`golden: valor N/A / indisponível (produto com rotas alternativas) > indicadorOuIndisponivel devolve o sentinela (o cálculo linear nem roda) ou o resultado intacto 1`] = `
+{
+  "chamadas": 2,
+  "comRotas": {
+    "indisponivel": true,
+    "mensagem": "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+  },
+  "ids": [
+    "c0000000-0000-4000-8000-000000000001",
+  ],
+  "semModelos": 42,
+  "semRotas": 42,
+  "sentinela": {
+    "indisponivel": true,
+    "mensagem": "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+  },
+  "temRotas": true,
+}
+`;

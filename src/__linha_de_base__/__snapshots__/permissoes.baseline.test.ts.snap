@@ -1,0 +1,976 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`banco — RLS e funções (estado final das migrations) > chaves de permissão citadas em has_permissao() existem no catálogo TS 1`] = `
+[
+  "capacidade",
+  "escala_wip_confirmar",
+]
+`;
+
+exports[`banco — RLS e funções (estado final das migrations) > funções SQL SECURITY DEFINER e/ou com checagem de permissão no corpo 1`] = `
+{
+  "_fechar_atrasos_vencidos": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "_funcionario_exclusao": "SECURITY DEFINER: admin",
+  "abrir_atraso_funcionario": "invoker: admin, ausencias_funcionarios",
+  "apontamento_simplificado_modo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "apontamentos_trg_status_exclusivo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "calcular_valor_atribuido_operacao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "converter_apontamento_sem_producao_para_producao": "SECURITY DEFINER: admin, producao_real_apontamentos_realizados",
+  "corrigir_inicio_atraso_aberto": "invoker: admin, ausencias_funcionarios",
+  "desativar_funcionario": "SECURITY DEFINER: admin",
+  "editar_apontamento_producao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "editar_ausencia_funcionario": "invoker: admin, ausencias_funcionarios",
+  "encerrar_atraso_funcionario": "invoker: admin, ausencias_funcionarios",
+  "escala_agendador_chamar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_agendador_token_valido": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_apontamento_em": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_ausencia_em": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_bloquear_recurso": "SECURITY DEFINER: escala_pode_operar()",
+  "escala_divergencias_cadastro_maquinas": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_divergencias_funcionarios": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_evento_maquina": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_evento_recurso": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_abrir": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_apontamento_permitido": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_corte_liberado": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_fisico_modo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_paradas": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_reabrir": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_registrar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_resultado": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_trava_adquirir": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fechamento_trava_liberar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_fluxo_registrar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_hash_regiao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_liberacao_dia": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_liberacao_slots": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_liberar_recurso": "SECURITY DEFINER: escala_pode_operar()",
+  "escala_linha_repete_no_bloco": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_maquinas_indisponiveis_agora": "SECURITY DEFINER: usuario_ativo",
+  "escala_operacao_manual": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_periodo_liberacao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_plano_entrada": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_plano_registrar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_plano_trg": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_plano_trg_parametros": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_plano_versao_em": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_pode_operar": "SECURITY DEFINER: admin, escala_producao",
+  "escala_ponte_m3_t1_ativa": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_previsoes_com_escala_futura": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_producao_real_modo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_producao_real_modo_semana": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_reativar_eventos_esgotados": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_reconciliar_indisponibilidades": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_regiao_compacta": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_regiao_linhas": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_registrar_evento": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_registro_ou_atual_em": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_arquivo": "SECURITY DEFINER: escala_relatorios",
+  "escala_relatorio_config_definir": "SECURITY DEFINER: admin",
+  "escala_relatorio_fechamento_erro_geracao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_fechamento_gerado": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_fechamento_liberar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_fechamento_reivindicar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_fontes": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_listar": "SECURITY DEFINER: escala_relatorios",
+  "escala_relatorio_proximo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_registrar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_relatorio_verificar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_repeticoes_bloco": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_repeticoes_ponte": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_replanejamento_aplicar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_replanejamento_modo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_replanejamento_pendentes": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_replanejamento_registrar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_replanejamento_reverter": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_replanejamento_semana_ativa": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_revezamento_regras": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_semana_tem_escala": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_sincronizar_ocorrencia": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_sombra_apontamentos": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_sombra_gravar_decisao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_sombra_listar_eventos": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_sombra_reivindicar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_apontamento": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_apontamento_fechamento": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_apontamento_fechamento_alteracao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_ausencia": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_maquina_cadastro": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_ocorrencia_maquina": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_parametros": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_previsao_direto": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_previsao_item_maquina": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_roteiro_maquina": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trg_wip": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_trocar_alocacoes": "SECURITY DEFINER: escala_pode_operar()",
+  "escala_tv_snapshot": "SECURITY DEFINER: admin, escala_producao, escala_producao_tv",
+  "escala_usuario_atual": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_violacoes_disponibilidade": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "escala_wip_modo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "excluir_apontamento_producao": "invoker: admin, producao_real_historico",
+  "fechar_atrasos_vencidos": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "funcionario_ativo_em": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "funcionario_exclusao_executar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "funcionario_exclusao_simular": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "funcionario_remover_vazio": "SECURITY DEFINER: admin",
+  "funcionario_resumo": "SECURITY DEFINER: admin",
+  "funcionario_situacao_listar": "SECURITY DEFINER: admin",
+  "has_permissao": "SECURITY DEFINER: admin",
+  "is_admin": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "is_usuario_ativo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "obter_apontado_real_previsao_por_semana": "SECURITY DEFINER: previsao",
+  "obter_indicadores_producao": "SECURITY DEFINER: producao_real_historico",
+  "obter_paradas_producao": "SECURITY DEFINER: producao_real_historico",
+  "obter_realizado_previsao_por_semana": "SECURITY DEFINER: previsao",
+  "obter_trechos_ocorrencia_sem_apontamento": "SECURITY DEFINER: producao_real_historico",
+  "previsao_item_adicional_etapa_trg_encerrado": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "previsao_itens_trg_encerrado": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "previsao_produto_encerrar": "SECURITY DEFINER: admin, previsao",
+  "previsao_produto_reabrir": "SECURITY DEFINER: admin",
+  "produto_unico_ativar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_ativo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_converter_previsao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_cutover": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_desabilitar_planejamento": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_desativar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_estado": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_habilitar_planejamento": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_incluir_semana_nas_listas": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_modo": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_planejamento_desde": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_planejando": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_reverter_previsao": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_separar_previsao": "SECURITY DEFINER: admin, previsao",
+  "produto_unico_trg_bloqueia_planejamento": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_trg_guarda_adicional_etapa": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_trg_guarda_apontamento": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_trg_guarda_previsao_item": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "produto_unico_unificar_previsao": "SECURITY DEFINER: admin, previsao",
+  "reativar_funcionario": "SECURITY DEFINER: admin",
+  "registrar_apontamentos_fechamento": "SECURITY DEFINER: admin, escala_fechamento, producao_real_apontamento",
+  "registrar_ausencia_funcionario": "invoker: admin, ausencias_funcionarios",
+  "registro_estado_em": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "registro_versoes_trg": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "regularizacao_exigir": "SECURITY DEFINER: admin, escala_fechamento_excecao",
+  "regularizacao_historica_estado": "SECURITY DEFINER: admin, escala_fechamento_excecao",
+  "regularizar_apontamento_historico": "SECURITY DEFINER: regularizacao_exigir()",
+  "regularizar_excluir_apontamento_historico": "SECURITY DEFINER: regularizacao_exigir()",
+  "regularizar_sem_producao_historico": "SECURITY DEFINER: regularizacao_exigir()",
+  "tv_metas_producao": "SECURITY DEFINER: admin, escala_producao, escala_producao_tv, previsao",
+  "wip_ajustar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "wip_confirmar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "wip_controle_ativar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "wip_controle_criar": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "wip_gravar_snapshots": "SECURITY DEFINER: sem checagem de permissão no corpo",
+  "wip_producao_boas": "SECURITY DEFINER: sem checagem de permissão no corpo",
+}
+`;
+
+exports[`banco — RLS e funções (estado final das migrations) > políticas RLS finais (tabela :: política → comando -> condição) 1`] = `
+{
+  "apontamento_paradas :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "apontamento_planejado_real :: apr_leitura": "select -> qualquer_usuario_ativo",
+  "apontamento_producao_historico :: usuario_ativo_full_access": "select -> qualquer_usuario_ativo",
+  "apontamento_producao_historico :: usuario_ativo_insert": "insert -> qualquer_usuario_ativo",
+  "apontamento_regularizacao_historica :: regularizacao_audit_select": "select -> admin | escala_fechamento_excecao",
+  "apontamentos_producao :: apontamentos_producao_delete": "delete -> qualquer_usuario_ativo",
+  "apontamentos_producao :: apontamentos_producao_insert": "insert -> qualquer_usuario_ativo",
+  "apontamentos_producao :: apontamentos_producao_select": "select -> admin | producao_real_apontamento | producao_real_historico | producao_real_ocorrencias | producao_real_apontamentos_realizados",
+  "apontamentos_producao :: apontamentos_producao_update": "update -> qualquer_usuario_ativo",
+  "auditoria :: auditoria_insert_usuario_ativo": "insert -> qualquer_usuario_ativo",
+  "auditoria :: auditoria_select_admin_only": "select -> admin | auditoria",
+  "ausencia_funcionario_historico :: ausencia_funcionario_historico_insert": "insert -> qualquer_usuario_ativo",
+  "ausencia_funcionario_historico :: ausencia_funcionario_historico_select": "select -> admin | ausencias_funcionarios",
+  "ausencias_funcionarios :: ausencias_funcionarios_insert": "insert -> qualquer_usuario_ativo",
+  "ausencias_funcionarios :: ausencias_funcionarios_select": "select -> admin | ausencias_funcionarios",
+  "ausencias_funcionarios :: ausencias_funcionarios_update": "update -> qualquer_usuario_ativo",
+  "categorias :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "configuracoes_empresa :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "escala_fechamento_plano :: escala_fechamento_plano_leitura": "select -> admin | escala_producao | escala_fechamento | producao_real_apontamento",
+  "escala_fluxo_diagnosticos :: escala_fluxo_diagnosticos_select": "select -> admin | escala_producao",
+  "escala_parametros :: escala_parametros_admin": "all -> admin",
+  "escala_plano_versoes :: escala_plano_versoes_select": "select -> admin | escala_producao",
+  "escala_producao_alocacoes :: escala_alocacoes_select": "select -> admin | escala_producao",
+  "escala_producao_dias :: escala_dias_select": "select -> admin | escala_producao | escala_producao_tv",
+  "escala_producao_eventos :: escala_eventos_select": "select -> admin | escala_producao",
+  "escala_recurso_indisponivel :: escala_recurso_indisponivel_select": "select -> admin | escala_producao",
+  "escala_relatorio_config :: escala_relatorio_config_select": "select -> admin",
+  "escala_relatorio_envios :: escala_relatorio_envios_select": "select -> escala_relatorios",
+  "escala_relatorio_fechamentos :: escala_relatorio_fechamentos_select": "select -> escala_relatorios",
+  "escala_relatorio_pdfs :: escala_relatorio_pdfs_select": "select -> escala_relatorios",
+  "escala_relatorio_testes_email :: escala_relatorio_testes_email_select": "select -> admin",
+  "escala_relatorios :: escala_relatorios_select": "select -> escala_relatorios",
+  "escala_replanejamentos :: escala_replanejamentos_select": "select -> admin | escala_producao",
+  "escala_sombra_decisoes :: escala_sombra_decisoes_select": "select -> admin | escala_producao",
+  "escala_sombra_resultados :: escala_sombra_resultados_select": "select -> admin | escala_producao",
+  "faturamentos :: faturamentos_admin_ou_permissao": "all -> admin | financeiro",
+  "fixed_costs :: fixed_costs_admin_ou_permissao": "all -> admin | financeiro | custo_hora",
+  "funcionario_custos :: funcionario_custos_admin_ou_permissao": "all -> admin | funcionarios | custo_hora",
+  "funcionario_situacao_historico :: funcionario_situacao_historico_select": "select -> admin",
+  "funcionarios :: funcionarios_insert_admin_ou_permissao": "insert -> admin | funcionarios | custo_hora",
+  "funcionarios :: funcionarios_select_admin_ou_permissao": "select -> admin | funcionarios | custo_hora",
+  "funcionarios :: funcionarios_update_admin_ou_permissao": "update -> admin | funcionarios | custo_hora",
+  "funcionarios_exclusoes_log :: funcionarios_exclusoes_log_select": "select -> admin",
+  "intelligence_audit_log :: intelligence_audit_log_insert_usuario_ativo": "insert -> qualquer_usuario_ativo | proprio_usuario (auth.uid)",
+  "intelligence_audit_log :: intelligence_audit_log_select_admin_only": "select -> admin",
+  "jornada_oficial_ausencias :: jornada_oficial_ausencias_admin_write": "all -> admin",
+  "jornada_oficial_ausencias :: jornada_oficial_ausencias_select": "select -> qualquer_usuario_ativo",
+  "maquinas :: maquinas_admin_write": "all -> admin | maquinas",
+  "maquinas :: maquinas_select": "select -> qualquer_usuario_ativo",
+  "motivos_parada :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "ocorrencias_maquina :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "operacoes :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "periodos :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "previsao_dias_produtivos :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "previsao_encerramentos :: previsao_encerramentos_leitura": "select -> qualquer_usuario_ativo",
+  "previsao_equipe_semana :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "previsao_item_adicional_etapa :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "previsao_item_maquinas :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "previsao_itens :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "previsao_maquinas_indisponiveis :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "previsoes :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "produto_unico_conversoes :: produto_unico_conversoes_leitura": "select -> admin",
+  "produtos :: produtos_admin_write": "all -> admin | produtos",
+  "produtos :: produtos_select": "select -> qualquer_usuario_ativo",
+  "push_subscriptions :: push_subscriptions_delete": "delete -> proprio_usuario (auth.uid)",
+  "push_subscriptions :: push_subscriptions_insert": "insert -> proprio_usuario (auth.uid)",
+  "push_subscriptions :: push_subscriptions_select": "select -> proprio_usuario (auth.uid)",
+  "push_subscriptions :: push_subscriptions_update": "update -> proprio_usuario (auth.uid)",
+  "receitas :: receitas_admin_ou_permissao": "all -> admin | financeiro",
+  "registro_versoes :: registro_versoes_select": "select -> admin",
+  "regularizacao_historica_datas :: regularizacao_datas_select": "select -> admin | escala_fechamento_excecao",
+  "roteiro_etapa_maquinas :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "roteiro_etapas :: usuario_ativo_full_access": "all -> qualquer_usuario_ativo",
+  "storage.objects :: produtos_imagens_envio": "insert -> admin | produtos | bucket:produtos-imagens",
+  "storage.objects :: produtos_imagens_leitura": "select -> qualquer_usuario_ativo | bucket:produtos-imagens",
+  "storage.objects :: produtos_imagens_remocao": "delete -> admin | produtos | bucket:produtos-imagens",
+  "storage.objects :: produtos_imagens_troca": "update -> admin | produtos | bucket:produtos-imagens",
+  "usuario_permissoes :: usuario_permissoes_admin_write": "all -> admin",
+  "usuario_permissoes :: usuario_permissoes_select": "select -> admin | proprio_usuario (auth.uid)",
+  "usuarios :: usuarios_insert_admin_only": "insert -> admin",
+  "usuarios :: usuarios_select_self_or_admin": "select -> admin | usuarios | qualquer_usuario_ativo | proprio_usuario (auth.uid)",
+  "usuarios :: usuarios_update_admin_only": "update -> admin",
+  "variable_entries :: variable_entries_admin_ou_permissao": "all -> admin | financeiro",
+}
+`;
+
+exports[`catálogo de permissões (src/lib/permissoes.ts) > o CHECK do banco (usuario_permissoes) e o catálogo TS têm as mesmas chaves iniciais + migrations que adicionam 1`] = `
+[
+  "20260902190000_permissoes_por_usuario.sql",
+  "20260908180000_producao_real_apontamentos_realizados_permissao.sql",
+  "20261005100000_ausencias_funcionarios.sql",
+  "20261020110000_escala_producao_permissoes.sql",
+  "20261023100000_wip_controle.sql",
+  "20261031100000_escala_relatorios.sql",
+  "20261110100000_escala_fechamento_fisico.sql",
+]
+`;
+
+exports[`catálogo de permissões (src/lib/permissoes.ts) > rótulos exibidos no formulário 1`] = `
+{
+  "auditoria": "Auditoria",
+  "ausencias_funcionarios": "Faltas e Ausências",
+  "capacidade": "Capacidade",
+  "custo_hora": "Custo por Hora",
+  "escala_fechamento": "Escala de Produção — Fechar período (apontamentos + estoque físico + nova programação)",
+  "escala_fechamento_excecao": "Escala de Produção — Fechar período SEM contagem (emergência, com motivo e auditoria)",
+  "escala_producao": "Escala de Produção",
+  "escala_producao_tv": "Escala de Produção — TV (somente leitura)",
+  "escala_relatorios": "Escala de Produção — Relatórios semanais em PDF (gerar, consultar, baixar)",
+  "escala_wip_confirmar": "Escala de Produção — Confirmar/ajustar estoque intermediário (WIP)",
+  "financeiro": "Financeiro",
+  "funcionarios": "Funcionários",
+  "maquinas": "Máquinas",
+  "previsao": "Previsão",
+  "producao_real_apontamento": "Produção Real — Apontamento",
+  "producao_real_apontamentos_realizados": "Produção Real — Apontamentos realizados",
+  "producao_real_historico": "Produção Real — Histórico",
+  "producao_real_ocorrencias": "Produção Real — Ocorrências",
+  "produtos": "Produtos",
+  "usuarios": "Usuários",
+}
+`;
+
+exports[`interface — onde a permissão é checada > Sidebar: destino → condição que o exibe 1`] = `
+{
+  "/?aba=bi": [
+    "financeiro",
+  ],
+  "/?aba=custos": [
+    "financeiro",
+  ],
+  "/?aba=faturamento": [
+    "financeiro",
+  ],
+  "/?aba=funcionarios": [
+    "funcionarios",
+  ],
+  "/?aba=importar": [
+    "<admin>",
+  ],
+  "/?aba=inicio": [],
+  "/?aba=prDadosImportados": [
+    "ausencias_funcionarios",
+  ],
+  "/?aba=usuarios": [
+    "<admin>",
+  ],
+  "/capacidade": [
+    "capacidade",
+  ],
+  "/custo-hora": [
+    "custo_hora",
+  ],
+  "/escala-producao": [
+    "escala_producao",
+  ],
+  "/escala-producao/tv": [
+    "escala_producao",
+    "escala_producao_tv",
+  ],
+  "/maquinas": [
+    "maquinas",
+  ],
+  "/previsao": [
+    "previsao",
+  ],
+  "/producao-real": [
+    "producao_real_apontamento",
+  ],
+  "/producao-real/apontamentos": [
+    "producao_real_apontamentos_realizados",
+  ],
+  "/producao-real/ausencias": [
+    "ausencias_funcionarios",
+  ],
+  "/producao-real/desvios": [
+    "producao_real_historico",
+  ],
+  "/producao-real/funcionarios": [
+    "producao_real_historico",
+  ],
+  "/producao-real/indicadores": [
+    "producao_real_historico",
+  ],
+  "/producao-real/paradas": [
+    "producao_real_historico",
+  ],
+  "/producao-real/validacao-previsao": [
+    "previsao",
+    "producao_real_historico",
+  ],
+  "/producao-real/visao-geral": [
+    "producao_real_historico",
+  ],
+  "/produtos": [
+    "produtos",
+  ],
+  "/relatorios": [
+    "escala_relatorios",
+  ],
+}
+`;
+
+exports[`interface — onde a permissão é checada > arquivos de UI que checam permissão (chaves, AcessoNegado, checagens de admin) 1`] = `
+{
+  "src/app/dev/intelligence/page.tsx": {
+    "acessoNegado": false,
+    "chaves": [
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/components/shell/AccountModal.tsx": {
+    "acessoNegado": false,
+    "chaves": [],
+    "checagensAdmin": 1,
+  },
+  "src/components/shell/Sidebar.tsx": {
+    "acessoNegado": false,
+    "chaves": [
+      "ausencias_funcionarios",
+      "capacidade",
+      "custo_hora",
+      "escala_producao",
+      "escala_producao_tv",
+      "escala_relatorios",
+      "financeiro",
+      "funcionarios",
+      "maquinas",
+      "previsao",
+      "producao_real_apontamento",
+      "producao_real_apontamentos_realizados",
+      "producao_real_historico",
+      "produtos",
+    ],
+    "checagensAdmin": 1,
+  },
+  "src/features/ausencias/AusenciasPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "ausencias_funcionarios",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/capacidade/CapacidadeSemanalPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "capacidade",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/custo-hora/CustoHoraPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "custo_hora",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/escala/EscalaProducaoPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "escala_producao",
+      "escala_relatorios",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/escala/tv/EscalaTvPage.tsx": {
+    "acessoNegado": false,
+    "chaves": [
+      "escala_producao",
+      "escala_producao_tv",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/intelligence/components/IntelligenceTrigger.tsx": {
+    "acessoNegado": false,
+    "chaves": [
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/legacy/SittechApp.tsx": {
+    "acessoNegado": false,
+    "chaves": [
+      "financeiro",
+      "producao_real_apontamento",
+    ],
+    "checagensAdmin": 12,
+  },
+  "src/features/maquinas/MaquinasPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "maquinas",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/previsao/PrevisaoSemanalPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "previsao",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/ApontamentosRealizadosPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "escala_fechamento_excecao",
+      "producao_real_apontamentos_realizados",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/ProducaoRealPainelPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "escala_fechamento",
+      "escala_fechamento_excecao",
+      "producao_real_apontamento",
+      "producao_real_apontamentos_realizados",
+      "producao_real_ocorrencias",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/desvios/DesviosPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/funcionarios/FuncionariosPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/indicadores/IndicadoresProducaoPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/paradas/ParadasPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/validacao-previsao/ValidacaoPrevisaoPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "previsao",
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/producao-real/visao-geral/VisaoGeralPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "producao_real_historico",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/produtos/ProdutosPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "produtos",
+    ],
+    "checagensAdmin": 0,
+  },
+  "src/features/relatorios/RelatoriosPage.tsx": {
+    "acessoNegado": true,
+    "chaves": [
+      "escala_relatorios",
+    ],
+    "checagensAdmin": 0,
+  },
+}
+`;
+
+exports[`interface — onde a permissão é checada > monólito legado (/): abas renderizadas por ?aba= — congela quais abas TÊM e quais NÃO têm guarda própria 1`] = `
+[
+  "bi",
+  "custos",
+  "faturamento",
+  "funcionarios",
+  "importar",
+  "inicio",
+  "prDadosImportados",
+  "prDesvios",
+  "prFuncionarios",
+  "prParadas",
+  "prProdutividade",
+  "prValidacao",
+  "prVisaoGeral",
+  "previsao",
+  "usuarios && usuarioLogado?.papel !== "admin"",
+  "usuarios && usuarioLogado?.papel === "admin"",
+]
+`;
+
+exports[`predicados derivados usados no servidor > tools da Sittech Intelligence: permissões exigidas (TODAS obrigatórias) 1`] = `
+{
+  "get_deviations": [
+    "producao_real_historico",
+  ],
+  "get_downtime_analysis": [
+    "producao_real_historico",
+  ],
+  "get_economic_summary": [
+    "financeiro",
+    "producao_real_historico",
+  ],
+  "get_employee_analysis": [
+    "producao_real_historico",
+  ],
+  "get_factory_overview": [
+    "producao_real_historico",
+  ],
+  "get_forecast_status": [
+    "previsao",
+    "producao_real_historico",
+  ],
+  "get_production_summary": [
+    "producao_real_historico",
+  ],
+}
+`;
+
+exports[`rotas de API — checagem de autenticação/permissão > helpers de autorização do servidor mantêm a checagem 1`] = `
+[
+  "exigir(usuario, "ajustar")",
+  "exigir(usuario, "ativar_controle")",
+  "exigir(usuario, "confirmar")",
+  "exigir(usuario, "criar_controle")",
+  "exigir(usuario, "ver")",
+]
+`;
+
+exports[`rotas de API — checagem de autenticação/permissão > lista de rotas de API existentes 1`] = `
+[
+  "src/app/api/admin/usuarios/[id]/reset-senha/route.ts",
+  "src/app/api/admin/usuarios/route.ts",
+  "src/app/api/escala/drenar/route.ts",
+  "src/app/api/escala/fechamento/abrir/route.ts",
+  "src/app/api/escala/fechamento/apontamentos/route.ts",
+  "src/app/api/escala/fechamento/confirmar/route.ts",
+  "src/app/api/escala/fechamento/estado/route.ts",
+  "src/app/api/escala/fechamento/postos/route.ts",
+  "src/app/api/escala/fechamento/reabrir/route.ts",
+  "src/app/api/escala/fechamento/retry/route.ts",
+  "src/app/api/escala/fechamento/selo/route.ts",
+  "src/app/api/escala/gerar-semana/route.ts",
+  "src/app/api/escala/gerar/route.ts",
+  "src/app/api/escala/processar/route.ts",
+  "src/app/api/escala/relatorios/[id]/pdf/route.ts",
+  "src/app/api/escala/relatorios/arquivo/route.ts",
+  "src/app/api/escala/relatorios/route.ts",
+  "src/app/api/escala/reprocessar/route.ts",
+  "src/app/api/escala/simular-cobertura/route.ts",
+  "src/app/api/escala/wip/route.ts",
+  "src/app/api/intelligence/chat/route.ts",
+  "src/app/api/push/notify-ocorrencia/route.ts",
+]
+`;
+
+exports[`rotas de API — checagem de autenticação/permissão > mapa rota → métodos, autenticação, chaves exigidas e funções que checam 1`] = `
+{
+  "src/app/api/admin/usuarios/[id]/reset-senha/route.ts": {
+    "autenticacao": [
+      "admin_ativo (verificarAdminAutenticado)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+  "src/app/api/admin/usuarios/route.ts": {
+    "autenticacao": [
+      "admin_ativo (verificarAdminAutenticado)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+  "src/app/api/escala/drenar/route.ts": {
+    "autenticacao": [
+      "worker (CRON_SECRET ou token do agendador)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [],
+    "metodos": [
+      "GET",
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/abrir/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoAbrir",
+    ],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/apontamentos/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoApontamentosEstado",
+      "acaoApontamentosSalvar",
+    ],
+    "metodos": [
+      "GET",
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/confirmar/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoConfirmar",
+    ],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/estado/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoEstado",
+    ],
+    "metodos": [
+      "GET",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/postos/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoPostos",
+    ],
+    "metodos": [
+      "GET",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/reabrir/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoReabrir",
+    ],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/retry/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoRetry",
+    ],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/fechamento/selo/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "acaoSelo",
+    ],
+    "metodos": [
+      "GET",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/gerar-semana/route.ts": {
+    "autenticacao": [
+      "worker (CRON_SECRET)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [],
+    "metodos": [
+      "GET",
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/gerar/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [
+      "escala_producao",
+    ],
+    "delegadas": [],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+  "src/app/api/escala/processar/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/escala/relatorios/[id]/pdf/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [
+      "escala_relatorios",
+    ],
+    "delegadas": [],
+    "metodos": [
+      "GET",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+  "src/app/api/escala/relatorios/arquivo/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [
+      "escala_relatorios",
+    ],
+    "delegadas": [],
+    "metodos": [
+      "GET",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+  "src/app/api/escala/relatorios/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [
+      "escala_relatorios",
+    ],
+    "delegadas": [],
+    "metodos": [
+      "GET",
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+      "403",
+    ],
+  },
+  "src/app/api/escala/reprocessar/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [
+      "escala_producao",
+    ],
+    "delegadas": [],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+  "src/app/api/escala/simular-cobertura/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [
+      "escala_producao",
+      "previsao",
+    ],
+    "delegadas": [],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+  "src/app/api/escala/wip/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "ajustarWip",
+      "ativarControleWip",
+      "confirmarWip",
+      "criarControleWip",
+      "verWip",
+    ],
+    "metodos": [
+      "GET",
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+      "403",
+    ],
+  },
+  "src/app/api/intelligence/chat/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [],
+    "delegadas": [
+      "executarConversaIntelligence",
+    ],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "401",
+    ],
+  },
+  "src/app/api/push/notify-ocorrencia/route.ts": {
+    "autenticacao": [
+      "sessao_usuario_ativo (autenticarRequisicaoIntelligence)",
+    ],
+    "chavesDiretas": [
+      "producao_real_ocorrencias",
+    ],
+    "delegadas": [],
+    "metodos": [
+      "POST",
+    ],
+    "respostasNegadas": [
+      "403",
+    ],
+  },
+}
+`;

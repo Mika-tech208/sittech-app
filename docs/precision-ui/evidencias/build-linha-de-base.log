@@ -1,0 +1,85 @@
+
+> sittech-app@0.1.0 prebuild
+> node scripts/check-env-guard.mjs
+
+[check-env-guard] Não é build de Production (VERCEL_ENV=local) — guard não se aplica, seguindo.
+
+> sittech-app@0.1.0 build
+> next build
+
+▲ Next.js 16.3.4 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 623ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.1s
+  Running TypeScript ...
+  Finished TypeScript in 14.3s ...
+  Collecting page data using 23 workers ...
+  Generating static pages using 23 workers (0/42) ...
+  Generating static pages using 23 workers (10/42) 
+  Generating static pages using 23 workers (20/42) 
+  Generating static pages using 23 workers (31/42) 
+✓ Generating static pages using 23 workers (42/42) in 613ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/admin/usuarios
+├ ƒ /api/admin/usuarios/[id]/reset-senha
+├ ƒ /api/escala/drenar
+├ ƒ /api/escala/fechamento/abrir
+├ ƒ /api/escala/fechamento/apontamentos
+├ ƒ /api/escala/fechamento/confirmar
+├ ƒ /api/escala/fechamento/estado
+├ ƒ /api/escala/fechamento/postos
+├ ƒ /api/escala/fechamento/reabrir
+├ ƒ /api/escala/fechamento/retry
+├ ƒ /api/escala/fechamento/selo
+├ ƒ /api/escala/gerar
+├ ƒ /api/escala/gerar-semana
+├ ƒ /api/escala/processar
+├ ƒ /api/escala/relatorios
+├ ƒ /api/escala/relatorios/[id]/pdf
+├ ƒ /api/escala/relatorios/arquivo
+├ ƒ /api/escala/reprocessar
+├ ƒ /api/escala/simular-cobertura
+├ ƒ /api/escala/wip
+├ ƒ /api/intelligence/chat
+├ ƒ /api/push/notify-ocorrencia
+├ ○ /apple-icon.png
+├ ○ /capacidade
+├ ○ /custo-hora
+├ ○ /dev/apontamento-simplificado
+├ ○ /dev/fechamento
+├ ○ /dev/intelligence
+├ ○ /dev/tv-metas
+├ ○ /escala-producao
+├ ○ /escala-producao/tv
+├ ○ /icon.png
+├ ○ /manifest.webmanifest
+├ ○ /maquinas
+├ ○ /previsao
+├ ○ /producao-real
+├ ○ /producao-real/apontamentos
+├ ○ /producao-real/ausencias
+├ ○ /producao-real/desvios
+├ ○ /producao-real/funcionarios
+├ ○ /producao-real/indicadores
+├ ○ /producao-real/paradas
+├ ○ /producao-real/validacao-previsao
+├ ○ /producao-real/visao-geral
+├ ○ /produtos
+├ ○ /relatorios
+└ ƒ /relatorios/escala/verificar/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+real	0m25.496s
+user	0m0.076s
+sys	0m0.075s
+EXIT=0

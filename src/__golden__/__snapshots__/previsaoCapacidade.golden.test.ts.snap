@@ -1,0 +1,3107 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden: Previsão × capacidade por cenário > etapa sem máquina selecionada + produto sem roteiro 1`] = `
+{
+  "ajusteParaCapacidade": {
+    "quantidades": [
+      {
+        "antes": 10000,
+        "depois": 10000,
+        "itemId": "i1",
+      },
+      {
+        "antes": 500,
+        "depois": 500,
+        "itemId": "i3",
+      },
+    ],
+    "reanaliseAtingivel": true,
+  },
+  "alocacaoSugerida": {
+    "resultados": [
+      {
+        "deficit": 0,
+        "gargalo": null,
+        "lucroHora": 94.02478486391823,
+        "produtoId": "pA",
+        "produtoNome": "Conector A",
+        "quantidade": 10000,
+        "quantidadeAlocada": 10000,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+      {
+        "deficit": 500,
+        "gargalo": null,
+        "lucroHora": 0,
+        "produtoId": "pSemRoteiro",
+        "produtoNome": "Produto sem roteiro",
+        "quantidade": 500,
+        "quantidadeAlocada": 0,
+        "semFluxo": true,
+        "semProduto": false,
+      },
+    ],
+    "resumo": {
+      "atendidos": [
+        {
+          "deficit": 0,
+          "gargalo": null,
+          "lucroHora": 94.02478486391823,
+          "produto": {
+            "ativo": true,
+            "id": "pA",
+            "nome": "Conector A",
+            "prioridade": "alta",
+            "referencia": "A",
+            "roteiro": [
+              {
+                "id": "pA-ros",
+                "maquinasIds": [
+                  "R1",
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 2000,
+                  "m2": 2000,
+                  "m3": 2000,
+                  "t1": 1600,
+                  "t2": 1600,
+                  "t3": 1600,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pA-par",
+                "maquinasIds": [
+                  "P1",
+                ],
+                "metas": {
+                  "m1": 1500,
+                  "m2": 1500,
+                  "m3": 1500,
+                  "t1": 1200,
+                  "t2": 1200,
+                  "t3": 1200,
+                },
+                "operacao": "Parafusar",
+              },
+              {
+                "id": "pA-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 5000,
+                  "m2": 5000,
+                  "m3": 5000,
+                  "t1": 4500,
+                  "t2": 4500,
+                  "t3": 4500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.25,
+          },
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+          "quantidade": 10000,
+          "quantidadeAlocada": 10000,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "comDeficit": [],
+      "operacoesComSobra": [
+        {
+          "horasParcial": 8.070987654320987,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 2,
+          "operacao": "Rosquear",
+          "restante": 79.09567901234568,
+          "restanteDiasPeriodos": {
+            "dias": 9,
+            "periodos": 0,
+          },
+          "total": 87.16666666666667,
+          "usado": 8.070987654320987,
+        },
+        {
+          "horasParcial": 10.761316872427983,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Parafusar",
+          "restante": 32.82201646090535,
+          "restanteDiasPeriodos": {
+            "dias": 3,
+            "periodos": 5,
+          },
+          "total": 43.583333333333336,
+          "usado": 10.761316872427983,
+        },
+        {
+          "horasParcial": 3.0584795321637444,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Embalar",
+          "restante": 40.52485380116959,
+          "restanteDiasPeriodos": {
+            "dias": 4,
+            "periodos": 4,
+          },
+          "total": 43.583333333333336,
+          "usado": 3.0584795321637444,
+        },
+      ],
+    },
+    "usoPorOperacao": [
+      {
+        "horasParcial": 8.070987654320987,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 2,
+        "operacao": "Rosquear",
+        "restante": 79.09567901234568,
+        "restanteDiasPeriodos": {
+          "dias": 9,
+          "periodos": 0,
+        },
+        "total": 87.16666666666667,
+        "usado": 8.070987654320987,
+      },
+      {
+        "horasParcial": 10.761316872427983,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Parafusar",
+        "restante": 32.82201646090535,
+        "restanteDiasPeriodos": {
+          "dias": 3,
+          "periodos": 5,
+        },
+        "total": 43.583333333333336,
+        "usado": 10.761316872427983,
+      },
+      {
+        "horasParcial": 3.0584795321637444,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Embalar",
+        "restante": 40.52485380116959,
+        "restanteDiasPeriodos": {
+          "dias": 4,
+          "periodos": 4,
+        },
+        "total": 43.583333333333336,
+        "usado": 3.0584795321637444,
+      },
+    ],
+  },
+  "analise": {
+    "atingivel": true,
+    "gargalos": [],
+    "maquinaMaisCarregada": {
+      "deficit": 0,
+      "horasDisponiveis": 43.583333333333336,
+      "horasNecessarias": 10.761316872427983,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "operacao": "Parafusar",
+      "pct": 24.691358024691358,
+      "produtosConsumidores": [
+        {
+          "horas": 10.761316872427983,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+      "status": "normal",
+    },
+    "maquinas": [
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 10.761316872427983,
+        "maquinaId": "P1",
+        "nome": "Parafusadeira 1",
+        "operacao": "Parafusar",
+        "pct": 24.691358024691358,
+        "produtosConsumidores": [
+          {
+            "horas": 10.761316872427983,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 3.0584795321637426,
+        "maquinaId": "E1",
+        "nome": "Embaladora 1",
+        "operacao": "Embalar",
+        "pct": 7.017543859649122,
+        "produtosConsumidores": [
+          {
+            "horas": 3.0584795321637426,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+    ],
+  },
+  "capacidadeMaxima": {
+    "capacidadeEstimadaReais": 12150.000000000002,
+    "maquinaLimitante": {
+      "nome": "Parafusadeira 1",
+      "pct": 24.691358024691358,
+    },
+    "maximoTotalReais": 3000,
+    "previstoTotalReais": 3000,
+    "resultadosPorItem": [
+      {
+        "etapaLimitante": null,
+        "itemId": "i1",
+        "maximoPossivel": 10000,
+        "previsto": 10000,
+        "produtoNome": "Conector A",
+        "valorUnitario": 0.25,
+      },
+      {
+        "etapaLimitante": null,
+        "itemId": "i3",
+        "maximoPossivel": 500,
+        "previsto": 500,
+        "produtoNome": "Produto sem roteiro",
+        "valorUnitario": 1,
+      },
+    ],
+    "temDados": true,
+    "temGargalo": false,
+  },
+  "capacidadeMaximaProduto": [
+    {
+      "gargalo": "Rosquear",
+      "itemId": "i1",
+      "maxPecas": 0,
+    },
+    {
+      "gargalo": null,
+      "itemId": "i3",
+      "maxPecas": 0,
+    },
+  ],
+  "funcionarios": {
+    "porItem": [
+      2,
+      0,
+    ],
+    "totalSemana": 2,
+  },
+  "horasPorMaquina": {
+    "E1": {
+      "horasNecessarias": 3.0584795321637426,
+      "produtos": {
+        "pA": {
+          "horas": 3.0584795321637426,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "P1": {
+      "horasNecessarias": 10.761316872427983,
+      "produtos": {
+        "pA": {
+          "horas": 10.761316872427983,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+  },
+  "observacoesSetup": [],
+  "usoPorMaquina": [
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 23,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "pct": 25,
+      "produtos": {
+        "pA": {
+          "manha": 4,
+          "produtoNome": "Conector A",
+          "tarde": 3,
+        },
+      },
+      "totalManha": 4,
+      "totalTarde": 3,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 28,
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "pct": 7,
+      "produtos": {
+        "pA": {
+          "manha": 1,
+          "produtoNome": "Conector A",
+          "tarde": 1,
+        },
+      },
+      "totalManha": 1,
+      "totalTarde": 1,
+    },
+  ],
+  "viabilidadePorItem": [
+    {
+      "atingivel": false,
+      "funcionariosNecessarios": 2,
+      "gargalo": "Rosquear",
+      "itemId": "i1",
+      "maxPecas": 0,
+    },
+    {
+      "atingivel": false,
+      "funcionariosNecessarios": 0,
+      "gargalo": null,
+      "itemId": "i3",
+      "maxPecas": 0,
+    },
+  ],
+}
+`;
+
+exports[`golden: Previsão × capacidade por cenário > gargalo na Parafusadeira (130%+) 1`] = `
+{
+  "ajusteParaCapacidade": {
+    "quantidades": [
+      {
+        "antes": 60000,
+        "depois": 40500,
+        "itemId": "i1",
+      },
+      {
+        "antes": 8000,
+        "depois": 8000,
+        "itemId": "i2",
+      },
+    ],
+    "reanaliseAtingivel": true,
+  },
+  "alocacaoSugerida": {
+    "resultados": [
+      {
+        "deficit": 0,
+        "gargalo": null,
+        "lucroHora": 213.53716662395772,
+        "produtoId": "pB",
+        "produtoNome": "Niple B",
+        "quantidade": 8000,
+        "quantidadeAlocada": 8000,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+      {
+        "deficit": 19500,
+        "gargalo": "Parafusar",
+        "lucroHora": 94.02478486391823,
+        "produtoId": "pA",
+        "produtoNome": "Conector A",
+        "quantidade": 60000,
+        "quantidadeAlocada": 40500,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+    ],
+    "resumo": {
+      "atendidos": [
+        {
+          "deficit": 0,
+          "gargalo": null,
+          "lucroHora": 213.53716662395772,
+          "produto": {
+            "ativo": true,
+            "id": "pB",
+            "nome": "Niple B",
+            "prioridade": "media",
+            "referencia": "B",
+            "roteiro": [
+              {
+                "id": "pB-ros",
+                "maquinasIds": [
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 1200,
+                  "m2": 1200,
+                  "m3": 1200,
+                  "t1": 1000,
+                  "t2": 1000,
+                  "t3": 1000,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pB-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 4000,
+                  "m2": 4000,
+                  "m3": 4000,
+                  "t1": 3500,
+                  "t2": 3500,
+                  "t3": 3500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.4,
+          },
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+          "quantidade": 8000,
+          "quantidadeAlocada": 8000,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "comDeficit": [
+        {
+          "deficit": 19500,
+          "gargalo": "Parafusar",
+          "lucroHora": 94.02478486391823,
+          "produto": {
+            "ativo": true,
+            "id": "pA",
+            "nome": "Conector A",
+            "prioridade": "alta",
+            "referencia": "A",
+            "roteiro": [
+              {
+                "id": "pA-ros",
+                "maquinasIds": [
+                  "R1",
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 2000,
+                  "m2": 2000,
+                  "m3": 2000,
+                  "t1": 1600,
+                  "t2": 1600,
+                  "t3": 1600,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pA-par",
+                "maquinasIds": [
+                  "P1",
+                ],
+                "metas": {
+                  "m1": 1500,
+                  "m2": 1500,
+                  "m3": 1500,
+                  "t1": 1200,
+                  "t2": 1200,
+                  "t3": 1200,
+                },
+                "operacao": "Parafusar",
+              },
+              {
+                "id": "pA-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 5000,
+                  "m2": 5000,
+                  "m3": 5000,
+                  "t1": 4500,
+                  "t2": 4500,
+                  "t3": 4500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.25,
+          },
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+          "quantidade": 60000,
+          "quantidadeAlocada": 40500,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "operacoesComSobra": [
+        {
+          "horasParcial": 43.25315656565657,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 2,
+          "operacao": "Rosquear",
+          "restante": 43.913510101010104,
+          "restanteDiasPeriodos": {
+            "dias": 5,
+            "periodos": 0,
+          },
+          "total": 87.16666666666667,
+          "usado": 43.25315656565657,
+        },
+        {
+          "horasParcial": 15.486101364522419,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Embalar",
+          "restante": 28.097231968810917,
+          "restanteDiasPeriodos": {
+            "dias": 3,
+            "periodos": 1,
+          },
+          "total": 43.583333333333336,
+          "usado": 15.486101364522419,
+        },
+      ],
+    },
+    "usoPorOperacao": [
+      {
+        "horasParcial": 43.25315656565657,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 2,
+        "operacao": "Rosquear",
+        "restante": 43.913510101010104,
+        "restanteDiasPeriodos": {
+          "dias": 5,
+          "periodos": 0,
+        },
+        "total": 87.16666666666667,
+        "usado": 43.25315656565657,
+      },
+      {
+        "horasParcial": 0,
+        "maquinasIntegrais": 1,
+        "numMaquinas": 1,
+        "operacao": "Parafusar",
+        "restante": 0,
+        "restanteDiasPeriodos": {
+          "dias": 0,
+          "periodos": 0,
+        },
+        "total": 43.583333333333336,
+        "usado": 43.583333333333336,
+      },
+      {
+        "horasParcial": 15.486101364522419,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Embalar",
+        "restante": 28.097231968810917,
+        "restanteDiasPeriodos": {
+          "dias": 3,
+          "periodos": 1,
+        },
+        "total": 43.583333333333336,
+        "usado": 15.486101364522419,
+      },
+    ],
+  },
+  "analise": {
+    "atingivel": false,
+    "gargalos": [
+      {
+        "deficit": 20.984567901234563,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 64.5679012345679,
+        "maquinaId": "P1",
+        "nome": "Parafusadeira 1",
+        "operacao": "Parafusar",
+        "pct": 148.14814814814815,
+        "produtosConsumidores": [
+          {
+            "horas": 64.5679012345679,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "gargalo",
+      },
+    ],
+    "maquinaMaisCarregada": {
+      "deficit": 20.984567901234563,
+      "horasDisponiveis": 43.583333333333336,
+      "horasNecessarias": 64.5679012345679,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "operacao": "Parafusar",
+      "pct": 148.14814814814815,
+      "produtosConsumidores": [
+        {
+          "horas": 64.5679012345679,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+      "status": "gargalo",
+    },
+    "maquinas": [
+      {
+        "deficit": 20.984567901234563,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 64.5679012345679,
+        "maquinaId": "P1",
+        "nome": "Parafusadeira 1",
+        "operacao": "Parafusar",
+        "pct": 148.14814814814815,
+        "produtosConsumidores": [
+          {
+            "horas": 64.5679012345679,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "gargalo",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 31.438900499245335,
+        "maquinaId": "R2",
+        "nome": "Rosqueadeira 2",
+        "operacao": "Rosquear",
+        "pct": 72.13514454893767,
+        "produtosConsumidores": [
+          {
+            "horas": 20.873243933588768,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+          {
+            "horas": 10.565656565656566,
+            "nome": "Niple B",
+            "produtoId": "pB",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 27.55268199233717,
+        "maquinaId": "R1",
+        "nome": "Rosqueadeira 1",
+        "operacao": "Rosquear",
+        "pct": 63.21839080459771,
+        "produtosConsumidores": [
+          {
+            "horas": 27.55268199233717,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 21.450136452241715,
+        "maquinaId": "E1",
+        "nome": "Embaladora 1",
+        "operacao": "Embalar",
+        "pct": 49.21637426900584,
+        "produtosConsumidores": [
+          {
+            "horas": 18.350877192982455,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+          {
+            "horas": 3.0992592592592594,
+            "nome": "Niple B",
+            "produtoId": "pB",
+          },
+        ],
+        "status": "normal",
+      },
+    ],
+  },
+  "capacidadeMaxima": {
+    "capacidadeEstimadaReais": 13325,
+    "maquinaLimitante": {
+      "nome": "Parafusadeira 1",
+      "pct": 148.14814814814815,
+    },
+    "maximoTotalReais": 13325,
+    "previstoTotalReais": 18200,
+    "resultadosPorItem": [
+      {
+        "etapaLimitante": "Parafusar",
+        "itemId": "i1",
+        "maximoPossivel": 40500,
+        "previsto": 60000,
+        "produtoNome": "Conector A",
+        "valorUnitario": 0.25,
+      },
+      {
+        "etapaLimitante": null,
+        "itemId": "i2",
+        "maximoPossivel": 8000,
+        "previsto": 8000,
+        "produtoNome": "Niple B",
+        "valorUnitario": 0.4,
+      },
+    ],
+    "temDados": true,
+    "temGargalo": true,
+  },
+  "capacidadeMaximaProduto": [
+    {
+      "gargalo": "Parafusar",
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "gargalo": "Rosquear",
+      "itemId": "i2",
+      "maxPecas": 33000,
+    },
+  ],
+  "funcionarios": {
+    "porItem": [
+      4,
+      2,
+    ],
+    "totalSemana": 4,
+  },
+  "horasPorMaquina": {
+    "E1": {
+      "horasNecessarias": 21.450136452241715,
+      "produtos": {
+        "pA": {
+          "horas": 18.350877192982455,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+        "pB": {
+          "horas": 3.0992592592592594,
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+        },
+      },
+    },
+    "P1": {
+      "horasNecessarias": 64.5679012345679,
+      "produtos": {
+        "pA": {
+          "horas": 64.5679012345679,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "R1": {
+      "horasNecessarias": 27.55268199233717,
+      "produtos": {
+        "pA": {
+          "horas": 27.55268199233717,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "R2": {
+      "horasNecessarias": 31.438900499245335,
+      "produtos": {
+        "pA": {
+          "horas": 20.873243933588768,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+        "pB": {
+          "horas": 10.565656565656566,
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+        },
+      },
+    },
+  },
+  "observacoesSetup": [
+    {
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "ordenados": [
+        {
+          "horas": 10.565656565656566,
+          "lucroHora": 213.53716662395772,
+          "nome": "Niple B",
+          "produtoId": "pB",
+        },
+        {
+          "horas": 20.873243933588768,
+          "lucroHora": 94.02478486391823,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+    },
+    {
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "ordenados": [
+        {
+          "horas": 3.0992592592592594,
+          "lucroHora": 213.53716662395772,
+          "nome": "Niple B",
+          "produtoId": "pB",
+        },
+        {
+          "horas": 18.350877192982455,
+          "lucroHora": 94.02478486391823,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+    },
+  ],
+  "usoPorMaquina": [
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": true,
+      "livre": 0,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "pct": 148,
+      "produtos": {
+        "pA": {
+          "manha": 22,
+          "produtoNome": "Conector A",
+          "tarde": 22,
+        },
+      },
+      "totalManha": 22,
+      "totalTarde": 22,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 8,
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "pct": 72,
+      "produtos": {
+        "pA": {
+          "manha": 7,
+          "produtoNome": "Conector A",
+          "tarde": 7,
+        },
+        "pB": {
+          "manha": 4,
+          "produtoNome": "Niple B",
+          "tarde": 3,
+        },
+      },
+      "totalManha": 11,
+      "totalTarde": 11,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 11,
+      "maquinaId": "R1",
+      "nome": "Rosqueadeira 1",
+      "pct": 63,
+      "produtos": {
+        "pA": {
+          "manha": 10,
+          "produtoNome": "Conector A",
+          "tarde": 9,
+        },
+      },
+      "totalManha": 10,
+      "totalTarde": 9,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 15,
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "pct": 49,
+      "produtos": {
+        "pA": {
+          "manha": 7,
+          "produtoNome": "Conector A",
+          "tarde": 6,
+        },
+        "pB": {
+          "manha": 1,
+          "produtoNome": "Niple B",
+          "tarde": 1,
+        },
+      },
+      "totalManha": 8,
+      "totalTarde": 7,
+    },
+  ],
+  "viabilidadePorItem": [
+    {
+      "atingivel": false,
+      "funcionariosNecessarios": 4,
+      "gargalo": "Parafusar",
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "atingivel": true,
+      "funcionariosNecessarios": 2,
+      "gargalo": null,
+      "itemId": "i2",
+      "maxPecas": 33000,
+    },
+  ],
+}
+`;
+
+exports[`golden: Previsão × capacidade por cenário > mesmo produto em dois itens 1`] = `
+{
+  "ajusteParaCapacidade": {
+    "quantidades": [
+      {
+        "antes": 15000,
+        "depois": 15000,
+        "itemId": "i1",
+      },
+      {
+        "antes": 15000,
+        "depois": 15000,
+        "itemId": "i1b",
+      },
+    ],
+    "reanaliseAtingivel": true,
+  },
+  "alocacaoSugerida": {
+    "resultados": [
+      {
+        "deficit": 0,
+        "gargalo": null,
+        "lucroHora": 94.02478486391823,
+        "produtoId": "pA",
+        "produtoNome": "Conector A",
+        "quantidade": 30000,
+        "quantidadeAlocada": 30000,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+    ],
+    "resumo": {
+      "atendidos": [
+        {
+          "deficit": 0,
+          "gargalo": null,
+          "lucroHora": 94.02478486391823,
+          "produto": {
+            "ativo": true,
+            "id": "pA",
+            "nome": "Conector A",
+            "prioridade": "alta",
+            "referencia": "A",
+            "roteiro": [
+              {
+                "id": "pA-ros",
+                "maquinasIds": [
+                  "R1",
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 2000,
+                  "m2": 2000,
+                  "m3": 2000,
+                  "t1": 1600,
+                  "t2": 1600,
+                  "t3": 1600,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pA-par",
+                "maquinasIds": [
+                  "P1",
+                ],
+                "metas": {
+                  "m1": 1500,
+                  "m2": 1500,
+                  "m3": 1500,
+                  "t1": 1200,
+                  "t2": 1200,
+                  "t3": 1200,
+                },
+                "operacao": "Parafusar",
+              },
+              {
+                "id": "pA-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 5000,
+                  "m2": 5000,
+                  "m3": 5000,
+                  "t1": 4500,
+                  "t2": 4500,
+                  "t3": 4500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.25,
+          },
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+          "quantidade": 30000,
+          "quantidadeAlocada": 30000,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "comDeficit": [],
+      "operacoesComSobra": [
+        {
+          "horasParcial": 24.212962962962962,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 2,
+          "operacao": "Rosquear",
+          "restante": 62.95370370370371,
+          "restanteDiasPeriodos": {
+            "dias": 7,
+            "periodos": 1,
+          },
+          "total": 87.16666666666667,
+          "usado": 24.212962962962962,
+        },
+        {
+          "horasParcial": 32.28395061728395,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Parafusar",
+          "restante": 11.299382716049386,
+          "restanteDiasPeriodos": {
+            "dias": 1,
+            "periodos": 2,
+          },
+          "total": 43.583333333333336,
+          "usado": 32.28395061728395,
+        },
+        {
+          "horasParcial": 9.175438596491226,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Embalar",
+          "restante": 34.40789473684211,
+          "restanteDiasPeriodos": {
+            "dias": 3,
+            "periodos": 6,
+          },
+          "total": 43.583333333333336,
+          "usado": 9.175438596491226,
+        },
+      ],
+    },
+    "usoPorOperacao": [
+      {
+        "horasParcial": 24.212962962962962,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 2,
+        "operacao": "Rosquear",
+        "restante": 62.95370370370371,
+        "restanteDiasPeriodos": {
+          "dias": 7,
+          "periodos": 1,
+        },
+        "total": 87.16666666666667,
+        "usado": 24.212962962962962,
+      },
+      {
+        "horasParcial": 32.28395061728395,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Parafusar",
+        "restante": 11.299382716049386,
+        "restanteDiasPeriodos": {
+          "dias": 1,
+          "periodos": 2,
+        },
+        "total": 43.583333333333336,
+        "usado": 32.28395061728395,
+      },
+      {
+        "horasParcial": 9.175438596491226,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Embalar",
+        "restante": 34.40789473684211,
+        "restanteDiasPeriodos": {
+          "dias": 3,
+          "periodos": 6,
+        },
+        "total": 43.583333333333336,
+        "usado": 9.175438596491226,
+      },
+    ],
+  },
+  "analise": {
+    "atingivel": true,
+    "gargalos": [],
+    "maquinaMaisCarregada": {
+      "deficit": 0,
+      "horasDisponiveis": 43.583333333333336,
+      "horasNecessarias": 32.28395061728395,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "operacao": "Parafusar",
+      "pct": 74.07407407407408,
+      "produtosConsumidores": [
+        {
+          "horas": 32.28395061728395,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+      "status": "normal",
+    },
+    "maquinas": [
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 32.28395061728395,
+        "maquinaId": "P1",
+        "nome": "Parafusadeira 1",
+        "operacao": "Parafusar",
+        "pct": 74.07407407407408,
+        "produtosConsumidores": [
+          {
+            "horas": 32.28395061728395,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 12.106481481481483,
+        "maquinaId": "R1",
+        "nome": "Rosqueadeira 1",
+        "operacao": "Rosquear",
+        "pct": 27.77777777777778,
+        "produtosConsumidores": [
+          {
+            "horas": 12.106481481481483,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 12.106481481481483,
+        "maquinaId": "R2",
+        "nome": "Rosqueadeira 2",
+        "operacao": "Rosquear",
+        "pct": 27.77777777777778,
+        "produtosConsumidores": [
+          {
+            "horas": 12.106481481481483,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 9.175438596491228,
+        "maquinaId": "E1",
+        "nome": "Embaladora 1",
+        "operacao": "Embalar",
+        "pct": 21.052631578947366,
+        "produtosConsumidores": [
+          {
+            "horas": 9.175438596491228,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+    ],
+  },
+  "capacidadeMaxima": {
+    "capacidadeEstimadaReais": 10125,
+    "maquinaLimitante": {
+      "nome": "Parafusadeira 1",
+      "pct": 74.07407407407408,
+    },
+    "maximoTotalReais": 7500,
+    "previstoTotalReais": 7500,
+    "resultadosPorItem": [
+      {
+        "etapaLimitante": null,
+        "itemId": "i1",
+        "maximoPossivel": 15000,
+        "previsto": 15000,
+        "produtoNome": "Conector A",
+        "valorUnitario": 0.25,
+      },
+      {
+        "etapaLimitante": null,
+        "itemId": "i1b",
+        "maximoPossivel": 15000,
+        "previsto": 15000,
+        "produtoNome": "Conector A",
+        "valorUnitario": 0.25,
+      },
+    ],
+    "temDados": true,
+    "temGargalo": false,
+  },
+  "capacidadeMaximaProduto": [
+    {
+      "gargalo": "Parafusar",
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "gargalo": "Parafusar",
+      "itemId": "i1b",
+      "maxPecas": 40500,
+    },
+  ],
+  "funcionarios": {
+    "porItem": [
+      3,
+      3,
+    ],
+    "totalSemana": 4,
+  },
+  "horasPorMaquina": {
+    "E1": {
+      "horasNecessarias": 9.175438596491228,
+      "produtos": {
+        "pA": {
+          "horas": 9.175438596491228,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "P1": {
+      "horasNecessarias": 32.28395061728395,
+      "produtos": {
+        "pA": {
+          "horas": 32.28395061728395,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "R1": {
+      "horasNecessarias": 12.106481481481483,
+      "produtos": {
+        "pA": {
+          "horas": 12.106481481481483,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "R2": {
+      "horasNecessarias": 12.106481481481483,
+      "produtos": {
+        "pA": {
+          "horas": 12.106481481481483,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+  },
+  "observacoesSetup": [],
+  "usoPorMaquina": [
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 8,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "pct": 74,
+      "produtos": {
+        "pA": {
+          "manha": 11,
+          "produtoNome": "Conector A",
+          "tarde": 11,
+        },
+      },
+      "totalManha": 11,
+      "totalTarde": 11,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 22,
+      "maquinaId": "R1",
+      "nome": "Rosqueadeira 1",
+      "pct": 28,
+      "produtos": {
+        "pA": {
+          "manha": 4,
+          "produtoNome": "Conector A",
+          "tarde": 4,
+        },
+      },
+      "totalManha": 4,
+      "totalTarde": 4,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 22,
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "pct": 28,
+      "produtos": {
+        "pA": {
+          "manha": 4,
+          "produtoNome": "Conector A",
+          "tarde": 4,
+        },
+      },
+      "totalManha": 4,
+      "totalTarde": 4,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 24,
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "pct": 21,
+      "produtos": {
+        "pA": {
+          "manha": 3,
+          "produtoNome": "Conector A",
+          "tarde": 3,
+        },
+      },
+      "totalManha": 3,
+      "totalTarde": 3,
+    },
+  ],
+  "viabilidadePorItem": [
+    {
+      "atingivel": true,
+      "funcionariosNecessarios": 3,
+      "gargalo": null,
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "atingivel": true,
+      "funcionariosNecessarios": 3,
+      "gargalo": null,
+      "itemId": "i1b",
+      "maxPecas": 40500,
+    },
+  ],
+}
+`;
+
+exports[`golden: Previsão × capacidade por cenário > máquina compartilhada disputada (R2) 1`] = `
+{
+  "ajusteParaCapacidade": {
+    "quantidades": [
+      {
+        "antes": 45000,
+        "depois": 25826,
+        "itemId": "i1",
+      },
+      {
+        "antes": 30000,
+        "depois": 17217,
+        "itemId": "i2",
+      },
+    ],
+    "reanaliseAtingivel": true,
+  },
+  "alocacaoSugerida": {
+    "resultados": [
+      {
+        "deficit": 0,
+        "gargalo": null,
+        "lucroHora": 213.53716662395772,
+        "produtoId": "pB",
+        "produtoNome": "Niple B",
+        "quantidade": 30000,
+        "quantidadeAlocada": 30000,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+      {
+        "deficit": 40091,
+        "gargalo": "Rosquear",
+        "lucroHora": 94.02478486391823,
+        "produtoId": "pA",
+        "produtoNome": "Conector A",
+        "quantidade": 45000,
+        "quantidadeAlocada": 4909,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+    ],
+    "resumo": {
+      "atendidos": [
+        {
+          "deficit": 0,
+          "gargalo": null,
+          "lucroHora": 213.53716662395772,
+          "produto": {
+            "ativo": true,
+            "id": "pB",
+            "nome": "Niple B",
+            "prioridade": "media",
+            "referencia": "B",
+            "roteiro": [
+              {
+                "id": "pB-ros",
+                "maquinasIds": [
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 1200,
+                  "m2": 1200,
+                  "m3": 1200,
+                  "t1": 1000,
+                  "t2": 1000,
+                  "t3": 1000,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pB-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 4000,
+                  "m2": 4000,
+                  "m3": 4000,
+                  "t1": 3500,
+                  "t2": 3500,
+                  "t3": 3500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.4,
+          },
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+          "quantidade": 30000,
+          "quantidadeAlocada": 30000,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "comDeficit": [
+        {
+          "deficit": 40091,
+          "gargalo": "Rosquear",
+          "lucroHora": 94.02478486391823,
+          "produto": {
+            "ativo": true,
+            "id": "pA",
+            "nome": "Conector A",
+            "prioridade": "alta",
+            "referencia": "A",
+            "roteiro": [
+              {
+                "id": "pA-ros",
+                "maquinasIds": [
+                  "R1",
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 2000,
+                  "m2": 2000,
+                  "m3": 2000,
+                  "t1": 1600,
+                  "t2": 1600,
+                  "t3": 1600,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pA-par",
+                "maquinasIds": [
+                  "P1",
+                ],
+                "metas": {
+                  "m1": 1500,
+                  "m2": 1500,
+                  "m3": 1500,
+                  "t1": 1200,
+                  "t2": 1200,
+                  "t3": 1200,
+                },
+                "operacao": "Parafusar",
+              },
+              {
+                "id": "pA-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 5000,
+                  "m2": 5000,
+                  "m3": 5000,
+                  "t1": 4500,
+                  "t2": 4500,
+                  "t3": 4500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.25,
+          },
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+          "quantidade": 45000,
+          "quantidadeAlocada": 4909,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "operacoesComSobra": [
+        {
+          "horasParcial": 43.583259960718294,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 2,
+          "operacao": "Rosquear",
+          "restante": 43.58340670594838,
+          "restanteDiasPeriodos": {
+            "dias": 5,
+            "periodos": 0,
+          },
+          "total": 87.16666666666667,
+          "usado": 43.583259960718294,
+        },
+        {
+          "horasParcial": 5.2827304526748975,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Parafusar",
+          "restante": 38.30060288065844,
+          "restanteDiasPeriodos": {
+            "dias": 4,
+            "periodos": 2,
+          },
+          "total": 43.583333333333336,
+          "usado": 5.2827304526748975,
+        },
+        {
+          "horasParcial": 13.123629824561405,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Embalar",
+          "restante": 30.45970350877193,
+          "restanteDiasPeriodos": {
+            "dias": 3,
+            "periodos": 3,
+          },
+          "total": 43.583333333333336,
+          "usado": 13.123629824561405,
+        },
+      ],
+    },
+    "usoPorOperacao": [
+      {
+        "horasParcial": 43.583259960718294,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 2,
+        "operacao": "Rosquear",
+        "restante": 43.58340670594838,
+        "restanteDiasPeriodos": {
+          "dias": 5,
+          "periodos": 0,
+        },
+        "total": 87.16666666666667,
+        "usado": 43.583259960718294,
+      },
+      {
+        "horasParcial": 5.2827304526748975,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Parafusar",
+        "restante": 38.30060288065844,
+        "restanteDiasPeriodos": {
+          "dias": 4,
+          "periodos": 2,
+        },
+        "total": 43.583333333333336,
+        "usado": 5.2827304526748975,
+      },
+      {
+        "horasParcial": 13.123629824561405,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Embalar",
+        "restante": 30.45970350877193,
+        "restanteDiasPeriodos": {
+          "dias": 3,
+          "periodos": 3,
+        },
+        "total": 43.583333333333336,
+        "usado": 13.123629824561405,
+      },
+    ],
+  },
+  "analise": {
+    "atingivel": false,
+    "gargalos": [
+      {
+        "deficit": 32.35732323232323,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 75.94065656565657,
+        "maquinaId": "R2",
+        "nome": "Rosqueadeira 2",
+        "operacao": "Rosquear",
+        "pct": 174.24242424242425,
+        "produtosConsumidores": [
+          {
+            "horas": 39.621212121212125,
+            "nome": "Niple B",
+            "produtoId": "pB",
+          },
+          {
+            "horas": 36.31944444444444,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "gargalo",
+      },
+      {
+        "deficit": 4.842592592592595,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 48.42592592592593,
+        "maquinaId": "P1",
+        "nome": "Parafusadeira 1",
+        "operacao": "Parafusar",
+        "pct": 111.11111111111111,
+        "produtosConsumidores": [
+          {
+            "horas": 48.42592592592593,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "gargalo",
+      },
+    ],
+    "maquinaMaisCarregada": {
+      "deficit": 32.35732323232323,
+      "horasDisponiveis": 43.583333333333336,
+      "horasNecessarias": 75.94065656565657,
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "operacao": "Rosquear",
+      "pct": 174.24242424242425,
+      "produtosConsumidores": [
+        {
+          "horas": 39.621212121212125,
+          "nome": "Niple B",
+          "produtoId": "pB",
+        },
+        {
+          "horas": 36.31944444444444,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+      "status": "gargalo",
+    },
+    "maquinas": [
+      {
+        "deficit": 32.35732323232323,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 75.94065656565657,
+        "maquinaId": "R2",
+        "nome": "Rosqueadeira 2",
+        "operacao": "Rosquear",
+        "pct": 174.24242424242425,
+        "produtosConsumidores": [
+          {
+            "horas": 39.621212121212125,
+            "nome": "Niple B",
+            "produtoId": "pB",
+          },
+          {
+            "horas": 36.31944444444444,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "gargalo",
+      },
+      {
+        "deficit": 4.842592592592595,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 48.42592592592593,
+        "maquinaId": "P1",
+        "nome": "Parafusadeira 1",
+        "operacao": "Parafusar",
+        "pct": 111.11111111111111,
+        "produtosConsumidores": [
+          {
+            "horas": 48.42592592592593,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "gargalo",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 25.385380116959062,
+        "maquinaId": "E1",
+        "nome": "Embaladora 1",
+        "operacao": "Embalar",
+        "pct": 58.24561403508771,
+        "produtosConsumidores": [
+          {
+            "horas": 13.76315789473684,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+          {
+            "horas": 11.622222222222224,
+            "nome": "Niple B",
+            "produtoId": "pB",
+          },
+        ],
+        "status": "normal",
+      },
+    ],
+  },
+  "capacidadeMaxima": {
+    "capacidadeEstimadaReais": 13343.3,
+    "maquinaLimitante": {
+      "nome": "Rosqueadeira 2",
+      "pct": 174.24242424242425,
+    },
+    "maximoTotalReais": 13343.3,
+    "previstoTotalReais": 23250,
+    "resultadosPorItem": [
+      {
+        "etapaLimitante": "Rosquear",
+        "itemId": "i1",
+        "maximoPossivel": 25826,
+        "previsto": 45000,
+        "produtoNome": "Conector A",
+        "valorUnitario": 0.25,
+      },
+      {
+        "etapaLimitante": "Rosquear",
+        "itemId": "i2",
+        "maximoPossivel": 17217,
+        "previsto": 30000,
+        "produtoNome": "Niple B",
+        "valorUnitario": 0.4,
+      },
+    ],
+    "temDados": true,
+    "temGargalo": true,
+  },
+  "capacidadeMaximaProduto": [
+    {
+      "gargalo": "Parafusar",
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "gargalo": "Rosquear",
+      "itemId": "i2",
+      "maxPecas": 33000,
+    },
+  ],
+  "funcionarios": {
+    "porItem": [
+      3,
+      2,
+    ],
+    "totalSemana": 3,
+  },
+  "horasPorMaquina": {
+    "E1": {
+      "horasNecessarias": 25.385380116959062,
+      "produtos": {
+        "pA": {
+          "horas": 13.76315789473684,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+        "pB": {
+          "horas": 11.622222222222224,
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+        },
+      },
+    },
+    "P1": {
+      "horasNecessarias": 48.42592592592593,
+      "produtos": {
+        "pA": {
+          "horas": 48.42592592592593,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "R2": {
+      "horasNecessarias": 75.94065656565657,
+      "produtos": {
+        "pA": {
+          "horas": 36.31944444444444,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+        "pB": {
+          "horas": 39.621212121212125,
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+        },
+      },
+    },
+  },
+  "observacoesSetup": [
+    {
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "ordenados": [
+        {
+          "horas": 39.621212121212125,
+          "lucroHora": 213.53716662395772,
+          "nome": "Niple B",
+          "produtoId": "pB",
+        },
+        {
+          "horas": 36.31944444444444,
+          "lucroHora": 94.02478486391823,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+    },
+    {
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "ordenados": [
+        {
+          "horas": 11.622222222222224,
+          "lucroHora": 213.53716662395772,
+          "nome": "Niple B",
+          "produtoId": "pB",
+        },
+        {
+          "horas": 13.76315789473684,
+          "lucroHora": 94.02478486391823,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+    },
+  ],
+  "usoPorMaquina": [
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": true,
+      "livre": 0,
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "pct": 174,
+      "produtos": {
+        "pA": {
+          "manha": 13,
+          "produtoNome": "Conector A",
+          "tarde": 12,
+        },
+        "pB": {
+          "manha": 14,
+          "produtoNome": "Niple B",
+          "tarde": 13,
+        },
+      },
+      "totalManha": 26,
+      "totalTarde": 26,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": true,
+      "livre": 0,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "pct": 111,
+      "produtos": {
+        "pA": {
+          "manha": 17,
+          "produtoNome": "Conector A",
+          "tarde": 16,
+        },
+      },
+      "totalManha": 17,
+      "totalTarde": 16,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 13,
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "pct": 58,
+      "produtos": {
+        "pA": {
+          "manha": 5,
+          "produtoNome": "Conector A",
+          "tarde": 4,
+        },
+        "pB": {
+          "manha": 4,
+          "produtoNome": "Niple B",
+          "tarde": 4,
+        },
+      },
+      "totalManha": 9,
+      "totalTarde": 8,
+    },
+  ],
+  "viabilidadePorItem": [
+    {
+      "atingivel": false,
+      "funcionariosNecessarios": 3,
+      "gargalo": "Parafusar",
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "atingivel": true,
+      "funcionariosNecessarios": 2,
+      "gargalo": null,
+      "itemId": "i2",
+      "maxPecas": 33000,
+    },
+  ],
+}
+`;
+
+exports[`golden: Previsão × capacidade por cenário > máquina indisponível na Previsão reduz a capacidade inicial da alocação (R2 fora) 1`] = `
+{
+  "alocacao": {
+    "resultados": [
+      {
+        "deficit": 30000,
+        "gargalo": "Rosquear",
+        "lucroHora": 213.53716662395772,
+        "produtoId": "pB",
+        "produtoNome": "Niple B",
+        "quantidade": 30000,
+        "quantidadeAlocada": 0,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+      {
+        "deficit": 45000,
+        "gargalo": "Rosquear",
+        "lucroHora": 94.02478486391823,
+        "produtoId": "pA",
+        "produtoNome": "Conector A",
+        "quantidade": 45000,
+        "quantidadeAlocada": 0,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+    ],
+    "resumo": {
+      "atendidos": [],
+      "comDeficit": [
+        {
+          "deficit": 30000,
+          "gargalo": "Rosquear",
+          "lucroHora": 213.53716662395772,
+          "produto": {
+            "ativo": true,
+            "id": "pB",
+            "nome": "Niple B",
+            "prioridade": "media",
+            "referencia": "B",
+            "roteiro": [
+              {
+                "id": "pB-ros",
+                "maquinasIds": [
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 1200,
+                  "m2": 1200,
+                  "m3": 1200,
+                  "t1": 1000,
+                  "t2": 1000,
+                  "t3": 1000,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pB-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 4000,
+                  "m2": 4000,
+                  "m3": 4000,
+                  "t1": 3500,
+                  "t2": 3500,
+                  "t3": 3500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.4,
+          },
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+          "quantidade": 30000,
+          "quantidadeAlocada": 0,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+        {
+          "deficit": 45000,
+          "gargalo": "Rosquear",
+          "lucroHora": 94.02478486391823,
+          "produto": {
+            "ativo": true,
+            "id": "pA",
+            "nome": "Conector A",
+            "prioridade": "alta",
+            "referencia": "A",
+            "roteiro": [
+              {
+                "id": "pA-ros",
+                "maquinasIds": [
+                  "R1",
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 2000,
+                  "m2": 2000,
+                  "m3": 2000,
+                  "t1": 1600,
+                  "t2": 1600,
+                  "t3": 1600,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pA-par",
+                "maquinasIds": [
+                  "P1",
+                ],
+                "metas": {
+                  "m1": 1500,
+                  "m2": 1500,
+                  "m3": 1500,
+                  "t1": 1200,
+                  "t2": 1200,
+                  "t3": 1200,
+                },
+                "operacao": "Parafusar",
+              },
+              {
+                "id": "pA-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 5000,
+                  "m2": 5000,
+                  "m3": 5000,
+                  "t1": 4500,
+                  "t2": 4500,
+                  "t3": 4500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.25,
+          },
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+          "quantidade": 45000,
+          "quantidadeAlocada": 0,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "operacoesComSobra": [
+        {
+          "horasParcial": 0,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 2,
+          "operacao": "Rosquear",
+          "restante": 43.583333333333336,
+          "restanteDiasPeriodos": {
+            "dias": 5,
+            "periodos": 0,
+          },
+          "total": 43.583333333333336,
+          "usado": 0,
+        },
+        {
+          "horasParcial": 0,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Parafusar",
+          "restante": 43.583333333333336,
+          "restanteDiasPeriodos": {
+            "dias": 5,
+            "periodos": 0,
+          },
+          "total": 43.583333333333336,
+          "usado": 0,
+        },
+        {
+          "horasParcial": 0,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Embalar",
+          "restante": 43.583333333333336,
+          "restanteDiasPeriodos": {
+            "dias": 5,
+            "periodos": 0,
+          },
+          "total": 43.583333333333336,
+          "usado": 0,
+        },
+      ],
+    },
+    "usoPorOperacao": [
+      {
+        "horasParcial": 0,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 2,
+        "operacao": "Rosquear",
+        "restante": 43.583333333333336,
+        "restanteDiasPeriodos": {
+          "dias": 5,
+          "periodos": 0,
+        },
+        "total": 43.583333333333336,
+        "usado": 0,
+      },
+      {
+        "horasParcial": 0,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Parafusar",
+        "restante": 43.583333333333336,
+        "restanteDiasPeriodos": {
+          "dias": 5,
+          "periodos": 0,
+        },
+        "total": 43.583333333333336,
+        "usado": 0,
+      },
+      {
+        "horasParcial": 0,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Embalar",
+        "restante": 43.583333333333336,
+        "restanteDiasPeriodos": {
+          "dias": 5,
+          "periodos": 0,
+        },
+        "total": 43.583333333333336,
+        "usado": 0,
+      },
+    ],
+  },
+  "capInicial": {
+    "E1": 43.583333333333336,
+    "P1": 43.583333333333336,
+    "R1": 43.583333333333336,
+  },
+}
+`;
+
+exports[`golden: Previsão × capacidade por cenário > normal (cabe com folga) 1`] = `
+{
+  "ajusteParaCapacidade": {
+    "quantidades": [
+      {
+        "antes": 20000,
+        "depois": 20000,
+        "itemId": "i1",
+      },
+      {
+        "antes": 8000,
+        "depois": 8000,
+        "itemId": "i2",
+      },
+    ],
+    "reanaliseAtingivel": true,
+  },
+  "alocacaoSugerida": {
+    "resultados": [
+      {
+        "deficit": 0,
+        "gargalo": null,
+        "lucroHora": 213.53716662395772,
+        "produtoId": "pB",
+        "produtoNome": "Niple B",
+        "quantidade": 8000,
+        "quantidadeAlocada": 8000,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+      {
+        "deficit": 0,
+        "gargalo": null,
+        "lucroHora": 94.02478486391823,
+        "produtoId": "pA",
+        "produtoNome": "Conector A",
+        "quantidade": 20000,
+        "quantidadeAlocada": 20000,
+        "semFluxo": false,
+        "semProduto": false,
+      },
+    ],
+    "resumo": {
+      "atendidos": [
+        {
+          "deficit": 0,
+          "gargalo": null,
+          "lucroHora": 213.53716662395772,
+          "produto": {
+            "ativo": true,
+            "id": "pB",
+            "nome": "Niple B",
+            "prioridade": "media",
+            "referencia": "B",
+            "roteiro": [
+              {
+                "id": "pB-ros",
+                "maquinasIds": [
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 1200,
+                  "m2": 1200,
+                  "m3": 1200,
+                  "t1": 1000,
+                  "t2": 1000,
+                  "t3": 1000,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pB-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 4000,
+                  "m2": 4000,
+                  "m3": 4000,
+                  "t1": 3500,
+                  "t2": 3500,
+                  "t3": 3500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.4,
+          },
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+          "quantidade": 8000,
+          "quantidadeAlocada": 8000,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+        {
+          "deficit": 0,
+          "gargalo": null,
+          "lucroHora": 94.02478486391823,
+          "produto": {
+            "ativo": true,
+            "id": "pA",
+            "nome": "Conector A",
+            "prioridade": "alta",
+            "referencia": "A",
+            "roteiro": [
+              {
+                "id": "pA-ros",
+                "maquinasIds": [
+                  "R1",
+                  "R2",
+                ],
+                "metas": {
+                  "m1": 2000,
+                  "m2": 2000,
+                  "m3": 2000,
+                  "t1": 1600,
+                  "t2": 1600,
+                  "t3": 1600,
+                },
+                "operacao": "Rosquear",
+              },
+              {
+                "id": "pA-par",
+                "maquinasIds": [
+                  "P1",
+                ],
+                "metas": {
+                  "m1": 1500,
+                  "m2": 1500,
+                  "m3": 1500,
+                  "t1": 1200,
+                  "t2": 1200,
+                  "t3": 1200,
+                },
+                "operacao": "Parafusar",
+              },
+              {
+                "id": "pA-emb",
+                "maquinasIds": [
+                  "E1",
+                ],
+                "metas": {
+                  "m1": 5000,
+                  "m2": 5000,
+                  "m3": 5000,
+                  "t1": 4500,
+                  "t2": 4500,
+                  "t3": 4500,
+                },
+                "operacao": "Embalar",
+              },
+            ],
+            "valorUnitario": 0.25,
+          },
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+          "quantidade": 20000,
+          "quantidadeAlocada": 20000,
+          "semFluxo": false,
+          "semProduto": false,
+        },
+      ],
+      "comDeficit": [],
+      "operacoesComSobra": [
+        {
+          "horasParcial": 26.707631874298542,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 2,
+          "operacao": "Rosquear",
+          "restante": 60.45903479236813,
+          "restanteDiasPeriodos": {
+            "dias": 6,
+            "periodos": 6,
+          },
+          "total": 87.16666666666667,
+          "usado": 26.707631874298542,
+        },
+        {
+          "horasParcial": 21.522633744855966,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Parafusar",
+          "restante": 22.06069958847737,
+          "restanteDiasPeriodos": {
+            "dias": 2,
+            "periodos": 3,
+          },
+          "total": 43.583333333333336,
+          "usado": 21.522633744855966,
+        },
+        {
+          "horasParcial": 9.216218323586752,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Embalar",
+          "restante": 34.367115009746584,
+          "restanteDiasPeriodos": {
+            "dias": 3,
+            "periodos": 6,
+          },
+          "total": 43.583333333333336,
+          "usado": 9.216218323586752,
+        },
+      ],
+    },
+    "usoPorOperacao": [
+      {
+        "horasParcial": 26.707631874298542,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 2,
+        "operacao": "Rosquear",
+        "restante": 60.45903479236813,
+        "restanteDiasPeriodos": {
+          "dias": 6,
+          "periodos": 6,
+        },
+        "total": 87.16666666666667,
+        "usado": 26.707631874298542,
+      },
+      {
+        "horasParcial": 21.522633744855966,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Parafusar",
+        "restante": 22.06069958847737,
+        "restanteDiasPeriodos": {
+          "dias": 2,
+          "periodos": 3,
+        },
+        "total": 43.583333333333336,
+        "usado": 21.522633744855966,
+      },
+      {
+        "horasParcial": 9.216218323586752,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Embalar",
+        "restante": 34.367115009746584,
+        "restanteDiasPeriodos": {
+          "dias": 3,
+          "periodos": 6,
+        },
+        "total": 43.583333333333336,
+        "usado": 9.216218323586752,
+      },
+    ],
+  },
+  "analise": {
+    "atingivel": true,
+    "gargalos": [],
+    "maquinaMaisCarregada": {
+      "deficit": 0,
+      "horasDisponiveis": 43.583333333333336,
+      "horasNecessarias": 21.522633744855966,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "operacao": "Parafusar",
+      "pct": 49.382716049382715,
+      "produtosConsumidores": [
+        {
+          "horas": 21.522633744855966,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+      "status": "normal",
+    },
+    "maquinas": [
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 21.522633744855966,
+        "maquinaId": "P1",
+        "nome": "Parafusadeira 1",
+        "operacao": "Parafusar",
+        "pct": 49.382716049382715,
+        "produtosConsumidores": [
+          {
+            "horas": 21.522633744855966,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 17.523404543519487,
+        "maquinaId": "R2",
+        "nome": "Rosqueadeira 2",
+        "operacao": "Rosquear",
+        "pct": 40.206664344595374,
+        "produtosConsumidores": [
+          {
+            "horas": 10.565656565656566,
+            "nome": "Niple B",
+            "produtoId": "pB",
+          },
+          {
+            "horas": 6.95774797786292,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 9.216218323586745,
+        "maquinaId": "E1",
+        "nome": "Embaladora 1",
+        "operacao": "Embalar",
+        "pct": 21.146198830409354,
+        "produtosConsumidores": [
+          {
+            "horas": 6.116959064327485,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+          {
+            "horas": 3.0992592592592594,
+            "nome": "Niple B",
+            "produtoId": "pB",
+          },
+        ],
+        "status": "normal",
+      },
+      {
+        "deficit": 0,
+        "horasDisponiveis": 43.583333333333336,
+        "horasNecessarias": 9.184227330779056,
+        "maquinaId": "R1",
+        "nome": "Rosqueadeira 1",
+        "operacao": "Rosquear",
+        "pct": 21.0727969348659,
+        "produtosConsumidores": [
+          {
+            "horas": 9.184227330779056,
+            "nome": "Conector A",
+            "produtoId": "pA",
+          },
+        ],
+        "status": "normal",
+      },
+    ],
+  },
+  "capacidadeMaxima": {
+    "capacidadeEstimadaReais": 16605.000000000004,
+    "maquinaLimitante": {
+      "nome": "Parafusadeira 1",
+      "pct": 49.382716049382715,
+    },
+    "maximoTotalReais": 8200,
+    "previstoTotalReais": 8200,
+    "resultadosPorItem": [
+      {
+        "etapaLimitante": null,
+        "itemId": "i1",
+        "maximoPossivel": 20000,
+        "previsto": 20000,
+        "produtoNome": "Conector A",
+        "valorUnitario": 0.25,
+      },
+      {
+        "etapaLimitante": null,
+        "itemId": "i2",
+        "maximoPossivel": 8000,
+        "previsto": 8000,
+        "produtoNome": "Niple B",
+        "valorUnitario": 0.4,
+      },
+    ],
+    "temDados": true,
+    "temGargalo": false,
+  },
+  "capacidadeMaximaProduto": [
+    {
+      "gargalo": "Parafusar",
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "gargalo": "Rosquear",
+      "itemId": "i2",
+      "maxPecas": 33000,
+    },
+  ],
+  "funcionarios": {
+    "porItem": [
+      4,
+      2,
+    ],
+    "totalSemana": 4,
+  },
+  "horasPorMaquina": {
+    "E1": {
+      "horasNecessarias": 9.216218323586745,
+      "produtos": {
+        "pA": {
+          "horas": 6.116959064327485,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+        "pB": {
+          "horas": 3.0992592592592594,
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+        },
+      },
+    },
+    "P1": {
+      "horasNecessarias": 21.522633744855966,
+      "produtos": {
+        "pA": {
+          "horas": 21.522633744855966,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "R1": {
+      "horasNecessarias": 9.184227330779056,
+      "produtos": {
+        "pA": {
+          "horas": 9.184227330779056,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+      },
+    },
+    "R2": {
+      "horasNecessarias": 17.523404543519487,
+      "produtos": {
+        "pA": {
+          "horas": 6.95774797786292,
+          "produtoId": "pA",
+          "produtoNome": "Conector A",
+        },
+        "pB": {
+          "horas": 10.565656565656566,
+          "produtoId": "pB",
+          "produtoNome": "Niple B",
+        },
+      },
+    },
+  },
+  "observacoesSetup": [
+    {
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "ordenados": [
+        {
+          "horas": 10.565656565656566,
+          "lucroHora": 213.53716662395772,
+          "nome": "Niple B",
+          "produtoId": "pB",
+        },
+        {
+          "horas": 6.95774797786292,
+          "lucroHora": 94.02478486391823,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+    },
+    {
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "ordenados": [
+        {
+          "horas": 3.0992592592592594,
+          "lucroHora": 213.53716662395772,
+          "nome": "Niple B",
+          "produtoId": "pB",
+        },
+        {
+          "horas": 6.116959064327485,
+          "lucroHora": 94.02478486391823,
+          "nome": "Conector A",
+          "produtoId": "pA",
+        },
+      ],
+    },
+  ],
+  "usoPorMaquina": [
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 15,
+      "maquinaId": "P1",
+      "nome": "Parafusadeira 1",
+      "pct": 49,
+      "produtos": {
+        "pA": {
+          "manha": 8,
+          "produtoNome": "Conector A",
+          "tarde": 7,
+        },
+      },
+      "totalManha": 8,
+      "totalTarde": 7,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 18,
+      "maquinaId": "R2",
+      "nome": "Rosqueadeira 2",
+      "pct": 40,
+      "produtos": {
+        "pA": {
+          "manha": 3,
+          "produtoNome": "Conector A",
+          "tarde": 2,
+        },
+        "pB": {
+          "manha": 4,
+          "produtoNome": "Niple B",
+          "tarde": 3,
+        },
+      },
+      "totalManha": 6,
+      "totalTarde": 6,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 24,
+      "maquinaId": "E1",
+      "nome": "Embaladora 1",
+      "pct": 21,
+      "produtos": {
+        "pA": {
+          "manha": 2,
+          "produtoNome": "Conector A",
+          "tarde": 2,
+        },
+        "pB": {
+          "manha": 1,
+          "produtoNome": "Niple B",
+          "tarde": 1,
+        },
+      },
+      "totalManha": 3,
+      "totalTarde": 3,
+    },
+    {
+      "capacidadePeriodo": 15,
+      "excedeu": false,
+      "livre": 24,
+      "maquinaId": "R1",
+      "nome": "Rosqueadeira 1",
+      "pct": 21,
+      "produtos": {
+        "pA": {
+          "manha": 3,
+          "produtoNome": "Conector A",
+          "tarde": 3,
+        },
+      },
+      "totalManha": 3,
+      "totalTarde": 3,
+    },
+  ],
+  "viabilidadePorItem": [
+    {
+      "atingivel": true,
+      "funcionariosNecessarios": 4,
+      "gargalo": null,
+      "itemId": "i1",
+      "maxPecas": 40500,
+    },
+    {
+      "atingivel": true,
+      "funcionariosNecessarios": 2,
+      "gargalo": null,
+      "itemId": "i2",
+      "maxPecas": 33000,
+    },
+  ],
+}
+`;
+
+exports[`golden: Previsão × capacidade por cenário > seleções inválidas (máquina fora da operação/inativa) 1`] = `
+[
+  {
+    "etapaId": "pA-ros",
+    "maquinasInvalidas": [
+      "P1",
+    ],
+    "operacao": "Rosquear",
+  },
+  {
+    "etapaId": "pA-emb",
+    "maquinasInvalidas": [
+      "X9",
+    ],
+    "operacao": "Embalar",
+  },
+]
+`;
+
+exports[`golden: Previsão × capacidade por cenário > sem itens 1`] = `
+{
+  "ajusteParaCapacidade": {
+    "quantidades": [],
+    "reanaliseAtingivel": true,
+  },
+  "alocacaoSugerida": {
+    "resultados": [],
+    "resumo": {
+      "atendidos": [],
+      "comDeficit": [],
+      "operacoesComSobra": [
+        {
+          "horasParcial": 0,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 2,
+          "operacao": "Rosquear",
+          "restante": 87.16666666666667,
+          "restanteDiasPeriodos": {
+            "dias": 10,
+            "periodos": 0,
+          },
+          "total": 87.16666666666667,
+          "usado": 0,
+        },
+        {
+          "horasParcial": 0,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Parafusar",
+          "restante": 43.583333333333336,
+          "restanteDiasPeriodos": {
+            "dias": 5,
+            "periodos": 0,
+          },
+          "total": 43.583333333333336,
+          "usado": 0,
+        },
+        {
+          "horasParcial": 0,
+          "maquinasIntegrais": 0,
+          "numMaquinas": 1,
+          "operacao": "Embalar",
+          "restante": 43.583333333333336,
+          "restanteDiasPeriodos": {
+            "dias": 5,
+            "periodos": 0,
+          },
+          "total": 43.583333333333336,
+          "usado": 0,
+        },
+      ],
+    },
+    "usoPorOperacao": [
+      {
+        "horasParcial": 0,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 2,
+        "operacao": "Rosquear",
+        "restante": 87.16666666666667,
+        "restanteDiasPeriodos": {
+          "dias": 10,
+          "periodos": 0,
+        },
+        "total": 87.16666666666667,
+        "usado": 0,
+      },
+      {
+        "horasParcial": 0,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Parafusar",
+        "restante": 43.583333333333336,
+        "restanteDiasPeriodos": {
+          "dias": 5,
+          "periodos": 0,
+        },
+        "total": 43.583333333333336,
+        "usado": 0,
+      },
+      {
+        "horasParcial": 0,
+        "maquinasIntegrais": 0,
+        "numMaquinas": 1,
+        "operacao": "Embalar",
+        "restante": 43.583333333333336,
+        "restanteDiasPeriodos": {
+          "dias": 5,
+          "periodos": 0,
+        },
+        "total": 43.583333333333336,
+        "usado": 0,
+      },
+    ],
+  },
+  "analise": {
+    "atingivel": true,
+    "gargalos": [],
+    "maquinaMaisCarregada": null,
+    "maquinas": [],
+  },
+  "capacidadeMaxima": {
+    "capacidadeEstimadaReais": 0,
+    "maquinaLimitante": null,
+    "maximoTotalReais": 0,
+    "previstoTotalReais": 0,
+    "resultadosPorItem": [],
+    "temDados": false,
+    "temGargalo": false,
+  },
+  "capacidadeMaximaProduto": [],
+  "funcionarios": {
+    "porItem": [],
+    "totalSemana": 0,
+  },
+  "horasPorMaquina": {},
+  "observacoesSetup": [],
+  "usoPorMaquina": [],
+  "viabilidadePorItem": [],
+}
+`;
+
+exports[`golden: parâmetros de tempo derivados dos períodos > períodos, horas/dia, duração média, horas/máquina/semana e tempo por peça 1`] = `
+{
+  "duracaoMediaPeriodo": 1.4527777777777777,
+  "horasPorDia": 8.716666666666667,
+  "horasPorMaquinaSemana": 43.583333333333336,
+  "periodos": [
+    {
+      "duracaoHoras": 1.6,
+      "fim": "08:48",
+      "id": "m1",
+      "inicio": "07:12",
+      "nome": "M1",
+    },
+    {
+      "duracaoHoras": 1.6,
+      "fim": "10:24",
+      "id": "m2",
+      "inicio": "08:48",
+      "nome": "M2",
+    },
+    {
+      "duracaoHoras": 1.5166666666666666,
+      "fim": "11:55",
+      "id": "m3",
+      "inicio": "10:24",
+      "nome": "M3",
+    },
+    {
+      "duracaoHoras": 1.3333333333333333,
+      "fim": "14:20",
+      "id": "t1",
+      "inicio": "13:00",
+      "nome": "T1",
+    },
+    {
+      "duracaoHoras": 1.3333333333333333,
+      "fim": "15:40",
+      "id": "t2",
+      "inicio": "14:20",
+      "nome": "T2",
+    },
+    {
+      "duracaoHoras": 1.3333333333333333,
+      "fim": "17:00",
+      "id": "t3",
+      "inicio": "15:40",
+      "nome": "T3",
+    },
+  ],
+  "tempoPorPeca": {
+    "pA-emb": 0.00030584795321637426,
+    "pA-par": 0.0010761316872427984,
+    "pA-ros": 0.0008070987654320988,
+    "pB-emb": 0.00038740740740740744,
+    "pB-ros": 0.0013207070707070708,
+  },
+}
+`;
+
+exports[`golden: resumo e histórico da semana (metodologia Realizado manual) > calcularResumoSemana + calcularHistoricoSemanas 1`] = `
+{
+  "historico": [
+    {
+      "pct": 0,
+      "previsto": 2500,
+      "realizado": 0,
+      "semanaInicio": "2026-11-16",
+    },
+    {
+      "pct": 96.3157894736842,
+      "previsto": 9500,
+      "realizado": 9150,
+      "semanaInicio": "2026-11-23",
+    },
+  ],
+  "resumo": {
+    "diferenca": -350,
+    "percentualConcluido": 96.3157894736842,
+    "valorPrevisto": 9500,
+    "valorRealizado": 9150,
+  },
+}
+`;
+
+exports[`golden: resumo e histórico da semana (metodologia Realizado manual) > dias produtivos e equipe produtiva (semana 30/11) 1`] = `
+{
+  "dias": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+  ],
+  "equipe": [
+    {
+      "funcionarioId": "f1",
+      "operacaoId": undefined,
+      "produtivo": true,
+    },
+    {
+      "funcionarioId": "f2",
+      "operacaoId": undefined,
+      "produtivo": true,
+    },
+  ],
+  "padrao": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+  ],
+  "resumo": {
+    "nenhum": false,
+    "produtivos": 2,
+    "texto": "2 de 2 funcionários considerados produtivos nesta semana",
+    "total": 2,
+  },
+}
+`;
