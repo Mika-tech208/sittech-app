@@ -1,0 +1,197 @@
+/*
+ * Sittech Precision UI — tokens (fundação V5).
+ * Escopo: só valem dentro de [data-ui="precision"]. Nada vaza para as telas atuais.
+ * Espelho em TS: tokens.ts (paridade conferida por teste).
+ *
+ * Breakpoints (CSS não aceita variável em media query; use os literais):
+ *   @custom-media --px-tablet  (min-width: 768px);
+ *   @custom-media --px-laptop  (min-width: 1024px);
+ *   @custom-media --px-desktop (min-width: 1366px);
+ *   @custom-media --px-wide    (min-width: 1920px);
+ *   @custom-media --px-touch   (pointer: coarse);
+ *
+ * Regras de marca (skill sittech-marca): verde #30B09B só como acento; texto sobre verde #1D1D1B;
+ * sem neon, glass ou gradiente. Tokens marcados DERIVADO não existem na V5 e foram criados por
+ * acessibilidade (ver docs/precision-ui/design-system.md).
+ */
+
+[data-ui="precision"] {
+  /* ---------- cores · tema claro ---------- */
+  --px-canvas: #ECECE8;
+  --px-plate: #FAFAF8;
+  --px-plate-2: #F1F1ED;
+  --px-selected: #E8E8E3;
+  --px-rule: #E2E2DD;
+  --px-rule-2: #C9C9C3;
+  --px-border-control: #808079; /* DERIVADO: 3:1 contra a placa */
+  --px-ink: #1D1D1B;
+  --px-ink-2: #45453F;
+  --px-ink-3: #62625C;
+  --px-console: #1D1D1B;
+  --px-console-2: #282826;
+  --px-console-ink: #F4F4F1;
+  --px-console-ink-2: #B4B4AE;
+  --px-console-rule: #3A3A35;
+  --px-green: #30B09B;
+  --px-green-ink: #1A6B5E;
+  --px-green-wash: #E1F1EE;
+  --px-on-green: #1D1D1B;
+  --px-green-hover: #3BBBA6;
+  --px-green-active: #2A9E8B;
+  --px-amber: #8F5200;
+  --px-amber-wash: #FAEFDD;
+  --px-red: #B42318;
+  --px-red-wash: #FAE7E4;
+  --px-on-red: #FFFFFF;
+  --px-focus: #1A6B5E; /* DERIVADO: verde-texto (o #30B09B não chega a 3:1 no canvas) */
+  --px-photo-bg: #E2E2DD;
+  --px-photo-ink: #A3863F;
+  --px-scrim: rgba(15, 15, 14, 0.55);
+
+  /* ---------- tipografia ---------- */
+  --px-font: var(--font-archivo), "Archivo", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --px-fs-display: 56px;
+  --px-fs-hero: 44px;
+  --px-fs-metric: 30px;
+  --px-fs-metric-sm: 24px;
+  --px-fs-h1: 26px;
+  --px-fs-h2: 20px;
+  --px-fs-h3: 16px;
+  --px-fs-body: 14px;
+  --px-fs-sm: 13px;
+  --px-fs-label: 12.5px;
+  --px-fs-xs: 12px; /* mínimo absoluto de texto */
+  --px-fw-regular: 400;
+  --px-fw-medium: 500;
+  --px-fw-semibold: 600;
+  --px-fw-bold: 700;
+  --px-stretch-normal: 100%;
+  --px-stretch-wide: 110%;
+  --px-stretch-wider: 116%;
+  --px-stretch-widest: 120%;
+  --px-lh-tight: 1.05;
+  --px-lh-heading: 1.15;
+  --px-lh-body: 1.45;
+
+  /* ---------- espaçamento ---------- */
+  --px-space-xxs: 2px;
+  --px-space-xs: 4px;
+  --px-space-sm: 8px;
+  --px-space-md: 12px;
+  --px-space-gap: 14px;
+  --px-space-lg: 16px;
+  --px-space-plate: 18px;
+  --px-space-xl: 24px;
+  --px-space-2xl: 32px;
+  --px-space-3xl: 48px;
+
+  /* ---------- bordas, raios, elevação ---------- */
+  --px-border-hair: 1px;
+  --px-border-strong: 2px;
+  --px-border-marker: 3px;
+  --px-radius-xs: 3px;
+  --px-radius-sm: 5px;
+  --px-radius-md: 6px;
+  --px-radius-lg: 8px;
+  --px-radius-xl: 10px;
+  --px-elevation-none: none;
+  --px-elevation-overlay: 0 30px 70px rgba(0, 0, 0, 0.35);
+  --px-elevation-toast: 0 12px 30px rgba(0, 0, 0, 0.3);
+
+  /* ---------- dimensões ---------- */
+  --px-control-sm: 30px;
+  --px-control-md: 36px;
+  --px-input-md: 38px;
+  --px-control-lg: 56px;
+  --px-control-xl: 64px;
+  --px-icon-button: 32px;
+  --px-touch-target: 44px;
+  --px-topbar: 52px;
+  --px-icon: 18px;
+
+  /* ---------- densidade (confortável = padrão) ---------- */
+  --px-row-h: 40px;
+  --px-control-h: 36px;
+  --px-plate-pad: 16px 18px;
+  --px-cell-pad-x: 10px;
+
+  /* ---------- estados interativos e movimento ---------- */
+  --px-disabled-opacity: 0.45;
+  --px-pressed-shift: 1px;
+  --px-focus-width: 2px;
+  --px-focus-offset: 2px;
+  --px-dur-fast: 120ms;
+  --px-dur-base: 180ms;
+  --px-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  color-scheme: light;
+  background: var(--px-canvas);
+  color: var(--px-ink);
+  font-family: var(--px-font);
+  font-size: var(--px-fs-body);
+  line-height: var(--px-lh-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- tema escuro ---------- */
+[data-ui="precision"][data-theme="dark"] {
+  --px-canvas: #0F0F0E;
+  --px-plate: #181817;
+  --px-plate-2: #20201E;
+  --px-selected: #262624;
+  --px-rule: #2B2B28;
+  --px-rule-2: #3D3D39;
+  --px-border-control: #6E6E68;
+  --px-ink: #EDEDEA;
+  --px-ink-2: #C2C2BC;
+  --px-ink-3: #9C9C96;
+  --px-console: #1E1E1C;
+  --px-console-2: #2A2A27;
+  --px-console-ink: #F4F4F1;
+  --px-console-ink-2: #B4B4AE;
+  --px-console-rule: #3A3A35;
+  --px-green: #30B09B;
+  --px-green-ink: #45C4AF;
+  --px-green-wash: rgba(48, 176, 155, 0.14);
+  --px-on-green: #1D1D1B;
+  --px-green-hover: #3BBBA6;
+  --px-green-active: #2A9E8B;
+  --px-amber: #F2A93B;
+  --px-amber-wash: rgba(242, 169, 59, 0.12);
+  --px-red: #F47B6F;
+  --px-red-wash: rgba(244, 123, 111, 0.13);
+  --px-on-red: #1D1D1B;
+  --px-focus: #45C4AF;
+  --px-photo-bg: #2B2B28;
+  --px-photo-ink: #C9AE6E;
+  --px-scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* ---------- densidade compacta ---------- */
+[data-ui="precision"] [data-density="compact"],
+[data-ui="precision"][data-density="compact"] {
+  --px-row-h: 34px;
+  --px-control-h: 30px;
+  --px-plate-pad: 12px 14px;
+  --px-cell-pad-x: 8px;
+}
+
+/* ---------- tablet / toque: alvo mínimo de 44 px ---------- */
+@media (pointer: coarse) {
+  [data-ui="precision"] {
+    --px-control-sm: 44px;
+    --px-control-md: 44px;
+    --px-input-md: 44px;
+    --px-icon-button: 44px;
+    --px-control-h: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ui="precision"] {
+    --px-dur-fast: 0ms;
+    --px-dur-base: 0ms;
+  }
+}
