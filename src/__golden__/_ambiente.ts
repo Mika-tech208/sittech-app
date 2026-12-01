@@ -6,9 +6,25 @@
 // 2. RELÓGIO: quando uma função usa a hora atual (ou recebe `agora`), usamos SEMPRE o mesmo instante:
 //    2026-12-02T13:47:00Z = quarta-feira 02/12/2026 10:47 em São Paulo.
 // 3. IDs: todas as fábricas deste diretório geram ids sequenciais/fixos — nunca Math.random.
-import { vi } from "vitest";
+import { afterAll, vi } from "vitest";
 
-process.env.TZ = "America/Sao_Paulo";
+// ISOLAMENTO DO FUSO (revisão Fase 1/Frente D):
+// - na importação o fuso é trocado (antes de qualquer Date dos módulos/fixtures importados depois);
+// - CADA arquivo golden chama `usarFusoDaFabrica()` no topo: ela fixa o fuso de novo (o módulo pode vir do cache
+//   com `--no-isolate`, sem reexecutar o efeito da importação) e DEVOLVE o fuso original no afterAll do arquivo.
+// Antes, o fuso ficava trocado para sempre no processo: com `isolate: false`/`--no-isolate` vazava para os
+// arquivos seguintes do mesmo worker (prova: src/__golden__/diagnostico/tzvazamento-*.diag.ts).
+export const FUSO_FABRICA = "America/Sao_Paulo";
+const TZ_ORIGINAL = process.env.TZ;
+process.env.TZ = FUSO_FABRICA;
+
+export function usarFusoDaFabrica(): void {
+  process.env.TZ = FUSO_FABRICA;
+  afterAll(() => {
+    if (TZ_ORIGINAL === undefined) delete process.env.TZ;
+    else process.env.TZ = TZ_ORIGINAL;
+  });
+}
 
 export const INSTANTE_GOLDEN = "2026-12-02T13:47:00Z";
 

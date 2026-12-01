@@ -1,0 +1,22 @@
+--- a/src/features/legacy/SittechApp.tsx	2026-12-01 10:26:29.565596700 -0300
++++ b/src/features/legacy/SittechApp.tsx	2026-12-01 10:26:29.612636700 -0300
+@@ -1347,9 +1347,6 @@
+                         {f.descricao}
+                         {!f.ativo && <span className="stx-badge">pausado</span>}
+                       </p>
+-                      {nomesRepetidos.has(f.nome.trim().toLowerCase()) && f.criadoEm && (
+-                        <p className="stx-func-itens">Nome repetido — cadastrado em {formatarData(f.criadoEm)}</p>
+-                      )}
+                       <p className="stx-entry-meta">{f.categoria}</p>
+                     </div>
+                     <div className="stx-entry-right">
+@@ -1599,6 +1596,9 @@
+                         <span className="stx-badge blueprint">{f.operacao}</span>
+                         {!f.ativo && <span className="stx-badge">Inativo</span>}
+                       </p>
++                      {nomesRepetidos.has(f.nome.trim().toLowerCase()) && f.criadoEm && (
++                        <p className="stx-func-itens">Nome repetido — cadastrado em {formatarData(f.criadoEm)}</p>
++                      )}
+                       <p className="stx-func-itens">
+                         Salário base {formatBRL(f.salarioBase)}
+                         {f.custos.length > 0 ? " · " + f.custos.map((c) => `${c.descricao} ${formatBRL(c.valor)}`).join(" · ") : ""}

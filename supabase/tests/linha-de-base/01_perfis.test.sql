@@ -1,4 +1,10 @@
 -- 01 — Perfis: quem é admin/comum e o que is_admin()/has_permissao() devolvem para cada um.
+-- DEPENDÊNCIA DE DADOS (revisão Fase 1/Frente D): os asserts abaixo estão presos ao conteúdo do backup de PROD
+-- `fase0-precision-ui-20261201-0943` (C:\dev\backups-prod\fase0-precision-ui-20261201-0943\public.dump, SHA-256 em
+-- docs/precision-ui/ambiente-e-recuperacao.md) restaurado em sittech_isolado: contagem de usuários ativos por papel
+-- (3 admin, 2 usuario reais), conjuntos exatos de permissões dos perfis escolhidos e ausência de linhas de
+-- usuario_permissoes para o admin. Restaurar OUTRO backup pode reprovar este arquivo sem que o software tenha mudado:
+-- nesse caso, confira a mudança de dados antes de ajustar qualquer assert (com revisão).
 begin;
 \ir _comum.sql
 

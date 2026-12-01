@@ -1,7 +1,8 @@
 // GOLDEN MASTER — Produção Real: indicadores (produtividade/disponibilidade/performance/qualidade/OEE),
 // economia, paradas (inclusive ocorrência que atravessa períodos), desvios (fila e severidade), funcionários,
 // validação da previsão e composição da Visão Geral. Relógio fixo em 02/12/2026 10:47 (São Paulo).
-import "./_ambiente";
+import { usarFusoDaFabrica } from "./_ambiente"; // 1º import: fixa o fuso antes dos demais módulos
+usarFusoDaFabrica(); // fuso por arquivo + devolução no afterAll (sem vazar para outros arquivos)
 import { fixarRelogio, plano, soltarRelogio } from "./_ambiente";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {

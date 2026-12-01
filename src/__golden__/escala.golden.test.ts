@@ -1,7 +1,8 @@
 // GOLDEN MASTER — geração de escala (gerarEscala) nos cenários golden já existentes do projeto
 // (src/features/escala/__tests__/cenariosGolden.ts: 5 semanas reais × N=14/16/18 + ausências, recursos indisponíveis,
 // equidade, prefixo congelado e sintéticos), atingibilidade, cobertura da equipe e produção realizada por pool.
-import "./_ambiente";
+import { usarFusoDaFabrica } from "./_ambiente"; // 1º import: fixa o fuso antes dos demais módulos
+usarFusoDaFabrica(); // fuso por arquivo + devolução no afterAll (sem vazar para outros arquivos)
 import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { gerarEscala } from "@/features/escala/gerarEscala";

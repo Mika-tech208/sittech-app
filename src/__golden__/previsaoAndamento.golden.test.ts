@@ -1,6 +1,7 @@
 // GOLDEN MASTER — Previsão: andamento pelo APONTADO REAL (última etapa válida), produto encerrado,
 // produção excedente, valores N/A (null) e histórico semanal. Comportamento ATUAL, sem correções.
-import "./_ambiente";
+import { usarFusoDaFabrica } from "./_ambiente"; // 1º import: fixa o fuso antes dos demais módulos
+usarFusoDaFabrica(); // fuso por arquivo + devolução no afterAll (sem vazar para outros arquivos)
 import { plano } from "./_ambiente";
 import { describe, expect, it } from "vitest";
 import { calcularApontadoReal, totalApontadoReal, type LinhaApontadoEtapa } from "@/features/previsao/apontadoReal";

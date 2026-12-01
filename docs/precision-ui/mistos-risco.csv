@@ -1,0 +1,86 @@
+fase;arquivo;heuristica_fase0;classificacao_revisada;risco;como_trocar;pre_requisito_extracao;comparacao_principal
+2-Visao geral;src/features/producao-real/visao-geral/VisaoGeralPage.tsx;forte;MISTO;MEDIO;b;calcularMetaSemanalSidebar (T1) + PaginaProtegida (T2);golden producaoReal (visao geral) + RTL args gerarVisaoGeralProducaoReal + Playwright faixas/RPCs
+2-Visao geral;src/features/producao-real/visao-geral/components/SituacaoSemanaCard.tsx;leve;MISTO;MEDIO;a;percentualRealizadoPrevisto;RTL texto N/A e % + golden producaoReal
+2-Visao geral;src/features/producao-real/visao-geral/components/ParadasResumoCard.tsx;leve;MISTO;MEDIO;a;montarQueryDrillDown (T3);RTL router.push URL
+2-Visao geral;src/features/producao-real/visao-geral/components/SaudeFabricaCards.tsx;nao listado;MISTO NOVO;MEDIO;a;montarQueryDrillDown (T3);RTL router.push URL
+2-Visao geral;src/features/producao-real/visao-geral/components/PrincipaisAtencoes.tsx;nao listado;MISTO NOVO;MEDIO;a;montarQueryDrillDown (T3);RTL router.push URL
+2-Visao geral;src/features/producao-real/visao-geral/components/RecursoPressionadoCard.tsx;nao listado;MISTO NOVO;BAIXO;b;-;RTL texto horas
+2-Visao geral;src/features/producao-real/visao-geral/components/OcorrenciasAbertasCard.tsx;nao listado;MISTO NOVO;BAIXO;b;-;RTL router.push
+3-Navegacao;src/components/shell/Sidebar.tsx;forte;MISTO;ALTO;a+b;itensMenuVisiveis(usuario) + calcularMetaSemanalSidebar;RTL por perfil (snapshot de itens) + permissoes.baseline
+3-Navegacao;src/components/shell/AccountModal.tsx;forte;MISTO;ALTO;b;-;RTL mock browserPush (args/ordem)
+3-Navegacao;src/features/intelligence/components/IntelligenceTrigger.tsx;forte;MISTO;ALTO;b;-;RTL perfil sem permissao = null; Ctrl+K toggle
+3-Navegacao;src/features/legacy/SittechApp.tsx;leve;MISTO (subestimado);ALTO;c;migrar aba a aba com extracao previa;Playwright por aba + payloads CRUD + custosMensais.repro
+3-Navegacao;src/features/funcionarios/ExcluirFuncionarioModal.tsx;forte;MISTO;ALTO;b;-;funcionarios/exclusao.test.ts + RTL mock api (assinatura do plano)
+3-Navegacao;src/features/funcionarios/FuncionarioSituacaoModal.tsx;forte;MISTO;ALTO;b;-;funcionarios/situacao.test.ts + RTL mock api
+3-Navegacao;src/app/dev/intelligence/page.tsx;forte;MISTO (harness DEV);ALTO;c;-;fora da migracao
+3-Navegacao;src/components/shared/DatePicker.tsx;nao listado;MISTO NOVO;MEDIO;b;-;RTL mascara/min/max/blur reverte
+3-Navegacao;src/components/shared/MonthPicker.tsx;nao listado;MISTO NOVO;MEDIO;b;-;RTL mascara/blur
+3-Navegacao;src/features/intelligence/components/IntelligenceEvidenceList.tsx;nao listado;MISTO NOVO;MEDIO;b;-;IntelligenceEvidenceList.test.tsx (existente)
+3-Navegacao;src/features/intelligence/components/IntelligenceLoading.tsx;nao listado;MISTO NOVO;BAIXO;b;-;RTL fake timers
+4-Produtos;src/features/produtos/ProdutosPage.tsx;forte;MISTO;ALTO;a+b;ordenarProdutosDaTabela, linhaTabelaProduto, textoFluxoProduto, salvarProdutoComFoto;golden custosProdutoCanonico + RTL payload criar/atualizar/foto + Playwright
+4-Produtos;src/features/produtos/components/CampoImagemProduto.tsx;forte;MISTO;MEDIO;b;-;produtos/imagem.test.tsx (existente)
+4-Produtos;src/features/produto-canonico/components/RotasDoProduto.tsx;leve;MISTO;BAIXO;b;-;RotasDoProduto.test.tsx (existente)
+4-Produtos;src/features/produto-canonico/components/ValoresPorRota.tsx;leve;MISTO;MEDIO;b;-;ValoresPorRota.test.tsx (existente)
+4-Produtos;src/features/produtos/components/ImagemProduto.tsx;nao listado;MISTO NOVO;BAIXO;b;-;produtos/imagem.test.tsx
+5-Previsao;src/features/previsao/PrevisaoSemanalPage.tsx;forte;MISTO;ALTO;a+b;extrasSnapshotSemana, aplicarAjusteCapacidade, somarRealizadoPorProduto, unificarPrevisaoSemana(servico), classeHistoricoPct, itemPrevistoDoForm;goldens previsaoCapacidade/previsaoAndamento + RTL payload upsertSemana + Playwright fluxos
+5-Previsao;src/features/previsao/components/CoberturaEquipe.tsx;leve;MISTO (subestimado);ALTO;a+b;montarPayloadCobertura, preencherRascunhoComSugestao;indicadoresRotas.test.tsx + RTL mock analisarCoberturaNoServidor (debounce 700 ms)
+5-Previsao;src/features/previsao/components/EstoqueIntermediario.tsx;leve;MISTO (subestimado);ALTO;a+b;paresDeEtapasWip, corpoAcaoWip;estoqueIntermediarioRotas.test.tsx + RTL mock acaoWip
+5-Previsao;src/features/previsao/components/ItensPrevistos.tsx;leve;MISTO (subestimado);ALTO;a;usoEquipeHorasMaquina;fotoItensPrevistos.test.tsx + planejamentoUi.test.tsx
+5-Previsao;src/features/produto-canonico/components/UnificarConectorBanner.tsx;forte;MISTO;MEDIO;b;-;unificarPrevisao.test.tsx + planejamentoUi.test.tsx
+5-Previsao;src/features/previsao/components/StatusProgramacao.tsx;leve;MISTO;MEDIO;a;indicadoresCapacidadeReais;indicadoresRotas.test.tsx + RTL textos %
+5-Previsao;src/features/previsao/components/AtingibilidadePrevisto.tsx;leve;MISTO;MEDIO;b;-;atingibilidadeTexto.test.ts + RTL limiar 99,95
+5-Previsao;src/features/previsao/components/CargaAdicionalEtapas.tsx;leve;MISTO;MEDIO;b;-;adicionalEtapas.test.ts + RTL
+5-Previsao;src/features/previsao/components/ProdutosProgramados.tsx;leve;MISTO;BAIXO;b;-;fotoItensPrevistos.test.tsx + indicadoresRotas.test.tsx
+5-Previsao;src/features/previsao/components/ProdutosProgramadosLegado.tsx;leve;MISTO;BAIXO;b;-;golden previsaoAndamento (legado) + RTL
+5-Previsao;src/features/previsao/components/DiasEEquipeSemana.tsx;nao listado;MISTO NOVO;MEDIO;b;-;diasEEquipe.test.ts + RTL checkbox inativo
+5-Previsao;src/features/previsao/components/Recolhivel.tsx;nao listado;MISTO NOVO;BAIXO;b;-;RTL sessionStorage
+6-Demais;src/features/custo-hora/CustoHoraPage.tsx;forte;MISTO;ALTO;a+b;resumoCustoHoraEmpresa;golden custosProdutoCanonico (custo/hora) + custo-hora/calculations.test.ts
+6-Demais;src/features/maquinas/MaquinasPage.tsx;forte;MISTO;ALTO;b;-;maquinas/calculations.test.ts + RTL payload criar/atualizar
+6-Demais;src/features/capacidade/CapacidadeSemanalPage.tsx;leve;MISTO (subestimado);ALTO;a+b;resumoCardsCapacidade, statusLinhaAlocacao, alternarMaquinaIndisponivel;paginaRotasAlternativas.test.tsx + golden previsaoCapacidade
+6-Demais;src/features/ausencias/AusenciasPage.tsx;forte;MISTO;ALTO;a+b;resumoMensalAusencias;ausencias/resumoHistorico.test.ts + RTL
+6-Demais;src/features/ausencias/AusenciaDetalheModal.tsx;forte;MISTO;ALTO;b;-;ausencias/calculations+atrasoAberto.test.ts + RTL payload onEditar
+6-Demais;src/features/ausencias/RegistrarAusenciaModal.tsx;forte;MISTO;ALTO;b;-;ausencias/lote.test.ts + RTL idempotencia
+6-Demais;src/features/relatorios/RelatoriosPage.tsx;leve;MISTO (subestimado);ALTO;b;-;relatorios/arquivo.test.ts + RTL mock api
+6-Demais;src/app/relatorios/escala/verificar/[id]/page.tsx;forte;MISTO (server);ALTO;c;-;HTML antes/depois no DEV
+6-Demais;src/app/relatorios/escala/verificar/[id]/VerificarArquivo.tsx;forte;MISTO;MEDIO;b;-;RTL hash conhecido
+6-Demais;src/features/producao-real/paradas/components/EvolucaoTendenciaParadas.tsx;forte;MISTO;ALTO;a;janelasTendencia(hoje);golden producaoReal (comparativo) + teste novo de janelas
+6-Demais;src/features/producao-real/desvios/DesviosPage.tsx;forte;MISTO;MEDIO;b;T1+T2;golden producaoReal (desvios) + desvios.test.ts
+6-Demais;src/features/producao-real/funcionarios/FuncionariosPage.tsx;forte;MISTO;MEDIO;a+b;filtrarAnalisePorContexto;golden producaoReal (funcionarios)
+6-Demais;src/features/producao-real/funcionarios/components/CardsSinais.tsx;leve;MISTO;MEDIO;b;-;funcionarios.test.ts + RTL
+6-Demais;src/features/producao-real/indicadores/IndicadoresProducaoPage.tsx;forte;MISTO;MEDIO;a+b;filtrosIniciaisDaUrl;golden producaoReal (resumo/agrupamentos/economia)
+6-Demais;src/features/producao-real/indicadores/components/EvolucaoDiariaChart.tsx;leve;MISTO;BAIXO;b;-;RTL
+6-Demais;src/features/producao-real/indicadores/components/ParetoParadas.tsx;leve;MISTO;MEDIO;a;agruparIndicadoresParadasPorMaquina (exportar);teste novo da funcao
+6-Demais;src/features/producao-real/paradas/ParadasPage.tsx;forte;MISTO;MEDIO;a+b;filtrarParadasPorOrigem;golden producaoReal (paradas)
+6-Demais;src/features/producao-real/paradas/components/DrillDownParadasLista.tsx;forte;MISTO;MEDIO;b;-;paradas/calculations.test.ts + golden ocorrencia
+6-Demais;src/features/producao-real/paradas/components/ParetoParadasSeletor.tsx;leve;MISTO;MEDIO;a;agrupar por maquina (exportar);golden producaoReal (pareto por metrica)
+6-Demais;src/features/producao-real/paradas/components/RecorrenciaParadas.tsx;forte;MISTO;MEDIO;b;-;golden producaoReal (recorrencia)
+6-Demais;src/features/producao-real/paradas/components/ResumoParadasCards.tsx;leve;MISTO;BAIXO;b;-;golden producaoReal (resumo paradas)
+6-Demais;src/features/producao-real/paradas/components/SemProducaoResumoView.tsx;forte;MISTO;MEDIO;b;-;golden producaoReal (sem producao)
+6-Demais;src/features/producao-real/validacao-previsao/ValidacaoPrevisaoPage.tsx;forte;MISTO;MEDIO;b;T1+T2;golden producaoReal (validacao)
+6-Demais;src/features/producao-real/desvios/components/DetalheDesvio.tsx;nao listado;MISTO NOVO;MEDIO;a;montarQueryDrillDown (T3);RTL router.push
+6-Demais;src/features/producao-real/funcionarios/components/DetalheFuncionario.tsx;nao listado;MISTO NOVO;MEDIO;a;montarQueryDrillDown (T3);RTL router.push
+6-Demais;src/features/producao-real/validacao-previsao/components/ListaProdutosComDetalhe.tsx;nao listado;MISTO NOVO;MEDIO;a;montarQueryDrillDown (T3);RTL router.push
+7-Apontamento;src/features/producao-real/ProducaoRealPainelPage.tsx;forte;MISTO;ALTO;a+b;decidirGradeTablet, estaNaJanelaDeTroca, podeMostrarFechamento, usaFluxoUnico;painelPlanoFuturo.test.tsx + lancamentosMaquina.test.ts + Playwright tablet
+7-Apontamento;src/features/producao-real/ApontamentoModal.tsx;forte;MISTO;ALTO;b;-;RTL mock supabase.rpc (args exatos) + Playwright gravacao
+7-Apontamento;src/features/producao-real/ResumoApontamentoModal.tsx;forte;MISTO;ALTO;b;validacaoEdicaoApontamento;editarApontamentoProdutoUnico.test.tsx + RTL rpc args
+7-Apontamento;src/features/producao-real/RegularizacaoHistoricaModal.tsx;forte;MISTO;ALTO;b;-;regularizacaoHistorica.ui.test.tsx
+7-Apontamento;src/features/producao-real/SemProducaoModal.tsx;forte;MISTO;ALTO;b;-;RTL rpc args + idempotencia
+7-Apontamento;src/features/producao-real/AbrirOcorrenciaModal.tsx;forte;MISTO;ALTO;b;-;RTL rpc args + push + escala
+7-Apontamento;src/features/producao-real/EncerrarOcorrenciaModal.tsx;forte;MISTO;ALTO;b;-;RTL rpc args + push + escala
+7-Apontamento;src/features/producao-real/ApontamentosRealizadosPage.tsx;forte;MISTO;ALTO;b;T1+T2;RTL botoes por perfil
+7-Apontamento;src/features/producao-real/apontamento-simplificado/PassoApontamentos.tsx;leve;MISTO (subestimado);ALTO;b;-;apontamento-simplificado ui.test.tsx + passoNaoLiberado.ui.test.tsx + dominio.test.ts
+7-Apontamento;src/features/producao-real/fechamento/FechamentoPeriodoModal.tsx;leve;MISTO (subestimado);ALTO;a+b;linhasEstoqueFisico, podeConfirmarFechamento;apontamento-simplificado ui.test.tsx + harness /dev/fechamento
+7-Apontamento;src/features/producao-real/fechamento/ReabrirPeriodo.tsx;forte;MISTO;ALTO;b;-;RTL api args + erroDePeriodoConfirmado
+7-Apontamento;src/features/producao-real/ParadasManuaisEditor.tsx;leve;MISTO;MEDIO;b;-;RTL validacao minutos/descricao
+7-Apontamento;src/features/producao-real/PeriodoSeletorModal.tsx;leve;MISTO;MEDIO;a;periodosSelecionaveis;teste novo da funcao
+7-Apontamento;src/app/dev/apontamento-simplificado/page.tsx;forte;HARNESS DEV (nao MISTO de producao);BAIXO;c;-;usar como fixture visual
+7-Apontamento;src/app/dev/fechamento/page.tsx;forte;HARNESS DEV (nao MISTO de producao);BAIXO;c;-;usar como fixture visual
+8-Escala;src/features/escala/EscalaProducaoPage.tsx;leve;MISTO (subestimado);ALTO;a+b;opcoesDeTroca, diaPadrao, ordenarFuncionariosEscala;revezamentoDuro.test.ts + gradeLiberacao.ui.test.tsx + RTL mock useEscalaProducao
+8-Escala;src/features/escala/components/RelatoriosEscalaModal.tsx;forte;MISTO;ALTO;b;-;RTL fetch mock (POST corpo) + escala-relatorio tests
+8-Escala;src/features/escala/fechamento/SeloFechamento.tsx;forte;MISTO;MEDIO;b;-;fechamento/selo.test.ts + RTL fetch mock
+8-Escala;src/features/escala/tv/EscalaTvPage.tsx;forte;MISTO;MEDIO;b;-;tv.test.ts + wakeLock.test.ts
+8-Escala;src/features/escala/tv-metas/PainelMetasTv.tsx;leve;MISTO;MEDIO;b;-;PainelMetasTv.test.tsx + metasTv.test.ts
+8-Escala;src/features/escala/components/GradeEscala.tsx;leve;MISTO;MEDIO;b;-;gradeLiberacao.ui.test.tsx
+8-Escala;src/features/escala/components/ModaisEscala.tsx;leve;MISTO;MEDIO;b;-;RTL motivo >= 3
+8-Escala;src/features/produto-canonico/components/DivisaoEntreRotas.tsx;leve;MISTO;MEDIO;b;-;planejamentoUi.test.tsx + golden custosProdutoCanonico (divisao)
+8-Escala;src/features/escala/components/AlertasEscala.tsx;leve;MISTO;BAIXO;b;-;alertasAgregados.test.ts + RTL

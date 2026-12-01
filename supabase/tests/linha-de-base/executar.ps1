@@ -1,8 +1,10 @@
 ﻿# Linha de base (Precision UI fase 0) — roda todos os testes de gravação/RLS no banco ISOLADO.
 # Uso (PowerShell):  .\executar.ps1            -> todos
 #                    .\executar.ps1 -Filtro 04 -> só os arquivos que contêm "04"
+#                    .\executar.ps1 -GerarReferencia -> cria em esperado/ as referências AUSENTES (nunca sobrescreve)
+# Referência ausente sem -GerarReferencia = REPROVADO (antes era criada e contada como APROVADO).
 # Só conecta em sittech_isolado (WSL Ubuntu-24.04, socket /tmp, porta 55432). Cada teste termina em ROLLBACK.
-param([string]$Filtro = "")
+param([string]$Filtro = "", [switch]$GerarReferencia)
 
 $ErrorActionPreference = "Stop"
 $dirWin = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -36,24 +38,29 @@ foreach ($t in $testes) {
   $resultados += [pscustomobject]@{ Teste = $t.Name; Resultado = $(if ($ok) { "APROVADO" } else { "REPROVADO" }); Asserts_OK = $pass; Detalhe = $(if ($ok) { "" } elseif ($falhou) { $falhou } else { $erro }) }
 }
 
-# Golden master de leitura + matriz RLS: compara com esperado/ (na 1a execução a referência é criada)
+# Golden master de leitura + matriz RLS: compara com esperado/. Referência ausente: só é criada com -GerarReferencia;
+# sem o parâmetro, o resultado é REPROVADO ("REFERENCIA AUSENTE"). Saída vazia também reprova.
 function Compare-Golden([string]$nome, [string]$conteudo) {
   $out = Join-Path $saida $nome; $ref = Join-Path $esperado $nome
   [IO.File]::WriteAllText($out, $conteudo, (New-Object Text.UTF8Encoding $false))
-  if (-not (Test-Path $ref)) { Copy-Item $out $ref; return "REFERENCIA CRIADA" }
+  if (-not $conteudo) { return "SAIDA VAZIA" }
+  if (-not (Test-Path $ref)) {
+    if ($GerarReferencia) { Copy-Item $out $ref; return "REFERENCIA CRIADA (-GerarReferencia)" }
+    return "REFERENCIA AUSENTE (rode com -GerarReferencia para criar)"
+  }
   if ((Get-Content $ref -Raw) -eq (Get-Content $out -Raw)) { return "IGUAL A REFERENCIA" } else { return "DIFERENTE DA REFERENCIA" }
 }
 if ("90_golden_master" -like "*$Filtro*") {
   $codigo = Invoke-Psql "$dirWsl/90_golden_master.sql" "$dirWsl/saida/90_golden_master.log"
   $gm = (Get-Content (Join-Path $saida "90_golden_master.log") -Encoding utf8 | Where-Object { $_ -like "GM|*" }) -join "`n"
   $st = if ($codigo -ne "0" -or -not $gm) { "ERRO NA EXECUCAO" } else { Compare-Golden "golden_master.out" $gm }
-  $resultados += [pscustomobject]@{ Teste = "90_golden_master.sql"; Resultado = $(if ($st -like "ERRO*" -or $st -like "DIFERENTE*") { "REPROVADO" } else { "APROVADO" }); Asserts_OK = ($gm -split "`n").Count; Detalhe = $st }
+  $resultados += [pscustomobject]@{ Teste = "90_golden_master.sql"; Resultado = $(if ($st -like "IGUAL*" -or $st -like "REFERENCIA CRIADA*") { "APROVADO" } else { "REPROVADO" }); Asserts_OK = ($gm -split "`n").Count; Detalhe = $st }
 }
 $logRls = Join-Path $saida "02_rls_matriz.test.log"
 if ((Test-Path $logRls) -and ("02" -like "*$Filtro*" -or $Filtro -eq "")) {
   $mat = (Get-Content $logRls -Encoding utf8 | Where-Object { $_ -match '^[a-z_]+\|(anon|inativo|sem_perm|comum|comum2|admin)\|' }) -join "`n"
   $st = Compare-Golden "rls_matriz.out" $mat
-  $resultados += [pscustomobject]@{ Teste = "rls_matriz.out"; Resultado = $(if ($st -like "DIFERENTE*") { "REPROVADO" } else { "APROVADO" }); Asserts_OK = ($mat -split "`n").Count; Detalhe = $st }
+  $resultados += [pscustomobject]@{ Teste = "rls_matriz.out"; Resultado = $(if ($st -like "IGUAL*" -or $st -like "REFERENCIA CRIADA*") { "APROVADO" } else { "REPROVADO" }); Asserts_OK = ($mat -split "`n").Count; Detalhe = $st }
 }
 
 $depois = Get-Contagens

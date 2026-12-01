@@ -1,6 +1,7 @@
 // GOLDEN MASTER — Previsão semanal: capacidade (Possível), atingibilidade, gargalos, uso por máquina,
 // alocação sugerida e "Ajustar para capacidade". Registra o comportamento ATUAL (não corrige nada).
-import "./_ambiente";
+import { usarFusoDaFabrica } from "./_ambiente"; // 1º import: fixa o fuso antes dos demais módulos
+usarFusoDaFabrica(); // fuso por arquivo + devolução no afterAll (sem vazar para outros arquivos)
 import { describe, expect, it } from "vitest";
 import {
   calcularAnaliseCapacidadeSemanal, calcularCapacidadeMaximaSemana, calcularUsoPorMaquina, calcularViabilidadeItem,

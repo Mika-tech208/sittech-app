@@ -181,5 +181,5 @@ Também registrado: comum é recusado em `obter_indicadores_producao` ("Usuário
 ## 7. Limitações
 
 - `service_role` no banco isolado tem BYPASSRLS, como no Supabase; as rotas Node não foram exercitadas.
-- Os testes escolhem dados reais de forma determinística (por id/data). Se o backup mudar, as referências `esperado/*.out` precisam ser recriadas (apague a pasta `esperado/` e rode de novo).
+- Os testes escolhem dados reais de forma determinística (por id/data). Se o backup mudar, as referências `esperado/*.out` precisam ser recriadas: apague a referência e rode `.\executar.ps1 -GerarReferencia` (sem o parâmetro, referência ausente = REPROVADO; revisão Fase 1/Frente D).
 - `saida/` é gerada a cada execução; não precisa ir para o git.

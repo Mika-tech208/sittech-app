@@ -1,6 +1,7 @@
 // GOLDEN MASTER — custo/hora, custo, margem e lucro/hora por produto e POR ROTA (produto canônico),
 // capacidade do produto único, divisão da demanda entre rotas e o sentinela "indicador indisponível".
-import "./_ambiente";
+import { usarFusoDaFabrica } from "./_ambiente"; // 1º import: fixa o fuso antes dos demais módulos
+usarFusoDaFabrica(); // fuso por arquivo + devolução no afterAll (sem vazar para outros arquivos)
 import { describe, expect, it } from "vitest";
 import {
   calcularCustoHoraEOperacoes, calcularIndicadoresProducao, calcularMargemProduto, calcularMetaFaturamento, calcularCustoMensalFuncionario,
