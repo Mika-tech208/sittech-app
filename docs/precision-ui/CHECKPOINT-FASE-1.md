@@ -67,3 +67,6 @@ Ver RELATORIO-PUBLICACAO-SEGURANCA-FASE2.md. PROD = ad4e858 (3 correções). Eta
 - Reversões: `etapa3-reversao.sql`, depois `etapa2-reversao.sql`.
 - V15: branch local `feat/v15-preco-protegido` (46594bc), não publicar ainda.
 - Fase 2: branch local `feat/precision-ui-visao-geral`, aguarda aprovação visual.
+
+## Checkpoint 02/12 ~19:00
+Etapas 2 e 3 APLICADAS em PROD (ver seguranca/RELATORIO-ETAPAS-2-3.md; PR #35). Pendentes: V15 (branch local), Fase 2 (aprovação visual).
