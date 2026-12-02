@@ -1347,9 +1347,6 @@ export default function SittechApp() {
                         {f.descricao}
                         {!f.ativo && <span className="stx-badge">pausado</span>}
                       </p>
-                      {nomesRepetidos.has(f.nome.trim().toLowerCase()) && f.criadoEm && (
-                        <p className="stx-func-itens">Nome repetido — cadastrado em {formatarData(f.criadoEm)}</p>
-                      )}
                       <p className="stx-entry-meta">{f.categoria}</p>
                     </div>
                     <div className="stx-entry-right">
