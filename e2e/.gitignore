@@ -1,0 +1,7 @@
+# Artefatos locais dos testes de interface: podem conter dados (anonimizados) e segredos locais. Nunca versionar.
+.local/
+.env*
+resultados/
+relatorio-html/
+.auth/
+.referencias/
