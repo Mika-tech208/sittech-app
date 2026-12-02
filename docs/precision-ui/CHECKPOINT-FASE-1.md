@@ -25,3 +25,8 @@ Os serviços locais foram desligados e os dados preservados. Para religar:
 3. Gateway (`node e2e/ambiente/gateway.mjs`).
 4. Next (`npx next dev -p 3100 -H 127.0.0.1`).
 5. Testes: `npm run e2e`.
+
+## Estabilização (02/12/2026)
+Concluída. Detalhes em `RELATORIO-ESTABILIZACAO.md`.
+- **Branches de publicação (locais):** `fix/custos-mensais` e `fix/permissoes-ui-apontamento`.
+- **Pendências:** suas autorizações (relatório §10).
