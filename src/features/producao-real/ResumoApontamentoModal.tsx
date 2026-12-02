@@ -44,6 +44,8 @@ export interface ResumoApontamentoModalProps {
   apontamento: ApontamentoRealizado;
   funcionariosAtivos: FuncionarioSimples[];
   podeConverterStatus: boolean;
+  /** Mesmo critério da RPC excluir_apontamento_producao: admin ou producao_real_historico. */
+  podeExcluir?: boolean;
   onFechar: () => void;
   onEditado: (id: string, patch: Partial<ApontamentoRealizado>) => void;
   onExcluido: (id: string) => void;
@@ -53,7 +55,7 @@ type Modo = "resumo" | "editando" | "salvo" | "confirmando_exclusao" | "excluido
 
 const LABEL_STATUS: Record<string, string> = { produzindo: "Apontado", sem_producao: "Sem produção" };
 
-export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos, podeConverterStatus, onFechar, onEditado, onExcluido }: ResumoApontamentoModalProps) {
+export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos, podeConverterStatus, podeExcluir = false, onFechar, onEditado, onExcluido }: ResumoApontamentoModalProps) {
   const [modo, setModo] = useState<Modo>("resumo");
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -302,7 +304,7 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
                   Transformar em produção realizada
                 </button>
               )}
-              <button type="button" className="stx-ap-btn-danger" onClick={() => setModo("confirmando_exclusao")}>Excluir apontamento</button>
+              {podeExcluir && <button type="button" className="stx-ap-btn-danger" onClick={() => setModo("confirmando_exclusao")}>Excluir apontamento</button>}
               <button type="button" className="stx-ap-btn-secondary" onClick={onFechar}>Fechar</button>
             </div>
           </>
