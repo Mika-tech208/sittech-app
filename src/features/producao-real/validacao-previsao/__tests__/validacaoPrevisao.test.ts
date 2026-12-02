@@ -163,8 +163,11 @@ describe("Meta oficial (§14/§23)", () => {
   it("caso 14: capacidade teórica é derivada da meta do roteiro (roteiro_etapas.meta_*)", () => {
     const item: PrevisaoItem = { id: "it-1", produtoId: "prod-1", produtoNome: "Produto 1", valorUnitario: 2, quantidade: 1000, maquinasPorEtapa: { "etapa-1": ["maq-1"], "etapa-2": ["maq-2"] } };
     const r = calcularCapacidadeTeoricaRestante([item], [PRODUTO], MAQUINAS, PERIODOS, 10, []);
-    // meta=100 peças/1h (tempoPorPeca=0.01h) -> 10h de máquina 1 e máquina 2 cada permitem 1000 peças (ambas etapas suportam).
-    expect(r.resultadosPorItem[0].maximoPossivel).toBe(1000);
+    // A meta é POR PERÍODO (100 peças/período) e os PERIODOS desta fixture têm 96 min (3 por dia = 4,8 h):
+    // tempoPorPeca = 4,8 h / 300 = 0,016 h -> 10 h permitem exatamente 625 peças. A expectativa antiga (1000) supunha
+    // períodos de 1 h (defeito do teste). Antes da correção do arredondamento (02/12/2026) o motor dava 624 por erro de
+    // ponto flutuante; agora dá o exato. Ver docs/precision-ui/qualidade/arredondamento-possivel.md.
+    expect(r.resultadosPorItem[0].maximoPossivel).toBe(625);
   });
 });
 

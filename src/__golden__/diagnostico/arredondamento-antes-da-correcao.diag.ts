@@ -1,3 +1,5 @@
+// HISTÓRICO: registra o comportamento ANTERIOR à correção autorizada em 02/12/2026 (fix/arredondamento-possivel).
+// Fora da suíte padrão (.diag.ts). Com a correção, os casos "registro" deixam de valer e os "defeito" passam.
 // INVESTIGAÇÃO (não é golden, não altera código de produção) — `Math.floor` no "Possível" da Previsão.
 // Pergunta: quando o software mostra 624 onde a regra dá 625, é erro de PONTO FLUTUANTE (o valor exato é
 // inteiro, a conta em double dá 624,999…) ou FRAÇÃO LEGÍTIMA (só cabem 624 peças completas)?
