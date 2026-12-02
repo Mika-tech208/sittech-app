@@ -87,3 +87,41 @@ Encerramento: `next dev` da porta 3100 parado e banco `sittech_e2e` recriado lim
 4. A Previsão recusa salvar para um perfil que grava a previsão mas não vê o preço dos itens. Pela regra do v15.md, `previsao_itens_preco_venda` exige `financeiro` ou `previsao`, e salvar exige `previsao`; logo, hoje não há esse caso.
 5. **Não verificado:** PostgREST/Supabase real (DEV, Preview, PROD), tablet nas telas de Produtos e Previsão, e o PDF da Previsão com perfil sem preço.
 6. Arquivos locais não versionados em `.worktrees/feat-v15/.local-v15/`: cópias de SQL com a trava ajustada, V15-a sem o bloco E, scripts de verificação e logs.
+
+## 5. Ajustes 02/12 (decisão do usuário: ocultar, nunca "R$ 0,00")
+
+Branch local `feat/v15-preco-protegido`, commits `ecd8f2c` (telas) e `b7fddce` (simular-cobertura). Harness: `chore/precision-ui-fase0`, commit `5ec3b74`. **Sem push.** Nada em DEV, Preview ou PROD.
+
+**Regra.** Quem não pode ver o preço (fora de admin, `financeiro`, `produtos`, `previsao` — `podeVerPrecoVenda()` em `src/lib/precoVenda.ts`, igual a `pode_ver_preco_venda()`) não vê coluna, total, card nem detalhe derivado do preço. No lugar, quando útil, o aviso discreto "Valores financeiros ocultos para o seu perfil" (`src/components/shared/AvisoPrecoOculto.tsx`, só tokens existentes). O 0 interno + `precoOculto` continua indo para os motores: nenhum cálculo mudou.
+
+| Tela | Sem autorização de preço |
+|---|---|
+| Início | painel financeiro trocado pelo aviso + "Funcionários ativos" e "Produtos cadastrados" (era tudo "R$ 0,00") |
+| Capacidade | coluna Lucro/hora vazia (mesma grade, inclusive no celular) + aviso |
+| Indicadores > Economia | sai Receita/peça, Margem/peça, Margem %, Margem total, Margem/hora + aviso; custo continua |
+| Paradas | saem "Valor de produção não realizada" e "Impacto econômico estimado" (cards, coluna do detalhado e detalhe aberto); custo ocioso continua |
+| Desvios | some o desvio "margem deteriorou" (principal e efeito) |
+| Funcionários (detalhe) | some a linha "Margem de processamento" |
+| Produtos / Previsão | item com `precoOculto` mostra "—" em margem, lucro/hora e no seletor (essas telas exigem `produtos`/`previsao`, que veem o preço; é só proteção) |
+| Intelligence | conferido: nenhuma ferramenta devolve R$ derivado do preço a quem não pode ver; a de margem (`getEconomicSummary`) exige `financeiro`. Sem mudança |
+
+**`/api/escala/simular-cobertura`: EXPUNHA.** A rota aceita `escala_producao` sem `previsao` e devolvia `valorEmRisco` (atingibilidade) e `valorPotencial` (sugestão). Agora a resposta, para quem não pode ver preço, sai sem `valorUnitario`, `valorPotencial`, `valorEmRisco`, `valorMarginal` (`semValoresDeVenda`). O cálculo não muda. As telas da Previsão deixam de formatar esses campos se vierem ausentes.
+
+**Harness (`e2e/`).** `contar()` usa `select=id` em `produtos`, `previsao_itens`, `apontamentos_producao`. O teste "admin exclui" confere o histórico sem ler `dados_anteriores`: o histórico ligado ao apontamento é desligado e preservado, e surge a linha da exclusão gravada pelo admin depois do clique. `GATEWAY` aceita `E2E_GATEWAY` (outro gateway local).
+
+### Validação (banco próprio `sittech_e2e_v15` = cópia do `sittech_e2e` + proposta 1–3 + V15 completo; PostgREST 54332, gateway 54322, app 3103; tudo derrubado e o banco apagado no fim)
+
+- Perfis sintéticos criados só nesse banco: só-`escala_producao`, só-`capacidade`, `producao_real_historico`+apontamento.
+- **Admin: texto idêntico antes × depois** em 15 rotas e nas abas internas (Indicadores > Economia, Paradas resumo/detalhado/detalhe aberto, Desvios, Funcionários, Capacidade da semana 02/11 com a tabela de alocação).
+- **usuario1 e semperm:** nenhuma tela com "R$ 0,00" nem coluna financeira (semperm no Início vê o aviso); 406 e 392 respostas de rede, nenhuma com chave de preço.
+- Só-capacidade e só-escala: Início sem "R$ 0,00" (antes: 8), com o aviso. Capacidade (02/11): sem Lucro/hora, com aviso.
+- Histórico sem financeiro: Economia sem receita/margem, Paradas sem valor não realizado/impacto, Desvios sem margem.
+- Simular cobertura (semanas 26/10 e 02/11, as que não estão em produto único): admin recebe `valorEmRisco`/`valorPotencial`; só-escala recebe **nenhuma** chave de valor e o resto da resposta é **igual** ao do admin. semperm e usuario1: 403.
+- Harness conferido contra esse banco: `contar(produtos)=20` (= nomes); a forma antiga dá 403; a exclusão pela RPC deixa 1 linha nova e preserva 1 de 1 anterior.
+- `tsc` 0 erros; `eslint` nos 19 arquivos: os mesmos 9 erros/8 avisos de antes (nenhum novo); `next build` ok; Vitest dos módulos tocados 444/447 — as 3 falhas (funcionários caso 3 e 7, desvios caso 13) são **pré-existentes**: falham igual no código anterior.
+
+### Pendências
+1. `obter_indicadores_producao` ainda devolve `produto_valor_unitario` a quem tem `producao_real_historico` sem financeiro (resíduo R04 do banco; a tela já esconde). Precisa da máscara no banco.
+2. Para quem não vê preço, a **ordem** "maior lucro/hora" da Capacidade e a prioridade por valor no navegador usam preço 0 (cálculo não alterado, como pedido). Não mostra R$, mas a ordem difere da do admin.
+3. Perfis com `previsao`/`produtos` sem `financeiro` continuam vendo no Início custos/faturamento como "R$ 0,00" quando a RLS de custos os bloqueia — é autorização de financeiro, não de preço; fora deste ajuste.
+4. Não verificado: tablet/celular nessas telas, PDF da Previsão, Supabase real.
