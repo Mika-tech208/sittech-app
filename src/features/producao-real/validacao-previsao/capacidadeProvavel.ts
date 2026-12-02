@@ -74,6 +74,7 @@ import type { HorasPorMaquina } from "@/features/capacidade/types";
 import { AMOSTRA_MINIMA_PERIODOS, AMOSTRA_MINIMA_MINUTOS } from "@/features/producao-real/validacao-previsao/thresholds";
 import type { ContextoOperacional, FatorProvavelContexto } from "@/features/producao-real/validacao-previsao/types";
 import type { Produto, PrevisaoItem, RoteiroEtapa, PeriodoComDuracao } from "@/types/domain";
+import { pecasInteiras } from "@/lib/calculations/pecasInteiras";
 
 export function calcularFatorProvavelContexto(contexto: ContextoOperacional, apontamentos14dias: ApontamentoIndicador[]): FatorProvavelContexto {
   const doContexto = apontamentos14dias.filter(
@@ -277,6 +278,6 @@ export function calcularCapacidadeProvavelItem(
   // teto (§12): se o fator observado for sustentado > 100% em todas as
   // etapas necessárias, o resultado pode superar a capacidade teórica —
   // permitido e esperado, nunca capado aqui.
-  const capacidadePecas = Math.max(0, Math.floor(Math.min(...necessarias.map((e) => e.capacidadePecas as number))));
+  const capacidadePecas = Math.max(0, pecasInteiras(Math.min(...necessarias.map((e) => e.capacidadePecas as number))));
   return { capacidadePecas, etapasAvaliadas, fatoresUsados };
 }
