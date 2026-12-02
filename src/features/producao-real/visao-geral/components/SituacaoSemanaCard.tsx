@@ -20,8 +20,9 @@ import { Badge, Button, CapacityMeter, DataTable, Plate, SectionHeader, type Dat
 import type { Tone } from "@/components/precision";
 import type { ForecastSemana, ForecastItemResumo } from "@/features/producao-real/visao-geral/types";
 import type { EstadoValidacao } from "@/features/producao-real/validacao-previsao/types";
-import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
+import EstimativaIndisponivel from "@/features/producao-real/visao-geral/components/EstimativaIndisponivel";
 import { formatarPecas } from "@/features/producao-real/indicadores/format";
+import { formatarPercentualBR } from "@/features/producao-real/visao-geral/components/formatoBR";
 
 // Mesmo mapeamento estado → rótulo de antes; a cor virou tom + glifo do Precision UI (só aparência).
 const ESTADO: Record<EstadoValidacao, { label: string; tom: Tone; glifo: string }> = {
@@ -53,11 +54,11 @@ export default function SituacaoSemanaCard({ forecast }: { forecast: ForecastSem
     },
     { key: "previsto", header: "Previsto", numeric: true, width: "96px", render: ({ it }) => formatarPecas(it.previsto) },
     {
-      key: "realizado", header: "Realizado vs. previsto", width: "34%",
+      key: "realizado", header: "Realizado vs. previsto", width: "28%",
       render: ({ it, pct, estado }) => (
         <CapacityMeter
           percent={pct} tone={estado.tom} overflow="aboveForecast" label={`${it.produtoNome}: realizado vs. previsto`}
-          valueText={pct !== null ? `${pct.toFixed(1)}%` : "N/A"}
+          valueText={formatarPercentualBR(pct)}
         />
       ),
     },
@@ -65,7 +66,7 @@ export default function SituacaoSemanaCard({ forecast }: { forecast: ForecastSem
       key: "estado", header: "Estado", align: "right",
       render: ({ indisponivel, estado }) =>
         indisponivel ? (
-          <span className="pxvg-estado"><IndicadorIndisponivel inline /></span>
+          <EstimativaIndisponivel className="pxvg-na--tabela" />
         ) : (
           <Badge tone={estado.tom} icon={estado.glifo}>{estado.label}</Badge>
         ),

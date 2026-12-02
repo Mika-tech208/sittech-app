@@ -62,7 +62,6 @@
   [data-ui="precision"] .pxvg-agora__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 }
 [data-ui="precision"] .pxvg-agora .pxvg-empty { color: var(--px-ink-2); }
-
 /* ---------- duas colunas: (Situação + Paradas) | (Recurso + Atenções) ---------- */
 [data-ui="precision"] .pxvg-cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
 @media (min-width: 1600px) { [data-ui="precision"] .pxvg-cols { grid-template-columns: minmax(0, 1fr) 540px; } }
@@ -85,7 +84,6 @@
 [data-ui="precision"] .pxvg-sit .px-table tbody tr:has(.pxvg-row-btn:focus-visible) { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: -2px; }
 [data-ui="precision"] .pxvg-sit .px-table tbody tr:active > :is(td, th) { background: var(--px-selected); }
 [data-ui="precision"] .pxvg-sit .px-meter { max-width: 240px; }
-[data-ui="precision"] .pxvg-estado { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0.015em; color: var(--px-ink-3); line-height: 1.35; display: inline-block; max-width: 300px; text-align: right; }
 [data-ui="precision"] .pxvg-deficit b { font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); color: var(--px-amber); font-stretch: 112%; }
 
 /* Paradas */
@@ -113,3 +111,30 @@
 [data-ui="precision"] .pxvg-at__item[data-com-destino="true"]:active { background: var(--px-selected); }
 [data-ui="precision"] .pxvg-at__titulo { font-weight: var(--px-fw-semibold); font-size: var(--px-fs-body); line-height: 1.35; }
 [data-ui="precision"] .pxvg-at__sub { font-size: var(--px-fs-label); color: var(--px-ink-3); line-height: 1.45; }
+
+/* ---------- Refinamento 02/12: selo "Estimativa indisponível" (rotas alternativas) ----------
+ * Tom neutro/informativo: contorno tracejado + ícone "i" — não é "0", nem "sem produção" (—), nem erro (vermelho/âmbar).
+ * A mensagem original fica no Tooltip (aria-describedby). */
+[data-ui="precision"] .pxvg-na { position: relative; z-index: 2; display: inline-flex; }
+[data-ui="precision"] .pxvg-na__selo {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 1px 8px; margin: 0;
+  border: 1px dashed var(--px-rule-2); border-radius: var(--px-radius-xs); background: transparent;
+  color: var(--px-ink-2); font: inherit; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); line-height: 20px;
+  white-space: nowrap; cursor: help;
+}
+[data-ui="precision"] .pxvg-na__selo:hover { background: var(--px-plate-2); color: var(--px-ink); }
+[data-ui="precision"] .pxvg-na__icone { flex: none; color: var(--px-ink-3); }
+[data-ui="precision"] .pxvg-na .px-tip { text-align: left; white-space: normal; }
+/* Na tabela o selo fica encostado à direita: a dica abre alinhada à direita (sem vazar da página). */
+[data-ui="precision"] .pxvg-na--tabela .px-tip { left: auto; right: 0; transform: none; }
+[data-ui="precision"] .pxvg-na-linha { margin: 4px 0 2px; }
+/* A dica não pode ser cortada pela rolagem horizontal da tabela; a tabela cabe sem rolagem do tablet para cima. */
+@media (min-width: 768px) {
+  [data-ui="precision"] .pxvg-sit .px-table-wrap { overflow: visible; }
+}
+/* Celular: a tabela pode rolar na horizontal (e cortaria a dica) — a dica abre logo abaixo do selo, no fluxo. */
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxvg-na--tabela .px-tip-wrap { flex-direction: column; align-items: flex-end; }
+  [data-ui="precision"] .pxvg-na--tabela .px-tip { position: static; transform: none; display: none; margin-top: 4px; max-width: 220px; }
+  [data-ui="precision"] .pxvg-na--tabela .px-tip[data-open="true"] { display: block; }
+}

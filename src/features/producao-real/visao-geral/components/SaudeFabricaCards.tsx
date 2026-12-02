@@ -25,7 +25,7 @@
 import { useRouter } from "next/navigation";
 import { Button, CapacityMeter, Metric } from "@/components/precision";
 import type { FactoryHealth } from "@/features/producao-real/visao-geral/types";
-import { formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
+import { formatarPercentualBR } from "@/features/producao-real/visao-geral/components/formatoBR";
 
 function qs(filtros: { dataInicial: string; dataFinal: string }): string {
   const p = new URLSearchParams();
@@ -37,7 +37,7 @@ function qs(filtros: { dataInicial: string; dataFinal: string }): string {
 function Regua({ pct, rotulo, escala = false }: { pct: number | null; rotulo: string; escala?: boolean }) {
   return (
     <CapacityMeter
-      percent={pct} overflow="aboveReference" label={rotulo} valueText={formatarPercentualIndicador(pct)}
+      percent={pct} overflow="aboveReference" label={rotulo} valueText={formatarPercentualBR(pct)}
       showValue={false} showScale={escala} onConsole
     />
   );
@@ -49,7 +49,7 @@ export default function SaudeFabricaCards({ health, drillDown }: { health: Facto
   return (
     <>
       <div className="pxvg-kpi">
-        <Metric size="hero" label="OEE" value={formatarPercentualIndicador(health.oeePct)} sub="sem teto em 100%">
+        <Metric size="hero" label="OEE" value={formatarPercentualBR(health.oeePct)} sub="sem teto em 100%">
           <Regua pct={health.oeePct} rotulo="OEE" escala />
         </Metric>
         {!health.temDados && <p className="pxvg-kpi__note">Sem dados no período.</p>}
@@ -58,17 +58,17 @@ export default function SaudeFabricaCards({ health, drillDown }: { health: Facto
         </Button>
       </div>
       <div className="pxvg-kpi">
-        <Metric label="Performance" value={formatarPercentualIndicador(health.performancePct)}>
+        <Metric label="Performance" value={formatarPercentualBR(health.performancePct)}>
           <Regua pct={health.performancePct} rotulo="Performance" />
         </Metric>
       </div>
       <div className="pxvg-kpi">
-        <Metric label="Disponibilidade" value={formatarPercentualIndicador(health.disponibilidadePct)} sub="só períodos apontados">
+        <Metric label="Disponibilidade" value={formatarPercentualBR(health.disponibilidadePct)} sub="só períodos apontados">
           <Regua pct={health.disponibilidadePct} rotulo="Disponibilidade" />
         </Metric>
       </div>
       <div className="pxvg-kpi">
-        <Metric label="Qualidade" value={formatarPercentualIndicador(health.qualidadePct)}>
+        <Metric label="Qualidade" value={formatarPercentualBR(health.qualidadePct)}>
           <Regua pct={health.qualidadePct} rotulo="Qualidade" />
         </Metric>
       </div>

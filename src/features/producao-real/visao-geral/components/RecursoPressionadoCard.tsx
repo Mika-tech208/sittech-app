@@ -12,8 +12,8 @@
 import { useRouter } from "next/navigation";
 import { Button, CapacityMeter, Metric, Plate, SectionHeader } from "@/components/precision";
 import type { RecursoPressionadoResumo } from "@/features/producao-real/visao-geral/types";
-import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
-import { formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
+import EstimativaIndisponivel from "@/features/producao-real/visao-geral/components/EstimativaIndisponivel";
+import { formatarDecimalBR, formatarPercentualBR } from "@/features/producao-real/visao-geral/components/formatoBR";
 
 export default function RecursoPressionadoCard({ recurso, indisponivel = false }: { recurso: RecursoPressionadoResumo | null; indisponivel?: boolean }) {
   const router = useRouter();
@@ -26,7 +26,7 @@ export default function RecursoPressionadoCard({ recurso, indisponivel = false }
       />
 
       {indisponivel ? (
-        <IndicadorIndisponivel />
+        <p className="pxvg-na-linha"><EstimativaIndisponivel /></p>
       ) : !recurso ? (
         <p className="pxvg-empty">Nenhum recurso pressionado calculado no momento.</p>
       ) : (
@@ -34,18 +34,18 @@ export default function RecursoPressionadoCard({ recurso, indisponivel = false }
           <Metric
             size="lg"
             label={<>{recurso.maquinaNome}{recurso.gargalo ? " (gargalo)" : ""}</>}
-            value={formatarPercentualIndicador(recurso.pctUso)}
+            value={formatarPercentualBR(recurso.pctUso)}
             tone={recurso.pctUso > 100 ? "critical" : "neutral"}
             glyph={recurso.pctUso > 100 ? "▲" : undefined}
           >
             <CapacityMeter
               percent={recurso.pctUso} tone={recurso.pctUso > 100 ? "critical" : "neutral"} overflow="overload"
-              label={`${recurso.maquinaNome}: uso da capacidade restante`} valueText={formatarPercentualIndicador(recurso.pctUso)}
+              label={`${recurso.maquinaNome}: uso da capacidade restante`} valueText={formatarPercentualBR(recurso.pctUso)}
               showValue={false} showScale
             />
           </Metric>
           <p className="pxvg-note">
-            da capacidade restante da semana ({recurso.horasRestantes.toFixed(1)}h de {recurso.horasNecessariasRestantes.toFixed(1)}h necessárias)
+            da capacidade restante da semana ({formatarDecimalBR(recurso.horasRestantes)}h de {formatarDecimalBR(recurso.horasNecessariasRestantes)}h necessárias)
             {recurso.pctUso > 100 && " — acima de 100% é demanda acima da capacidade, não erro de cálculo."}
           </p>
         </>
