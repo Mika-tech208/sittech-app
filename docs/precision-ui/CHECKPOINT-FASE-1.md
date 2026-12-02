@@ -51,3 +51,6 @@ Concluída. Detalhes em `RELATORIO-ESTABILIZACAO.md`.
 **Arredondamento:** concluído (`docs/precision-ui/qualidade/arredondamento-possivel.md`). É erro de float; recomendação A, `floor(x+1e-9)`, que exige autorização.
 
 **Fase 2 (Visão geral):** NÃO iniciada.
+
+## Checkpoint 02/12 (fim do dia)
+Ver RELATORIO-PUBLICACAO-SEGURANCA-FASE2.md. PROD = ad4e858 (3 correções). Etapa 1 aplicada em PROD. Fase 2 em `feat/precision-ui-visao-geral` (local). Serviços locais desligados.
