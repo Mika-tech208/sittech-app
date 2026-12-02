@@ -50,9 +50,9 @@ Os dois primeiros estão cobertos pela proposta.
 |---|---|
 | Gravações em dias produtivos e equipe da previsão (as tabelas da previsão que têm versão) | **todas por admin** (255 registros) |
 | Itens da previsão, roteiro, turnos, dias úteis | **não verificável**: essas tabelas não têm registro de versões; não há como saber quem gravou |
-| Exclusões de apontamento por contas operacionais | **23** (12 em 04/11, 11 em 05/11), todas de lançamentos feitos na mesma janela, **sem linha de histórico** |
+| Exclusões de apontamento por contas operacionais | **23** (12 em 04/11, 11 em 05/11), **todas com histórico** da função oficial de exclusão. Correção em 02/12: a 1ª verificação buscava pela chave que vira nula ao apagar; pela chave certa (`dados_anteriores.apontamento_id`), 23 de 23 têm histórico |
 
-As 23 exclusões coincidem com os dias da implantação de "apontamento sem dono / reabrir período" e da "regularização histórica" (04–05/11), mas o registro não permite afirmar se foram correções do próprio operador por um fluxo legítimo ou DELETE direto. **Conclusão: exposição técnica comprovada, exploração não comprovada.** Parte das tabelas expostas não tem trilha de versões, então a ausência de evidência não prova ausência de uso. Incluir versão/auditoria nelas faz parte da remediação (etapa 2). Recomendação: conferir com a supervisão se houve correção de lançamentos nesses dias. Os logs do Supabase desse período, se ainda existirem, também podem esclarecer.
+**Conclusão: exposição técnica comprovada, exploração não comprovada.** As exclusões conhecidas passaram pela função oficial, e não há sinal de DELETE direto. Parte das tabelas expostas não tem trilha de versões, então a ausência de evidência não prova ausência de uso. Incluir versão/auditoria nelas faz parte da remediação (etapa 2).
 
 ## 4. Riscos das etapas de implantação propostas
 
