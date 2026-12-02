@@ -1,0 +1,36 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v4.1.11 C:/dev/sittech-app/.worktrees/precision-ui-fase0
+
+ ❯ src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts (40 tests | 1 failed) 37ms
+     × caso 14: capacidade teórica é derivada da meta do roteiro (roteiro_etapas.meta_*) 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts > Meta oficial (§14/§23) > caso 14: capacidade teórica é derivada da meta do roteiro (roteiro_etapas.meta_*)
+AssertionError: expected 624 to be 1000 // Object.is equality
+
+- Expected
++ Received
+
+- 1000
++ 624
+
+ ❯ src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts:167:51
+    165|     const r = calcularCapacidadeTeoricaRestante([item], [PRODUTO], MAQ…
+    166|     // meta=100 peças/1h (tempoPorPeca=0.01h) -> 10h de máquina 1 e má…
+    167|     expect(r.resultadosPorItem[0].maximoPossivel).toBe(1000);
+       |                                                   ^
+    168|   });
+    169| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 186 passed (187)
+      Tests  1 failed | 2560 passed (2561)
+   Start at  09:13:57
+   Duration  41.43s (transform 24.78s, setup 135.75s, import 50.31s, tests 177.31s, environment 494.02s)
+
