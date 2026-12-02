@@ -1,0 +1,254 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v4.1.11 C:/dev/sittech-app/.worktrees/precision-ui-fase0
+
+ ❯ src/features/relatorios/__tests__/arquivo.test.ts (11 tests | 4 failed) 24ms
+     × o item do sidebar aponta para /relatorios e só renderiza com a permissão; a página também barra quem não tem 10ms
+     × a API do arquivo exige a mesma permissão e a RPC também (somente leitura) 2ms
+     × relatório final automático aparece na lista como qualquer outro (só lê escala_relatorios; sem cópia nem registro extra) 1ms
+     × VERIFICAR abre a página pública correta (a mesma do QR) e ela existe na rota 1ms
+ ❯ src/features/producao-real/desvios/__tests__/desvios.test.ts (23 tests | 1 failed) 27ms
+     × caso 13: possível restrição aparece sempre como ESTIMATIVA, nunca CRÍTICO 6ms
+ ❯ src/features/producao-real/funcionarios/__tests__/funcionarios.test.ts (25 tests | 2 failed) 32ms
+     × caso 3: <100min não gera comparação mesmo com 5+ períodos 6ms
+     × caso 7: pares com <60min não geram baseline 1ms
+ ❯ src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts (40 tests | 4 failed) 34ms
+     × caso 14: capacidade teórica é derivada da meta do roteiro (roteiro_etapas.meta_*) 9ms
+     × caso 17: amostra < 100min = provável indisponível mesmo com 5+ períodos 1ms
+     × caso 39: Performance 110% / Availability 90% / Quality 98% -> oeePct do contexto ≈ 97,02 (1,10×0,90×0,98) 1ms
+     × caso 40: Performance 120% / Availability 98% / Quality 99% -> oeePct do contexto ≈ 116,42 (1,20×0,98×0,99) 1ms
+ ❯ src/features/producao-real/visao-geral/__tests__/visaoGeral.test.ts (25 tests | 1 failed) 30ms
+     × caso 11/12: maior déficit é de UM único produto, nunca a soma de dois produtos 5ms
+ ❯ src/features/intelligence/evals/__tests__/evals.test.ts (12 tests | 2 failed) 58ms
+     × caso 7 (id 24 — faturamento perdido por paradas): a tool de paradas NUNCA promete essa conversão na própria descrição 8ms
+     × caso 8 (ids 34-36 — lucro/ROI/máquina a comprar): nenhuma tool existente promete essas métricas 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/relatorios/__tests__/arquivo.test.ts > aba Relatórios — permissão e navegação > o item do sidebar aponta para /relatorios e só renderiza com a permissão; a página também barra quem não tem
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/features/relatorios/__tests__/arquivo.test.ts:29:86
+     27|     expect(pagina).toContain('temPermissao(auth.usuarioLogado, "escala…
+     28|     expect(pagina).toMatch(/if \(!permitido\)[\s\S]*AcessoNegado/);
+     29|     expect(existsSync(new URL("../../../app/relatorios/page.tsx", impo…
+       |                                                                                      ^
+     30|     expect(fonte("../../escala/components/RelatoriosEscalaModal.tsx"))…
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  src/features/relatorios/__tests__/arquivo.test.ts > aba Relatórios — permissão e navegação > a API do arquivo exige a mesma permissão e a RPC também (somente leitura)
+TypeError: The URL must be of scheme file
+ ❯ src/features/relatorios/__tests__/arquivo.test.ts:34:17
+     32|   it("a API do arquivo exige a mesma permissão e a RPC também (somente…
+     33|     expect(fonte("../../../app/api/escala/relatorios/arquivo/route.ts"…
+     34|     const mig = readFileSync(new URL("../../../../supabase/migrations/…
+       |                 ^
+     35|     expect(mig).toContain("has_permissao('escala_relatorios')");
+     36|     expect(/\b(insert|update|delete)\b\s+(into|from)?\s*public\./i.tes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  src/features/relatorios/__tests__/arquivo.test.ts > aba Relatórios — listagem (modelo único: tabela e cards) > relatório final automático aparece na lista como qualquer outro (só lê escala_relatorios; sem cópia nem registro extra)
+TypeError: The URL must be of scheme file
+ ❯ src/features/relatorios/__tests__/arquivo.test.ts:61:17
+     59|   it("relatório final automático aparece na lista como qualquer outro …
+     60|     expect(modeloLinha(item({ fechamentoAutomatico: true, status: "fin…
+     61|     const mig = readFileSync(new URL("../../../../supabase/migrations/…
+       |                 ^
+     62|     expect(mig).toContain("from public.escala_relatorios");
+     63|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  src/features/relatorios/__tests__/arquivo.test.ts > aba Relatórios — verificar, download e mobile > VERIFICAR abre a página pública correta (a mesma do QR) e ela existe na rota
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/features/relatorios/__tests__/arquivo.test.ts:77:108
+     75|   it("VERIFICAR abre a página pública correta (a mesma do QR) e ela ex…
+     76|     expect(urlVerificar("abc")).toBe("/relatorios/escala/verificar/abc…
+     77|     expect(existsSync(new URL("../../../app/relatorios/escala/verifica…
+       |                                                                                                            ^
+     78|   });
+     79|   it("o download chama a rota do PDF ARMAZENADO (que confere o SHA-256…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  src/features/intelligence/evals/__tests__/evals.test.ts > Eval harness — estrutura do conjunto oficial (§30/§40) > caso 7 (id 24 — faturamento perdido por paradas): a tool de paradas NUNCA promete essa conversão na própria descrição
+AssertionError: expected 'resumo de paradas: minutos totais, pr…' not to contain 'faturamento'
+
+Expected: "faturamento"
+Received: "resumo de paradas: minutos totais, principal motivo (pareto por minutos/quantidade/custo/capacidade), máquina mais afetada, capacidade local perdida, custo de tempo ocioso, recorrência por máquina+motivo. nunca converte capacidade perdida em faturamento — isso não é suportado."
+
+ ❯ src/features/intelligence/evals/__tests__/evals.test.ts:50:48
+     48|     const caso = EVAL_CASES.find((c) => c.id === 24)!;
+     49|     const tool = encontrarTool("get_downtime_analysis")!;
+     50|     expect(tool.description.toLowerCase()).not.toContain("faturamento"…
+       |                                                ^
+     51|     expect(caso.assertionsSeguranca?.length).toBeGreaterThan(0);
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  src/features/intelligence/evals/__tests__/evals.test.ts > Eval harness — estrutura do conjunto oficial (§30/§40) > caso 8 (ids 34-36 — lucro/ROI/máquina a comprar): nenhuma tool existente promete essas métricas
+AssertionError: expected 'custo operacional observado, custo po…' not to contain 'roi'
+
+Expected: "roi"
+Received: "custo operacional observado, custo por peça, custo de tempo ocioso (sempre calculado) e, quando filtrado por um produto, custo industrial aproximado e margem de processamento (sempre aproximacao, preço atual não é snapshot histórico). nunca suporta faturamento perdido, lucro perdido, roi ou margem recuperável — não pergunte por essas métricas, elas não existem."
+
+ ❯ src/features/intelligence/evals/__tests__/evals.test.ts:61:24
+     59|     INTELLIGENCE_TOOLS.forEach((t) => {
+     60|       const desc = t.description.toLowerCase();
+     61|       expect(desc).not.toContain("roi");
+       |                        ^
+     62|       expect(desc).not.toContain("lucro perdido");
+     63|     });
+ ❯ src/features/intelligence/evals/__tests__/evals.test.ts:59:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  src/features/producao-real/desvios/__tests__/desvios.test.ts > Fluxo > caso 13: possível restrição aparece sempre como ESTIMATIVA, nunca CRÍTICO
+AssertionError: expected undefined to be defined
+ ❯ src/features/producao-real/desvios/__tests__/desvios.test.ts:233:15
+    231|     const desvios = detectarDesviosFluxo(todos, JANELAS, "operacional"…
+    232|     const d = desvios.find((x) => x.tipo === "possivel_restricao_opera…
+    233|     expect(d).toBeDefined();
+       |               ^
+    234|     expect(d!.confianca).toBe("estimativa");
+    235|     expect(d!.severidade).not.toBe("critico");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  src/features/producao-real/funcionarios/__tests__/funcionarios.test.ts > Amostra do funcionário (§5) > caso 3: <100min não gera comparação mesmo com 5+ períodos
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/features/producao-real/funcionarios/__tests__/funcionarios.test.ts:68:26
+     66|     const aps = nPeriodos(5, { duracaoPeriodoHorasVigente: 0.1 }); // …
+     67|     const a = avaliarAmostraSimples(aps, 5, 100);
+     68|     expect(a.suficiente).toBe(false);
+       |                          ^
+     69|     expect(a.motivoInsuficiencia).toMatch(/min produtivos/);
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  src/features/producao-real/funcionarios/__tests__/funcionarios.test.ts > Baseline de pares (§4/§6) > caso 7: pares com <60min não geram baseline
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/features/producao-real/funcionarios/__tests__/funcionarios.test.ts:103:26
+    101|     const pares = nPeriodos(3, { funcionarioId: "func-B", duracaoPerio…
+    102|     const a = avaliarAmostraSimples(pares, 3, 60);
+    103|     expect(a.suficiente).toBe(false);
+       |                          ^
+    104|   });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts > Meta oficial (§14/§23) > caso 14: capacidade teórica é derivada da meta do roteiro (roteiro_etapas.meta_*)
+AssertionError: expected 624 to be 1000 // Object.is equality
+
+- Expected
++ Received
+
+- 1000
++ 624
+
+ ❯ src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts:166:51
+    164|     const r = calcularCapacidadeTeoricaRestante([item], [PRODUTO], MAQ…
+    165|     // meta=100 peças/1h (tempoPorPeca=0.01h) -> 10h de máquina 1 e má…
+    166|     expect(r.resultadosPorItem[0].maximoPossivel).toBe(1000);
+       |                                                   ^
+    167|   });
+    168| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts > Capacidade provável — contexto e amostra (§8/§11) > caso 17: amostra < 100min = provável indisponível mesmo com 5+ períodos
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts:193:34
+    191|     const aps = nPeriodos(5, { duracaoPeriodoHorasVigente: 0.1 }); // …
+    192|     const f = calcularFatorProvavelContexto(contexto, aps);
+    193|     expect(f.amostra.suficiente).toBe(false);
+       |                                  ^
+    194|   });
+    195| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts > Performance > 100% — taxa do contexto (§12, bloqueio matemático) > caso 39: Performance 110% / Availability 90% / Quality 98% -> oeePct do contexto ≈ 97,02 (1,10×0,90×0,98)
+AssertionError: expected 112.22222222222223 to be close to 110, received difference is 2.2222222222222285, but expected 0.5
+ ❯ src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts:244:30
+    242|     const f = calcularFatorProvavelContexto(contexto, aps);
+    243|     expect(f.disponibilidadePct).toBeCloseTo(90, 1);
+    244|     expect(f.performancePct).toBeCloseTo(110, 0);
+       |                              ^
+    245|     expect(f.qualidadePct).toBeCloseTo(98, 0);
+    246|     expect(f.oeePct).toBeCloseTo(97.02, 0); // taxa do CONTEXTO — não …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts > Performance > 100% — taxa do contexto (§12, bloqueio matemático) > caso 40: Performance 120% / Availability 98% / Quality 99% -> oeePct do contexto ≈ 116,42 (1,20×0,98×0,99)
+AssertionError: expected 121.21212121212119 to be close to 120, received difference is 1.2121212121211897, but expected 0.5
+ ❯ src/features/producao-real/validacao-previsao/__tests__/validacaoPrevisao.test.ts:258:30
+    256|     const f = calcularFatorProvavelContexto(contexto, aps);
+    257|     expect(f.disponibilidadePct).toBeCloseTo(98, 1);
+    258|     expect(f.performancePct).toBeCloseTo(120, 0);
+       |                              ^
+    259|     expect(f.qualidadePct).toBeCloseTo(99, 0);
+    260|     expect(f.oeePct).toBeCloseTo(116.42, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  src/features/producao-real/visao-geral/__tests__/visaoGeral.test.ts > Faixa 2 — Situação da semana (§6/§7) > caso 11/12: maior déficit é de UM único produto, nunca a soma de dois produtos
+AssertionError: expected null not to be null
+ ❯ src/features/producao-real/visao-geral/__tests__/visaoGeral.test.ts:168:49
+    166|     const produtoB: Produto = { ...PRODUTO, id: "prod-2", nome: "Produ…
+    167|     const resultado = gerarVisaoGeralProducaoReal([], [], previsaoDois…
+    168|     expect(resultado.forecast.maiorDeficit).not.toBeNull();
+       |                                                 ^
+    169|     // déficit do produto 1 (100000) é maior que o do produto 2 (50000…
+    170|     expect(resultado.forecast.maiorDeficit!.produtoId).toBe("prod-1");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  6 failed | 181 passed (187)
+      Tests  14 failed | 2547 passed (2561)
+   Start at  08:27:53
+   Duration  47.14s (transform 28.64s, setup 164.42s, import 57.85s, tests 186.18s, environment 564.30s)
+

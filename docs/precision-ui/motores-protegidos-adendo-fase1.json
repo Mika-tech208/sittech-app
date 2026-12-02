@@ -1,0 +1,72 @@
+{
+ "src/features/producao-real/visao-geral/components/SaudeFabricaCards.tsx": {
+  "sha256": "be9c7af77a7db75fbdd0577dfbd112c82255beed125d864fb6dbf28d71cbc9ce",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/producao-real/visao-geral/components/PrincipaisAtencoes.tsx": {
+  "sha256": "09e33c1508b86f5e2b6ab2cfdc41ad762ec6475877d6a1413bce1bd19b05fa55",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/producao-real/visao-geral/components/RecursoPressionadoCard.tsx": {
+  "sha256": "8687d729514e00ce8f8841417e6d5aca9d5a868075e8a414b0d229ca4c695c2d",
+  "risco": "BAIXO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/producao-real/visao-geral/components/OcorrenciasAbertasCard.tsx": {
+  "sha256": "4b42ce1289e549a3028482d1fad7de7384d58bbdf9fa5a1f927e212fb3a29f4a",
+  "risco": "BAIXO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/components/shared/DatePicker.tsx": {
+  "sha256": "5db5dc072a02e4e2c044ebbd9dea802178df74f3525ec131f7ab1e40fd20e028",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/components/shared/MonthPicker.tsx": {
+  "sha256": "4f4d9b69b83c3456618fd0b5fcd689f46e907af9a591ce739a217d1612235593",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/intelligence/components/IntelligenceEvidenceList.tsx": {
+  "sha256": "e1c55f9008d23f02a0e51807e247fdf6575fda82c810a81552a8b206bcc65a32",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/intelligence/components/IntelligenceLoading.tsx": {
+  "sha256": "42ab336fd33c845f8143bc96393abd1b8c2aa5e924713308271a36942755b11d",
+  "risco": "BAIXO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/produtos/components/ImagemProduto.tsx": {
+  "sha256": "85d53379b8d40e83d37766db37e6cfcd065e153c6b80de498755fec52b048ca2",
+  "risco": "BAIXO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/previsao/components/DiasEEquipeSemana.tsx": {
+  "sha256": "be7bd7335e1c6f97e06c831f7ae8ced5057b64d9037aa0edf8567ebfb09f305e",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/previsao/components/Recolhivel.tsx": {
+  "sha256": "0f9a1ebaf44b33e411d6410673fa9e9a5a1ae73fd569c3b170b561c71df7be7b",
+  "risco": "BAIXO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/producao-real/desvios/components/DetalheDesvio.tsx": {
+  "sha256": "9d0f6033e636062a422ef4643bd4a3244d8263854160b536be074e038ad1b525",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/producao-real/funcionarios/components/DetalheFuncionario.tsx": {
+  "sha256": "320780231043d1bee2235026e3cd57e32d9681f3b575cb433d5001f3882d8869",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ },
+ "src/features/producao-real/validacao-previsao/components/ListaProdutosComDetalhe.tsx": {
+  "sha256": "6186035a3d53bbd2138498f91672914411be52cffe9320b9cc2a5e3eeb9bf69c",
+  "risco": "MEDIO",
+  "classificacao": "MISTO NOVO"
+ }
+}
