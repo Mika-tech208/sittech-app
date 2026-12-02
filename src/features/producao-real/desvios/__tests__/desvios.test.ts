@@ -225,8 +225,10 @@ describe("Sem produção", () => {
 describe("Fluxo", () => {
   it("caso 13: possível restrição aparece sempre como ESTIMATIVA, nunca CRÍTICO", () => {
     // Etapa 2 com performance baixa (sinal 1) + menor produção (sinal 2) -> 2 sinais, deve sinalizar.
+    // Parada < duração do período: com 60 min parados em período de 60 min o tempo produtivo é 0 e a
+    // Performance não é mensurável (calcularQuantidadeTeorica -> null), então o sinal 1 não existiria.
     const etapa1 = [0, 1].map((i) => apontamento({ apontamentoId: `e1-${i}`, data: JANELA_ATUAL.dataInicial, etapaId: "etapa-1", etapaOrdem: 0, operacaoId: "op-1", operacaoNome: "Rosquear", maquinaId: "maq-1", quantidadeProduzida: 100, metaPeriodoVigente: 100, minutosParados: 0 }));
-    const etapa2 = [0, 1].map((i) => apontamento({ apontamentoId: `e2-${i}`, data: JANELA_ATUAL.dataInicial, etapaId: "etapa-2", etapaOrdem: 1, operacaoId: "op-2", operacaoNome: "Parafusar", maquinaId: "maq-2", quantidadeProduzida: 20, metaPeriodoVigente: 100, minutosParados: 60, duracaoPeriodoHorasVigente: 1 }));
+    const etapa2 = [0, 1].map((i) => apontamento({ apontamentoId: `e2-${i}`, data: JANELA_ATUAL.dataInicial, etapaId: "etapa-2", etapaOrdem: 1, operacaoId: "op-2", operacaoNome: "Parafusar", maquinaId: "maq-2", quantidadeProduzida: 20, metaPeriodoVigente: 100, minutosParados: 10, duracaoPeriodoHorasVigente: 1 }));
     const todos = [...etapa1, ...etapa2];
     const desvios = detectarDesviosFluxo(todos, JANELAS, "operacional");
     const d = desvios.find((x) => x.tipo === "possivel_restricao_operacional");
