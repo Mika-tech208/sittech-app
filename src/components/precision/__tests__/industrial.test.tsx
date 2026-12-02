@@ -65,15 +65,19 @@ describe("Metric — N/A nunca é 0", () => {
 
 describe("FinancialMetric — modo privado", () => {
   it("público mostra o valor", () => {
-    render(<FinancialMetric label="Faturamento" value="R$ 1.234.567,89" />);
-    expect(screen.getByText("R$ 1.234.567,89")).toBeInTheDocument();
+    const { container } = render(<FinancialMetric label="Faturamento" value="R$ 1.234.567,89" />);
+    expect(container.querySelector(".px-metric__value")?.textContent).toBe("R$ 1.234.567,89");
+    // símbolo em largura normal (decisão 02/12/2026): só o "R$" fica no span próprio
+    expect(container.querySelector(".px-money__symbol")?.textContent).toBe("R$");
   });
 
   it("privado NÃO coloca o valor no DOM e anuncia que está oculto", () => {
     const { container } = render(<FinancialMetric label="Faturamento" value="R$ 1.234.567,89" private />);
     expect(container.textContent).not.toContain("1.234.567");
     expect(screen.getByText("Valor oculto (modo privado)")).toHaveClass("px-sr-only");
-    expect(screen.getByText("R$ ••••••")).toHaveAttribute("aria-hidden", "true");
+    const mascara = container.querySelector(".px-money-mask");
+    expect(mascara?.textContent).toBe("R$ ••••••");
+    expect(mascara).toHaveAttribute("aria-hidden", "true");
   });
 
   it("privado com valor indisponível também não vaza nem mostra N/A", () => {

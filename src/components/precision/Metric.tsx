@@ -112,6 +112,16 @@ export interface FinancialMetricProps extends Omit<MetricProps, "valueOverride" 
  * Valor em dinheiro. Desvio da V5: lá o modo privado era `filter: blur()`, que deixa o número
  * no DOM e o leitor de tela o lê. Aqui o valor é substituído por máscara.
  */
+/**
+ * O símbolo da moeda usa a largura NORMAL da Archivo (decisão de 02/12/2026): na largura expandida o "$" lembra
+ * um "s". Os números mantêm a largura expandida. Só muda a apresentação do texto já formatado.
+ */
+function comSimboloNormal(texto: string) {
+  const m = /^(-?)(R\$)(\s?)([\s\S]*)$/.exec(texto);
+  if (!m) return texto;
+  return (<>{m[1]}<span className="px-money__symbol">{m[2]}</span>{m[3]}{m[4]}</>);
+}
+
 export function FinancialMetric({ private: isPrivate = false, maskText = "R$ ••••••", value, ...rest }: FinancialMetricProps) {
   if (isPrivate) {
     return (
@@ -119,12 +129,13 @@ export function FinancialMetric({ private: isPrivate = false, maskText = "R$ •
         {...rest}
         value="masked"
         unavailableReason={undefined}
-        valueOverride={<span className="px-money-mask" aria-hidden="true">{maskText}</span>}
+        valueOverride={<span className="px-money-mask" aria-hidden="true">{comSimboloNormal(maskText)}</span>}
         valueLabel="Valor oculto (modo privado)"
         valueClassName="px-money px-money--private"
         sub={rest.sub}
       />
     );
   }
-  return <Metric {...rest} value={value} valueClassName="px-money" />;
+  const texto = formatMetricValue(value, rest.format);
+  return <Metric {...rest} value={value} valueClassName="px-money" valueOverride={texto === null ? undefined : comSimboloNormal(texto)} />;
 }
