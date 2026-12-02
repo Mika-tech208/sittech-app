@@ -7,6 +7,7 @@ import type { ViabilidadeItem } from "@/features/capacidade/types";
 import { calcularFuncionariosNecessarios } from "@/features/capacidade/calculations";
 import type { PeriodoComDuracao, PrevisaoItem, Produto } from "@/types/domain";
 import type { ModeloCanonico, RotaCanonica } from "./tipos";
+import { pecasInteiras } from "@/lib/calculations/pecasInteiras";
 
 export interface CapacidadeRota { rota: RotaCanonica; maxPecas: number; disponivel: boolean; gargalo: string | null }
 export interface CapacidadeProdutoUnico {
@@ -41,11 +42,11 @@ export function capacidadeProdutoUnico(
   };
   const porRota: CapacidadeRota[] = [...modelo.rotas].sort((a, b) => a.ordem - b.ordem).filter((r) => r.ativa).map((rota) => {
     const m = minimo(modelo.etapas.filter((e) => e.rotaId === rota.id).map((e) => e.etapaId));
-    return { rota, maxPecas: Math.max(0, Math.floor(m.max)), disponivel: m.max > 0, gargalo: m.gargalo };
+    return { rota, maxPecas: Math.max(0, pecasInteiras(m.max)), disponivel: m.max > 0, gargalo: m.gargalo };
   });
   const entradaComum = porRota.reduce((s, r) => s + r.maxPecas, 0);
   const comum = minimo(modelo.etapas.filter((e) => e.rotaId === null).map((e) => e.etapaId));
-  const trecho = { maxPecas: Math.max(0, Math.floor(comum.max)), gargalo: comum.gargalo };
+  const trecho = { maxPecas: Math.max(0, pecasInteiras(comum.max)), gargalo: comum.gargalo };
   const max = Math.min(entradaComum, trecho.maxPecas);
   const gargalo = entradaComum < trecho.maxPecas ? (porRota.filter((r) => r.disponivel).length > 1 ? "Rotas (soma)" : (porRota.find((r) => r.disponivel)?.gargalo ?? "Rotas")) : trecho.gargalo;
   return { maxPecas: max, gargalo, porRota, entradaComum, trechoComum: trecho };
