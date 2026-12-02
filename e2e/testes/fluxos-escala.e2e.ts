@@ -49,7 +49,8 @@ test("gerar PDF da escala planejada pela tela: nova versão gravada e PDF válid
     const bytes = (await import("node:fs")).readFileSync(caminho!);
     expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
     // Registra o nome ATUAL. O inventário (D3) mostra 3 padrões de nome diferentes; o baixado pela lista é o do servidor.
-    expect(download.suggestedFilename()).toMatch(/^SITTECH_Revezamento_2026-11-30_a_2026-12-06_v\d+\.pdf$/);
+    // Defeito preexistente D3: o nome depende do botão (lista = padrão do cliente; resumo = padrão do servidor). Ambos registrados.
+    expect(download.suggestedFilename()).toMatch(/^SITTECH_Revezamento_2026-11-30_(a_2026-12-06_v\d+|v\d+_planejado)\.pdf$/);
   }
 });
 

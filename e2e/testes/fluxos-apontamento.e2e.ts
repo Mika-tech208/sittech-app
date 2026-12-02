@@ -43,27 +43,49 @@ test("registrar apontamento com refugo (retroativo 01/12 M2) grava produção e 
   await expect(p.getByRole("button", { name: new RegExp(`^${maquina}.*APONTADO`) })).toBeVisible();
 });
 
-test("excluir apontamento: botão aparece para a supervisão, mas o banco recusa (defeito preexistente de interface)", async ({ abrirComo }) => {
-  test.skip(test.info().project.name.startsWith("tablet"), "uma vez basta");
-  const p = await abrirComo("supervisao_fechamento", "/producao-real");
+// Após a correção autorizada em 02/12/2026 (fix/permissoes-ui-apontamento): a interface usa o MESMO critério da RPC
+// excluir_apontamento_producao (admin ou producao_real_historico). O banco não foi alterado.
+async function abrirResumoM1(p: Page, maquina: string) {
   await p.getByRole("button", { name: "Outro período" }).click();
   await p.locator("select").last().selectOption({ label: "M1 · 07:12–08:48" });
   await p.getByRole("button", { name: "Ver este período" }).click();
-  await p.getByRole("button", { name: /^Rosqueadeira 4/ }).click();
+  await p.getByRole("button", { name: new RegExp(`^${maquina}`) }).click();
+  await expect(p.getByRole("button", { name: "Fechar" }).first()).toBeVisible();
+}
+
+test("excluir apontamento: supervisão sem 'histórico' não vê o botão; o servidor continua recusando", async ({ abrirComo, request }) => {
+  test.skip(test.info().project.name.startsWith("tablet"), "uma vez basta");
+  const p = await abrirComo("supervisao_fechamento", "/producao-real");
+  await abrirResumoM1(p, "Rosqueadeira 4");
+  await expect(p.getByRole("button", { name: "Editar apontamento" })).toBeVisible(); // o resto do resumo continua igual
+  await expect(p.getByRole("button", { name: "Excluir apontamento" })).toHaveCount(0);
+  // proteção do servidor intacta: a mesma RPC chamada direto continua recusada
+  const [maq] = await consultar<{ id: string }[]>("maquinas?select=id&nome=eq.Rosqueadeira%204");
+  const [ap] = await consultar<Apont[]>(`apontamentos_producao?select=id&data=eq.${DATA}&periodo_id=eq.m1&maquina_id=eq.${maq.id}`);
+  const t = await tokenDe("usuario2@e2e.invalid");
+  const r = await request.post("http://127.0.0.1:54321/rest/v1/rpc/excluir_apontamento_producao", {
+    headers: { authorization: `Bearer ${t}`, apikey: t, "content-type": "application/json" }, data: { p_apontamento_id: ap.id },
+  });
+  expect(r.ok(), "RPC recusa sem producao_real_historico").toBe(false);
+  expect((await consultar<Apont[]>(`apontamentos_producao?select=id&id=eq.${ap.id}`)).length, "nada apagado").toBe(1);
+});
+
+test("excluir apontamento: administrador vê o botão e a exclusão é gravada", async ({ abrirComo }) => {
+  test.skip(test.info().project.name.startsWith("tablet"), "uma vez basta");
+  const [maq] = await consultar<{ id: string }[]>("maquinas?select=id&nome=eq.Rosqueadeira%206");
+  const [ap] = await consultar<Apont[]>(`apontamentos_producao?select=id&data=eq.${DATA}&periodo_id=eq.m1&maquina_id=eq.${maq.id}`);
+  const p = await abrirComo("admin", "/producao-real");
+  await abrirResumoM1(p, "Rosqueadeira 6");
   await p.getByRole("button", { name: "Excluir apontamento" }).click();
   const [resp] = await Promise.all([
     p.waitForResponse((r) => r.url().includes("/rpc/excluir_apontamento_producao")),
     p.getByRole("button", { name: "Sim, excluir apontamento" }).click(),
   ]);
-  expect(resp.ok(), "o banco recusa a exclusão").toBe(false);
-  await expect(p.getByRole("button", { name: "Sim, excluir apontamento" })).toBeEnabled(); // terminou de processar
-  // a confirmação também usa a classe .stx-ap-error: registra todos os textos visíveis (pergunta + recusa)
-  const textos = (await p.locator(".stx-ap-error").allInnerTexts()).map((t) => t.trim());
-  expect(JSON.stringify({ status: resp.status(), textos }, null, 2)).toMatchSnapshot("excluir-recusado-mensagem.json");
-  // nada foi apagado
-  const [maq] = await consultar<{ id: string }[]>("maquinas?select=id&nome=eq.Rosqueadeira%204");
-  const linhas = await consultar<Apont[]>(`apontamentos_producao?select=id&data=eq.${DATA}&periodo_id=eq.m1&maquina_id=eq.${maq.id}`);
-  expect(linhas.length).toBeGreaterThan(0);
+  expect(resp.ok()).toBe(true);
+  await expect.poll(async () => (await consultar<Apont[]>(`apontamentos_producao?select=id&id=eq.${ap.id}`)).length).toBe(0);
+  // a FK do histórico vira nula ao apagar; o id fica em dados_anteriores.apontamento_id
+  const hist = await consultar<{ id: string }[]>(`apontamento_producao_historico?select=id&dados_anteriores->>apontamento_id=eq.${ap.id}`);
+  expect(hist.length, "exclusão pela tela deixa histórico").toBeGreaterThan(0);
 });
 
 test("push simulado: aviso de ocorrência chega ao servidor e NADA sai da máquina", async ({ request }) => {
