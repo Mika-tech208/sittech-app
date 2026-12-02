@@ -70,3 +70,6 @@ Ver RELATORIO-PUBLICACAO-SEGURANCA-FASE2.md. PROD = ad4e858 (3 correções). Eta
 
 ## Checkpoint 02/12 ~19:00
 Etapas 2 e 3 APLICADAS em PROD (ver seguranca/RELATORIO-ETAPAS-2-3.md; PR #35). Pendentes: V15 (branch local), Fase 2 (aprovação visual).
+
+## Checkpoint 02/12 (noite)
+Imagens da Visão geral reenviadas (C:\dev\Sittech-Visao-Geral-avaliacao). Acompanhamento de segurança, plano V15 e riscos em seguranca/ACOMPANHAMENTO-V15-RISCOS.md. Aguardando aprovação visual.

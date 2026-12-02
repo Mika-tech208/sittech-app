@@ -1,0 +1,10 @@
+Sittech Gestão — Visão geral (Produção real): avaliação visual da Fase 2
+
+ANTES  = software REAL em produção (código atual), rodando localmente.
+DEPOIS = o mesmo software REAL com o Sittech Precision UI integrado (branch feat/precision-ui-visao-geral, só DEV).
+Antes e depois: mesmo banco (cópia anonimizada de produção), mesmo período, mesmos filtros e mesmo usuário (admin). Capturas da página inteira.
+REFERÊNCIA V5 = protótipo HTML aprovado (só referência visual; os números do protótipo são fictícios).
+
+Os números do antes e do depois são idênticos (OEE, Performance, Disponibilidade, Qualidade, situação da semana, atenções).
+Os nomes de pessoas são sintéticos.
+No tablet (768x1024), o "antes" sai com 1190 px de largura porque a tela original estoura a largura (rolagem horizontal). O "depois" cabe em 768 px.
