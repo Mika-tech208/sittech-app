@@ -13,6 +13,7 @@ import type {
   ViabilidadeItem, PeriodosEtapa, ObservacaoSetupMaquina, ItemSemanaAgregado, HistoricoSemanaResumo,
   AlocacaoSemanal, AlocacaoItemResultado, UsoPorOperacao, DiasPeriodos, StatusCapacidadeMaquina, SelecaoInvalidaEtapa,
 } from "@/features/capacidade/types";
+import { pecasInteiras } from "@/lib/calculations/pecasInteiras";
 
 // ---- itens previstos ----
 
@@ -289,7 +290,7 @@ export function calcularCapacidadeMaximaSemana(
       const fatorEtapa = Math.min(...idsSelecionadas.map((id) => (fatorReducaoPorMaquina[id] !== undefined ? fatorReducaoPorMaquina[id] : 1)));
       if (fatorEtapa < fatorItem) { fatorItem = fatorEtapa; etapaLimitante = etapa.operacao; }
     });
-    const maximoPossivel = Math.max(0, Math.floor(it.quantidade * fatorItem));
+    const maximoPossivel = Math.max(0, pecasInteiras(it.quantidade * fatorItem));
     return { itemId: it.id, produtoNome: it.produtoNome, valorUnitario: it.valorUnitario, previsto: it.quantidade, maximoPossivel, etapaLimitante };
   });
 
@@ -358,7 +359,7 @@ export function calcularCapacidadeMaximaProduto(
     }
   });
   if (maxPecas === Infinity) maxPecas = 0; // nenhuma etapa com máquina marcada ainda
-  return { maxPecas: Math.max(0, Math.floor(maxPecas)), gargalo };
+  return { maxPecas: Math.max(0, pecasInteiras(maxPecas)), gargalo };
 }
 
 export function calcularViabilidadeItem(
@@ -525,7 +526,7 @@ export function calcularAlocacaoSemanal(
         }
       }
     });
-    maxPecas = Math.max(0, Math.floor(maxPecas));
+    maxPecas = Math.max(0, pecasInteiras(maxPecas));
     temposPorEtapa.forEach(({ tempoPorPeca, maquinasIds }) => {
       if (tempoPorPeca > 0 && maquinasIds.length > 0) {
         const horasConsumidas = maxPecas * tempoPorPeca;
