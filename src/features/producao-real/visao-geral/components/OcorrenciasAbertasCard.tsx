@@ -19,20 +19,20 @@ export default function OcorrenciasAbertasCard({ ocorrencias }: { ocorrencias: O
   const router = useRouter();
 
   return (
-    <div className="pxvg-agora">
+    <div className={ocorrencias.length === 0 ? "pxvg-agora pxvg-agora--vazio" : "pxvg-agora"}>
       <div className="pxvg-agora__head">
         <h2 className="pxvg-agora__title">Agora</h2>
         {ocorrencias.length > 0 && (
           <span className="pxvg-agora__count">{ocorrencias.length} {ocorrencias.length === 1 ? "ocorrência aberta" : "ocorrências abertas"}</span>
         )}
+        {/* Refinamento 02/12: sem ocorrências, a mensagem fica na própria linha do título (console sem faixa vazia). */}
+        {ocorrencias.length === 0 && <p className="pxvg-empty pxvg-agora__vazio">Nenhuma máquina parada agora.</p>}
         <Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real")}>
           Ir para apontamento →
         </Button>
       </div>
 
-      {ocorrencias.length === 0 ? (
-        <p className="pxvg-empty">Nenhuma máquina parada agora.</p>
-      ) : (
+      {ocorrencias.length > 0 && (
         <ul className="pxvg-agora__list">
           {ocorrencias.map((o) => (
             <li key={o.id} className="pxvg-agora__item">

@@ -62,6 +62,12 @@
   [data-ui="precision"] .pxvg-agora__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 }
 [data-ui="precision"] .pxvg-agora .pxvg-empty { color: var(--px-ink-2); }
+/* Refinamento 02/12: sem ocorrências, "Agora" vira uma linha só (título · mensagem · link). */
+[data-ui="precision"] .pxvg-agora__vazio { margin: 0; font-size: var(--px-fs-sm); }
+@media (max-width: 1599px) {
+  [data-ui="precision"] .px-console > .pxvg-agora--vazio { padding-top: 10px; }
+}
+
 /* ---------- duas colunas: (Situação + Paradas) | (Recurso + Atenções) ---------- */
 [data-ui="precision"] .pxvg-cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
 @media (min-width: 1600px) { [data-ui="precision"] .pxvg-cols { grid-template-columns: minmax(0, 1fr) 540px; } }
