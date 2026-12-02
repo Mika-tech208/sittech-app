@@ -376,8 +376,9 @@
 [data-ui="precision"] button.px-tile__body:hover { background: var(--px-plate-2); }
 [data-ui="precision"] button.px-tile__body:active { background: var(--px-selected); }
 [data-ui="precision"] button.px-tile__body:focus-visible { outline-offset: -3px; border-radius: var(--px-radius-lg); }
-[data-ui="precision"] .px-tile__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 14px 4px; }
-[data-ui="precision"] .px-tile__name { font-size: 18px; font-weight: var(--px-fw-semibold); font-stretch: 108%; line-height: 1.2; overflow-wrap: anywhere; }
+/* Nome e estado: o estado desce para a linha de baixo quando não cabe, em vez de quebrar nomes curtos ("Máquina 03"). */
+[data-ui="precision"] .px-tile__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 2px 8px; padding: 12px 14px 4px; }
+[data-ui="precision"] .px-tile__name { flex: 1 1 auto; font-size: 18px; font-weight: var(--px-fw-semibold); font-stretch: 108%; line-height: 1.2; overflow-wrap: break-word; }
 [data-ui="precision"] .px-tile__state { font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.04em; white-space: nowrap; display: inline-flex; gap: 5px; align-items: center; padding-top: 3px; color: var(--px-tone); }
 [data-ui="precision"] .px-tile__state.px-tone--neutral { color: var(--px-ink-3); }
 [data-ui="precision"] .px-tile__detail { padding: 0 14px 12px; display: grid; gap: 1px; align-content: end; }
@@ -536,3 +537,6 @@
   }
   [data-ui="precision"] .px-spin { animation: px-gira 1.6s linear infinite !important; animation-iteration-count: infinite !important; }
 }
+
+/* Símbolo da moeda em largura normal (os números seguem expandidos). */
+[data-ui="precision"] .px-money__symbol { font-stretch: 100%; }
