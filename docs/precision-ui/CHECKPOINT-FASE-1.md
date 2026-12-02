@@ -16,11 +16,12 @@ Atualizado em 02/12/2026. Branch local `chore/precision-ui-fase0`. Nada foi envi
 - **Recriar o banco de testes**: `wsl.exe -d Ubuntu-24.04 -- bash /mnt/c/dev/pg-isolado-fase0/e2e/criar-e2e.sh`
 - **Rodar os testes de interface**: `$env:PLAYWRIGHT_BROWSERS_PATH='0'; npx playwright test -c e2e/playwright.config.ts`
 
-## Pendências
-1. Classificar os 17 testes de interface que falharam.
-2. Fluxos que gravam, push simulado, tablet e Modo TV.
-3. Fotos do catálogo.
-4. Esclarecimentos de segurança e plano de remediação.
-5. Ordem das correções e análise dos MISTOS.
-6. Verificação final.
-7. Relatório executivo.
+## Situação em 02/12/2026
+**A Fase 1 está concluída. Os detalhes estão em `RELATORIO-EXECUTIVO-FASE-1.md`.**
+
+Os serviços locais foram desligados e os dados preservados. Para religar:
+1. Postgres (`iniciar.sh`).
+2. PostgREST (`subir-postgrest.sh`).
+3. Gateway (`node e2e/ambiente/gateway.mjs`).
+4. Next (`npx next dev -p 3100 -H 127.0.0.1`).
+5. Testes: `npm run e2e`.
