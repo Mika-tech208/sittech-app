@@ -73,3 +73,11 @@ Etapas 2 e 3 APLICADAS em PROD (ver seguranca/RELATORIO-ETAPAS-2-3.md; PR #35). 
 
 ## Checkpoint 02/12 (noite)
 Imagens da Visão geral reenviadas (C:\dev\Sittech-Visao-Geral-avaliacao). Acompanhamento de segurança, plano V15 e riscos em seguranca/ACOMPANHAMENTO-V15-RISCOS.md. Aguardando aprovação visual.
+
+## Checkpoint 02/12 (Fase 3 iniciada)
+Worktrees em andamento:
+- feat-visao-geral: refinamentos da Visão geral.
+- feat-navegacao: branch feat/precision-ui-navegacao, navegação global, porta 3102.
+- feat-v15: ocultar a coluna financeira, porta 3103, banco sittech_e2e_v15 próprio.
+
+Gateway local aceita as portas 3100 a 3103. Depois: integrar os refinamentos da Visão geral na branch da navegação, validar, capturar as imagens e gerar o ZIP.
