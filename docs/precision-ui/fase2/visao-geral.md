@@ -110,3 +110,17 @@ Nota técnica: o gateway local só libera CORS para a porta 3100; para a 3101 a 
 - As classes `stx-vg-*` em `GlobalStyles` ficaram órfãs; removê-las é mudança do shell global (fora do escopo).
 - O build exige variáveis públicas do Supabase; o pipeline (Vercel) já as tem.
 - Nada publicado; branch só local.
+
+## Avaliação técnica (02/12/2026, revisão independente das capturas)
+- **Fidelidade à V5:** alta no que a tela já tinha:
+  - console grafite com OEE, Performance, Disponibilidade e Qualidade, e réguas com marca de 100%;
+  - painel "Agora", tabela "Situação da semana", "Recurso mais pressionado" e "Principais atenções" com severidade.
+- **Diferenças intencionais (escopo):**
+  - sem a barra de atalhos do topo da V5, porque seria navegação nova;
+  - menu lateral atual, porque a navegação global é a Fase 3;
+  - sem textos auxiliares novos.
+- **Números, links e filtros:** idênticos ao original, no mesmo banco e no mesmo período.
+- **Melhorar antes de expandir:**
+  1. Em 768 px, o estado "INDICADOR TEMPORARIAMENTE INDISPONÍVEL…" quebra em 4 linhas. Opção: limitar a largura da coluna de estado e reduzir o corpo só nesse texto (é o mesmo texto, sem cortar).
+  2. Validar com dados de paradas e ocorrências abertas (cenário que o banco atual não tem).
+- **Decisão pendente:** a severidade escrita ("▲ CRÍTICO") além da cor. Não é indicador novo; melhora a acessibilidade.
