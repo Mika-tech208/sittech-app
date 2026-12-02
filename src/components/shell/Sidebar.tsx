@@ -1,14 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, Moon, Sun, X, PanelLeftClose, PanelLeftOpen, KeyRound, LogOut } from "lucide-react";
+import { temPermissao } from "@/lib/permissoes";
+import { useTema } from "@/hooks/useTema";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
 import {
-  Home, CalendarClock, Gauge, Package, Cog, Receipt, LineChart as LineChartIcon, Wallet, Clock, Users, Upload,
-  ChevronDown, ChevronRight, ChevronLeft, LayoutGrid, BarChart3, PauseCircle, ClipboardCheck, ClipboardList,
-  Database, UserCog, AlertTriangle, UserX, X, CalendarRange, Tv, FileText,
-} from "lucide-react";
-import { temPermissao, temAlgumaPermissaoProducaoReal } from "@/lib/permissoes";
-import { LOGO_DARK, LOGO_LIGHT } from "@/lib/logos";
+  contextosVisiveis, gruposDoContexto, itensAdministracao, itemAtual, entradaDoContexto, iniciais,
+  CONTEXTOS, type ContextoId, type ItemNav,
+} from "@/components/shell/navegacao/mapa";
+import { definirSlotTopo } from "@/components/shell/navegacao/slotTopo";
+import "@/components/shell/navegacao/navegacao.css";
+
+// Logotipo oficial (skill sittech-marca: horizontal verde + branco para fundo escuro), o MESMO arquivo já
+// publicado em public/brand e usado na TV. A barra superior é sempre grafite, então é sempre esta versão.
+// O menu recolhido não mostra logotipo (nada de recorte do PNG).
+const LOGO_BARRA = "/brand/sittech-horizontal-verde-branco.png";
 
 export interface GruposAbertos {
   gestao: boolean;
@@ -20,11 +30,10 @@ export interface GruposAbertos {
 }
 
 export interface SidebarProps {
-  // Logo oficial (src/lib/logos.ts, mesmos assets já usados no LoginScreen)
-  // — troca com o tema, igual lá; nunca recriado/estilizado.
   tema: "dark" | "light";
   abaAtiva: string;
   onNavigateTab: (key: string) => void;
+  /** Mantidos por compatibilidade (o menu novo não tem acordeão: mostra o contexto inteiro). */
   gruposAbertos: GruposAbertos;
   toggleGrupo: (grupo: keyof GruposAbertos) => void;
   // Aceita tanto o `Usuario` do blob local (monólito) quanto o `UsuarioLogado`
@@ -36,310 +45,286 @@ export interface SidebarProps {
   metaSemanalFinal: number;
   formatBRL: (v: number) => string;
   onMetaClick: () => void;
-  // Conta (movida do TopBar pro rodapé da sidebar nesta etapa — ver 4B).
   onAbrirMinhaConta: () => void;
   onSair: () => void;
-  // Recolher/expandir (desktop ≥1024 e tablet 768–1023, rail de 72px) —
-  // lembrado por dispositivo (ver useSidebarState.ts).
+  // Recolher/expandir o menu lateral no desktop (≥1024 px) — mesmo estado de useSidebarState.
   recolhida: boolean;
   onToggleRecolhida: () => void;
-  // Gaveta mobile (<768px) — aberta pelo botão de menu na TopBar, fecha
-  // por Esc/clique fora/este próprio X.
+  // Gaveta (tablet e smartphone, <1024 px). Pode ser aberta pela página (estado de useSidebarState) ou pelo
+  // botão de menu da própria barra superior.
   gavetaAberta: boolean;
   onFecharGaveta: () => void;
 }
 
-function iniciais(nome: string | undefined): string {
-  if (!nome) return "?";
-  const partes = nome.trim().split(/\s+/);
-  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
-  return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
-}
+const FOCAVEIS = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const emGaveta = () => typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches;
 
-function ContaRodape({
-  usuarioLogado, onAbrirMinhaConta, onSair, recolhida,
+function MenuUsuario({
+  usuarioLogado, onAbrirMinhaConta, onSair, admin, onNavegar,
 }: {
-  usuarioLogado: { nome?: string } | null;
+  usuarioLogado: SidebarProps["usuarioLogado"];
   onAbrirMinhaConta: () => void;
   onSair: () => void;
-  recolhida: boolean;
+  admin: ItemNav[];
+  onNavegar: (item: ItemNav) => void;
 }) {
-  const [menuAberto, setMenuAberto] = useState(false);
+  const [aberto, setAberto] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const botaoRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!menuAberto) return;
+    if (!aberto) return;
     function onDocClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setMenuAberto(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) setAberto(false);
     }
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setMenuAberto(false);
+      if (e.key === "Escape") { setAberto(false); botaoRef.current?.focus(); }
     }
     document.addEventListener("mousedown", onDocClick);
     document.addEventListener("keydown", onKeyDown);
+    ref.current?.querySelector<HTMLElement>(".pxn-usuario-menu button")?.focus();
     return () => {
       document.removeEventListener("mousedown", onDocClick);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [menuAberto]);
+  }, [aberto]);
+
+  const papel = usuarioLogado?.papel === "admin" ? "Administrador" : "Usuário";
+  const fechar = () => setAberto(false);
 
   return (
-    <div className="stx-conta-rodape" ref={ref}>
-      <button type="button" className="stx-conta-rodape-btn" onClick={() => setMenuAberto((v) => !v)} title={usuarioLogado?.nome}>
-        <span className="stx-conta-avatar">{iniciais(usuarioLogado?.nome)}</span>
-        {!recolhida && (
-          <>
-            <span className="stx-conta-nome">{usuarioLogado?.nome || "Conta"}</span>
-            <ChevronDown size={13} className="stx-conta-chevron" />
-          </>
-        )}
+    <div className="pxn-usuario" ref={ref}>
+      <button
+        ref={botaoRef} type="button" className="pxn-usuario-btn" onClick={() => setAberto((v) => !v)}
+        aria-haspopup="true" aria-expanded={aberto} aria-label={`Conta: ${usuarioLogado?.nome || "usuário"}`}
+      >
+        <span className="pxn-avatar" aria-hidden="true">{iniciais(usuarioLogado?.nome)}</span>
+        <span className="pxn-usuario-id">
+          <b>{usuarioLogado?.nome || "Conta"}</b>
+          <small>{papel}</small>
+        </span>
+        <ChevronDown size={16} aria-hidden="true" className="pxn-usuario-chevron" />
       </button>
-      {menuAberto && (
-        <div className="stx-conta-menu">
-          <button type="button" onClick={() => { setMenuAberto(false); onAbrirMinhaConta(); }}>Minha conta</button>
-          <button type="button" onClick={() => { setMenuAberto(false); onSair(); }}>Sair</button>
+      {aberto && (
+        <div className="pxn-usuario-menu" role="group" aria-label="Menu do usuário">
+          <p className="pxn-usuario-menu-nome">{usuarioLogado?.nome || "Conta"}<small>{papel}</small></p>
+          <button type="button" onClick={() => { fechar(); onAbrirMinhaConta(); }}><KeyRound size={16} aria-hidden="true" />Minha conta</button>
+          {admin.length > 0 && <p className="pxn-usuario-menu-grupo">Administração</p>}
+          {admin.map((i) => {
+            const Icone = i.icone;
+            return <button key={i.id} type="button" onClick={() => { fechar(); onNavegar(i); }}><Icone size={16} aria-hidden="true" />{i.rotulo}</button>;
+          })}
+          <button type="button" className="pxn-usuario-sair" onClick={() => { fechar(); onSair(); }}><LogOut size={16} aria-hidden="true" />Sair</button>
         </div>
       )}
     </div>
   );
 }
 
-// Sidebar — redesign visual "Estúdio" (ver design_handoff_sittech_estudio,
-// seções 4B/4H). Mesmo componente pro monólito legado e pras 14 páginas
-// migradas (nenhuma duplicação). Itens que já navegam por rota real do
-// Next.js usam <Link>; os que ainda vivem só dentro do monólito usam
-// onNavigateTab — mas agora TODOS levam pro destino certo (ver correção do
-// bug de navegação em cada onNavigateTab, resolvida no componente
-// chamador: cada página migrada passa `(key) => router.push('/?aba='+key)`
-// em vez do `() => router.push('/')` cego de antes).
+// Precision UI — Fase 3: navegação global (barra superior grafite com os 3 contextos + menu lateral contextual).
+// Mesmo componente e mesmas props de antes para o monólito legado e para todas as rotas migradas — por isso
+// nenhuma página precisou mudar. Visibilidade de cada item: src/components/shell/navegacao/mapa.ts (cópia
+// literal das regras do menu anterior). O menu não substitui as guardas das páginas nem a RLS.
 export default function Sidebar({
-  tema, abaAtiva, onNavigateTab, gruposAbertos, toggleGrupo, usuarioLogado,
+  tema, abaAtiva, onNavigateTab, usuarioLogado,
   metaSemanalUsaPrevisto, metaInvalida, metaSemanalFinal, formatBRL, onMetaClick,
   onAbrirMinhaConta, onSair, recolhida, onToggleRecolhida, gavetaAberta, onFecharGaveta,
 }: SidebarProps) {
-  const logoSrc = tema === "dark" ? LOGO_DARK : LOGO_LIGHT;
+  const pathname = usePathname();
+  const router = useRouter();
+  const [, definirTema] = useTema();
 
-  // Ponto único: fecha a gaveta mobile em QUALQUER clique de navegação real
-  // (.stx-tab-v — todo <Link> e todo <button onNavigateTab> já usam essa
-  // classe, item por item, sem precisar editar cada onClick individual, e
-  // cobre item novo que venha a ser adicionado depois sem exigir alteração
-  // aqui). Delegação de evento no container, não no item: só dispara pra
-  // cliques que realmente vieram de um .stx-tab-v — clique num cabeçalho de
-  // grupo (.stx-sidebar-grupo-header, outra classe) nunca fecha, exatamente
-  // o "expandir não fecha, navegar fecha" pedido. `gavetaAberta` só é true
-  // no drawer mobile (<768px) — em desktop/tablet-rail (recolhida) é
-  // sempre false, então isto nunca dispara lá, comportamento inalterado.
-  function fecharGavetaAoNavegar(e: React.MouseEvent<HTMLDivElement>) {
-    if (!gavetaAberta) return;
-    if ((e.target as HTMLElement).closest(".stx-tab-v")) onFecharGaveta();
+  const atual = itemAtual(pathname, abaAtiva);
+  const ctxsVisiveis = contextosVisiveis(usuarioLogado);
+  const ctxDaRota: ContextoId = atual?.contexto ?? "gestao";
+  const rotaNoContextoVisivel = ctxsVisiveis.some((c) => c.id === ctxDaRota);
+  // contexto destacado na barra: o da rota (se o usuário tem algum item nele)
+  const ctxAtivo: ContextoId | null = rotaNoContextoVisivel ? ctxDaRota : null;
+  // contexto cujo menu aparece na lateral
+  const ctxMenu: ContextoId = ctxAtivo ?? ctxsVisiveis[0]?.id ?? "gestao";
+
+  const [gavetaLocal, setGavetaLocal] = useState(false);
+  const [ctxGaveta, setCtxGaveta] = useState<ContextoId | null>(null);
+  const aberta = gavetaAberta || gavetaLocal;
+  const ctxLista: ContextoId = aberta && ctxGaveta && ctxsVisiveis.some((c) => c.id === ctxGaveta) ? ctxGaveta : ctxMenu;
+
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  const fecharGaveta = useCallback(() => {
+    setGavetaLocal(false);
+    setCtxGaveta(null);
+    onFecharGaveta();
+  }, [onFecharGaveta]);
+
+  function abrirGaveta(ctx?: ContextoId) {
+    setCtxGaveta(ctx ?? null);
+    setGavetaLocal(true);
   }
 
-  const conteudo = (
-    <>
-      <div className="stx-sidebar-marca">
-        {recolhida ? (
-          <span className="stx-sidebar-logo-wrap">
-            <img src={logoSrc} alt="Sittech" className="stx-sidebar-logo-crop" />
-          </span>
-        ) : (
-          <img src={logoSrc} alt="Sittech" className="stx-sidebar-logo" />
-        )}
-        {!recolhida && (
-          <button type="button" className="stx-sidebar-recolher" onClick={onToggleRecolhida} title="Recolher menu" aria-label="Recolher menu">
-            <ChevronLeft size={16} />
-          </button>
-        )}
-      </div>
+  // Gaveta: foco preso dentro dela, Esc fecha e devolve o foco ao botão de menu.
+  useEffect(() => {
+    if (!aberta || !emGaveta()) return;
+    const nav = navRef.current;
+    const focaveis = () => Array.from(nav?.querySelectorAll<HTMLElement>(FOCAVEIS) ?? []).filter((el) => el.offsetParent !== null);
+    const lista0 = focaveis();
+    (lista0.find((el) => el.matches(".pxn-cx-aba[aria-pressed='true'], [aria-current='page']")) ?? lista0[0])?.focus();
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        fecharGaveta();
+        menuBtnRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const lista = focaveis();
+      if (lista.length === 0) return;
+      const primeiro = lista[0];
+      const ultimo = lista[lista.length - 1];
+      if (e.shiftKey && (document.activeElement === primeiro || !nav?.contains(document.activeElement))) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && (document.activeElement === ultimo || !nav?.contains(document.activeElement))) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [aberta, fecharGaveta]);
 
-      <div className="stx-sidebar-itens" onClick={fecharGavetaAoNavegar}>
-        <button className={`stx-tab-v ${abaAtiva === "inicio" ? "active" : ""}`} onClick={() => onNavigateTab("inicio")} title="Início">
-          <Home size={16} />{!recolhida && "Início"}
-        </button>
+  function navegar(item: ItemNav) {
+    if (aberta) fecharGaveta();
+    if (item.href) router.push(item.href);
+    else onNavigateTab(item.id);
+  }
 
-        {(temPermissao(usuarioLogado, "financeiro") || temPermissao(usuarioLogado, "funcionarios") ||
-          temPermissao(usuarioLogado, "produtos") || temPermissao(usuarioLogado, "maquinas") ||
-          temPermissao(usuarioLogado, "custo_hora")) && (
-          <>
-            {!recolhida && (
-              <button className="stx-sidebar-grupo-header" onClick={() => toggleGrupo("gestao")}>
-                Gestão{gruposAbertos.gestao ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </button>
-            )}
-            {(recolhida || gruposAbertos.gestao) && (
-              <>
-                {temPermissao(usuarioLogado, "financeiro") && (
-                  <button className={`stx-tab-v ${abaAtiva === "custos" ? "active" : ""}`} onClick={() => onNavigateTab("custos")} title="Custos mensais"><Wallet size={16} />{!recolhida && "Custos mensais"}</button>
-                )}
-                {temPermissao(usuarioLogado, "funcionarios") && (
-                  <button className={`stx-tab-v ${abaAtiva === "funcionarios" ? "active" : ""}`} onClick={() => onNavigateTab("funcionarios")} title="Funcionários"><Users size={16} />{!recolhida && "Funcionários"}</button>
-                )}
-                {temPermissao(usuarioLogado, "produtos") && (
-                  <Link href="/produtos" className={`stx-tab-v ${abaAtiva === "produtos" ? "active" : ""}`} title="Produtos"><Package size={16} />{!recolhida && "Produtos"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "maquinas") && (
-                  <Link href="/maquinas" className={`stx-tab-v ${abaAtiva === "maquinas" ? "active" : ""}`} title="Máquinas"><Cog size={16} />{!recolhida && "Máquinas"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "custo_hora") && (
-                  <Link href="/custo-hora" className={`stx-tab-v ${abaAtiva === "horaEmpresa" ? "active" : ""}`} title="Custo por hora"><Clock size={16} />{!recolhida && "Custo por hora"}</Link>
-                )}
-              </>
-            )}
-          </>
-        )}
+  function escolherContexto(ctx: ContextoId) {
+    if (emGaveta() && ctx === ctxAtivo) { abrirGaveta(ctx); return; }
+    if (ctx === ctxAtivo) return;
+    const destino = entradaDoContexto(ctx, usuarioLogado);
+    if (destino) navegar(destino);
+  }
 
-        {temPermissao(usuarioLogado, "financeiro") && (
-          <>
-            {!recolhida && (
-              <button className="stx-sidebar-grupo-header" onClick={() => toggleGrupo("financeiro")}>
-                Financeiro{gruposAbertos.financeiro ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </button>
-            )}
-            {(recolhida || gruposAbertos.financeiro) && (
-              <>
-                <button className={`stx-tab-v ${abaAtiva === "faturamento" ? "active" : ""}`} onClick={() => onNavigateTab("faturamento")} title="Faturamento mensal"><Receipt size={16} />{!recolhida && "Faturamento mensal"}</button>
-                <button className={`stx-tab-v ${abaAtiva === "bi" ? "active" : ""}`} onClick={() => onNavigateTab("bi")} title="Análise de faturamento"><LineChartIcon size={16} />{!recolhida && "Análise de faturamento"}</button>
-              </>
-            )}
-          </>
-        )}
+  const admin = itensAdministracao(usuarioLogado);
+  const grupos = gruposDoContexto(ctxLista, usuarioLogado);
+  const nomeCtxLista = CONTEXTOS.find((c) => c.id === ctxLista)?.nome ?? "";
+  const mostrarMeta = temPermissao(usuarioLogado, "financeiro");
 
-        {(temPermissao(usuarioLogado, "previsao") || temPermissao(usuarioLogado, "capacidade")) && (
-          <>
-            {!recolhida && (
-              <button className="stx-sidebar-grupo-header" onClick={() => toggleGrupo("planejamento")}>
-                Planejamento{gruposAbertos.planejamento ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </button>
-            )}
-            {(recolhida || gruposAbertos.planejamento) && (
-              <>
-                {temPermissao(usuarioLogado, "previsao") && (
-                  <Link href="/previsao" className={`stx-tab-v ${abaAtiva === "previsao" ? "active" : ""}`} title="Previsão semanal"><CalendarClock size={16} />{!recolhida && "Previsão semanal"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "capacidade") && (
-                  <Link href="/capacidade" className={`stx-tab-v ${abaAtiva === "capacidade" ? "active" : ""}`} title="Capacidade semanal"><Gauge size={16} />{!recolhida && "Capacidade semanal"}</Link>
-                )}
-              </>
-            )}
-          </>
-        )}
-
-        {(temPermissao(usuarioLogado, "escala_producao") || temPermissao(usuarioLogado, "escala_producao_tv")) && (
-          <>
-            {!recolhida && (
-              <button className="stx-sidebar-grupo-header" onClick={() => toggleGrupo("escala")}>
-                Escala de produção{gruposAbertos.escala ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </button>
-            )}
-            {(recolhida || gruposAbertos.escala) && (
-              <>
-                {temPermissao(usuarioLogado, "escala_producao") && (
-                  <Link href="/escala-producao" className={`stx-tab-v ${abaAtiva === "escalaProducao" ? "active" : ""}`} title="Escala de Produção"><CalendarRange size={16} />{!recolhida && "Escala de Produção"}</Link>
-                )}
-                {(temPermissao(usuarioLogado, "escala_producao") || temPermissao(usuarioLogado, "escala_producao_tv")) && (
-                  <Link href="/escala-producao/tv" className={`stx-tab-v ${abaAtiva === "escalaProducaoTv" ? "active" : ""}`} title="Modo TV"><Tv size={16} />{!recolhida && "Modo TV"}</Link>
-                )}
-              </>
-            )}
-          </>
-        )}
-
-        {temPermissao(usuarioLogado, "escala_relatorios") && (
-          <Link href="/relatorios" className={`stx-tab-v ${abaAtiva === "relatorios" ? "active" : ""}`} title="Relatórios"><FileText size={16} />{!recolhida && "Relatórios"}</Link>
-        )}
-
-        {temAlgumaPermissaoProducaoReal(usuarioLogado) && (
-          <>
-            {!recolhida && (
-              <button className="stx-sidebar-grupo-header" onClick={() => toggleGrupo("producaoReal")}>
-                Produção real{gruposAbertos.producaoReal ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </button>
-            )}
-            {(recolhida || gruposAbertos.producaoReal) && (
-              <>
-                {temPermissao(usuarioLogado, "producao_real_apontamento") && (
-                  <Link href="/producao-real" className={`stx-tab-v ${abaAtiva === "producaoRealPainel" ? "active" : ""}`} title="Apontamento"><ClipboardCheck size={16} />{!recolhida && "Apontamento"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "producao_real_apontamentos_realizados") && (
-                  <Link href="/producao-real/apontamentos" className={`stx-tab-v ${abaAtiva === "producaoRealApontamentos" ? "active" : ""}`} title="Apontamentos realizados"><ClipboardList size={16} />{!recolhida && "Apontamentos realizados"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "producao_real_historico") && (
-                  <Link href="/producao-real/visao-geral" className={`stx-tab-v ${abaAtiva === "prVisaoGeral" ? "active" : ""}`} title="Visão geral"><LayoutGrid size={16} />{!recolhida && "Visão geral"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "producao_real_historico") && (
-                  <Link href="/producao-real/indicadores" className={`stx-tab-v ${abaAtiva === "prIndicadores" ? "active" : ""}`} title="Produtividade"><BarChart3 size={16} />{!recolhida && "Produtividade"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "producao_real_historico") && (
-                  <Link href="/producao-real/funcionarios" className={`stx-tab-v ${abaAtiva === "prFuncionarios" ? "active" : ""}`} title="Funcionários"><Users size={16} />{!recolhida && "Funcionários"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "producao_real_historico") && (
-                  <Link href="/producao-real/desvios" className={`stx-tab-v ${abaAtiva === "prDesvios" ? "active" : ""}`} title="Desvios"><AlertTriangle size={16} />{!recolhida && "Desvios"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "producao_real_historico") && (
-                  <Link href="/producao-real/paradas" className={`stx-tab-v ${abaAtiva === "prParadas" ? "active" : ""}`} title="Paradas"><PauseCircle size={16} />{!recolhida && "Paradas"}</Link>
-                )}
-                {(temPermissao(usuarioLogado, "previsao") && temPermissao(usuarioLogado, "producao_real_historico")) && (
-                  <Link href="/producao-real/validacao-previsao" className={`stx-tab-v ${abaAtiva === "prValidacao" ? "active" : ""}`} title="Validação da previsão"><ClipboardCheck size={16} />{!recolhida && "Validação da previsão"}</Link>
-                )}
-                {temPermissao(usuarioLogado, "ausencias_funcionarios") && (
-                  <Link href="/producao-real/ausencias" className={`stx-tab-v ${abaAtiva === "prAusencias" ? "active" : ""}`} title="Faltas e Ausências"><UserX size={16} />{!recolhida && "Faltas e Ausências"}</Link>
-                )}
-                <button className={`stx-tab-v ${abaAtiva === "prDadosImportados" ? "active" : ""}`} onClick={() => onNavigateTab("prDadosImportados")} title="Dados importados"><Database size={16} />{!recolhida && "Dados importados"}</button>
-              </>
-            )}
-          </>
-        )}
-
-        {usuarioLogado?.papel === "admin" && (
-          <>
-            {!recolhida && (
-              <button className="stx-sidebar-grupo-header" onClick={() => toggleGrupo("administracao")}>
-                Administração{gruposAbertos.administracao ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </button>
-            )}
-            {(recolhida || gruposAbertos.administracao) && (
-              <>
-                <button className={`stx-tab-v ${abaAtiva === "usuarios" ? "active" : ""}`} onClick={() => onNavigateTab("usuarios")} title="Usuários"><UserCog size={16} />{!recolhida && "Usuários"}</button>
-                <button className={`stx-tab-v ${abaAtiva === "importar" ? "active" : ""}`} onClick={() => onNavigateTab("importar")} title="Importar dados"><Upload size={16} />{!recolhida && "Importar dados"}</button>
-              </>
-            )}
-          </>
-        )}
-      </div>
-
-      <div className="stx-sidebar-rodape">
-        {recolhida && (
-          <button type="button" className="stx-sidebar-expandir" onClick={onToggleRecolhida} title="Expandir menu" aria-label="Expandir menu">
-            <ChevronRight size={16} />
-          </button>
-        )}
-        {temPermissao(usuarioLogado, "financeiro") && !recolhida && (
-          <div className="stx-sidebar-meta-card" onClick={onMetaClick}>
-            <p className="stx-sidebar-meta-titulo">Meta semanal</p>
-            <div className="stx-sidebar-meta-linha">
-              <span className="stx-sidebar-meta-valor">{metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}</span>
-            </div>
-            <p className="stx-sidebar-meta-sub">da previsão já lançada</p>
-            <div className="stx-sidebar-meta-barra"><span /></div>
-          </div>
-        )}
-        <ContaRodape usuarioLogado={usuarioLogado} onAbrirMinhaConta={onAbrirMinhaConta} onSair={onSair} recolhida={recolhida} />
-      </div>
-    </>
-  );
+  function renderItem(item: ItemNav, classe = "pxn-item") {
+    const ativo = atual?.id === item.id;
+    const Icone = item.icone;
+    const props = {
+      className: `${classe}${ativo ? " is-ativo" : ""}`,
+      "aria-current": ativo ? ("page" as const) : undefined,
+      title: recolhida ? item.rotulo : undefined,
+      "data-nav-item": item.id,
+    };
+    const conteudo = (
+      <>
+        <Icone size={18} aria-hidden="true" className="pxn-item-icone" />
+        <span className="pxn-item-rotulo">{item.rotulo}</span>
+      </>
+    );
+    if (item.href) {
+      return (
+        <Link key={item.id} href={item.href} {...props} onClick={() => { if (aberta) fecharGaveta(); }}>
+          {conteudo}
+        </Link>
+      );
+    }
+    return (
+      <button key={item.id} type="button" {...props} onClick={() => { if (aberta) fecharGaveta(); onNavigateTab(item.id); }}>
+        {conteudo}
+      </button>
+    );
+  }
 
   return (
-    <>
-      {/* Gaveta mobile (<768px): a própria sidebar, sempre expandida dentro
-          da gaveta (nunca faz sentido uma gaveta recolhida). */}
-      {gavetaAberta && <div className="stx-sidebar-backdrop" onClick={onFecharGaveta} aria-hidden="true" />}
-      <div className={`stx-sidebar ${recolhida ? "recolhida" : ""} ${gavetaAberta ? "gaveta-aberta" : ""}`}>
-        {gavetaAberta && (
-          <button type="button" className="stx-sidebar-fechar-gaveta" onClick={onFecharGaveta} aria-label="Fechar menu">
-            <X size={17} />
+    <PrecisionRoot theme={tema} fontClassName={archivo.variable} className={`pxn-shell${recolhida ? " pxn-recolhida" : ""}${aberta ? " pxn-gaveta-aberta" : ""}`}>
+      <header className="pxn-topo">
+        <button
+          ref={menuBtnRef} type="button" className="pxn-icone-btn pxn-menu-btn"
+          onClick={() => (aberta ? fecharGaveta() : abrirGaveta())}
+          aria-label={aberta ? "Fechar menu" : "Abrir menu"} aria-expanded={aberta} aria-controls="pxn-lateral"
+        >
+          {aberta ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        </button>
+        {/* eslint-disable-next-line @next/next/no-img-element -- logotipo oficial em PNG (arquivo da marca, sem otimização) */}
+        <img src={LOGO_BARRA} alt="Sittech soluções industriais" className="pxn-logo" width={132} height={30} />
+        <nav className="pxn-contextos" aria-label="Contexto de trabalho">
+          {ctxsVisiveis.map((c) => (
+            <button
+              key={c.id} type="button" className={`pxn-contexto${c.id === ctxAtivo ? " is-ativo" : ""}`}
+              aria-current={c.id === ctxAtivo ? "true" : undefined} data-contexto={c.id}
+              onClick={() => escolherContexto(c.id)}
+            >
+              <span className="pxn-contexto-nome">{c.nome}</span>
+              <span className="pxn-contexto-curto" aria-hidden="true">{c.curto}</span>
+            </button>
+          ))}
+        </nav>
+        <span className="pxn-topo-espaco" />
+        <div className="pxn-topo-acoes" ref={definirSlotTopo} />
+        <button
+          type="button" className="pxn-icone-btn" onClick={() => definirTema((t) => (t === "dark" ? "light" : "dark"))}
+          aria-label={tema === "dark" ? "Tema claro" : "Tema escuro"} title={tema === "dark" ? "Tema claro" : "Tema escuro"}
+        >
+          {tema === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+        </button>
+        <MenuUsuario usuarioLogado={usuarioLogado} onAbrirMinhaConta={onAbrirMinhaConta} onSair={onSair} admin={admin} onNavegar={navegar} />
+      </header>
+
+      {aberta && <div className="pxn-fundo" onClick={fecharGaveta} aria-hidden="true" />}
+
+      <nav
+        id="pxn-lateral" ref={navRef} className="pxn-lateral" aria-label={`Módulos de ${nomeCtxLista}`}
+        {...(aberta ? { role: "dialog", "aria-modal": true } : {})}
+      >
+        <div className="pxn-gaveta-cx" role="group" aria-label="Contexto">
+          {ctxsVisiveis.map((c) => (
+            <button
+              key={c.id} type="button" className="pxn-cx-aba" aria-pressed={c.id === ctxLista}
+              onClick={() => setCtxGaveta(c.id)}
+            >
+              {c.curto}
+            </button>
+          ))}
+        </div>
+        <p className="pxn-ctx-nome">{nomeCtxLista}</p>
+
+        <div className="pxn-itens">
+          {grupos.map((g, gi) => (
+            <div className="pxn-grupo" key={g.grupo ?? `sem-grupo-${gi}`}>
+              {g.grupo && <p className="pxn-grupo-rotulo">{g.grupo}</p>}
+              {g.itens.map((i) => renderItem(i))}
+            </div>
+          ))}
+        </div>
+
+        <div className="pxn-rodape">
+          {admin.length > 0 && (
+            <div className="pxn-admin">
+              <p className="pxn-grupo-rotulo">Administração</p>
+              <div className="pxn-admin-itens">{admin.map((i) => renderItem(i, "pxn-item pxn-item-admin"))}</div>
+            </div>
+          )}
+          {mostrarMeta && (
+            <button type="button" className="pxn-meta" onClick={() => { if (aberta) fecharGaveta(); onMetaClick(); }}>
+              <span className="pxn-meta-linha">Meta semanal <b>{metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}</b></span>
+              <span className="pxn-meta-barra" aria-hidden="true"><span /></span>
+              <span className="pxn-meta-sub">da previsão já lançada</span>
+            </button>
+          )}
+          <button
+            type="button" className="pxn-recolher" onClick={onToggleRecolhida}
+            aria-label={recolhida ? "Expandir menu" : "Recolher menu"} title={recolhida ? "Expandir menu" : "Recolher menu"}
+          >
+            {recolhida ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+            <span className="pxn-item-rotulo">Recolher menu</span>
           </button>
-        )}
-        {conteudo}
-      </div>
-    </>
+        </div>
+      </nav>
+    </PrecisionRoot>
   );
 }
