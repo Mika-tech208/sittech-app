@@ -75,3 +75,6 @@ Documentado como melhoria futura (`qualidade/melhoria-nome-repetido.md`). Funcio
 3. Publicar a V15, depois da etapa 3.
 4. Corrigir o arredondamento (`floor(x + 1e-9)`).
 5. Avaliar visualmente a Visão geral e autorizar a expansão para outros módulos.
+
+## Cadastro público: desligado (02/12/2026)
+Com autorização do usuário, "Allow new users to sign up" foi desligado no painel do Supabase (sittech-prod). Conferido pelo endpoint público: `disable_signup: true`; login por e-mail segue habilitado; demais opções inalteradas. Reversão: religar a mesma opção.
