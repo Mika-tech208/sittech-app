@@ -5,13 +5,18 @@
 // → impacto → persistência) — nenhum score novo, nenhuma reordenação
 // aqui. Evidência resumida = justificativaSeveridade do desvio principal
 // (já é um texto curto e defensável, nunca inventa causa nova).
+//
+// Precision UI (Fase 2): placa + lista (V5 `.at`). A severidade já
+// calculada passa a aparecer também em texto (SeverityIndicator: glifo +
+// rótulo), não só pela cor do ponto. verNaOrigem continua idêntica.
 
 import { useRouter } from "next/navigation";
+import { Button, Plate, SectionHeader, SeverityIndicator } from "@/components/precision";
 import type { AttentionItem } from "@/features/producao-real/visao-geral/types";
 import { rotuloContexto } from "@/features/producao-real/desvios/contexto";
 
-const COR_SEVERIDADE: Record<AttentionItem["severidade"], string> = {
-  critico: "var(--danger)", atencao: "var(--warning)", informativo: "var(--text-3)",
+const SEVERIDADE: Record<AttentionItem["severidade"], "critical" | "warning" | "info"> = {
+  critico: "critical", atencao: "warning", informativo: "info",
 };
 
 export default function PrincipaisAtencoes({ incidentes }: { incidentes: AttentionItem[] }) {
@@ -31,31 +36,31 @@ export default function PrincipaisAtencoes({ incidentes }: { incidentes: Attenti
   }
 
   return (
-    <div className="stx-vg-section">
-      <div className="stx-vg-section-head">
-        <h2 className="stx-vg-section-title">Principais atenções</h2>
-        <button type="button" className="stx-vg-section-link" onClick={() => router.push("/producao-real/desvios")}>Ver desvios →</button>
-      </div>
+    <Plate aria-label="Principais atenções">
+      <SectionHeader
+        title="Principais atenções"
+        action={<Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real/desvios")}>Ver desvios →</Button>}
+      />
 
       {incidentes.length === 0 ? (
-        <p className="stx-vg-empty">Nenhum desvio identificado — tudo dentro do esperado, ou amostra insuficiente pra comparar.</p>
+        <p className="pxvg-empty">Nenhum desvio identificado — tudo dentro do esperado, ou amostra insuficiente pra comparar.</p>
       ) : (
-        <div className="stx-vg-list">
+        <ol className="pxvg-at">
           {incidentes.map((inc) => (
-            <button
-              key={inc.id} type="button" className="stx-vg-list-row"
-              style={{ cursor: inc.desvioPrincipal.linkSugerido ? "pointer" : "default" }}
-              onClick={() => verNaOrigem(inc)}
-            >
-              <span className="stx-vg-dot" style={{ background: COR_SEVERIDADE[inc.severidade] }} />
-              <div>
-                <div className="stx-vg-list-title">{inc.desvioPrincipal.titulo}</div>
-                <div className="stx-vg-list-sub">{rotuloContexto(inc.contexto)} · {inc.desvioPrincipal.justificativaSeveridade}</div>
-              </div>
-            </button>
+            <li key={inc.id}>
+              <button
+                type="button" className="pxvg-at__item" data-com-destino={inc.desvioPrincipal.linkSugerido ? "true" : "false"}
+                style={{ cursor: inc.desvioPrincipal.linkSugerido ? "pointer" : "default" }}
+                onClick={() => verNaOrigem(inc)}
+              >
+                <SeverityIndicator severity={SEVERIDADE[inc.severidade]} />
+                <span className="pxvg-at__titulo">{inc.desvioPrincipal.titulo}</span>
+                <span className="pxvg-at__sub">{rotuloContexto(inc.contexto)} · {inc.desvioPrincipal.justificativaSeveridade}</span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ol>
       )}
-    </div>
+    </Plate>
   );
 }

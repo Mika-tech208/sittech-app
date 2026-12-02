@@ -8,40 +8,41 @@
 // no Apontamento). Sem barra "N/M fechadas" — esse total pertence ao
 // domínio do Apontamento, não é um dos 6 domínios que esta composição
 // já recebe (evitaria uma nova integração cruzada só pra layout).
+//
+// Precision UI (Fase 2): última coluna do console grafite (V5 `.c-ag`).
 
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/precision";
 import type { OcorrenciaAbertaResumo } from "@/features/producao-real/visao-geral/types";
 
 export default function OcorrenciasAbertasCard({ ocorrencias }: { ocorrencias: OcorrenciaAbertaResumo[] }) {
   const router = useRouter();
 
   return (
-    <div>
-      <div className="stx-vg-ctx-head">
-        <h2 className="stx-vg-ctx-title">Agora</h2>
+    <div className="pxvg-agora">
+      <div className="pxvg-agora__head">
+        <h2 className="pxvg-agora__title">Agora</h2>
         {ocorrencias.length > 0 && (
-          <span className="stx-vg-ctx-badge">{ocorrencias.length} {ocorrencias.length === 1 ? "ocorrência aberta" : "ocorrências abertas"}</span>
+          <span className="pxvg-agora__count">{ocorrencias.length} {ocorrencias.length === 1 ? "ocorrência aberta" : "ocorrências abertas"}</span>
         )}
+        <Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real")}>
+          Ir para apontamento →
+        </Button>
       </div>
 
       {ocorrencias.length === 0 ? (
-        <p className="stx-vg-empty">Nenhuma máquina parada agora.</p>
+        <p className="pxvg-empty">Nenhuma máquina parada agora.</p>
       ) : (
-        <div className="stx-vg-occ-list">
+        <ul className="pxvg-agora__list">
           {ocorrencias.map((o) => (
-            <div key={o.id}>
-              <div className="stx-vg-occ-top">
-                <span className="stx-vg-occ-nome">{o.maquinaNome}</span>
-                <span className="stx-vg-occ-tempo" style={{ color: "var(--danger)" }}>Há {o.tempoDecorridoRotulo}</span>
-              </div>
-              <div className="stx-vg-occ-sub">{o.motivoNome}{o.descricao ? ` · ${o.descricao}` : ""}</div>
-            </div>
+            <li key={o.id} className="pxvg-agora__item">
+              <span className="pxvg-agora__maq">{o.maquinaNome}</span>
+              <span className="pxvg-agora__tempo">Há {o.tempoDecorridoRotulo}</span>
+              <span className="pxvg-agora__desc">{o.motivoNome}{o.descricao ? ` · ${o.descricao}` : ""}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-      <button type="button" className="stx-vg-link" onClick={() => router.push("/producao-real")}>
-        Ir para apontamento →
-      </button>
     </div>
   );
 }

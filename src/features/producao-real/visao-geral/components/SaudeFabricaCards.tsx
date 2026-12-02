@@ -15,8 +15,15 @@
 // uma legenda pequena abaixo avisa "Sem dados no período" — não
 // escondemos a faixa inteira, senão o resto da composição fica com um
 // buraco vazio no lugar dela.
+//
+// Precision UI (Fase 2): os 4 KPIs viram colunas do console grafite (V5
+// `.vg-c`), OEE em destaque. A régua é só a apresentação do MESMO
+// percentual já calculado (tom neutro, excedente = "acima da referência",
+// sem teto) — nenhum limite/cor de julgamento novo. Os filhos diretos deste
+// fragmento são as colunas do InstrumentConsole.
 
 import { useRouter } from "next/navigation";
+import { Button, CapacityMeter, Metric } from "@/components/precision";
 import type { FactoryHealth } from "@/features/producao-real/visao-geral/types";
 import { formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
 
@@ -27,37 +34,44 @@ function qs(filtros: { dataInicial: string; dataFinal: string }): string {
   return p.toString();
 }
 
+function Regua({ pct, rotulo, escala = false }: { pct: number | null; rotulo: string; escala?: boolean }) {
+  return (
+    <CapacityMeter
+      percent={pct} overflow="aboveReference" label={rotulo} valueText={formatarPercentualIndicador(pct)}
+      showValue={false} showScale={escala} onConsole
+    />
+  );
+}
+
 export default function SaudeFabricaCards({ health, drillDown }: { health: FactoryHealth; drillDown: { dataInicial: string; dataFinal: string } }) {
   const router = useRouter();
 
   return (
     <>
-      <div className="stx-vg-kpi-grid stx-vg-kpi-grid-4">
-        <div>
-          <div className="stx-vg-kpi-label">Performance</div>
-          <div className="stx-vg-kpi-value">{formatarPercentualIndicador(health.performancePct)}</div>
-        </div>
-        <div>
-          <div className="stx-vg-kpi-label">Disponibilidade</div>
-          <div className="stx-vg-kpi-value">{formatarPercentualIndicador(health.disponibilidadePct)}</div>
-          <div className="stx-vg-kpi-caption">só períodos apontados</div>
-        </div>
-        <div>
-          <div className="stx-vg-kpi-label">Qualidade</div>
-          <div className="stx-vg-kpi-value">{formatarPercentualIndicador(health.qualidadePct)}</div>
-        </div>
-        <div>
-          <div className="stx-vg-kpi-label">OEE</div>
-          <div className="stx-vg-kpi-value">{formatarPercentualIndicador(health.oeePct)}</div>
-          <div className="stx-vg-kpi-caption">sem teto em 100%</div>
-        </div>
+      <div className="pxvg-kpi">
+        <Metric size="hero" label="OEE" value={formatarPercentualIndicador(health.oeePct)} sub="sem teto em 100%">
+          <Regua pct={health.oeePct} rotulo="OEE" escala />
+        </Metric>
+        {!health.temDados && <p className="pxvg-kpi__note">Sem dados no período.</p>}
+        <Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push(`/producao-real/indicadores?${qs(drillDown)}`)}>
+          Ver produtividade →
+        </Button>
       </div>
-
-      {!health.temDados && <p className="stx-vg-kpi-caption" style={{ marginTop: 14 }}>Sem dados no período.</p>}
-
-      <button type="button" className="stx-vg-link" onClick={() => router.push(`/producao-real/indicadores?${qs(drillDown)}`)}>
-        Ver produtividade →
-      </button>
+      <div className="pxvg-kpi">
+        <Metric label="Performance" value={formatarPercentualIndicador(health.performancePct)}>
+          <Regua pct={health.performancePct} rotulo="Performance" />
+        </Metric>
+      </div>
+      <div className="pxvg-kpi">
+        <Metric label="Disponibilidade" value={formatarPercentualIndicador(health.disponibilidadePct)} sub="só períodos apontados">
+          <Regua pct={health.disponibilidadePct} rotulo="Disponibilidade" />
+        </Metric>
+      </div>
+      <div className="pxvg-kpi">
+        <Metric label="Qualidade" value={formatarPercentualIndicador(health.qualidadePct)}>
+          <Regua pct={health.qualidadePct} rotulo="Qualidade" />
+        </Metric>
+      </div>
     </>
   );
 }
