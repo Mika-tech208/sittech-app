@@ -30,3 +30,24 @@ Os serviços locais foram desligados e os dados preservados. Para religar:
 Concluída. Detalhes em `RELATORIO-ESTABILIZACAO.md`.
 - **Branches de publicação (locais):** `fix/custos-mensais` e `fix/permissoes-ui-apontamento`.
 - **Pendências:** suas autorizações (relatório §10).
+
+## Publicação e Fase 2: checkpoint de 02/12/2026, interrompido pelo limite de uso
+
+**Publicado em produção:**
+- Custos mensais: PR #30, merge `f5ae546`, deploy com sucesso. Smoke OK.
+- Excluir apontamento: PR #31, merge `0ef9656`, deploy com sucesso. Smoke OK.
+- O Preview da Vercel falha em todo PR desde o #27. É problema preexistente: provavelmente faltam as variáveis no ambiente Preview. Precisa de acesso ao painel da Vercel.
+
+**Cadastro público:** **ABERTO** em PROD (`disable_signup:false`; confirmação de e-mail exigida). Lido pelo endpoint público `auth/v1/settings`. Contas: 5, todas com cadastro. **Aguarda autorização para desligar.**
+
+**Reabrir período:** validado em `e2e/testes/fluxos-reabrir-periodo.e2e.ts` (4/4), com o período CONFIRMADO real de 06/11 M3 e o fechamento físico ligado só no banco local.
+- Com as flags de PROD (desligadas), a edição de período confirmado é aceita: a correção é latente em PROD.
+- **Ainda não publicado.** Próximo passo: branch `fix/reabrir-periodo` a partir de `origin/main` + cherry-pick de `d90b722`, build, PR e merge.
+
+**Etapa 1 de segurança:** NÃO aplicada. Aguarda a decisão sobre o cadastro público.
+
+**V15:** um agente estava trabalhando em `supabase/tests/seguranca/v15/`. Conferir o resultado.
+
+**Arredondamento:** concluído (`docs/precision-ui/qualidade/arredondamento-possivel.md`). É erro de float; recomendação A, `floor(x+1e-9)`, que exige autorização.
+
+**Fase 2 (Visão geral):** NÃO iniciada.
