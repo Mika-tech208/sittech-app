@@ -19,6 +19,11 @@ export default async function globalSetup(config: FullConfig) {
   // Banco de testes SEMPRE recriado (cópia anonimizada) antes da rodada: resultados reproduzíveis e independentes de rodadas anteriores.
   if (!process.env.E2E_SEM_RESET) {
     execFileSync("wsl.exe", ["-d", "Ubuntu-24.04", "--", "bash", "/mnt/c/dev/pg-isolado-fase0/e2e/criar-e2e.sh"], { stdio: "ignore", timeout: 600_000 });
+    // Opcional: SQL extra aplicado ao banco de testes recriado (ex.: validar uma etapa de segurança contra a aplicação real).
+    for (const arq of (process.env.E2E_SQL_EXTRA || "").split(";").filter(Boolean)) {
+      execFileSync("wsl.exe", ["-d", "Ubuntu-24.04", "--", "psql", "-X", "-q", "-h", "/tmp", "-p", "55432", "-U", "postgres", "-d", "sittech_e2e", "-1", "-v", "ON_ERROR_STOP=1", "-f", arq], { stdio: "ignore" });
+      execFileSync("wsl.exe", ["-d", "Ubuntu-24.04", "--", "psql", "-X", "-q", "-h", "/tmp", "-p", "55432", "-U", "postgres", "-d", "sittech_e2e", "-c", "notify pgrst, 'reload schema'"], { stdio: "ignore" });
+    }
     let pronto = false;
     for (let i = 0; i < 30 && !pronto; i++) { // o PostgREST recarrega o mapa de tabelas em alguns segundos
       const s2 = await fetch(`${GATEWAY}/__saude`).then((r) => r.json()).catch(() => null);
