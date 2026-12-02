@@ -81,3 +81,6 @@ Worktrees em andamento:
 - feat-v15: ocultar a coluna financeira, porta 3103, banco sittech_e2e_v15 próprio.
 
 Gateway local aceita as portas 3100 a 3103. Depois: integrar os refinamentos da Visão geral na branch da navegação, validar, capturar as imagens e gerar o ZIP.
+
+## Checkpoint 02/12 (Fase 3 concluída em DEV)
+Branch feat/precision-ui-navegacao (navegação + refinamentos). Relatório: fase3/RELATORIO-FASE-3.md. Aguarda avaliação visual. V15 ajustada (ecd8f2c, b7fddce), não publicada.

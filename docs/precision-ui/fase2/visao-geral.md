@@ -124,3 +124,24 @@ Nota técnica: o gateway local só libera CORS para a porta 3100; para a 3101 a 
   1. Em 768 px, o estado "INDICADOR TEMPORARIAMENTE INDISPONÍVEL…" quebra em 4 linhas. Opção: limitar a largura da coluna de estado e reduzir o corpo só nesse texto (é o mesmo texto, sem cortar).
   2. Validar com dados de paradas e ocorrências abertas (cenário que o banco atual não tem).
 - **Decisão pendente:** a severidade escrita ("▲ CRÍTICO") além da cor. Não é indicador novo; melhora a acessibilidade.
+
+## Refinamentos 02/12
+
+Branch `feat/precision-ui-visao-geral` (worktree `feat-visao-geral`), commits locais `8c175c6` e `2178a6f`, sem push. Só apresentação em `src/features/producao-real/visao-geral/**`; nenhum hook, cálculo, link, filtro, permissão ou texto de motor alterado; design system intocado.
+
+**O que mudou**
+1. **Rotas alternativas:** na coluna Estado (Situação da semana) e no Recurso mais pressionado, a mensagem longa virou o selo neutro **"ⓘ Estimativa indisponível"** (contorno tracejado, tom de tinta; diferente de "0", de "— Sem produção" e de erro vermelho/âmbar). A mensagem ORIGINAL (`MENSAGEM_INDICADOR_INDISPONIVEL`, string não alterada) fica integral no `Tooltip` do design system, ligada por `aria-describedby`: abre com o mouse, com o foco (Esc fecha) e com toque (toque alterna; tocar fora fecha). Na tabela a dica abre alinhada à direita; no celular (<768) abre logo abaixo do selo, porque a rolagem horizontal da tabela cortaria a dica. Componente local `components/EstimativaIndisponivel.tsx`.
+2. **Console:** sem ocorrências abertas, "Agora" vira uma linha só (título · "Nenhuma máquina parada agora." · link). Altura do console: 289 → 261 px em 1366; 390 → 362 px em 768.
+3. **Vírgula decimal:** OEE, Performance, Disponibilidade, Qualidade, % realizado vs. previsto, % do recurso pressionado e horas restantes/necessárias. `components/formatoBR.ts` embrulha `formatarPercentualIndicador` (mesmo `toFixed(1)`, mesmo "N/A") e só troca o separador. **Não alterado (texto pronto de motor):** `justificativaSeveridade` das Principais atenções (ex.: "≥50%") e o rótulo da janela; `percentualDoTotal.toFixed(0)` das Paradas não tem decimal.
+4. **R$:** só aparece nas leituras de Paradas, que já usam `FinancialMetric` (`px-money__symbol` em largura normal). O banco local não tem paradas, então não foi visto no navegador (coberto pelo componente do DS). A "Meta semanal" em R$ é do menu lateral (fora desta tela).
+5. **OEE/Performance > 100%:** confirmado em 105,5% — valor real, régua `aboveReference` grafite passando a marca de 100%, sem tom crítico nem limite. Nada mudou.
+6. **1366 / 768:** coluna "Realizado vs. previsto" de 34% para 28% e selo de uma linha: a tabela da Situação da semana caiu de 4 linhas por estado para 1; em 768 só "Conector 1" (Produto Único)" quebra em 2 linhas. Sem rolagem horizontal da página em 1366, 768 e 375.
+
+**Evidências**
+- Texto da tela antes × depois (Playwright, mesmo banco anonimizado, sem filtro e com `?dataInicial=2026-11-23&dataFinal=2026-11-29`): diferenças só no separador decimal (`105.5%`→`105,5%`, `26.5%`→`26,5%` etc.), na troca da mensagem longa pelo selo e na ordem "mensagem/link" do Agora. Nenhum número, produto ou link mudou. Obs.: esta tela sempre mostra a semana atual; os parâmetros de data não alteram o conteúdo (mesmo texto com e sem filtro, antes e depois).
+- Interação (Playwright): hover abre/sai fecha; foco abre, Esc fecha mantendo o foco; clique no selo não navega (a linha clicável continua só no produto); toque em 768 e 375 abre, novo toque fecha, toque fora fecha; dica com o texto original integral; 0 erros de página.
+- `npx vitest run src/features/producao-real/visao-geral src/components/precision`: 192 aprovados, 1 falha **preexistente** (caso 11/12); +4 testes novos (`__tests__/refinamentos.test.tsx`).
+- `npx tsc --noEmit`: aprovado. `npx eslint src/features/producao-real/visao-geral`: só o erro e o aviso preexistentes.
+- Sessão salva do admin E2E estava expirada; novo login local com o usuário de teste (senha lida do `.env.e2e.local`, não exibida), sessão guardada só na pasta temporária. `next dev` 3101 encerrado. Capturas finais não gravadas (ficam para a navegação nova).
+
+**Pendências:** ver o selo e o tooltip no tema claro e com paradas/ocorrências reais quando houver dados; em 768 a coluna Performance do console continua com área livre abaixo da régua (consequência da grade 2×2 com OEE em destaque; não mexido para não mudar a hierarquia).
