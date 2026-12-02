@@ -489,7 +489,8 @@
   background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--px-ink-3) 7%, transparent) 8px 9px);
 }
 [data-ui="precision"] .px-row--muted > :is(td, th) { color: var(--px-ink-3); }
-[data-ui="precision"] .px-row--flagged > :first-child { box-shadow: inset 3px 0 0 var(--px-amber); padding-left: 10px; }
+/* especificidade maior que ".px-table :is(th, td):first-child" (padding-left: 0), senão a barra cobre o texto */
+[data-ui="precision"] .px-table .px-row--flagged > :is(th, td):first-child { box-shadow: inset 3px 0 0 var(--px-amber); padding-left: 10px; }
 
 /* ======================= SchedulingGrid ======================= */
 [data-ui="precision"] .px-grid-wrap { overflow: auto; min-width: 0; background: var(--px-plate); border-radius: var(--px-radius-lg); }
