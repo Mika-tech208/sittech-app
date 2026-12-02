@@ -42,6 +42,9 @@ import { temPermissao } from "@/lib/permissoes";
 import { formatBRL, setModoPrivadoAtivo, toNumber } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
+import { Alert, Badge, InstrumentConsole, LoadingState, PageHeader, PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/producao-real/visao-geral/visaoGeral.css";
 
 const JANELA_HISTORICA_BUSCA_DIAS = 28; // superset — cobre semana atual (Saúde/Paradas), 28 dias (Desvios) e os últimos 14 (Validação, recortados explicitamente no orquestrador).
 
@@ -193,36 +196,39 @@ export default function VisaoGeralPage() {
             abaAtiva="prVisaoGeral"
             onAbrirMenu={shell.abrirGaveta}
           />
-          {janelaHook.erro && <p className="stx-save-error">{janelaHook.erro}</p>}
-          {ocorrenciasHook.erro && <p className="stx-save-error">{ocorrenciasHook.erro}</p>}
+          {/* Precision UI (Fase 2): só o conteúdo da Visão geral fica no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxvg-root">
+            {janelaHook.erro && <Alert tone="critical" className="pxvg-alert">{janelaHook.erro}</Alert>}
+            {ocorrenciasHook.erro && <Alert tone="critical" className="pxvg-alert">{ocorrenciasHook.erro}</Alert>}
 
-          {janelaHook.loading || !janelaHook.buscou ? (
-            <div className="stx-empty">Carregando…</div>
-          ) : (
-            <div className="stx-vg-grid">
-              <div className="stx-vg-primary">
-                <div className="stx-vg-window-row">
-                  <div>
-                    <p className="stx-vg-window-label">
-                      {resultado.factoryHealth.janela.rotulo} ({resultado.factoryHealth.janela.dataInicial.split("-").reverse().join("/")} – {resultado.factoryHealth.janela.dataFinal.split("-").reverse().join("/")}) · composição dos domínios já existentes, nada recalculado aqui
-                    </p>
-                    <h1 className="stx-vg-h1">Visão geral</h1>
+            {janelaHook.loading || !janelaHook.buscou ? (
+              <LoadingState label="Carregando…" />
+            ) : (
+              <div className="pxvg-page">
+                <PageHeader
+                  title="Visão geral"
+                  subtitle={<>{resultado.factoryHealth.janela.rotulo} ({resultado.factoryHealth.janela.dataInicial.split("-").reverse().join("/")} – {resultado.factoryHealth.janela.dataFinal.split("-").reverse().join("/")}) · composição dos domínios já existentes, nada recalculado aqui</>}
+                  actions={<Badge>Semana atual</Badge>}
+                />
+
+                <InstrumentConsole label="Saúde da fábrica e ocorrências abertas" className="pxvg-console">
+                  <SaudeFabricaCards health={resultado.factoryHealth} drillDown={resultado.drillDown.produtividade} />
+                  <OcorrenciasAbertasCard ocorrencias={resultado.openOccurrences} />
+                </InstrumentConsole>
+
+                <div className="pxvg-cols">
+                  <div className="pxvg-col">
+                    <SituacaoSemanaCard forecast={resultado.forecast} />
+                    <ParadasResumoCard downtime={resultado.downtime} drillDown={resultado.drillDown.paradas} />
                   </div>
-                  <span className="stx-vg-week-pill">Semana atual</span>
+                  <div className="pxvg-col">
+                    <RecursoPressionadoCard recurso={resultado.pressuredResource} indisponivel={resultado.pressuredResourceIndisponivel} />
+                    <PrincipaisAtencoes incidentes={resultado.attentionItems} />
+                  </div>
                 </div>
-
-                <SaudeFabricaCards health={resultado.factoryHealth} drillDown={resultado.drillDown.produtividade} />
-                <SituacaoSemanaCard forecast={resultado.forecast} />
-                <PrincipaisAtencoes incidentes={resultado.attentionItems} />
               </div>
-
-              <div className="stx-vg-context">
-                <OcorrenciasAbertasCard ocorrencias={resultado.openOccurrences} />
-                <ParadasResumoCard downtime={resultado.downtime} drillDown={resultado.drillDown.paradas} />
-                <RecursoPressionadoCard recurso={resultado.pressuredResource} indisponivel={resultado.pressuredResourceIndisponivel} />
-              </div>
-            </div>
-          )}
+            )}
+          </PrecisionRoot>
         </div>
       </div>
 
