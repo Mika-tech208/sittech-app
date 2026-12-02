@@ -46,6 +46,8 @@ export interface ResumoApontamentoModalProps {
   podeConverterStatus: boolean;
   /** Mesmo critério da RPC excluir_apontamento_producao: admin ou producao_real_historico. */
   podeExcluir?: boolean;
+  /** Mesmo critério da rota /api/escala/fechamento/reabrir: admin ou escala_fechamento. */
+  podeReabrirPeriodo?: boolean;
   onFechar: () => void;
   onEditado: (id: string, patch: Partial<ApontamentoRealizado>) => void;
   onExcluido: (id: string) => void;
@@ -55,7 +57,7 @@ type Modo = "resumo" | "editando" | "salvo" | "confirmando_exclusao" | "excluido
 
 const LABEL_STATUS: Record<string, string> = { produzindo: "Apontado", sem_producao: "Sem produção" };
 
-export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos, podeConverterStatus, podeExcluir = false, onFechar, onEditado, onExcluido }: ResumoApontamentoModalProps) {
+export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos, podeConverterStatus, podeExcluir = false, podeReabrirPeriodo = false, onFechar, onEditado, onExcluido }: ResumoApontamentoModalProps) {
   const [modo, setModo] = useState<Modo>("resumo");
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -319,7 +321,7 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
             </p>
             <p className="stx-ap-modal-eyebrow" style={{ marginTop: 8 }}>Essa ação não pode ser desfeita.</p>
             {erroExclusao && <p className="stx-ap-error">{erroExclusao}</p>}
-            {periodoConfirmado && <ReabrirPeriodo data={apontamento.data} periodoId={apontamento.periodoId} rotuloPeriodo={apontamento.periodoNome} onReaberto={() => { setPeriodoConfirmado(false); setErro(null); setErroExclusao(null); }} />}
+            {periodoConfirmado && (podeReabrirPeriodo ? <ReabrirPeriodo data={apontamento.data} periodoId={apontamento.periodoId} rotuloPeriodo={apontamento.periodoNome} onReaberto={() => { setPeriodoConfirmado(false); setErro(null); setErroExclusao(null); }} /> : <p className="stx-ap-error">Este período já está confirmado. Para corrigir, peça a quem faz o fechamento do período (ou a um administrador) para reabri-lo.</p>)}
             <div className="stx-ap-actions">
               <button type="button" className="stx-ap-btn-danger solido" disabled={excluindo} onClick={excluirApontamento}>
                 {excluindo ? "Excluindo…" : "Sim, excluir apontamento"}
@@ -405,7 +407,7 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
             </div>
 
             {erro && <p className="stx-ap-error">{erro}</p>}
-            {periodoConfirmado && <ReabrirPeriodo data={apontamento.data} periodoId={apontamento.periodoId} rotuloPeriodo={apontamento.periodoNome} onReaberto={() => { setPeriodoConfirmado(false); setErro(null); setErroExclusao(null); }} />}
+            {periodoConfirmado && (podeReabrirPeriodo ? <ReabrirPeriodo data={apontamento.data} periodoId={apontamento.periodoId} rotuloPeriodo={apontamento.periodoNome} onReaberto={() => { setPeriodoConfirmado(false); setErro(null); setErroExclusao(null); }} /> : <p className="stx-ap-error">Este período já está confirmado. Para corrigir, peça a quem faz o fechamento do período (ou a um administrador) para reabri-lo.</p>)}
             {!podeSalvarProducao && !salvando && !motivoAlteracaoPreenchido && (
               <p className="stx-ap-modal-eyebrow">Preencha &quot;Motivo da alteração&quot; para poder salvar.</p>
             )}
@@ -466,7 +468,7 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
             </div>
 
             {erro && <p className="stx-ap-error">{erro}</p>}
-            {periodoConfirmado && <ReabrirPeriodo data={apontamento.data} periodoId={apontamento.periodoId} rotuloPeriodo={apontamento.periodoNome} onReaberto={() => { setPeriodoConfirmado(false); setErro(null); setErroExclusao(null); }} />}
+            {periodoConfirmado && (podeReabrirPeriodo ? <ReabrirPeriodo data={apontamento.data} periodoId={apontamento.periodoId} rotuloPeriodo={apontamento.periodoNome} onReaberto={() => { setPeriodoConfirmado(false); setErro(null); setErroExclusao(null); }} /> : <p className="stx-ap-error">Este período já está confirmado. Para corrigir, peça a quem faz o fechamento do período (ou a um administrador) para reabri-lo.</p>)}
             {!podeSalvarSemProducao && !salvando && !motivoAlteracaoPreenchido && (
               <p className="stx-ap-modal-eyebrow">Preencha &quot;Motivo da alteração&quot; para poder salvar.</p>
             )}
