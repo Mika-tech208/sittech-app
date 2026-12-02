@@ -412,17 +412,24 @@ export default function ProdutosPage() {
                       {canonico && rotas.length > 0 ? (
                         <>
                           <ValoresPorRota rotas={rotas} campo="custo" formatarMoeda={formatBRL} />
-                          <ValoresPorRota rotas={rotas} campo="margem" formatarMoeda={formatBRL} cor={corMargem} />
-                          <ValoresPorRota rotas={rotas} campo="lucroHora" formatarMoeda={formatBRL} cor={corLucro} />
+                          {p.precoOculto ? (
+                            // V15: margem e lucro/hora vêm do preço; preço oculto => sem valor, nunca calculado com 0
+                            <><span className="num">—</span><span className="num">—</span></>
+                          ) : (
+                            <>
+                              <ValoresPorRota rotas={rotas} campo="margem" formatarMoeda={formatBRL} cor={corMargem} />
+                              <ValoresPorRota rotas={rotas} campo="lucroHora" formatarMoeda={formatBRL} cor={corLucro} />
+                            </>
+                          )}
                         </>
                       ) : (
                         <>
                           <span className="num" style={{ color: "var(--text-2)" }}>{temRoteiro ? formatBRL(custo) : "—"}</span>
-                          <span className="num" style={temRoteiro && corMargem ? { color: corMargem(margemPct) } : undefined}>
-                            {temRoteiro ? `${margemPct.toFixed(0)}%` : "—"}
+                          <span className="num" style={temRoteiro && !p.precoOculto && corMargem ? { color: corMargem(margemPct) } : undefined}>
+                            {temRoteiro && !p.precoOculto ? `${margemPct.toFixed(0)}%` : "—"}
                           </span>
-                          <span className="num" style={temRoteiro && corLucro ? { color: corLucro(lucroHora) } : undefined}>
-                            {temRoteiro ? formatBRL(lucroHora) : "—"}
+                          <span className="num" style={temRoteiro && !p.precoOculto && corLucro ? { color: corLucro(lucroHora) } : undefined}>
+                            {temRoteiro && !p.precoOculto ? formatBRL(lucroHora) : "—"}
                           </span>
                         </>
                       )}

@@ -34,6 +34,7 @@ import GlobalStyles from "@/components/shell/GlobalStyles";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { temPermissao } from "@/lib/permissoes";
+import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
@@ -219,7 +220,7 @@ export default function FuncionariosPage() {
           {analiseHook.loading ? (
             <div className="stx-empty">Carregando…</div>
           ) : funcionarioSelecionado ? (
-            <DetalheFuncionario funcionarioId={funcionarioSelecionado} resultado={resultadoFiltrado} onFechar={() => setFuncionarioSelecionado(null)} />
+            <DetalheFuncionario funcionarioId={funcionarioSelecionado} resultado={resultadoFiltrado} onFechar={() => setFuncionarioSelecionado(null)} verPreco={podeVerPrecoVenda(auth.usuarioLogado)} />
           ) : (
             <>
               <ResumoEquipeCards resultado={resultadoFiltrado} />

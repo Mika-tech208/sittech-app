@@ -45,6 +45,7 @@ import GlobalStyles from "@/components/shell/GlobalStyles";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { temPermissao } from "@/lib/permissoes";
+import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
@@ -479,7 +480,7 @@ export default function IndicadoresProducaoPage() {
                 <>
                   <EconomiaCards resumo={resumoEconomico} />
                   <div style={{ marginTop: 16 }}>
-                    <EconomiaPorProduto itens={economicoPorProduto} />
+                    <EconomiaPorProduto itens={economicoPorProduto} verPreco={podeVerPrecoVenda(auth.usuarioLogado)} />
                   </div>
                 </>
               )}

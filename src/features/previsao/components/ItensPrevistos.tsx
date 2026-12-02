@@ -105,7 +105,7 @@ export default function ItensPrevistos({
                 <select className="stx-select" value={form.produtoId} onChange={(e) => onSelecionarProduto(e.target.value)}>
                   <option value="">Selecione um produto…</option>
                   {produtosAtivos.map((p) => (
-                    <option key={p.id} value={p.id}>{p.nome} ({formatBRL(p.valorUnitario)})</option>
+                    <option key={p.id} value={p.id}>{p.precoOculto ? p.nome : `${p.nome} (${formatBRL(p.valorUnitario)})`}</option>
                   ))}
                 </select>
               </div>

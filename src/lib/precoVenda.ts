@@ -96,3 +96,46 @@ export function comPreco<T extends { id: string }>(obj: T, mapa: Map<string, num
 export function temPrecoOculto(campos: { itens?: { precoOculto?: true }[]; itensRealizados?: { precoOculto?: true }[] }): boolean {
   return [...(campos.itens || []), ...(campos.itensRealizados || [])].some((it) => it.precoOculto === true);
 }
+
+// ---------------------------------------------------------------------------------------------
+// APRESENTAÇÃO (ajuste 02/12): quem não pode ver o preço NÃO vê coluna, total, card ou tooltip
+// financeiro derivado dele — nunca um "R$ 0,00" artificial. O número interno (0 + precoOculto)
+// continua indo para os motores sem mudança; só a TELA esconde.
+
+/** Mesma regra de pode_ver_preco_venda() no banco: admin, financeiro, produtos ou previsao. */
+export const PERMISSOES_PRECO_VENDA = ["financeiro", "produtos", "previsao"] as const;
+
+export function podeVerPrecoVenda(
+  usuario: { papel: "admin" | "usuario"; permissoes?: string[] } | null | undefined
+): boolean {
+  if (!usuario) return false;
+  if (usuario.papel === "admin") return true;
+  return PERMISSOES_PRECO_VENDA.some((p) => (usuario.permissoes || []).includes(p));
+}
+
+/** Aviso discreto mostrado no lugar dos valores ocultos. */
+export const AVISO_PRECO_OCULTO = "Valores financeiros ocultos para o seu perfil";
+
+/** Algum item da lista veio com o preço oculto? (a tela então esconde os R$ derivados dele) */
+export function algumPrecoOculto(itens: readonly { precoOculto?: true }[] | null | undefined): boolean {
+  return (itens || []).some((it) => it.precoOculto === true);
+}
+
+// Chaves de valor derivadas do preço de venda nas respostas do simulador da Escala
+// (/api/escala/simular-cobertura): preço unitário, faturamento potencial, valor em risco e o
+// valor marginal usado na ordem dos postos.
+const CHAVES_VALOR_DE_VENDA = new Set(["valorUnitario", "valor_unitario", "valorPotencial", "valorEmRisco", "valorMarginal"]);
+
+/** Cópia profunda SEM as chaves de valor de venda (para responder a quem não pode ver preço). */
+export function semValoresDeVenda<T>(obj: T): T {
+  if (Array.isArray(obj)) return obj.map((x) => semValoresDeVenda(x)) as unknown as T;
+  if (obj && typeof obj === "object") {
+    const saida: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
+      if (CHAVES_VALOR_DE_VENDA.has(k)) continue;
+      saida[k] = semValoresDeVenda(v);
+    }
+    return saida as T;
+  }
+  return obj;
+}

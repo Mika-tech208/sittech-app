@@ -10,7 +10,7 @@ import { rotuloContextoFuncionario } from "@/features/producao-real/funcionarios
 import type { AnaliseFuncionarioContexto, ResultadoAnaliseFuncionarios } from "@/features/producao-real/funcionarios/types";
 import { formatarBRLIndicador, formatarMinutos, formatarPecas, formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
 
-function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof useRouter>) {
+function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof useRouter>, verPreco: boolean) {
   function verEmParadas() {
     const qs = new URLSearchParams();
     qs.set("dataInicial", a.janelaAtual.dataInicial);
@@ -86,11 +86,12 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
             Custo/peça: {formatarBRLIndicador(a.economia.custoMedioPorPecaProduzida)}
             {a.economia.diferencaCustoTeoricoObservadoMedia !== null && ` · Diferença teórico×observado (média): ${formatarBRLIndicador(a.economia.diferencaCustoTeoricoObservadoMedia)}`}
           </p>
-          <p className="stx-panel-sub">
+          {/* V15 (02/12): a margem vem do preço de venda; sem autorização a linha não aparece */}
+          {verPreco && <p className="stx-panel-sub">
             {a.economia.margemDisponivel
               ? `Margem de processamento: ${formatarPercentualIndicador(a.economia.margemPct)}`
               : "Margem de processamento: não aplicável (funcionário não trabalhou a última etapa do roteiro neste contexto/janela)."}
-          </p>
+          </p>}
 
           <button type="button" className="stx-btn-secondary" style={{ marginTop: 8 }} onClick={verEmParadas}>Ver em Paradas</button>
         </>
@@ -100,11 +101,12 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
 }
 
 export default function DetalheFuncionario({
-  funcionarioId, resultado, onFechar,
+  funcionarioId, resultado, onFechar, verPreco = true,
 }: {
   funcionarioId: string;
   resultado: ResultadoAnaliseFuncionarios;
   onFechar: () => void;
+  verPreco?: boolean;
 }) {
   const router = useRouter();
   const cobertura = resultado.coberturaPorFuncionario.get(funcionarioId);
@@ -129,7 +131,7 @@ export default function DetalheFuncionario({
         </p>
       ))}
 
-      {analisesDoFuncionario.map((a) => blocoContexto(a, router))}
+      {analisesDoFuncionario.map((a) => blocoContexto(a, router, verPreco))}
     </div>
   );
 }

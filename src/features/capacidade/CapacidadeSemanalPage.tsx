@@ -21,6 +21,8 @@ import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
 import { temPermissao } from "@/lib/permissoes";
+import { podeVerPrecoVenda } from "@/lib/precoVenda";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { formatBRL, toNumber, setModoPrivadoAtivo } from "@/lib/format";
@@ -51,6 +53,7 @@ export default function CapacidadeSemanalPage() {
   const shell = useSidebarState("capacidade");
 
   const auth = useAuthSession();
+  const verPreco = podeVerPrecoVenda(auth.usuarioLogado); // V15: sem autorização, a coluna Lucro/hora fica oculta
   // periodos/diasUteis/diasUteisSemana/operacoes são cadastro-base — vêm do
   // Supabase, mesma fonte usada em /produtos, /maquinas, /custo-hora, /previsao.
   const cadastrosBase = useCadastrosBase(auth.autenticado);
@@ -341,9 +344,11 @@ export default function CapacidadeSemanalPage() {
                       <h2 className="stx-cap-section-title">Alocação por produto</h2>
                       <span className="stx-cap-ref">ordenado pelo maior lucro/hora</span>
                     </div>
+                    {!verPreco && <AvisoPrecoOculto style={{ margin: "0 0 10px" }} />}
                     <div className="stx-cap-table-head">
                       <span>Produto</span>
-                      <span className="num">Lucro/hora</span>
+                      {/* sem autorização de preço a coluna fica vazia (mesma grade da tela), nunca "R$ 0" */}
+                      <span className="num" aria-hidden={!verPreco || undefined}>{verPreco ? "Lucro/hora" : ""}</span>
                       <span className="num">Previsto</span>
                       <span className="num">Alocado</span>
                       <span className="num">Situação</span>
@@ -351,7 +356,7 @@ export default function CapacidadeSemanalPage() {
                     {alocacaoSemanal.resultados.map((r) => (
                       <div className="stx-cap-table-row" key={r.produtoId}>
                         <span>{r.produtoNome}</span>
-                        <span className="num">{r.produto ? `R$ ${getLucroHora(r.produto).toFixed(0)}` : "—"}</span>
+                        <span className="num" aria-hidden={!verPreco || undefined}>{!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${getLucroHora(r.produto).toFixed(0)}` : "—"}</span>
                         <span className="num">{r.quantidade}</span>
                         <span className="num" style={r.deficit > 0 ? { color: "var(--warning)" } : undefined}>{Math.floor(r.quantidadeAlocada)}</span>
                         <span className="num" style={{ color: r.semProduto || r.semFluxo ? "var(--text-3)" : r.deficit > 0 ? (r.quantidadeAlocada === 0 ? "var(--danger)" : "var(--warning)") : "var(--accent)" }}>

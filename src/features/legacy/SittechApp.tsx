@@ -37,6 +37,8 @@ import {
 import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from "@/lib/date";
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import { formatBRL, toNumber, monthLabelShort, setModoPrivadoAtivo, corPorMargemPct } from "@/lib/format";
 import { uid } from "@/lib/id";
 import { serializeBackup } from "@/services/backup-service";
@@ -1120,7 +1122,7 @@ export default function SittechApp() {
               <p className="stx-total-split">lucro acumulado {formatBRL(totalLucroAcumulado)}</p>
             </>
           )}
-          {abaAtiva === "previsao" && (
+          {abaAtiva === "previsao" && podeVerPrecoVenda(usuarioLogado) && (
             <>
               <p className="stx-total-label">Previsão da semana</p>
               <p className="stx-total-value">{formatBRL(valorPrevistoSemana)}</p>
@@ -1133,7 +1135,26 @@ export default function SittechApp() {
 
         <div className="stx-content">
 
-      {abaAtiva === "inicio" && (
+      {abaAtiva === "inicio" && !podeVerPrecoVenda(usuarioLogado) && (
+        // V15 (02/12): o Início é o painel financeiro (previsto/realizado em R$ vêm do preço de venda).
+        // Sem autorização de preço, nada de "R$ 0,00": só o aviso e os indicadores sem valor.
+        <div>
+          <AvisoPrecoOculto style={{ margin: 0 }} />
+          <div className="stx-section" style={{ marginTop: 24 }}>
+            <p className="stx-panel-title">Outros indicadores</p>
+            <div className="stx-rateio-line">
+              <span className="l"><Users size={14} className="stx-indicador-icon" />Funcionários ativos</span>
+              <span className="v">{funcionariosAtivos.length}</span>
+            </div>
+            <div className="stx-rateio-line">
+              <span className="l"><Package size={14} className="stx-indicador-icon" />Produtos cadastrados</span>
+              <span className="v">{produtosHook.produtos.filter((p) => p.ativo).length}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {abaAtiva === "inicio" && podeVerPrecoVenda(usuarioLogado) && (
         <div>
           <div className="stx-home-hero-row">
             <div>

@@ -109,3 +109,43 @@ describe("comPreco / temPrecoOculto", () => {
     expect(temPrecoOculto({})).toBe(false);
   });
 });
+
+describe("apresentação: quem pode ver o preço (mesma regra de pode_ver_preco_venda)", () => {
+  it("admin, financeiro, produtos e previsao veem; os demais não", async () => {
+    const { podeVerPrecoVenda } = await import("@/lib/precoVenda");
+    expect(podeVerPrecoVenda({ papel: "admin" })).toBe(true);
+    for (const p of ["financeiro", "produtos", "previsao"]) expect(podeVerPrecoVenda({ papel: "usuario", permissoes: [p] })).toBe(true);
+    for (const p of ["escala_producao", "capacidade", "custo_hora", "producao_real_historico", "producao_real_apontamento"]) {
+      expect(podeVerPrecoVenda({ papel: "usuario", permissoes: [p] }), p).toBe(false);
+    }
+    expect(podeVerPrecoVenda({ papel: "usuario", permissoes: [] })).toBe(false);
+    expect(podeVerPrecoVenda(null)).toBe(false);
+  });
+
+  it("algumPrecoOculto detecta a marca", async () => {
+    const { algumPrecoOculto } = await import("@/lib/precoVenda");
+    expect(algumPrecoOculto([{}, { precoOculto: true }])).toBe(true);
+    expect(algumPrecoOculto([{}])).toBe(false);
+    expect(algumPrecoOculto(undefined)).toBe(false);
+  });
+
+  it("semValoresDeVenda remove só as chaves de valor de venda, em qualquer profundidade, sem alterar o original", async () => {
+    const { semValoresDeVenda } = await import("@/lib/precoVenda");
+    const original = {
+      ok: true, semanaInicio: "2026-11-30",
+      atingibilidade: { valorEmRisco: 10, produtos: [{ produtoId: "a", valorEmRisco: 5, faltaPlano: 3 }] },
+      sugestao: { totalPecas: 4, valorPotencial: 99, porProduto: [{ produtoId: "a", valorUnitario: 12, valorPotencial: 48, adicional: 4 }] },
+      sugestaoWip: null, lista: [1, 2],
+    };
+    const copia = JSON.parse(JSON.stringify(original));
+    const limpo = semValoresDeVenda(original);
+    expect(JSON.stringify(limpo)).not.toMatch(/valorEmRisco|valorPotencial|valorUnitario/);
+    expect(limpo).toEqual({
+      ok: true, semanaInicio: "2026-11-30",
+      atingibilidade: { produtos: [{ produtoId: "a", faltaPlano: 3 }] },
+      sugestao: { totalPecas: 4, porProduto: [{ produtoId: "a", adicional: 4 }] },
+      sugestaoWip: null, lista: [1, 2],
+    });
+    expect(original).toEqual(copia);
+  });
+});

@@ -907,7 +907,7 @@ function ItensRealizados({
                 <select className="stx-select" value={form.produtoId} onChange={(e) => setForm({ ...form, produtoId: e.target.value })}>
                   <option value="">Selecione um produto…</option>
                   {produtos.filter((p) => p.ativo).map((p) => (
-                    <option key={p.id} value={p.id}>{p.nome} ({formatBRL(p.valorUnitario)})</option>
+                    <option key={p.id} value={p.id}>{p.precoOculto ? p.nome : `${p.nome} (${formatBRL(p.valorUnitario)})`}</option>
                   ))}
                 </select>
               </div>

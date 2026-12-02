@@ -39,6 +39,7 @@ import GlobalStyles from "@/components/shell/GlobalStyles";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { temPermissao } from "@/lib/permissoes";
+import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
@@ -389,7 +390,7 @@ export default function ParadasPage() {
             <div className="stx-empty">Carregando…</div>
           ) : (
             <>
-              {visao === "resumo" && <ResumoParadasCards resumo={resumo} impactoEconomico={impactoEconomico} />}
+              {visao === "resumo" && <ResumoParadasCards resumo={resumo} impactoEconomico={podeVerPrecoVenda(auth.usuarioLogado) ? impactoEconomico : undefined} />}
 
               {visao === "pareto" && (
                 <div className="stx-section">
@@ -432,7 +433,7 @@ export default function ParadasPage() {
               {visao === "detalhado" && (
                 <div className="stx-section">
                   <p className="stx-panel-title">Detalhado</p>
-                  <DrillDownParadasLista paradas={paradasFiltradas} trechosSemApontamento={trechosSemApontamentoFiltrados} />
+                  <DrillDownParadasLista paradas={paradasFiltradas} trechosSemApontamento={trechosSemApontamentoFiltrados} verPreco={podeVerPrecoVenda(auth.usuarioLogado)} />
                 </div>
               )}
             </>

@@ -32,7 +32,9 @@ import {
 import { formatarBRLIndicador, formatarMinutos, formatarPecas } from "@/features/producao-real/indicadores/format";
 
 const LIMITE = 200;
-const TEMPLATE_COLUNAS = "0.9fr 0.6fr 1.1fr 1fr 1.3fr 1.1fr 0.8fr 0.8fr 0.9fr 1.1fr";
+const TEMPLATE_COLUNAS_COMPLETO = "0.9fr 0.6fr 1.1fr 1fr 1.3fr 1.1fr 0.8fr 0.8fr 0.9fr 1.1fr";
+// V15 (02/12): sem autorização de preço, a coluna "Valor não realizado" (derivada do preço de venda) sai.
+const TEMPLATE_COLUNAS_SEM_PRECO = "0.9fr 0.6fr 1.1fr 1fr 1.3fr 1.1fr 0.8fr 0.8fr 0.9fr";
 
 function formatarHorario(iso: string): string {
   return new Date(iso).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
@@ -53,10 +55,13 @@ type Linha =
 export default function DrillDownParadasLista({
   paradas,
   trechosSemApontamento = [],
+  verPreco = true,
 }: {
   paradas: ParadaComContexto[];
   trechosSemApontamento?: TrechoOcorrenciaSemApontamento[];
+  verPreco?: boolean;
 }) {
+  const TEMPLATE_COLUNAS = verPreco ? TEMPLATE_COLUNAS_COMPLETO : TEMPLATE_COLUNAS_SEM_PRECO;
   const [expandidoId, setExpandidoId] = useState<string | null>(null);
 
   const paradasManuais = paradas.filter((p) => p.origem === "manual");
@@ -87,7 +92,7 @@ export default function DrillDownParadasLista({
           <span>Minutos</span>
           <span>Custo ocioso</span>
           <span>Cap. perdida</span>
-          <span>Valor não realizado (estimativa)</span>
+          {verPreco && <span>Valor não realizado (estimativa)</span>}
         </div>
         {ordenado.map((linha) => {
           if (linha.tipo === "manual") {
@@ -113,7 +118,7 @@ export default function DrillDownParadasLista({
                   <span>{formatarMinutos(p.minutos)}</span>
                   <span>{formatarBRLIndicador(calcularCustoTempoOciosoParada(p))}</span>
                   <span>{formatarPecas(calcularCapacidadePerdidaParada(p))}</span>
-                  <span>{formatarBRLIndicador(calcularValorProducaoNaoRealizadaParada(p))}</span>
+                  {verPreco && <span>{formatarBRLIndicador(calcularValorProducaoNaoRealizadaParada(p))}</span>}
                 </div>
                 {aberto && temDetalhe && (
                   <div className="stx-panel-sub" style={{ padding: "8px 4px 12px", fontFamily: "inherit", lineHeight: 1.5 }}>
@@ -153,7 +158,7 @@ export default function DrillDownParadasLista({
                 <span>{formatarMinutosDecimal(g.duracaoTotalMinutos)}</span>
                 <span>{formatarBRLIndicador(g.custoTempoOciosoTotal)}</span>
                 <span>{formatarPecas(g.capacidadePerdidaTotal)}</span>
-                <span>{formatarBRLIndicador(g.valorProducaoNaoRealizadaTotal)}</span>
+                {verPreco && <span>{formatarBRLIndicador(g.valorProducaoNaoRealizadaTotal)}</span>}
               </div>
               {aberto && (
                 <div className="stx-panel-sub" style={{ padding: "8px 4px 12px", fontFamily: "inherit", lineHeight: 1.5 }}>
@@ -171,20 +176,20 @@ export default function DrillDownParadasLista({
                       Capacidade perdida inclui trecho(s) ESTIMADO(S) — produto presumido do último apontamento anterior da máquina, meta real do cadastro pra esse produto. Custo do tempo ocioso não inclui esse trecho (sem contexto suficiente de operação/funcionário).
                     </p>
                   )}
-                  {g.valorProducaoNaoRealizadaTotal !== null && (
+                  {verPreco && g.valorProducaoNaoRealizadaTotal !== null && (
                     <p style={{ margin: "4px 0 0", fontStyle: "italic" }}>
                       Valor de produção não realizada é sempre ESTIMATIVA — peso por esforço-tempo padrão da operação (calculado com custo/hora, meta e roteiro vigentes agora), nunca faturamento/receita real.
                     </p>
                   )}
                   <div style={{ margin: "8px 0 0", padding: "8px 10px", background: "rgba(255,255,255,0.04)", borderRadius: 6 }}>
                     <p style={{ margin: 0 }}>Custo do tempo ocioso: <strong>{formatarBRLIndicador(g.custoTempoOciosoTotal)}</strong></p>
-                    <p style={{ margin: "2px 0 0" }}>Valor de produção não realizada: <strong>{formatarBRLIndicador(g.valorProducaoNaoRealizadaTotal)}</strong></p>
-                    <p style={{ margin: "2px 0 0" }}>Impacto econômico estimado: <strong>{formatarBRLIndicador(g.impactoEconomicoEstimadoTotal)}</strong></p>
+                    {verPreco && <p style={{ margin: "2px 0 0" }}>Valor de produção não realizada: <strong>{formatarBRLIndicador(g.valorProducaoNaoRealizadaTotal)}</strong></p>}
+                    {verPreco && <p style={{ margin: "2px 0 0" }}>Impacto econômico estimado: <strong>{formatarBRLIndicador(g.impactoEconomicoEstimadoTotal)}</strong></p>}
                   </div>
                   <p style={{ margin: "8px 0 0", opacity: 0.75 }}>Distribuição por período:</p>
                   {g.segmentos.map((s) => (
                     <p key={s.chave} style={{ margin: "2px 0 0" }}>
-                      {s.periodoId.toUpperCase()} — {formatarMinutos(s.minutos)} — {s.produtoNome || "—"} — {s.real ? "real" : "estimativa"} — {formatarBRLIndicador(s.valorProducaoNaoRealizada)}
+                      {s.periodoId.toUpperCase()} — {formatarMinutos(s.minutos)} — {s.produtoNome || "—"} — {s.real ? "real" : "estimativa"}{verPreco ? ` — ${formatarBRLIndicador(s.valorProducaoNaoRealizada)}` : ""}
                     </p>
                   ))}
                 </div>
