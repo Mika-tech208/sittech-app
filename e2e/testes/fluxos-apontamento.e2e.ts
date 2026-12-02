@@ -74,6 +74,12 @@ test("excluir apontamento: administrador vê o botão e a exclusão é gravada",
   test.skip(test.info().project.name.startsWith("tablet"), "uma vez basta");
   const [maq] = await consultar<{ id: string }[]>("maquinas?select=id&nome=eq.Rosqueadeira%206");
   const [ap] = await consultar<Apont[]>(`apontamentos_producao?select=id&data=eq.${DATA}&periodo_id=eq.m1&maquina_id=eq.${maq.id}`);
+  // Histórico conferido SEM ler o conteúdo (V15 revoga o SELECT de dados_anteriores/dados_novos, onde está o preço):
+  // antes da exclusão, as linhas ligadas ao apontamento; depois, a FK vira nula e surge a linha da exclusão, gravada
+  // pelo admin a partir deste instante.
+  const [{ id: adminId }] = await consultar<{ id: string }[]>("usuarios?select=id&email=eq.admin1%40e2e.invalid");
+  const ligadasAntes = (await consultar<{ id: string }[]>(`apontamento_producao_historico?select=id&apontamento_id=eq.${ap.id}`)).map((h) => h.id);
+  const desde = new Date(Date.now() - 2_000).toISOString();
   const p = await abrirComo("admin", "/producao-real");
   await abrirResumoM1(p, "Rosqueadeira 6");
   await p.getByRole("button", { name: "Excluir apontamento" }).click();
@@ -83,9 +89,12 @@ test("excluir apontamento: administrador vê o botão e a exclusão é gravada",
   ]);
   expect(resp.ok()).toBe(true);
   await expect.poll(async () => (await consultar<Apont[]>(`apontamentos_producao?select=id&id=eq.${ap.id}`)).length).toBe(0);
-  // a FK do histórico vira nula ao apagar; o id fica em dados_anteriores.apontamento_id
-  const hist = await consultar<{ id: string }[]>(`apontamento_producao_historico?select=id&dados_anteriores->>apontamento_id=eq.${ap.id}`);
-  expect(hist.length, "exclusão pela tela deixa histórico").toBeGreaterThan(0);
+  // a FK do histórico vira nula ao apagar (o id do apontamento fica só dentro do jsonb, que não é mais legível)
+  expect((await consultar<{ id: string }[]>(`apontamento_producao_historico?select=id&apontamento_id=eq.${ap.id}`)).length, "histórico desligado do apontamento apagado").toBe(0);
+  const novas = await consultar<{ id: string }[]>(`apontamento_producao_historico?select=id&apontamento_id=is.null&alterado_por=eq.${adminId}&alterado_em=gte.${encodeURIComponent(desde)}`);
+  expect(novas.filter((h) => !ligadasAntes.includes(h.id)).length, "exclusão pela tela deixa histórico").toBeGreaterThan(0);
+  const ligadasDepois = await consultar<{ id: string }[]>(`apontamento_producao_historico?select=id&apontamento_id=is.null&id=in.(${["00000000-0000-0000-0000-000000000000", ...ligadasAntes].join(",")})`);
+  expect(ligadasDepois.length, "o histórico anterior do apontamento é preservado").toBe(ligadasAntes.length);
 });
 
 test("push simulado: aviso de ocorrência chega ao servidor e NADA sai da máquina", async ({ request }) => {

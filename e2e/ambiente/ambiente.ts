@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-export const GATEWAY = "http://127.0.0.1:54321";
+export const GATEWAY = process.env.E2E_GATEWAY || "http://127.0.0.1:54321"; // E2E_GATEWAY: só para outro gateway LOCAL (ex.: 127.0.0.1:54322)
 
 /** Perfis do banco anonimizado sittech_e2e (e-mails sintéticos). Permissões conferidas no banco em 01/12/2026. */
 export const PERFIS = [
@@ -49,9 +49,12 @@ export async function consultar<T = unknown>(caminho: string): Promise<T> {
   if (!r.ok) throw new Error(`consulta ${caminho}: ${r.status} ${await r.text()}`);
   return r.json() as Promise<T>;
 }
+// V15 (preço de venda protegido): `authenticated` perde o SELECT das colunas de preço — inclusive para o admin, que
+// passa a ler o preço pelas views. `select=*` nessas tabelas recebe 42501; para CONTAR linhas basta a chave.
+const COLUNA_CONTAGEM: Record<string, string> = { produtos: "id", previsao_itens: "id", apontamentos_producao: "id" };
 export async function contar(tabela: string, filtro = ""): Promise<number> {
   const t = await tokenLeitura();
-  const r = await fetch(`${GATEWAY}/rest/v1/${tabela}?select=*${filtro ? "&" + filtro : ""}`, { method: "HEAD", headers: { apikey: t, authorization: `Bearer ${t}`, prefer: "count=exact" } });
+  const r = await fetch(`${GATEWAY}/rest/v1/${tabela}?select=${COLUNA_CONTAGEM[tabela] ?? "*"}${filtro ? "&" + filtro : ""}`, { method: "HEAD", headers: { apikey: t, authorization: `Bearer ${t}`, prefer: "count=exact" } });
   return Number((r.headers.get("content-range") || "*/0").split("/")[1]);
 }
 export async function logGateway(): Promise<{ t: number; m: string; u: string; papel: string | null }[]> {
