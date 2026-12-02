@@ -61,7 +61,7 @@ function sessao(u) {
   const rt = crypto.randomBytes(16).toString("hex"); refresh.set(rt, u.auth_user_id);
   return { access_token, token_type: "bearer", expires_in: 3600, expires_at: agora + 3600, refresh_token: rt, user };
 }
-const ORIGENS = new Set(["http://127.0.0.1:3100", "http://localhost:3100"]);
+const ORIGENS = new Set(["http://127.0.0.1:3100", "http://localhost:3100", "http://127.0.0.1:3101", "http://127.0.0.1:3102", "http://127.0.0.1:3103"]); // só servidores locais de DEV
 let origemAtual = "http://127.0.0.1:3100";
 const json = (res, status, obj) => { res.writeHead(status, { "content-type": "application/json", "access-control-allow-origin": origemAtual, vary: "origin" }); res.end(obj === undefined ? "" : JSON.stringify(obj)); };
 const lerCorpo = (req) => new Promise((ok) => { const c = []; req.on("data", (x) => c.push(x)); req.on("end", () => ok(Buffer.concat(c))); });
