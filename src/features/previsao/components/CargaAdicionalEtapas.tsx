@@ -137,7 +137,7 @@ export default function CargaAdicionalEtapas(p: CargaAdicionalEtapasProps) {
             <>
               <p className="stx-cob-sub">
                 <b>+{formatQtd(sugestao.acabadoTotal)} peças de produto acabado</b> e {formatQtd(sugestao.estoqueTotal)} peças de estoque intermediário.
-                {" "}Faturamento potencial do acabado (indicador à parte, <u>não</u> soma ao previsto): <b>{formatBRL(sugestao.valorPotencial)}</b>.
+                {typeof sugestao.valorPotencial === "number" && <>{" "}Faturamento potencial do acabado (indicador à parte, <u>não</u> soma ao previsto): <b>{formatBRL(sugestao.valorPotencial)}</b>.</>}
               </p>
               <div className="stx-cob-rolagem">
                 <table className="stx-cob-tabela">
@@ -177,7 +177,7 @@ export default function CargaAdicionalEtapas(p: CargaAdicionalEtapasProps) {
                     </small>
                     <small>sem este produto a cobertura iria para {pct(pp.coberturaSemEle.percentual)} ({horasPessoa(pp.coberturaSemEle.horasSemPosto)} ociosas)</small>
                   </span>
-                  <span>{formatBRL(pp.valorPotencial)}</span>
+                  <span>{typeof pp.valorPotencial === "number" ? formatBRL(pp.valorPotencial) : ""}</span>
                 </div>
               ))}
               <p className="stx-cob-dica">O produto acabado tem prioridade: o estoque intermediário só usa a capacidade que sobra e nunca tira a de um produto acabado. Nada é aplicado automaticamente.</p>

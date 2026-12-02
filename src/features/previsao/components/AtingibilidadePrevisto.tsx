@@ -78,7 +78,7 @@ export function CartoesCoberturaAtingibilidade({ cob, pessoas, ating, semAnalise
           {ating.diagnosticoGlobal.mensagem && <p className="stx-duo-sub"><b>{ating.diagnosticoGlobal.mensagem}</b></p>}
           <p className="stx-duo-sub">
             {ating.atingiveis} atingíveis · {ating.atingiveisNoLimite} no limite · {ating.emRisco} em risco · {ating.impossiveis} impossíveis
-            {ating.faltaTotalPlano > 0 ? ` · faltam ${formatQtd(ating.faltaTotalPlano)} peças (${formatBRL(ating.valorEmRisco)})` : ""}
+            {ating.faltaTotalPlano > 0 ? ` · faltam ${formatQtd(ating.faltaTotalPlano)} peças${typeof ating.valorEmRisco === "number" ? ` (${formatBRL(ating.valorEmRisco)})` : ""}` : ""}
           </p>
           {semAnalise && <p className="stx-duo-sub">Sem equipe disponível nos períodos restantes.</p>}
         </section>

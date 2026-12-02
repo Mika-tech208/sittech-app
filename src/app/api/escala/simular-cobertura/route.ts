@@ -15,6 +15,7 @@ import { temPermissao } from "@/lib/permissoes";
 import { criarEscalaIO, resolverPrevisaoPorSemana } from "@/lib/escala/supabaseIO";
 import { aplicarRascunhoItens, RascunhoInvalidoError, simularCobertura } from "@/lib/escala/simularCobertura";
 import { INDISPONIVEL } from "@/features/produto-canonico/indicadores";
+import { podeVerPrecoVenda, semValoresDeVenda } from "@/lib/precoVenda";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -48,7 +49,11 @@ export async function POST(request: Request) {
     if (estado.produtoUnico) return NextResponse.json({ ok: true, indisponivel: true, mensagem: INDISPONIVEL.mensagem });
 
     const resultado = simularCobertura(estado, Date.now(), { sugerir: body.sugerir === true });
-    return NextResponse.json({ ok: true, ...resultado });
+    // V15 (02/12): a simulação roda como service_role (com o preço gravado) — o CÁLCULO não muda. Para quem
+    // não pode ver preço (ex.: só `escala_producao`), a RESPOSTA sai sem os valores de venda
+    // (valorUnitario, valorPotencial, valorEmRisco, valorMarginal). Mesmo critério de pode_ver_preco_venda().
+    const visivel = podeVerPrecoVenda(auth.usuario) ? resultado : semValoresDeVenda(resultado);
+    return NextResponse.json({ ok: true, ...visivel });
   } catch (e) {
     console.error("escala/simular-cobertura:", e instanceof Error ? e.message : e);
     return NextResponse.json({ erro: "Falha ao simular a cobertura." }, { status: 500 });
