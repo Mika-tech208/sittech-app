@@ -1,0 +1,112 @@
+# Fase 2 — Visão geral de Produção Real no Precision UI
+
+Tela: `/producao-real/visao-geral` · Branch local `feat/precision-ui-visao-geral` (worktree `.worktrees/feat-visao-geral`), **sem push**.
+Data: 02/12/2026 · Ambiente: local isolado (gateway 127.0.0.1:54321, banco anonimizado). Relógio do navegador fixo em 01/12/2026 10:30 (igual ao e2e).
+
+## 1. O que mudou
+
+| Commit | Conteúdo |
+|---|---|
+| `40c7b22` casca | `VisaoGeralPage.tsx`: conteúdo (abaixo da TopBar) envolto em `PrecisionRoot theme={tema}` + Archivo (`fonts.ts`); `PageHeader`, `InstrumentConsole`, duas colunas; erros em `Alert`, "Carregando…" em `LoadingState`. Novo `visaoGeral.css` (só layout, escopado em `[data-ui="precision"]` + prefixo `pxvg-`). |
+| `14d515d` seções | Os 6 componentes de `visao-geral/components/` reescritos só no JSX. |
+
+Arquivos tocados (todos só da Visão geral): `VisaoGeralPage.tsx`, `visaoGeral.css` (novo), `components/SaudeFabricaCards.tsx`, `OcorrenciasAbertasCard.tsx`, `SituacaoSemanaCard.tsx`, `ParadasResumoCard.tsx`, `RecursoPressionadoCard.tsx`, `PrincipaisAtencoes.tsx`.
+**Não tocados:** `index.ts` (orquestrador), `types.ts`, hooks, `src/lib/**`, motores, Sidebar/TopBar/layout, `GlobalStyles` (as classes `stx-vg-*` antigas ficaram sem uso, mas não foram removidas — são do shell global), design system (`src/components/precision/**` sem nenhuma alteração).
+
+Diff resumido da página: só o bloco de retorno autenticado com permissão mudou (linhas do conteúdo). Hooks, ordem de carregamento, `podeVer`, `useEffect` da busca de 28 dias, `useMemo` de `gerarVisaoGeralProducaoReal`, cálculo de meta da Sidebar (`metaSemanalFinal` etc.), telas de login/recuperação/`AcessoNegado`, `TopBarActions`, `AccountModal` e o modo privado estão idênticos.
+
+## 2. Mapeamento V5 → componentes
+
+| V5 (`telas5.js` → `visao()`) | Agora |
+|---|---|
+| `.ph` cabeçalho + subtítulo da janela + `.pill-s` "Semana atual" | `PageHeader` (title, subtitle = mesmo texto inline da janela, actions = `Badge`) |
+| `.console.vg-c` (OEE hero + 3 leituras + Agora) | `InstrumentConsole` com `Metric` (OEE `size="hero"`) + `CapacityMeter onConsole` (sem valor duplicado; OEE com escala 100%) |
+| `.c-ag` Agora | coluna do console (lista com marca vermelha); no 1920 é a 5ª coluna, em 1366/768 vira faixa inteira |
+| `.s-sit` tabela | `Plate` + `SectionHeader` + `DataTable` (Produto = `th scope=row`; régua `CapacityMeter overflow="aboveForecast"`; estado em `Badge` com glifo; rotas alternativas = `IndicadorIndisponivel` existente) |
+| `.s-gar` Recurso mais pressionado | `Plate` + `Metric size="lg"` (tom crítico e ▲ só se `pctUso > 100`, mesma condição de antes) + `CapacityMeter overflow="overload"` |
+| `.s-pd` Paradas | `Plate` + `Metric`/`FinancialMetric` em grade 2×2 + lista de motivos com barra |
+| `.s-at` Principais atenções | `Plate` + lista de `<button>` com `SeverityIndicator` |
+| `.inv` barra "Investigar" | **não criada** (seria navegação nova); os links existentes ficaram nos cabeçalhos das placas |
+
+Não usado da V5 por exigir texto novo: "clique numa linha para abrir…", "as 3 primeiras da fila de desvios", "semana atual" em Paradas, "Produtividade →/Paradas →/sem destino" nas atenções, "Causas · top 5 motivos", e a mudança do "Maior déficit" para a placa do Recurso (ficou na Situação da semana, texto idêntico).
+
+## 3. Checklist do que foi preservado
+
+- [x] **OEE, Performance, Disponibilidade, Qualidade**: mesmo `formatarPercentualIndicador` (ponto decimal, "N/A" se nulo); legendas "só períodos apontados" e "sem teto em 100%"; "Sem dados no período." quando `!temDados`.
+- [x] **Ocorrências abertas (Agora)**: mesmo contador singular/plural, "Há {tempo}", "motivo · descrição", vazio "Nenhuma máquina parada agora.", botão "Ir para apontamento →" → `/producao-real`.
+- [x] **Situação da semana**: mesmas linhas/ordem, `formatarPecas`, `%` com a MESMA expressão inline `(producaoAcabadaObservada / previsto) * 100` e `toFixed(1)`, "N/A" se previsto 0; rótulos de estado idênticos; rotas alternativas com a mensagem oficial; linha inteira clicável → `/producao-real/validacao-previsao` (verificado clicando na célula da régua, na célula do estado e com Tab+Enter); "Nenhuma previsão lançada para esta semana."
+- [x] **Gargalo / recurso pressionado**: nome + " (gargalo)", `%` sem teto, legenda com `toFixed(1)` das horas e a ressalva ">100%"; `IndicadorIndisponivel` quando indisponível; vazio "Nenhum recurso pressionado calculado no momento."; "Ver →" → validação.
+- [x] **Déficits**: "Maior déficit projetado (estimativa): {produto} — {n} peças" (texto idêntico).
+- [x] **Desvios / Principais atenções**: `verNaOrigem` copiada sem mudança (rota + `dataInicial,dataFinal,produtoId,maquinaId,operacaoId`); cursor só quando há link; "Ver desvios →" → `/producao-real/desvios`; texto do vazio idêntico.
+- [x] **Paradas**: minutos, custo do tempo ocioso, capacidade perdida "… pç", impacto "(parcial)" + "N parada(s) sem contexto econômico", máquina mais afetada, motivos com `percentualDoTotal.toFixed(0)%`; "Ver →" → `/producao-real/paradas?dataInicial&dataFinal`; vazio "0 min parado no período.".
+- [x] **Impactos econômicos / ocultação financeira**: valores continuam vindo de `formatBRL` (mesmo `setModoPrivadoAtivo` global). Teste RTL temporário (apagado depois): no modo privado o texto vira "R$ ••••" e "812" não aparece no DOM. Não foi usado o `private` do `FinancialMetric` para não criar um segundo mecanismo.
+- [x] **Links**: todos os destinos e query strings iguais (tabela §4).
+- [x] **Filtros**: a tela não tem filtros nem lê parâmetros de URL (inventário 03 §3); com e sem `?dataInicial=…&dataFinal=…` o resultado é o mesmo, antes e depois.
+- [x] **Permissões**: `producao_real_historico`, `AcessoNegado`, LoginScreen/Recovery intactos (código fora do bloco alterado).
+- [x] **Estados/ressalvas**: "Carregando…", erros dos hooks (agora em `Alert` crítico, mesmo texto + prefixo "Crítico:" só para leitor de tela), rótulo da janela "… · composição dos domínios já existentes, nada recalculado aqui".
+- [x] **Tema**: `PrecisionRoot theme={tema}` usando o `useTema()` que a página já tinha; o mecanismo global (`data-tema`, localStorage) não mudou. Só a área de conteúdo tem `data-ui="precision"`.
+
+`mistos-risco`: `calcularMetaSemanalSidebar` (os `useMemo` da meta) e a montagem das query strings (`qs`, `verParadas`, `verNaOrigem`) ficaram com o MESMO código inline; nada foi para o design system.
+
+## 4. Comparação antes × depois (mesmo banco, capturados em paralelo)
+
+Antes = `http://127.0.0.1:3100` (código original); depois = `http://127.0.0.1:3101` (este branch). Viewport 1440×900, admin, filtro `?dataInicial=2026-11-23&dataFinal=2026-11-29` e sem filtro.
+
+| Item | Antes | Depois | Referência gravada (01/12) |
+|---|---|---|---|
+| Performance | 101.2% | 101.2% | 105.5% |
+| Disponibilidade | 100.0% | 100.0% | 100.0% |
+| Qualidade | 100.0% | 100.0% | 100.0% |
+| OEE | 101.2% | 101.2% | 105.5% |
+| Caixa Amarela 4x2 | 70.500 · 26.5% · indisponível (rotas) | igual | igual |
+| Plug Macho | 1.700 · 100.0% · Concluído | igual | igual |
+| Conector 3" | 2.000 · 55.0% · indisponível | igual | igual |
+| Pino | 54.000 · 29.8% · indisponível | igual | igual |
+| Conector 1" (Produto Único) | 89.600 · 0.0% · indisponível | igual | igual |
+| Luva 1.1/4" | 10.500 · 0.0% · indisponível | igual | igual |
+| Atenções (ordem) | Parafusadeira 11, Embalagem 17, Parafusadeira Dupla | igual | Rosq. 5, Rosq. 3, Paraf. 11 |
+| Agora | Nenhuma máquina parada agora. | igual | (linha filtrada) |
+| Paradas | 0 min parado no período. | igual | igual |
+| Recurso mais pressionado | indicador indisponível (rotas) | igual | igual |
+| Com × sem filtro de URL | idênticos | idênticos | — |
+
+**Por que a referência difere em Performance/OEE e atenções:** o banco compartilhado mudou entre 01/12 e agora (outra pessoa está rodando fluxos que gravam). Uma captura do "depois" feita mais cedo, quando o banco ainda estava no estado da referência, deu exatamente 105.5% / Rosq. 5, Rosq. 3, Paraf. 11 — igual à referência. Por isso a comparação válida é a feita **em paralelo** (colunas Antes × Depois), que não tem nenhuma diferença de número, texto de aviso ou destino.
+
+Diferenças de texto encontradas (todas de apresentação, aceitas):
+1. Linha da tabela sai junta no `innerText` ("Caixa Amarela 4x2⇥70.500") por ser `<table>` real — mesmos valores.
+2. Legenda da tabela para leitor de tela "Situação da semana por produto" (`caption` oculta).
+3. Marca "100%" da escala da régua do OEE.
+4. Severidade agora também em texto: "▲ CRÍTICO" (antes só a cor do ponto). Mesma classificação do motor; nenhuma informação nova.
+5. Glifo "✓" antes de "Concluído" (decorativo, `aria-hidden`).
+6. Motivos de parada: antes uma linha "A 38% · B 29%", agora uma linha por motivo com barra (mesmos números). Não exercitado no banco atual (0 min de parada) — validado por teste RTL temporário.
+
+Destinos de clique (antes × depois): idênticos — `/producao-real/indicadores?dataInicial=2026-11-30&dataFinal=2026-12-01`, `/producao-real/validacao-previsao` (6 linhas + "Ver validação" + "Ver →" do recurso), `/producao-real/desvios`, `/producao-real/paradas?dataInicial=2026-11-30&dataFinal=2026-12-01[&maquinaId=…]`, `/producao-real`. (Numa das varreduras automáticas o clique em "Ver produtividade" não registrou navegação por tempo; refeito isoladamente: navega para o destino acima.) Observação preexistente: depois de voltar de uma navegação, a ordem das 3 atenções às vezes muda (empate entre "Falta de operador"), igual nas duas versões.
+
+## 5. Imagens
+
+`docs/precision-ui/fase2/imagens/`: `antes-` e `depois-` × `1920`, `1366`, `768x1024` × `claro`, `escuro` (12 PNG, página inteira, capturados em paralelo com o mesmo banco).
+Nota técnica: o gateway local só libera CORS para a porta 3100; para a 3101 a captura repassou as chamadas pelo Playwright sem cabeçalho Origin (o ambiente compartilhado não foi alterado). Sessão = estado salvo do admin E2E (nenhuma senha digitada ou exibida).
+
+## 6. Avaliação honesta
+
+**Fidelidade à V5:** alta na estrutura (cabeçalho, console grafite com OEE em destaque e réguas com marca de 100%, Agora no console, duas colunas com placas, tabela densa, severidades com glifo). Diferenças conscientes: sem a barra "Investigar" e sem os textos auxiliares da V5 (seriam texto/navegação novos); OEE com régua neutra (a V5 usa verde; aqui §13 da tela proíbe cor de julgamento); "Maior déficit" continua na Situação da semana; a barra superior e o menu continuam os do app atual (fora do escopo), então a página mistura a casca antiga com o conteúdo Precision.
+**Experiência real:** a leitura principal (saúde + "agora") ficou numa única faixa escura, muito mais rápida de ler que a grade solta anterior; as linhas de produto ganharam régua com marca de 100% e estado com glifo. Ponto fraco: a mensagem oficial "INDICADOR TEMPORARIAMENTE INDISPONÍVEL…" ocupa 4 linhas na coluna Estado em 1366 e 768, deixando a tabela alta (mesma situação da V5); a área de canvas começa logo abaixo da TopBar, com o fundo do app ao redor da barra superior.
+
+## 7. Validação
+
+| Verificação | Resultado |
+|---|---|
+| `npx tsc --noEmit` | aprovado (após o build; antes dele só o erro conhecido de `LayoutProps`) |
+| `npx eslint src/features/producao-real/visao-geral` | 1 erro + 1 aviso **preexistentes** (`set-state-in-effect` na linha do `useEffect` não alterada; variável sem uso no teste); nenhum novo |
+| `npx vitest run src/features/producao-real/visao-geral src/components/precision` | 188 aprovados, 1 falha **preexistente** (`visaoGeral` caso 11/12, registrada em `falhas-preexistentes.md`) |
+| `npm run build` | sem `.env.local` o build de produção não acha `NEXT_PUBLIC_SUPABASE_*` (falha de ambiente, preexistente, em `/escala-producao`); com o ambiente local carregado pelo `@next/env` (mesmo carregamento do `next dev`, sem exibir valores) → **aprovado**, `/producao-real/visao-geral` estática |
+| Console do navegador | 0 erros de página nas 12 capturas; 0 requisições externas |
+
+## 8. Pendências / riscos
+
+- Paradas com dados, custo/impacto em R$ e o modo privado não aparecem no banco atual (0 min de parada): validados só por teste RTL temporário, não visualmente.
+- Ocorrências abertas com itens e recurso pressionado com número (sem rotas alternativas) também não existem no banco atual — layout desses estados não foi visto no navegador.
+- `position: relative` em `<tr>` (linha clicável) depende de navegador moderno (Chrome/Edge/Safari atuais ok).
+- As classes `stx-vg-*` em `GlobalStyles` ficaram órfãs; removê-las é mudança do shell global (fora do escopo).
+- O build exige variáveis públicas do Supabase; o pipeline (Vercel) já as tem.
+- Nada publicado; branch só local.
