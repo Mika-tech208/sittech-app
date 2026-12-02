@@ -474,8 +474,10 @@ exports[`interface — onde a permissão é checada > arquivos de UI que checam 
   "src/features/producao-real/ApontamentosRealizadosPage.tsx": {
     "acessoNegado": true,
     "chaves": [
+      "escala_fechamento",
       "escala_fechamento_excecao",
       "producao_real_apontamentos_realizados",
+      "producao_real_historico",
     ],
     "checagensAdmin": 0,
   },
@@ -486,6 +488,7 @@ exports[`interface — onde a permissão é checada > arquivos de UI que checam 
       "escala_fechamento_excecao",
       "producao_real_apontamento",
       "producao_real_apontamentos_realizados",
+      "producao_real_historico",
       "producao_real_ocorrencias",
     ],
     "checagensAdmin": 0,

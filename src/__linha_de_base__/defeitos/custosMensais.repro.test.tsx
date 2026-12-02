@@ -121,16 +121,11 @@ describe("Custos mensais (SittechApp, aba custos) — reprodução", () => {
     expect(screen.getByText("Nenhum custo fixo cadastrado ainda.")).toBeInTheDocument();
   });
 
-  it("defeito preexistente: com 1 custo fixo a aba lança TypeError em f.nome.trim() (custo fixo não tem `nome`)", () => {
+  it("CORRIGIDO em 02/12/2026 (fix/custos-mensais): com 1 custo fixo a aba renderiza e mostra o custo", () => {
+    // Antes da correção: TypeError "Cannot read properties of undefined (reading 'trim')" vindo de SittechApp.tsx (f.nome.trim()).
     estado.fixedCosts = [CUSTO_FIXO_SINTETICO];
-    // INVERTER quando a correção for autorizada (ver cabeçalho)
-    let erro: unknown = null;
-    try { render(<SittechApp />); } catch (e) { erro = e; }
-    expect(erro).toBeInstanceOf(TypeError);
-    // mensagem exata do V8: prova que é o `.trim()` em `undefined` (f.nome), não outro erro de ambiente
-    expect(String((erro as Error).message)).toMatch(/Cannot read properties of undefined \(reading 'trim'\)/);
-    // e o ponto de origem é o componente real
-    expect(String((erro as Error).stack)).toMatch(/SittechApp\.tsx/);
+    render(<SittechApp />);
+    expect(screen.getByText("Aluguel do galpao (sintetico)")).toBeInTheDocument();
   });
 
   it("contraprova: o MESMO custo com um campo `nome` (que o hook real nunca entrega) renderiza — a causa é só a falta de `nome`", () => {
