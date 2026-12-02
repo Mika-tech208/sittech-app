@@ -709,6 +709,7 @@ export default function ProducaoRealPainelPage() {
           funcionariosAtivos={funcionariosAtivosSimples}
           podeConverterStatus={temPermissao(auth.usuarioLogado, "producao_real_apontamentos_realizados")}
           podeExcluir={temPermissao(auth.usuarioLogado, "producao_real_historico")}
+          podeReabrirPeriodo={temPermissao(auth.usuarioLogado, "escala_fechamento")}
           onFechar={() => setApontamentoResumo(null)}
           onEditado={(id, patch) => {
             setApontamentoResumo((prev) => (prev && prev.id === id ? { ...prev, ...patch } : prev));

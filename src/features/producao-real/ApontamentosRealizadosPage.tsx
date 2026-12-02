@@ -380,6 +380,7 @@ export default function ApontamentosRealizadosPage() {
           funcionariosAtivos={funcionariosAtivosSimples}
           podeConverterStatus={temPermissao(auth.usuarioLogado, "producao_real_apontamentos_realizados")}
           podeExcluir={temPermissao(auth.usuarioLogado, "producao_real_historico")}
+          podeReabrirPeriodo={temPermissao(auth.usuarioLogado, "escala_fechamento")}
           onFechar={() => setApontamentoSelecionado(null)}
           onEditado={(id, patch) => {
             apontamentosHook.atualizarApontamentoLocal(id, patch);
