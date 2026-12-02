@@ -184,7 +184,7 @@ export default function ProdutosPage() {
   }
 
   function editProduto(p: Produto) {
-    setProdutoForm({ nome: p.nome, referencia: p.referencia, valorUnitario: String(p.valorUnitario), prioridade: p.prioridade || "media" });
+    setProdutoForm({ nome: p.nome, referencia: p.referencia, valorUnitario: p.precoOculto ? "" : String(p.valorUnitario), prioridade: p.prioridade || "media" });
     setProdutoRoteiro(roteiroParaFormulario(p.roteiro));
     setEditingProdutoId(p.id);
     setShowProdutoForm(true);
@@ -408,7 +408,7 @@ export default function ProdutosPage() {
                         )}
                       </div>
                       </div>
-                      <span className="num">{formatBRL(p.valorUnitario)}</span>
+                      <span className="num">{p.precoOculto ? "—" : formatBRL(p.valorUnitario)}</span>
                       {canonico && rotas.length > 0 ? (
                         <>
                           <ValoresPorRota rotas={rotas} campo="custo" formatarMoeda={formatBRL} />

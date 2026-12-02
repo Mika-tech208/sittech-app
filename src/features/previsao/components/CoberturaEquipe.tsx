@@ -162,7 +162,7 @@ export default function CoberturaEquipe({ semanaInicio, itens, modoSimulacao, sa
         return {
           produto_id: i.produtoId,
           quantidade: i.quantidade,
-          valor_unitario: i.valorUnitario,
+          valor_unitario: i.precoOculto ? undefined : i.valorUnitario, // V15: sem preço visível, o servidor usa o gravado
           quantidade_adicional: modoWip ? acabadoDe(etapas, re[i.id] ?? {}) : Math.max(0, toNumber(r[i.id] ?? 0) || 0),
           ...(modoWip ? { adicional_etapas: numerosDeEtapas(etapas, re[i.id] ?? {}) } : {}),
           maquinas_por_etapa: i.maquinasPorEtapa ?? {},

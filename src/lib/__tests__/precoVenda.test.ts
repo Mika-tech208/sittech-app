@@ -1,0 +1,111 @@
+import { describe, it, expect } from "vitest";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  comPreco, lerPrecosItensPrevisao, lerPrecosProdutos, temPrecoOculto, viewDePrecoAusente, TAMANHO_PAGINA_PRECO,
+} from "@/lib/precoVenda";
+
+type Resp = { data: Record<string, unknown>[] | null; error: { code?: string; message?: string } | null };
+
+// Cliente falso: registra as consultas e responde por tabela (e por faixa, para a paginação).
+function clienteFalso(respostas: Record<string, (de: number, ate: number) => Resp>) {
+  const chamadas: { tabela: string; colunas: string; filtro?: [string, string[]]; ordem?: string; faixa?: [number, number] }[] = [];
+  const cliente = {
+    from(tabela: string) {
+      const c: (typeof chamadas)[number] = { tabela, colunas: "" };
+      chamadas.push(c);
+      const q = {
+        select(colunas: string) { c.colunas = colunas; return q; },
+        in(col: string, vals: string[]) { c.filtro = [col, vals]; return q; },
+        order(col: string) { c.ordem = col; return q; },
+        range(de: number, ate: number) {
+          c.faixa = [de, ate];
+          const f = respostas[tabela];
+          return Promise.resolve(f ? f(de, ate) : { data: null, error: { code: "PGRST205", message: "Could not find the table" } });
+        },
+      };
+      return q;
+    },
+  };
+  return { cliente: cliente as unknown as SupabaseClient, chamadas };
+}
+
+describe("viewDePrecoAusente", () => {
+  it("reconhece view inexistente (antes da migration / depois da reversão)", () => {
+    expect(viewDePrecoAusente({ code: "PGRST205" })).toBe(true);
+    expect(viewDePrecoAusente({ code: "42P01" })).toBe(true);
+    expect(viewDePrecoAusente({ message: "Could not find the table 'public.produtos_preco_venda' in the schema cache" })).toBe(true);
+  });
+  it("não confunde permissão negada nem ausência de erro", () => {
+    expect(viewDePrecoAusente({ code: "42501", message: "permission denied for table produtos" })).toBe(false);
+    expect(viewDePrecoAusente(null)).toBe(false);
+  });
+});
+
+describe("lerPrecosProdutos", () => {
+  it("lê pela view de preço", async () => {
+    const { cliente, chamadas } = clienteFalso({
+      produtos_preco_venda: () => ({ data: [{ produto_id: "a", valor_unitario: "12.5" }, { produto_id: "b", valor_unitario: 3 }], error: null }),
+    });
+    const m = await lerPrecosProdutos(cliente);
+    expect([...m]).toEqual([["a", 12.5], ["b", 3]]);
+    expect(chamadas.map((c) => c.tabela)).toEqual(["produtos_preco_venda"]);
+  });
+  it("view vazia (sem permissão) => mapa vazio, sem tentar a tabela", async () => {
+    const { cliente, chamadas } = clienteFalso({ produtos_preco_venda: () => ({ data: [], error: null }) });
+    expect((await lerPrecosProdutos(cliente)).size).toBe(0);
+    expect(chamadas).toHaveLength(1);
+  });
+  it("view ausente => lê a coluna da tabela como antes", async () => {
+    const { cliente, chamadas } = clienteFalso({ produtos: () => ({ data: [{ id: "a", valor_unitario: 7 }], error: null }) });
+    expect([...(await lerPrecosProdutos(cliente))]).toEqual([["a", 7]]);
+    expect(chamadas.map((c) => `${c.tabela}:${c.colunas}`)).toEqual(["produtos_preco_venda:produto_id, valor_unitario", "produtos:id, valor_unitario"]);
+  });
+  it("tabela recusada (coluna revogada) => mapa vazio, sem lançar", async () => {
+    const { cliente } = clienteFalso({
+      produtos_preco_venda: () => ({ data: null, error: { code: "42501", message: "permission denied for view" } }),
+    });
+    expect((await lerPrecosProdutos(cliente)).size).toBe(0);
+  });
+  it("pagina além do max_rows do PostgREST", async () => {
+    const total = TAMANHO_PAGINA_PRECO + 5;
+    const { cliente, chamadas } = clienteFalso({
+      produtos_preco_venda: (de, ate) => ({
+        data: Array.from({ length: Math.max(0, Math.min(ate, total - 1) - de + 1) }, (_, k) => ({ produto_id: `p${de + k}`, valor_unitario: 1 })),
+        error: null,
+      }),
+    });
+    expect((await lerPrecosProdutos(cliente)).size).toBe(total);
+    expect(chamadas).toHaveLength(2);
+  });
+});
+
+describe("lerPrecosItensPrevisao", () => {
+  it("filtra pelas previsões pedidas", async () => {
+    const { cliente, chamadas } = clienteFalso({
+      previsao_itens_preco_venda: () => ({ data: [{ item_id: "i1", previsao_id: "p1", valor_unitario: 9 }], error: null }),
+    });
+    expect([...(await lerPrecosItensPrevisao(cliente, ["p1"]))]).toEqual([["i1", 9]]);
+    expect(chamadas[0].filtro).toEqual(["previsao_id", ["p1"]]);
+  });
+  it("sem previsões => nenhuma consulta", async () => {
+    const { cliente, chamadas } = clienteFalso({});
+    expect((await lerPrecosItensPrevisao(cliente, [])).size).toBe(0);
+    expect(chamadas).toHaveLength(0);
+  });
+});
+
+describe("comPreco / temPrecoOculto", () => {
+  it("aplica o preço quando visível (sem marca)", () => {
+    const r = comPreco({ id: "a", valorUnitario: 0, nome: "x" }, new Map([["a", 4.2]]));
+    expect(r).toEqual({ id: "a", valorUnitario: 4.2, nome: "x" });
+    expect("precoOculto" in r).toBe(false);
+  });
+  it("sem preço visível => 0 + precoOculto", () => {
+    expect(comPreco({ id: "a", valorUnitario: 99 }, new Map())).toEqual({ id: "a", valorUnitario: 0, precoOculto: true });
+  });
+  it("gravação com item de preço oculto é detectada", () => {
+    expect(temPrecoOculto({ itens: [{}, {}] })).toBe(false);
+    expect(temPrecoOculto({ itensRealizados: [{ precoOculto: true }] })).toBe(true);
+    expect(temPrecoOculto({})).toBe(false);
+  });
+});
