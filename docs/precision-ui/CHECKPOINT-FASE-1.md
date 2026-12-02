@@ -54,3 +54,16 @@ Concluída. Detalhes em `RELATORIO-ESTABILIZACAO.md`.
 
 ## Checkpoint 02/12 (fim do dia)
 Ver RELATORIO-PUBLICACAO-SEGURANCA-FASE2.md. PROD = ad4e858 (3 correções). Etapa 1 aplicada em PROD. Fase 2 em `feat/precision-ui-visao-geral` (local). Serviços locais desligados.
+
+## Checkpoint 02/12 17:05 (limite de uso)
+- PROD: 6075079 (arredondamento) + correções anteriores; etapa 1 aplicada; cadastro público desligado.
+- Etapas 2 e 3: NÃO aplicadas. Às 17:05 ainda havia atividade (último apontamento 16:55, 22 gravações em 30 min, 1 sessão ativa).
+- Para aplicar, quando a atividade parar:
+  1. Checar a atividade com a consulta somente leitura do checkpoint.
+  2. Fazer backup.
+  3. `prod-executar.ps1 -Acao arquivo etapa2/etapa2.sql`.
+  4. Comparar `impressao-seguranca.sql` com `esperado-prod/apos-etapa-1-2.txt`.
+  5. Aplicar a etapa 3 e comparar com `apos-etapa-1-2-3.txt`.
+- Reversões: `etapa3-reversao.sql`, depois `etapa2-reversao.sql`.
+- V15: branch local `feat/v15-preco-protegido` (46594bc), não publicar ainda.
+- Fase 2: branch local `feat/precision-ui-visao-geral`, aguarda aprovação visual.
