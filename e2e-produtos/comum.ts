@@ -111,3 +111,47 @@ export async function capturar(browser: import("@playwright/test").Browser, c: C
   await p.screenshot({ path: path.join(PASTA_IMAGENS, `${c.nome}.png`), fullPage: !!c.inteira });
   await ctx.close();
 }
+
+/** Extrai a lista da tela NOVA (Precision UI) no MESMO formato da antiga — o texto antigo é reconstruído das partes visíveis. */
+export async function extrairDepois(page: Page): Promise<LinhaNorm[]> {
+  return page.getByTestId("produto-linha").evaluateAll((linhas) => linhas.map((l) => {
+    const q = (el: Element, id: string) => el.querySelector(`[data-testid="${id}"]`);
+    const qa = (el: Element, id: string) => [...el.querySelectorAll(`[data-testid="${id}"]`)];
+    const txt = (el: Element | null) => (el?.textContent ?? "");
+    const VAR: Record<string, string> = { critico: "var(--danger)", atencao: "var(--warning)", positivo: "var(--accent)" };
+    const tom = (el: Element | null) => VAR[el?.closest("[data-tom]")?.getAttribute("data-tom") ?? ""] ?? "";
+    const num = (s: string) => String(Number(s.replace(/\./g, "").replace(",", ".")));
+    const maqs = (et: Element) => (q(et, "etapa-maquinas")?.querySelector(".pxpr-et__sem") ? "" : txt(q(et, "etapa-maquinas")));
+    const rotas = qa(l, "rota");
+    let fluxo: string[];
+    if (rotas.length || q(l, "rotas-nota")) {
+      fluxo = rotas.map((r) => {
+        const etapas = qa(r, "etapa").map((et) => `${txt(q(et, "etapa-operacao"))}${maqs(et) ? ` (${maqs(et)})` : ""}`).join(" → ");
+        return `${txt(q(r, "rota-nome"))}: ${etapas} · custo ${txt(q(r, "custo"))} · margem ${txt(q(r, "margem"))}`.trim();
+      });
+      fluxo.push(txt(q(l, "rotas-nota")).trim());
+    } else if (q(l, "sem-fluxo")) {
+      fluxo = [txt(q(l, "sem-fluxo")).trim()];
+    } else {
+      fluxo = [qa(l, "etapa").map((et) => {
+        const metas = qa(et, "etapa-meta").map((m) => `${m.getAttribute("data-periodo")}:${num(txt(q(m, "etapa-meta-valor")))}`).join(" ");
+        return `${txt(q(et, "etapa-operacao"))} (${metas}${maqs(et) ? " · " + maqs(et) : ""})`;
+      }).join(" → ").trim()];
+    }
+    const blocos = rotas.length ? rotas : [l];
+    return {
+      nome: txt(q(l, "produto-nome")).trim(), ref: txt(q(l, "produto-ref")), pausado: l.hasAttribute("data-pausado"),
+      foto: !q(l, "sem-imagem"), fluxo, valor: txt(q(l, "valor-recebido")).trim(),
+      custo: blocos.map((b) => txt(q(b, "custo")).trim()), margem: blocos.map((b) => txt(q(b, "margem")).trim()), lucro: blocos.map((b) => txt(q(b, "lucro-hora")).trim()),
+      tomMargem: blocos.map((b) => tom(q(b, "margem"))), tomLucro: blocos.map((b) => tom(q(b, "lucro-hora"))),
+    };
+  }));
+}
+
+/** Leitura direta do banco isolado pelo gateway (token de admin obtido no login simulado). */
+export async function rest<T = unknown>(caminho: string, init?: RequestInit): Promise<T> {
+  const tok = await (await fetch(`${GATEWAY}/auth/v1/token?grant_type=password`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "admin1@e2e.invalid", password: senhaDeTeste() }) })).json();
+  const r = await fetch(`${GATEWAY}/rest/v1/${caminho}`, { ...init, headers: { authorization: `Bearer ${tok.access_token}`, apikey: "local", "content-type": "application/json", ...(init?.headers || {}) } });
+  const t = await r.text();
+  return (t ? JSON.parse(t) : null) as T;
+}

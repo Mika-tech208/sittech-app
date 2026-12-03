@@ -7,6 +7,10 @@ do $$ begin if current_database() <> 'sittech_e2e_produtos' then raise exception
 begin;
 delete from roteiro_etapas where produto_id in (select id from produtos where nome like 'Sintético%');
 delete from produtos where nome like 'Sintético%';
+-- restos de uma execução interrompida do produtos.e2e.ts (produto criado/editado pela tela e a operação nova)
+delete from roteiro_etapas where produto_id in (select id from produtos where nome like 'E2E Fase 4 —%');
+delete from produtos where nome like 'E2E Fase 4 —%';
+delete from operacoes where nome = 'Operação E2E Fase 4';
 
 create temp table _p(nome text, ref text, valor numeric, ativo boolean) on commit drop;
 insert into _p values
