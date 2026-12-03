@@ -20,7 +20,7 @@ import TopBarActions from "@/components/shell/TopBarActions";
 import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
-import { temPermissao } from "@/lib/permissoes";
+import { podeVerCustoEMargem, temPermissao } from "@/lib/permissoes";
 import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { THEMES } from "@/lib/constants";
@@ -53,7 +53,10 @@ export default function CapacidadeSemanalPage() {
   const shell = useSidebarState("capacidade");
 
   const auth = useAuthSession();
-  const verPreco = podeVerPrecoVenda(auth.usuarioLogado); // V15: sem autorização, a coluna Lucro/hora fica oculta
+  // V15: sem autorização, a coluna Lucro/hora fica oculta. 04/12: lucro/hora depende também do CUSTO (salários e custos
+  // fixos, RLS de Financeiro/Custo por hora); quem vê o preço sem ver o custo (ex.: Previsão + Capacidade sem Financeiro)
+  // veria receita/hora rotulada de lucro => mesma regra de custo/margem. Admin e Financeiro + Custo por hora: sem mudança.
+  const verPreco = podeVerPrecoVenda(auth.usuarioLogado) && podeVerCustoEMargem(auth.usuarioLogado);
   // periodos/diasUteis/diasUteisSemana/operacoes são cadastro-base — vêm do
   // Supabase, mesma fonte usada em /produtos, /maquinas, /custo-hora, /previsao.
   const cadastrosBase = useCadastrosBase(auth.autenticado);

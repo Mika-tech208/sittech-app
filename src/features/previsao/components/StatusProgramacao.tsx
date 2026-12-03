@@ -30,6 +30,8 @@ export interface StatusProgramacaoProps {
   modoSimulacao: boolean;
   onAjustar: () => void;
   formatBRL: (v: number) => string;
+  /** 04/12: false para perfil sem custo/margem — sem o rótulo "(maior lucro/hora)" (a ordem vem da previsão). */
+  mostrarLucroHora?: boolean;
 }
 
 export default function StatusProgramacao(props: StatusProgramacaoProps) {
@@ -45,7 +47,7 @@ export default function StatusProgramacao(props: StatusProgramacaoProps) {
 }
 
 function StatusProgramacaoLinear({
-  analise, capacidadeMaximaSemana, observacoesSetup, modoSimulacao, onAjustar, formatBRL,
+  analise, capacidadeMaximaSemana, observacoesSetup, modoSimulacao, onAjustar, formatBRL, mostrarLucroHora = true,
 }: Omit<StatusProgramacaoProps, "analise" | "capacidadeMaximaSemana"> & { analise: AnaliseCapacidadeSemanal; capacidadeMaximaSemana: CapacidadeMaximaSemana }) {
   const [expandido, setExpandido] = useState(false);
   const atingivel = analise.atingivel;
@@ -181,7 +183,7 @@ function StatusProgramacaoLinear({
                   <p className="stx-observacao-texto">
                     💡 <b>{obs.nome}</b> está sendo dividida entre {obs.ordenados.map((p) => p.nome).join(" e ")}.
                     {" "}Pra reduzir trocas de setup, sugiro rodar o lote inteiro de <b>{obs.ordenados[0].nome}</b> primeiro
-                    {obs.ordenados[0].lucroHora > -Infinity && ` (maior lucro/hora)`}, depois {obs.ordenados.slice(1).map((p) => p.nome).join(", depois ")} — em vez de intercalar entre eles.
+                    {mostrarLucroHora && obs.ordenados[0].lucroHora > -Infinity && ` (maior lucro/hora)`}, depois {obs.ordenados.slice(1).map((p) => p.nome).join(", depois ")} — em vez de intercalar entre eles.
                   </p>
                 </div>
               ))}

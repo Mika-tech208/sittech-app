@@ -115,6 +115,8 @@ export function podeVerPrecoVenda(
 
 /** Aviso discreto mostrado no lugar dos valores ocultos. */
 export const AVISO_PRECO_OCULTO = "Valores financeiros ocultos para o seu perfil";
+// 04/12: perfil que vê o preço mas não o custo (sem Financeiro + Custo por hora): custo, margem e lucro/hora ocultos.
+export const AVISO_CUSTO_MARGEM_OCULTOS = "Custo, margem e lucro/hora ocultos para o seu perfil";
 
 /** Algum item da lista veio com o preço oculto? (a tela então esconde os R$ derivados dele) */
 export function algumPrecoOculto(itens: readonly { precoOculto?: true }[] | null | undefined): boolean {

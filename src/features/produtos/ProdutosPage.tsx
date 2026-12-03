@@ -26,7 +26,9 @@ import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
-import { temPermissao } from "@/lib/permissoes";
+import { podeVerCustoEMargem, temPermissao } from "@/lib/permissoes";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { AVISO_CUSTO_MARGEM_OCULTOS } from "@/lib/precoVenda";
 import { formatBRL, toNumber, setModoPrivadoAtivo, corPorMargemPct, corPorLucroHora } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularPeriodosComDuracao, filtrarPeriodosValidos, calcularHorasPorDia } from "@/lib/calculations/periodos";
@@ -128,15 +130,18 @@ export default function ProdutosPage() {
   const metaSemanalFinal = metaSemanalUsaPrevisto ? resumoSemana.valorPrevisto : faturamentoSemanalNecessario;
 
   // ---- listagem ----
+  // Segurança 04/12: sem Financeiro + Custo por hora o custo chega incompleto (RLS) => custo/margem/lucro-hora ocultos
+  // e a lista fica na ordem carregada (a ordem por lucro/hora seria calculada com custo 0). Quem vê: sem mudança.
+  const verMargem = podeVerCustoEMargem(auth.usuarioLogado);
   // produto único com rotas entra na ordenação pelo lucro/hora da MELHOR rota (o roteiro inteiro em série não é um caminho real)
   const produtosOrdenados = useMemo(
-    () => ordenarProdutosPorLucroHora(produtos, (p) => {
+    () => !verMargem ? produtos : ordenarProdutosPorLucroHora(produtos, (p) => {
       const modelo = modelosCanonicos.find((m) => m.produtoCanonicoId === p.id);
       return modelo
         ? melhorLucroHora(margemPorRota(p, modelo, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao))
         : calcularMargemProduto(p, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao).lucroHora;
     }),
-    [produtos, modelosCanonicos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
+    [verMargem, produtos, modelosCanonicos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
   );
 
   // ---- formulário ----
@@ -304,7 +309,7 @@ export default function ProdutosPage() {
           />
           <div className="stx-prod-header">
             <div>
-              <p className="stx-prod-count">{produtosOrdenados.filter((p) => p.ativo).length} produtos ativos · ordenados por lucro por hora</p>
+              <p className="stx-prod-count">{produtosOrdenados.filter((p) => p.ativo).length} produtos ativos{verMargem ? " · ordenados por lucro por hora" : ""}</p>
               <h1 className="stx-prod-h1">Produtos</h1>
             </div>
             {!showProdutoForm && (
@@ -394,6 +399,7 @@ export default function ProdutosPage() {
                             rotas={rotas}
                             maquinas={maquinas}
                             formatarMoeda={formatBRL}
+                            ocultarValores={!verMargem}
                           />
                         ) : (
                         <p className="stx-prod-fluxo">
@@ -409,7 +415,10 @@ export default function ProdutosPage() {
                       </div>
                       </div>
                       <span className="num">{p.precoOculto ? "—" : formatBRL(p.valorUnitario)}</span>
-                      {canonico && rotas.length > 0 ? (
+                      {!verMargem ? (
+                        // 04/12: custo/margem/lucro-hora ocultos (nunca "R$ 0,00" nem margem 100%)
+                        <><span className="num">—</span><span className="num">—</span><span className="num">—</span></>
+                      ) : canonico && rotas.length > 0 ? (
                         <>
                           <ValoresPorRota rotas={rotas} campo="custo" formatarMoeda={formatBRL} />
                           {p.precoOculto ? (
@@ -447,9 +456,10 @@ export default function ProdutosPage() {
                     </div>
                   );
                 })}
-                <p className="stx-panel-sub" style={{ marginTop: 16, marginBottom: 0 }}>
+                {!verMargem && <AvisoPrecoOculto texto={AVISO_CUSTO_MARGEM_OCULTOS} style={{ marginTop: 16 }} />}
+                {verMargem && <p className="stx-panel-sub" style={{ marginTop: 16, marginBottom: 0 }}>
                   Valor recebido é cadastrado; custo, margem e lucro/hora são calculados a partir do fluxo de produção e do custo por hora — nenhum dos três é editável aqui.
-                </p>
+                </p>}
               </>
             )}
           </div>

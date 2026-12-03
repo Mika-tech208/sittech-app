@@ -131,6 +131,16 @@ export function temAlgumaPermissaoProducaoReal(
 // Segurança 03/12: antes a tela usava a regra do PREÇO (admin, financeiro,
 // produtos, previsao), e perfis Produtos/Previsão sem Financeiro viam meta e
 // custos (estes como "R$ 0,00", pela RLS de custos).
+// Segurança 04/12 (auditoria pós-V15): custo de produção, margem e lucro/hora só para admin ou quem tem
+// Financeiro E Custo por hora. O custo vem dos salários (RLS: só custo_hora) e dos custos fixos (custo_hora ou
+// financeiro): sem as duas permissões o custo sai incompleto (0) e a tela mostraria "R$ 0,00" de custo e margem de
+// 100%. Sem Financeiro, a regra do usuário é não mostrar rentabilidade. Só apresentação: nenhum cálculo muda.
+export function podeVerCustoEMargem(
+  usuarioLogado: { papel: "admin" | "usuario"; permissoes?: string[] } | null | undefined
+): boolean {
+  return temPermissao(usuarioLogado, "financeiro") && temPermissao(usuarioLogado, "custo_hora");
+}
+
 export function podeVerPainelFinanceiro(
   usuarioLogado: { papel: "admin" | "usuario"; permissoes?: string[] } | null | undefined
 ): boolean {

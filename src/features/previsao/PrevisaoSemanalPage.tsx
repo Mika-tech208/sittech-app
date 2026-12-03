@@ -23,7 +23,9 @@ import TopBarActions from "@/components/shell/TopBarActions";
 import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
-import { temPermissao } from "@/lib/permissoes";
+import { podeVerCustoEMargem, temPermissao } from "@/lib/permissoes";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { AVISO_CUSTO_MARGEM_OCULTOS } from "@/lib/precoVenda";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { formatBRL, formatQtd, toNumber, setModoPrivadoAtivo } from "@/lib/format";
@@ -36,7 +38,7 @@ import {
 } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
 import {
-  calcularAnaliseCapacidadeSemanal, calcularCapacidadeMaximaSemana, calcularObservacoesSetup,
+  calcularAnaliseCapacidadeSemanal, calcularCapacidadeMaximaSemana, calcularObservacoesSetup, prioridadeNeutra,
 } from "@/features/capacidade/calculations";
 import { uid } from "@/lib/id";
 import ItensPrevistos, { type PrevItemFormState } from "@/features/previsao/components/ItensPrevistos";
@@ -121,6 +123,10 @@ export default function PrevisaoSemanalPage() {
     [funcionarios, fixedCosts, horasPorDiaCalc, diasUteis]
   );
   const getLucroHora = (produto: Produto) => calcularMargemProduto(produto, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao).lucroHora;
+  // Segurança 04/12: sem Financeiro + Custo por hora o custo chega incompleto (RLS): a sugestão de setup não ordena por
+  // "lucro/hora" (seria receita/hora rotulada de lucro) e a meta de faturamento (custos) fica oculta. Quem vê: sem mudança.
+  const verMargem = podeVerCustoEMargem(auth.usuarioLogado);
+  const prioridadeSetup = verMargem ? getLucroHora : prioridadeNeutra;
 
   // ---- semana em foco ----
   const [semanaAtual, setSemanaAtual] = useState(() => toISODate(mondayOf(new Date())));
@@ -233,8 +239,8 @@ export default function PrevisaoSemanalPage() {
   );
   const resumoProgramacaoPecasLegado = useMemo(() => calcularResumoProgramacaoPecasLegado(produtosProgramadosLegado), [produtosProgramadosLegado]);
   const observacoesSetup = useMemo(
-    () => (ehIndisponivel(analiseCapacidadeSemana) ? [] : calcularObservacoesSetup(analiseCapacidadeSemana, produtos, getLucroHora)),
-    [analiseCapacidadeSemana, produtos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
+    () => (ehIndisponivel(analiseCapacidadeSemana) ? [] : calcularObservacoesSetup(analiseCapacidadeSemana, produtos, prioridadeSetup)),
+    [verMargem, analiseCapacidadeSemana, produtos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
   );
 
   // ---- meta de faturamento ----
@@ -489,7 +495,7 @@ export default function PrevisaoSemanalPage() {
                 <div>
                   <button className="stx-prev-pill-btn" onClick={() => baixarProgramacaoSemanaPDF({
                     semanaAtual, semanaAtualRec, produtos, maquinas, periodosComDuracao, horasPorMaquinaSemana,
-                    duracaoMediaPeriodo, diasProdutivosSemana: diasProdutivos.length, equipeProdutivaCount, getLucroHora, modelosRotas,
+                    duracaoMediaPeriodo, diasProdutivosSemana: diasProdutivos.length, equipeProdutivaCount, getLucroHora: prioridadeSetup, modelosRotas, mostrarLucroHora: verMargem,
                   })}>Exportar PDF</button>
                   <p className="stx-prev-pdf-hint">Cmd/Ctrl+P → Salvar como PDF</p>
                 </div>
@@ -597,6 +603,7 @@ export default function PrevisaoSemanalPage() {
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Meta de faturamento</h2>
                   </div>
+                  {!verMargem ? <AvisoPrecoOculto texto={AVISO_CUSTO_MARGEM_OCULTOS} /> : <>
                   <p className="stx-prev-ref" style={{ marginBottom: 14 }}>
                     Com os custos fixos e de funcionários de hoje ({formatBRL(custoTotalMensalAtual)}/mês) e 9% de imposto, quanto precisa faturar pra bater a margem desejada.
                   </p>
@@ -622,6 +629,7 @@ export default function PrevisaoSemanalPage() {
                       </div>
                     </div>
                   )}
+                  </>}
                 </div>
 
                 <DiasEEquipeSemana
@@ -729,6 +737,7 @@ export default function PrevisaoSemanalPage() {
                     modoSimulacao={modoSimulacao}
                     onAjustar={() => setShowAjustarModal(true)}
                     formatBRL={formatBRL}
+                    mostrarLucroHora={verMargem}
                   />
                 )}
 
