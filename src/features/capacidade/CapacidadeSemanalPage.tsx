@@ -20,7 +20,7 @@ import TopBarActions from "@/components/shell/TopBarActions";
 import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
-import { podeVerPainelFinanceiro, temPermissao } from "@/lib/permissoes";
+import { temPermissao } from "@/lib/permissoes";
 import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { THEMES } from "@/lib/constants";
@@ -104,7 +104,7 @@ export default function CapacidadeSemanalPage() {
   const prioridadeAlocacao = verPreco ? getLucroHora : prioridadeNeutra;
   // Apresentação (integração 03/12): sem Financeiro os custos chegam vazios (RLS) e o lucro/hora exibido seria o preço/hora,
   // sem custo => a COLUNA some com o aviso. A ordem da alocação (motor) não muda.
-  const verMargem = podeVerPainelFinanceiro(auth.usuarioLogado); // PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
+  const verMargem = temPermissao(auth.usuarioLogado, "financeiro"); // = podeVerPainelFinanceiro (mesma regra; chamada direta para não exigir mudar o mock do teste protegido paginaRotasAlternativas). PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
 
   const [semanaAtual, setSemanaAtual] = useState(() => toISODate(mondayOf(new Date())));
   const semanaAtualRec = useMemo(() => selecionarSemana(previsoes, semanaAtual), [previsoes, semanaAtual]);
