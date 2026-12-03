@@ -1,4 +1,5 @@
 -- REVERSÃO do R2: volta ao estado "V15-1 + V15-4". Aplicar ANTES de reverter a V15-4/V15-1. Não mexe em dados.
+grant execute on function public.calcular_custo_hora_operacao_vigente(uuid) to authenticated;
 grant select (custo_hora_operacao_vigente, custo_operacional_periodo_vigente, custo_unitario_referencia_periodo_vigente)
   on public.apontamentos_producao to authenticated;
 
