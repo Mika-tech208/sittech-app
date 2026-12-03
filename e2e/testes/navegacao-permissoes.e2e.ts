@@ -9,11 +9,67 @@ const ROTAS_PROTEGIDAS = [
   "/producao-real/ausencias",
 ];
 
-async function itensDoMenu(p: import("@playwright/test").Page) {
-  // abre todos os grupos e lista os itens visíveis (ordem do menu)
-  const nav = p.locator(".stx-sidebar-itens").first();
-  await nav.waitFor();
-  return (await nav.innerText()).split("\n").map((s) => s.trim()).filter(Boolean);
+// Referência dividida em 03/12/2026 (Precision UI — navegação global): o snapshot antigo `acesso-<perfil>.json` guardava o
+// TEXTO do menu antigo (grupos do acordeão + itens), que muda de formato com o menu por contexto. Agora são dois snapshots
+// independentes do formato do menu:
+//   rotas-<perfil>.json   → mapa rota→permitido/negado (copiado literalmente da referência antiga; NÃO pode mudar)
+//   modulos-<perfil>.json → módulos alcançáveis pelo menu, identificados pelo DESTINO (rota ou ?aba= do monólito), gerado
+//                           com o menu ANTIGO; o menu novo tem de dar a MESMA lista.
+// Ver docs/precision-ui/testes-interface.md (seção "Referência da navegação dividida").
+
+type Pagina = import("@playwright/test").Page;
+
+/** Qual moldura está na tela: a nova (barra superior + menu por contexto) ou a antiga (menu lateral único). */
+async function moldura(p: Pagina): Promise<"nova" | "antiga"> {
+  await p.locator(".pxn-topo, .stx-sidebar-itens").first().waitFor();
+  return (await p.locator(".pxn-topo").count()) ? "nova" : "antiga";
+}
+
+// Menu antigo: itens do monólito são botões sem destino no DOM; o título identifica a aba (mesmas chaves do onNavigateTab).
+const ABA_DO_TITULO_ANTIGO: Record<string, string> = {
+  "Início": "inicio", "Custos mensais": "custos", "Funcionários": "funcionarios", "Faturamento mensal": "faturamento",
+  "Análise de faturamento": "bi", "Dados importados": "prDadosImportados", "Usuários": "usuarios", "Importar dados": "importar",
+};
+
+/** Módulos alcançáveis pelo menu (destino de cada item), em ordem alfabética — o mesmo resultado nas duas molduras. */
+async function modulosDoMenu(p: Pagina): Promise<string[]> {
+  const destinos = new Set<string>();
+  const coletar = async (sel: string) => {
+    const lista = await p.locator(sel).evaluateAll((els, mapa) => els.map((el) => {
+      if (el.tagName === "A") return new URL((el as HTMLAnchorElement).href).pathname;
+      const id = el.getAttribute("data-nav-item") ?? (mapa as Record<string, string>)[el.getAttribute("title") ?? ""] ?? `?titulo=${el.getAttribute("title")}`;
+      return `?aba=${id}`;
+    }), ABA_DO_TITULO_ANTIGO);
+    lista.forEach((d) => destinos.add(d));
+  };
+  if ((await moldura(p)) === "antiga") {
+    // acordeão: cada cabeçalho é clicado duas vezes (abre/fecha) e os itens são coletados nos dois estados
+    const cabecalhos = p.locator(".stx-sidebar-itens .stx-sidebar-grupo-header");
+    await coletar(".stx-sidebar-itens .stx-tab-v");
+    for (let i = 0; i < (await cabecalhos.count()); i++) {
+      for (let k = 0; k < 2; k++) {
+        await cabecalhos.nth(i).click();
+        await coletar(".stx-sidebar-itens .stx-tab-v");
+      }
+    }
+  } else {
+    // menu por contexto: lido pela gaveta (largura de smartphone), que tem uma aba por contexto e mostra o menu de cada um
+    // sem navegar — pela barra superior não daria: "Início" do perfil de supervisão redireciona para /producao-real (como
+    // sempre foi), então o contexto Gestão não fica ativo. A Administração fica no rodapé da gaveta.
+    const janela = p.viewportSize();
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.getByRole("button", { name: "Abrir menu" }).click();
+    const abas = p.locator(".pxn-gaveta-cx .pxn-cx-aba");
+    await abas.first().waitFor();
+    for (let i = 0; i < (await abas.count()); i++) {
+      await abas.nth(i).click();
+      await expect(abas.nth(i)).toHaveAttribute("aria-pressed", "true");
+      await coletar(".pxn-lateral [data-nav-item]");
+    }
+    await p.keyboard.press("Escape");
+    if (janela) await p.setViewportSize(janela);
+  }
+  return [...destinos].sort();
 }
 
 for (const perfil of PERFIS.filter((x) => x.loginValido)) {
@@ -21,7 +77,7 @@ for (const perfil of PERFIS.filter((x) => x.loginValido)) {
     test.setTimeout(300_000);
     const p = await abrirComo(perfil.id, "/");
     await expect(p.getByPlaceholder("senha")).toHaveCount(0);
-    const menu = await itensDoMenu(p);
+    const modulos = await modulosDoMenu(p);
     const acesso: Record<string, "permitido" | "acesso restrito"> = {};
     for (const rota of ROTAS_PROTEGIDAS) {
       await p.goto(rota);
@@ -32,7 +88,8 @@ for (const perfil of PERFIS.filter((x) => x.loginValido)) {
       await p.waitForTimeout(1500);
       acesso[rota] = (await negado.count()) > 0 ? "acesso restrito" : "permitido";
     }
-    expect(JSON.stringify({ menu: menu.filter((m) => !/^R\$|^A\d$|E2E|Meta semanal|da previsão/.test(m)), acesso }, null, 2)).toMatchSnapshot(`acesso-${perfil.id}.json`);
+    expect(JSON.stringify({ acesso }, null, 2), "mapa rota→permitido/negado").toMatchSnapshot(`rotas-${perfil.id}.json`);
+    expect(JSON.stringify({ modulos }, null, 2), "módulos alcançáveis pelo menu").toMatchSnapshot(`modulos-${perfil.id}.json`);
   });
 }
 

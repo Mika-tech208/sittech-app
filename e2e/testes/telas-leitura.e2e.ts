@@ -4,13 +4,27 @@ import { test, expect } from "./fixtures";
 import { contar, consultar } from "../ambiente/ambiente";
 import type { Page } from "@playwright/test";
 
-/** Texto da área principal, sem o menu lateral e sem linhas voláteis (horário atual, "há X min"). */
+/**
+ * Moldura do app (menu lateral, barra superior, trilha) — antiga e nova (Precision UI). O software não usa <main>, então o
+ * texto vinha do <body> inteiro, com o menu junto; desde 03/12 a moldura é ocultada só durante a leitura, para a referência
+ * conter apenas a ÁREA DE CONTEÚDO e valer para as duas molduras. Ver docs/precision-ui/testes-interface.md.
+ */
+const MOLDURA = [".stx-sidebar", ".stx-sidebar-backdrop", ".stx-topbar", ".pxn-topo", ".pxn-lateral", ".pxn-fundo", ".pxn-trilha-raiz", ".stx-intel-trigger", "nextjs-portal"];
+
+/** Texto da área de conteúdo, sem a moldura e sem linhas voláteis (horário atual, "há X min"). */
 async function conteudoPrincipal(p: Page) {
   await p.waitForLoadState("load");
   await p.waitForTimeout(5000); // telas com polling nunca ficam "networkidle"
   const main = p.locator("main").first();
-  const alvo = (await main.count()) ? main : p.locator("body");
-  return (await alvo.innerText())
+  const bruto = (await main.count())
+    ? await main.innerText()
+    : await p.evaluate((sel) => {
+        const estilo = document.createElement("style");
+        estilo.textContent = `${sel.join(",")}{display:none!important}`;
+        document.head.appendChild(estilo);
+        try { return document.body.innerText; } finally { estilo.remove(); }
+      }, MOLDURA);
+  return bruto
     .split("\n").map((s) => s.trim()).filter(Boolean)
     .filter((s) => !/(há \d+ ?(s|min|h)|atualizado|agora|\d{2}:\d{2}:\d{2})/i.test(s))
     .join("\n");

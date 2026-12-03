@@ -50,3 +50,42 @@ Resultado final: ver `RELATORIO-EXECUTIVO-FASE-1.md`, §B.
 - **Upload de foto do produto:** storage em memória, não testado.
 - **pg_cron/fila da Escala:** não existem no banco local.
 - **Relógio:** o do navegador é fixo (01/12 10:30). O servidor e o banco usam o relógio real; por isso o apontamento usa o fluxo retroativo de 01/12.
+
+## 4. Suíte com a navegação nova (03/12) — só seletores, mesmas expectativas funcionais
+
+A suíte passou a funcionar com as **duas molduras** (menu antigo e navegação global da Precision UI). Nenhuma expectativa
+funcional mudou; o que mudou foi **o que se captura** quando a diferença vinha só da moldura.
+
+### 4.1 Referência da navegação dividida (`navegacao-permissoes.e2e.ts`)
+O snapshot antigo `acesso-<perfil>.json` juntava o **texto do menu antigo** (cabeçalhos do acordeão + itens abertos) e o mapa
+rota→permitido/negado. O menu novo é por contexto (barra superior + menu lateral), então o texto não é comparável. Separado em:
+
+| Referência | Conteúdo | Origem | Pode mudar? |
+|---|---|---|---|
+| `rotas-<perfil>-desktop.json` | mapa das 16 rotas → `permitido` / `acesso restrito` | **cópia literal** do campo `acesso` da referência antiga (script, sem regravar) | **Não** |
+| `modulos-<perfil>-desktop.json` | módulos alcançáveis pelo menu, pelo **destino** (rota, ou `?aba=` do monólito), em ordem alfabética | gravada com o **menu antigo** (Next do worktree `precision-ui-fase0`, 03/12) | Só se um módulo entrar/sair do menu |
+
+Por quê: o destino identifica o módulo nas duas molduras (os rótulos mudaram, ex. "Funcionários" da Produção real virou
+"Funcionários (produção)"). Menu antigo: abre/fecha cada grupo do acordeão e lê os itens; menu novo: lê a gaveta (largura de
+smartphone), que tem uma aba por contexto — pela barra superior o contexto Gestão não fica ativo para a supervisão, porque
+"Início" redireciona para `/producao-real` (como sempre). Módulos: admin 25, supervisão (ausências) 5, supervisão (fechamento) 4,
+sem permissão 1 (`?aba=inicio`). As referências antigas `acesso-*.json` ficam na pasta (usadas pela suíte `e2e-navegacao`).
+
+### 4.2 Texto das telas sem a moldura (`telas-leitura.e2e.ts`)
+O software não usa `<main>`; o capturador lia o `<body>` inteiro, com menu, meta semanal, conta, trilha e botões da barra.
+Agora a moldura (`.stx-sidebar`, `.stx-topbar`, `.stx-intel-trigger`, `.pxn-topo`, `.pxn-lateral`, `.pxn-fundo`,
+`.pxn-trilha-raiz`) é ocultada **só durante a leitura**. As referências `.txt` foram recortadas removendo apenas as linhas
+iniciais da moldura antiga (do menu até "Tema claro": 18–30 linhas por tela); o conteúdo ficou intacto. Cópia das referências
+anteriores: `e2e/.referencias/_antes-moldura-03-12/`.
+
+### 4.3 Resultados (03/12)
+- **Contra o menu antigo** (Next do `precision-ui-fase0`): `navegacao-permissoes` + `telas-leitura` **18/18** com as referências
+  novas — prova que o recorte da moldura e as referências de módulos correspondem ao software original.
+- **Contra a navegação nova** (`feat/precision-ui-navegacao`, `2edccfb`, Next em 3100): **35/36**. Navegação: 4 perfis com o
+  **mesmo mapa de 16 rotas** e os **mesmos módulos**; telas Previsão, Paradas, Validação, Produtividade, Escala, Capacidade,
+  Relatórios, Produtos e TV com o **mesmo texto de conteúdo**; fluxos (apontamento, escala, PDF, fechamento, reabrir período,
+  custos) 15/15 + tablet 1/1 (rodados com `--no-deps`, porque a falha abaixo bloqueia as dependências).
+- **Única falha: linha de base da Visão geral** — não vem da moldura: o próprio conteúdo da página foi redesenhado na Fase 2
+  (vírgula decimal "105,5%", ordem OEE primeiro, selo "Estimativa indisponível" no lugar do texto longo, tabela, "Principais
+  atenções"). Os números são os mesmos. Expectativa **não** alterada: aceitar a nova linha de base da Visão geral é decisão
+  pendente (regravar só `visao-geral-desktop.txt` quando a Fase 2 for aprovada para a suíte).
