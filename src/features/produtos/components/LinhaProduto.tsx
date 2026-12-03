@@ -5,7 +5,7 @@
 // margem, lucro/hora). APRESENTAÇÃO PURA: todos os números chegam prontos da página (mesmas fórmulas de antes);
 // as cores chegam prontas de corPorMargemPct/corPorLucroHora (ou ausentes, como antes, para pausado/sem roteiro).
 import type { ReactNode } from "react";
-import { Badge, IconButton } from "@/components/precision";
+import { Badge, Button } from "@/components/precision";
 import type { MargemRota } from "@/features/produto-canonico/margemRotas";
 import { valorDaRota, type CampoRota } from "@/features/produto-canonico/components/ValoresPorRota";
 import type { Maquina, Periodo } from "@/types/domain";
@@ -18,7 +18,8 @@ const svg = (d: ReactNode) => (
 export const IconePausar = () => svg(<><path d="M9 5v14" /><path d="M15 5v14" /></>);
 export const IconeRetomar = () => svg(<path d="M8 5.5v13l10.5-6.5z" />);
 export const IconeEditar = () => svg(<><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></>);
-export const IconeExcluir = () => svg(<><path d="M6 6l12 12" /><path d="M18 6L6 18" /></>);
+// Excluir: lixeira (o "X" anterior se confundia com "fechar")
+export const IconeExcluir = () => svg(<><path d="M4 7h16" /><path d="M9 7V4.5h6V7" /><path d="M6.5 7l1 12.5h9l1-12.5" /><path d="M10 11v5" /><path d="M14 11v5" /></>);
 export const IconeRota = () => svg(<><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h5a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h5" /></>);
 
 const GLIFO = { critico: "▼", atencao: "◆" } as const;
@@ -96,12 +97,17 @@ export interface LinhaProdutoProps {
   onExcluir: () => void;
 }
 
+/**
+ * Ações da linha (Fase 5b): ícone + rótulo visível em todos os tamanhos. O nome acessível continua "Pausar|Retomar|Editar|Excluir <produto>"
+ * (começa pelo rótulo visível) e cada botão chama exatamente o mesmo handler de antes. Excluir continua sem confirmação (comportamento atual).
+ */
 function Acoes({ nome, pausado, onPausar, onEditar, onExcluir }: Pick<LinhaProdutoProps, "nome" | "pausado" | "onPausar" | "onEditar" | "onExcluir">) {
+  const rotuloPausa = pausado ? "Retomar" : "Pausar";
   return (
-    <span className="pxpr-ac">
-      <IconButton label={pausado ? "Retomar" : "Pausar"} aria-label={`${pausado ? "Retomar" : "Pausar"} ${nome}`} icon={pausado ? <IconeRetomar /> : <IconePausar />} onClick={onPausar} className={pausado ? "pxpr-ac--retomar" : undefined} />
-      <IconButton label="Editar" aria-label={`Editar ${nome}`} icon={<IconeEditar />} onClick={onEditar} />
-      <IconButton label="Excluir" aria-label={`Excluir ${nome}`} icon={<IconeExcluir />} tone="danger" onClick={onExcluir} />
+    <span className="pxpr-ac" role="group" aria-label={`Ações de ${nome}`}>
+      <Button variant="ghost" size="sm" className={pausado ? "pxpr-ac__b pxpr-ac--retomar" : "pxpr-ac__b"} aria-label={`${rotuloPausa} ${nome}`} icon={pausado ? <IconeRetomar /> : <IconePausar />} onClick={onPausar}>{rotuloPausa}</Button>
+      <Button variant="ghost" size="sm" className="pxpr-ac__b" aria-label={`Editar ${nome}`} icon={<IconeEditar />} onClick={onEditar}>Editar</Button>
+      <Button variant="ghost" size="sm" className="pxpr-ac__b pxpr-ac--excluir" aria-label={`Excluir ${nome}`} icon={<IconeExcluir />} onClick={onExcluir}>Excluir</Button>
     </span>
   );
 }
@@ -111,9 +117,10 @@ function Identidade({ nome, referencia, pausado, foto }: Pick<LinhaProdutoProps,
     <div className="pxpr-id">
       {foto}
       <div className="pxpr-id__txt">
-        <h3 className="pxpr-id__nome" data-testid="produto-nome">{nome}</h3>
+        {/* nome longo: até 2 linhas na lista larga (o texto completo continua no DOM, no title e aparece inteiro com foco na linha) */}
+        <h3 className="pxpr-id__nome" data-testid="produto-nome" title={nome}>{nome}</h3>
         <p className="pxpr-id__meta">
-          {referencia ? <span className="pxpr-ref" data-testid="produto-ref">{referencia}</span> : <span className="pxpr-ref pxpr-ref--vazia">sem referência</span>}
+          {referencia ? <span className="pxpr-ref" data-testid="produto-ref" title={referencia}>{referencia}</span> : <span className="pxpr-ref pxpr-ref--vazia">sem referência</span>}
           {pausado ? <Badge tone="critical" className="pxpr-pausado"><span data-testid="produto-pausado">pausado</span></Badge> : null}
         </p>
       </div>

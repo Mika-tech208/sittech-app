@@ -1,9 +1,11 @@
 /*
- * Produtos — layout da tela sobre o Sittech Precision UI (Fase 4).
+ * Produtos — layout da tela sobre o Sittech Precision UI (Fase 4; refino Fase 5b).
  * SÓ apresentação: tudo escopado em [data-ui="precision"] + prefixo `pxpr-` (nada vaza para o resto do app).
  * Referência visual: V5 (`index.html` → .prs, .pr-hd, .prd, .rt/.et, .ec, .rota, .pu-n, .pr-gp, .prd.pz).
- * Colunas alinhadas em TODA a lista: cada linha usa o mesmo grid (áreas id | rt | ec | ac) e o roteiro usa o mesmo
- * subgrid de etapa (nº | operação | máquinas | M1…T3).
+ * Colunas alinhadas em TODA a lista: cada linha usa o mesmo grid (áreas id | rt | ec, ações sob a identidade) e o roteiro
+ * usa o mesmo subgrid de etapa (nº | operação | máquinas | M1 M2 M3 · T1 T2 T3).
+ * Faixas: ≥ 1800 tudo numa linha · 1280–1799 roteiro em faixa inteira · < 1280 (tablet) economia rotulada e metas em
+ * 2 grupos de 3 · < 768 (smartphone) tudo em coluna.
  */
 
 /* ---------- casca ---------- */
@@ -19,10 +21,13 @@
   --line: var(--px-rule);
   --surface-hover: var(--px-photo-bg);
   /* grid da lista (largo: tudo numa linha) */
-  --pxpr-id: 232px;
+  --pxpr-id: 264px;
   --pxpr-ec: 380px;
-  --pxpr-ac: 112px;
-  --pxpr-meta: 60px;
+  /* metas: 64 px cabem "1.000.000" com folga; M1–M3 e T1–T3 separados por um respiro a mais */
+  --pxpr-meta: 64px;
+  --pxpr-meta-gap: 8px;
+  --pxpr-meta-sep: 6px;
+  --pxpr-metas: repeat(3, var(--pxpr-meta)) var(--pxpr-meta-sep) repeat(3, var(--pxpr-meta));
 }
 @media (max-width: 1023px) { [data-ui="precision"].pxpr-root { margin: -18px -20px -40px; padding: 6px 20px 40px; } }
 [data-ui="precision"] .pxpr-page { display: grid; gap: 14px; min-width: 0; }
@@ -33,8 +38,9 @@
 /* ---------- grid comum (cabeçalho, linha, rota) ---------- */
 [data-ui="precision"] .pxpr-grid {
   display: grid;
-  grid-template-columns: var(--pxpr-id) minmax(0, 1fr) var(--pxpr-ec) var(--pxpr-ac);
-  grid-template-areas: "id rt ec ac";
+  grid-template-columns: var(--pxpr-id) minmax(0, 1fr) var(--pxpr-ec);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "id rt ec" "ac rt ec";
   gap: 0 22px;
   align-items: start;
   min-width: 0;
@@ -44,25 +50,36 @@
 [data-ui="precision"] .pxpr-grid > .pxpr-ec { grid-area: ec; }
 [data-ui="precision"] .pxpr-ac, [data-ui="precision"] .pxpr-grid > :last-child:not(.pxpr-ec):not(.pxpr-rt) { grid-area: ac; }
 
-/* economia: valor recebido | custo | margem | lucro/hora */
-[data-ui="precision"] .pxpr-ec { display: grid; grid-template-columns: 88px 88px 64px minmax(0, 1fr); gap: 0 12px; align-items: start; min-width: 0; }
+/* economia: valor recebido | custo | margem | lucro/hora — números tabulares alinhados à direita */
+[data-ui="precision"] .pxpr-ec { display: grid; grid-template-columns: 96px 84px 60px minmax(0, 1fr); gap: 0 12px; align-items: start; min-width: 0; }
 [data-ui="precision"] .pxpr-ec__c { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--px-fs-body); font-weight: var(--px-fw-medium); color: var(--px-ink); padding-top: 2px; min-width: 0; }
 [data-ui="precision"] .pxpr-ec__v { font-weight: var(--px-fw-semibold); }
 [data-ui="precision"] .pxpr-ec__c:nth-child(2) { color: var(--px-ink-2); }
 [data-ui="precision"] .pxpr-ec__l { font-weight: var(--px-fw-bold); font-size: 15px; }
 [data-ui="precision"] .pxpr-v { display: inline-flex; align-items: baseline; gap: 4px; }
 [data-ui="precision"] .pxpr-glifo { font-size: 11px; }
-[data-ui="precision"] .pxpr-ec--topo { grid-template-columns: 88px minmax(0, 1fr); }
+[data-ui="precision"] .pxpr-ec--topo { grid-template-columns: 96px minmax(0, 1fr); }
 [data-ui="precision"] .pxpr-ec--topo .pxpr-ec__c:nth-child(n+2) { grid-column: auto; }
 [data-ui="precision"] .pxpr-ec__nota { grid-column: 1; font-size: var(--px-fs-xs); color: var(--px-ink-3); text-align: right; line-height: 1.25; margin-top: 2px; white-space: normal; }
 
-/* cabeçalho das colunas */
-[data-ui="precision"] .pxpr-hd { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); padding: 0 18px 2px; }
+/* Cabeçalho fixo (Fase 5b): o globals.css põe overflow-x:hidden em html E body; com isso o body vira um contêiner de rolagem que
+   nunca rola e position:sticky deixa de funcionar (inclusive no menu lateral, que já é sticky). SÓ nesta tela o body passa a usar
+   clip (mesmo recorte horizontal, sem criar contêiner); a rolagem continua sendo a da janela. Correção global: tarefa separada. */
+body:has([data-ui="precision"].pxpr-root) { overflow-x: clip; overflow-y: visible; }
+
+/* cabeçalho das colunas — fica preso sob a barra superior durante a rolagem (≥ 1280; no tablet cada valor já tem rótulo) */
+[data-ui="precision"] .pxpr-hd {
+  font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3);
+  padding: 8px 18px 6px; margin-top: -8px;
+  position: sticky; top: calc(var(--pxn-topo-h, 52px) + env(safe-area-inset-top, 0px)); z-index: 3;
+  background: var(--px-canvas); box-shadow: 0 1px 0 var(--px-rule);
+}
 [data-ui="precision"] .pxpr-hd__ec > span { text-align: right; line-height: 1.2; }
 [data-ui="precision"] .pxpr-hd__ec > span:last-child { color: var(--px-ink-2); }
-[data-ui="precision"] .pxpr-hd__rt { display: grid; grid-template-columns: 22px minmax(110px, 170px) minmax(0, 1fr) auto; gap: 0 10px; }
-[data-ui="precision"] .pxpr-hd__metas { display: grid; grid-auto-flow: column; grid-auto-columns: var(--pxpr-meta); gap: 0 8px; }
+[data-ui="precision"] .pxpr-hd__rt { display: grid; grid-template-columns: 22px minmax(110px, 160px) minmax(0, 1fr) auto; gap: 0 10px; }
+[data-ui="precision"] .pxpr-hd__metas { display: grid; grid-template-columns: var(--pxpr-metas); column-gap: var(--pxpr-meta-gap); }
 [data-ui="precision"] .pxpr-hd__metas > span { text-align: right; }
+[data-ui="precision"] .pxpr-hd__metas > span:nth-child(4) { grid-column-start: 5; }
 
 /* ---------- linha de produto (placa) ---------- */
 [data-ui="precision"] .pxpr-lista { display: grid; gap: 6px; }
@@ -71,17 +88,31 @@
 [data-ui="precision"] .pxpr-id { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
 [data-ui="precision"] .pxpr-id__txt { min-width: 0; }
 [data-ui="precision"] .pxpr-id__nome { font-size: 15px; font-weight: var(--px-fw-semibold); line-height: 1.3; margin: 0; overflow-wrap: anywhere; color: var(--px-ink); }
-[data-ui="precision"] .pxpr-id__meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; align-items: center; }
-[data-ui="precision"] .pxpr-ref { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0.04em; padding: 1px 7px; border-radius: var(--px-radius-xs); background: var(--px-plate-2); color: var(--px-ink-2); overflow-wrap: anywhere; line-height: 18px; }
+[data-ui="precision"] .pxpr-id__meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; align-items: center; min-width: 0; }
+[data-ui="precision"] .pxpr-ref { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0.04em; padding: 1px 7px; border-radius: var(--px-radius-xs); background: var(--px-plate-2); color: var(--px-ink-2); overflow-wrap: anywhere; line-height: 18px; max-width: 100%; }
 [data-ui="precision"] .pxpr-ref--vazia { background: transparent; color: var(--px-ink-3); font-weight: var(--px-fw-regular); letter-spacing: 0; padding-left: 0; }
-[data-ui="precision"] .pxpr-ac { display: flex; justify-content: flex-end; gap: 2px; }
-[data-ui="precision"] .pxpr-ac .px-ib { color: var(--px-ink-2); }
+/* nome e referência muito longos (≥ 1280): nome em até 2 linhas e referência em 1, com reticências; o texto completo fica no DOM
+   (leitor de tela), no title (mouse) e aparece inteiro quando o foco do teclado entra na linha */
+@media (min-width: 1280px) {
+  [data-ui="precision"] .pxpr-id__nome { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: break-word; }
+  [data-ui="precision"] .pxpr-ref { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+  [data-ui="precision"] .pxpr-prd:focus-within .pxpr-id__nome { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow-wrap: anywhere; }
+  [data-ui="precision"] .pxpr-prd:focus-within .pxpr-ref { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* ações: ícone + rótulo; largo = sob a identidade, alinhadas ao nome */
+[data-ui="precision"] .pxpr-ac { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 2px; padding: 6px 0 0; margin-left: -5px; min-width: 0; }
+[data-ui="precision"] .pxpr-ac .pxpr-ac__b { min-height: 26px; padding: 0 7px 0 5px; gap: 4px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); }
+[data-ui="precision"] .pxpr-ac .pxpr-ac__b .px-btn__icon svg { width: 15px; height: 15px; }
+[data-ui="precision"] .pxpr-ac .pxpr-ac__b:hover:not(:disabled) { color: var(--px-ink); }
 [data-ui="precision"] .pxpr-ac .pxpr-ac--retomar { color: var(--px-green-ink); }
+[data-ui="precision"] .pxpr-ac .pxpr-ac--excluir:hover:not(:disabled), [data-ui="precision"] .pxpr-ac .pxpr-ac--excluir:focus-visible { color: var(--px-red); background: var(--px-red-wash); }
+@media (pointer: coarse) { [data-ui="precision"] .pxpr-ac .pxpr-ac__b { min-height: var(--px-touch-target, 44px); padding: 0 10px 0 8px; font-size: var(--px-fs-sm); } }
 
 /* roteiro numerado: nº | operação | máquinas | metas (colunas fixas = alinhadas em toda a lista) */
 [data-ui="precision"] .pxpr-rt { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
 [data-ui="precision"] .pxpr-rt--vazio { color: var(--px-ink-3); font-size: var(--px-fs-sm); padding-top: 3px; }
-[data-ui="precision"] .pxpr-et { display: grid; grid-template-columns: 22px minmax(110px, 170px) minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 28px; position: relative; font-size: var(--px-fs-sm); }
+[data-ui="precision"] .pxpr-et { display: grid; grid-template-columns: 22px minmax(110px, 160px) minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 28px; position: relative; font-size: var(--px-fs-sm); }
 [data-ui="precision"] .pxpr-et + .pxpr-et::before { content: ""; position: absolute; left: 10.5px; top: -6px; height: 8px; border-left: 1px dotted var(--px-rule-2); }
 [data-ui="precision"] .pxpr-et__n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: var(--px-fw-semibold); background: var(--px-plate-2); color: var(--px-ink-2); font-variant-numeric: tabular-nums; }
 [data-ui="precision"] .pxpr-et[data-comum] .pxpr-et__n { background: transparent; box-shadow: inset 0 0 0 1.5px var(--px-ink-3); }
@@ -89,8 +120,9 @@
 [data-ui="precision"] .pxpr-et__tag { font-size: var(--px-fs-xs); font-weight: var(--px-fw-medium); color: var(--px-ink-3); margin-left: 6px; white-space: nowrap; }
 [data-ui="precision"] .pxpr-et__maq { color: var(--px-ink-2); min-width: 0; overflow-wrap: anywhere; line-height: 1.35; padding: 3px 0; }
 [data-ui="precision"] .pxpr-et__sem { color: var(--px-ink-3); }
-[data-ui="precision"] .pxpr-et__metas { display: grid; grid-auto-flow: column; grid-auto-columns: var(--pxpr-meta); gap: 0 8px; }
-[data-ui="precision"] .pxpr-et__meta { display: grid; justify-items: end; color: var(--px-ink); }
+[data-ui="precision"] .pxpr-et__metas { display: grid; grid-template-columns: var(--pxpr-metas); column-gap: var(--pxpr-meta-gap); }
+[data-ui="precision"] .pxpr-et__meta { display: grid; justify-items: end; color: var(--px-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-ui="precision"] .pxpr-et__meta:nth-child(4) { grid-column-start: 5; }
 [data-ui="precision"] .pxpr-et__meta-p { display: none; font-size: 11px; font-weight: var(--px-fw-semibold); color: var(--px-ink-3); }
 
 /* produto único com rotas */
@@ -104,11 +136,13 @@
 [data-ui="precision"] .pxpr-rota[data-melhor] .pxpr-rota__n { color: var(--px-green-ink); }
 [data-ui="precision"] .pxpr-pu-nota { font-size: var(--px-fs-label); color: var(--px-ink-3); padding: 6px 0 0 56px; margin: 0; border-top: 1px solid var(--px-rule); }
 
-/* pausados: grupo no fim (a ordem é a mesma de antes) e linha em vermelho acinzentado, sem destaque de margem/lucro */
-[data-ui="precision"] .pxpr-grupo { font-size: var(--px-fs-sm); font-weight: var(--px-fw-bold); color: var(--px-ink-3); padding: 14px 2px 2px; margin: 0; }
+/* pausados: grupo no fim (a ordem é a mesma de antes) e linha em vermelho acinzentado, sem destaque de margem/lucro.
+   Fase 5b: o texto do pausado passa a ser misturado com --px-ink-2 (antes --px-ink-3) para ficar ≥ 4,5:1 (WCAG AA) nos dois temas. */
+[data-ui="precision"] .pxpr-grupo { font-size: var(--px-fs-sm); font-weight: var(--px-fw-bold); color: var(--px-ink-2); padding: 14px 2px 2px; margin: 0; }
 [data-ui="precision"] .pxpr-prd[data-pausado] { background: color-mix(in srgb, var(--px-red) 5%, var(--px-plate)); }
-[data-ui="precision"] .pxpr-prd[data-pausado] :is(.pxpr-id__nome, .pxpr-et__op, .pxpr-ec__c, .pxpr-et__meta, .pxpr-rota__n) { color: color-mix(in srgb, var(--px-red) 45%, var(--px-ink-3)); }
-[data-ui="precision"] .pxpr-prd[data-pausado] :is(.pxpr-et__maq, .pxpr-rota__t) { color: var(--px-ink-3); }
+[data-ui="precision"] .pxpr-prd[data-pausado] :is(.pxpr-id__nome, .pxpr-et__op, .pxpr-ec__c, .pxpr-et__meta, .pxpr-rota__n) { color: color-mix(in srgb, var(--px-red) 40%, var(--px-ink-2)); }
+[data-ui="precision"] .pxpr-prd[data-pausado] :is(.pxpr-et__maq, .pxpr-rota__t, .pxpr-et__meta-p, .pxpr-ref--vazia, .pxpr-et__sem, .pxpr-et__tag, .pxpr-ec__nota, .pxpr-pu-nota) { color: var(--px-ink-2); }
+[data-ui="precision"] .pxpr-prd[data-pausado] .pxpr-ref { background: color-mix(in srgb, var(--px-red) 6%, var(--px-plate-2)); }
 
 /* rodapé e legenda */
 [data-ui="precision"] .pxpr-rodape { font-size: var(--px-fs-sm); color: var(--px-ink-2); margin: 16px 0 0; }
@@ -116,9 +150,12 @@
 [data-ui="precision"] .pxpr-legenda b { color: var(--px-amber); font-size: 11px; margin-right: 4px; }
 [data-ui="precision"] .pxpr-legenda span:nth-child(2) b { color: var(--px-red); }
 
-/* ---------- 1024–1799: identidade | economia | ações em cima; roteiro inteiro embaixo (metas continuam alinhadas) ---------- */
+/* ---------- 1280–1799: identidade | economia | ações em cima; roteiro inteiro embaixo (metas continuam alinhadas) ---------- */
 @media (max-width: 1799px) {
-  [data-ui="precision"] .pxpr-grid { grid-template-columns: minmax(0, 1fr) var(--pxpr-ec) var(--pxpr-ac); grid-template-areas: "id ec ac" "rt rt rt"; row-gap: 8px; }
+  /* ações com rótulo numa coluna de largura fixa (o cabeçalho fixo usa a mesma, e a economia fica alinhada) */
+  [data-ui="precision"].pxpr-root { --pxpr-ac: 236px; }
+  [data-ui="precision"] .pxpr-grid { grid-template-columns: minmax(0, 1fr) var(--pxpr-ec) var(--pxpr-ac); grid-template-rows: auto; grid-template-areas: "id ec ac" "rt rt rt"; row-gap: 8px; }
+  [data-ui="precision"] .pxpr-ac { padding: 0; margin-left: 0; justify-content: flex-end; flex-wrap: nowrap; }
   [data-ui="precision"] .pxpr-rt, [data-ui="precision"] .pxpr-pu-chip { padding-left: 56px; }
   [data-ui="precision"] .pxpr-hd__rt { display: none; }
   [data-ui="precision"] .pxpr-hd { grid-template-areas: "id ec ac"; }
@@ -127,16 +164,13 @@
   [data-ui="precision"] .pxpr-et:first-child { align-items: end; }
   [data-ui="precision"] .pxpr-et:first-child :is(.pxpr-et__n, .pxpr-et__op, .pxpr-et__maq) { align-self: end; margin-bottom: 4px; }
 }
-@media (max-width: 1365px) {
-  [data-ui="precision"].pxpr-root { --pxpr-ec: 340px; --pxpr-ac: 104px; --pxpr-meta: 48px; }
-  [data-ui="precision"] .pxpr-ec { grid-template-columns: 76px 76px 58px minmax(0, 1fr); gap: 0 10px; }
-  [data-ui="precision"] .pxpr-ec--topo { grid-template-columns: 76px minmax(0, 1fr); }
-}
 
-/* ---------- tablet (< 1024): economia em faixa própria com rótulos ---------- */
-@media (max-width: 1023px) {
+/* ---------- tablet (< 1280): economia em faixa própria com rótulos; metas em 2 grupos de 3 (M1–M3 e T1–T3), rótulo em cada valor ---------- */
+@media (max-width: 1279px) {
+  [data-ui="precision"].pxpr-root { --pxpr-meta: 96px; }
   [data-ui="precision"] .pxpr-grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id ac" "rt rt" "ec ec"; }
   [data-ui="precision"] .pxpr-hd { display: none; }
+  [data-ui="precision"] .pxpr-ac { align-self: start; }
   [data-ui="precision"] .pxpr-rt, [data-ui="precision"] .pxpr-pu-chip { padding-left: 0; }
   [data-ui="precision"] .pxpr-rota__h { padding-left: 0; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
   [data-ui="precision"] .pxpr-rota__melhor { grid-column: 1 / -1; }
@@ -144,37 +178,40 @@
   [data-ui="precision"] .pxpr-ec, [data-ui="precision"] .pxpr-ec--topo { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--px-rule); padding-top: 8px; }
   [data-ui="precision"] .pxpr-ec__c::before { content: attr(data-rotulo); display: block; font-size: var(--px-fs-xs); font-weight: var(--px-fw-medium); color: var(--px-ink-3); }
   [data-ui="precision"] .pxpr-ec__vazio { display: none; }
-  [data-ui="precision"] .pxpr-rota .pxpr-ec { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  [data-ui="precision"] .pxpr-ec__c { text-align: left; }
-  [data-ui="precision"] .pxpr-ec--topo { grid-template-columns: minmax(0, 1fr); }
-  [data-ui="precision"] .pxpr-ec__nota { text-align: left; }
-  /* etapa: máquinas embaixo da operação, metas à direita (colunas continuam alinhadas) */
-  [data-ui="precision"] .pxpr-et { grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "n op metas" ". maq metas"; align-items: start; padding: 3px 0; }
+  [data-ui="precision"] .pxpr-rota .pxpr-ec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-ui="precision"] .pxpr-rota .pxpr-ec__c:nth-child(2) { grid-column-start: 2; }
+  [data-ui="precision"] .pxpr-ec--topo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-ui="precision"] .pxpr-ec--topo .pxpr-ec__nota { grid-column: 1; }
+  /* etapa: máquinas embaixo da operação, metas à direita em 2 linhas de 3 (colunas continuam alinhadas entre etapas) */
+  [data-ui="precision"] .pxpr-et { grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "n op metas" ". maq metas"; align-items: start; padding: 4px 0; }
+  [data-ui="precision"] .pxpr-et + .pxpr-et { border-top: 1px dotted var(--px-rule); }
+  [data-ui="precision"] .pxpr-et + .pxpr-et::before { display: none; }
   [data-ui="precision"] .pxpr-et__n { grid-area: n; }
   [data-ui="precision"] .pxpr-et__op { grid-area: op; }
   [data-ui="precision"] .pxpr-et__maq { grid-area: maq; padding: 0; font-size: var(--px-fs-xs); }
-  [data-ui="precision"] .pxpr-et__metas { grid-area: metas; align-self: center; }
+  [data-ui="precision"] .pxpr-et__metas { grid-area: metas; align-self: start; grid-template-columns: repeat(3, var(--pxpr-meta)); column-gap: 12px; row-gap: 1px; }
+  [data-ui="precision"] .pxpr-et__meta:nth-child(4) { grid-column-start: 1; }
+  [data-ui="precision"] .pxpr-et__meta { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; align-items: baseline; column-gap: 6px; }
+  [data-ui="precision"] .pxpr-et__meta > [data-testid="etapa-meta-valor"] { text-align: right; }
+  [data-ui="precision"] .pxpr-et__meta-p, [data-ui="precision"] .pxpr-et:first-child .pxpr-et__meta-p { display: block; }
+  [data-ui="precision"] .pxpr-et:first-child { align-items: start; }
   [data-ui="precision"] .pxpr-et:first-child :is(.pxpr-et__n, .pxpr-et__op, .pxpr-et__maq) { align-self: start; margin-bottom: 0; }
 }
 
-/* ---------- smartphone (< 768): etapa em duas linhas (operação/máquinas, depois metas) ---------- */
+/* ---------- smartphone (< 768): tudo em coluna; economia como lista "rótulo … valor" (valor à direita) ---------- */
 @media (max-width: 767px) {
   [data-ui="precision"] .pxpr-prd { padding: 12px 12px; }
   [data-ui="precision"] .pxpr-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "rt" "ec" "ac"; }
-  [data-ui="precision"] .pxpr-ac { justify-content: flex-start; border-top: 1px solid var(--px-rule); padding-top: 4px; }
+  [data-ui="precision"] .pxpr-ac { justify-content: flex-start; flex-wrap: wrap; border-top: 1px solid var(--px-rule); padding-top: 4px; }
   [data-ui="precision"] .pxpr-rota > :last-child:not(.pxpr-ec) { display: none; }
-  [data-ui="precision"] .pxpr-et { grid-template-columns: 22px minmax(0, 1fr); grid-template-areas: "n op" ". maq" ". metas"; align-items: start; padding: 4px 0; }
-  [data-ui="precision"] .pxpr-et__metas { align-self: start; }
-  [data-ui="precision"] .pxpr-et:first-child { align-items: start; }
-  [data-ui="precision"] .pxpr-et:first-child :is(.pxpr-et__n, .pxpr-et__op, .pxpr-et__maq) { align-self: start; margin-bottom: 0; }
-  [data-ui="precision"] .pxpr-et__n { grid-area: n; }
-  [data-ui="precision"] .pxpr-et__op { grid-area: op; }
-  [data-ui="precision"] .pxpr-et__maq { grid-area: maq; padding: 0; }
-  [data-ui="precision"] .pxpr-et__metas { grid-area: metas; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; gap: 4px 8px; margin-top: 4px; }
-  [data-ui="precision"] .pxpr-et__meta { justify-items: start; font-size: var(--px-fs-xs); }
-  [data-ui="precision"] .pxpr-et__meta-p, [data-ui="precision"] .pxpr-et:first-child .pxpr-et__meta-p { display: block; }
-  [data-ui="precision"] .pxpr-et + .pxpr-et::before { display: none; }
-  [data-ui="precision"] .pxpr-ec, [data-ui="precision"] .pxpr-rota .pxpr-ec { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; }
+  [data-ui="precision"] .pxpr-et { grid-template-columns: 22px minmax(0, 1fr); grid-template-areas: "n op" ". maq" ". metas"; padding: 6px 0; }
+  [data-ui="precision"] .pxpr-et__metas { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; margin-top: 4px; }
+  [data-ui="precision"] .pxpr-et__meta { font-size: var(--px-fs-xs); }
+  [data-ui="precision"] .pxpr-ec, [data-ui="precision"] .pxpr-ec--topo, [data-ui="precision"] .pxpr-rota .pxpr-ec { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  [data-ui="precision"] .pxpr-rota .pxpr-ec__c:nth-child(2) { grid-column-start: auto; }
+  [data-ui="precision"] .pxpr-ec__c { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  [data-ui="precision"] .pxpr-ec__c::before { display: inline; font-size: var(--px-fs-sm); }
+  [data-ui="precision"] .pxpr-ec__nota { text-align: left; }
 }
 
 /* ---------- formulário (cadastro/edição) ---------- */
@@ -201,9 +238,10 @@
 /* fluxo de produção (roteiro) no formulário: etapas numeradas, metas M1…T3 em colunas */
 [data-ui="precision"] .pxpr-fluxo { border: 0; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--px-rule); display: grid; gap: 8px; min-width: 0; }
 [data-ui="precision"] .pxpr-fluxo__t { font-size: var(--px-fs-body); font-weight: var(--px-fw-semibold); padding: 0; margin-bottom: 4px; float: left; width: 100%; }
-[data-ui="precision"] .pxpr-fluxo__hd { display: grid; grid-template-columns: 22px minmax(180px, 260px) minmax(0, 1fr) 36px; gap: 0 12px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); }
+[data-ui="precision"] .pxpr-fluxo__hd { display: grid; grid-template-columns: 22px minmax(180px, 260px) minmax(0, 1fr) 36px; gap: 0 12px; padding: 0 12px; /* mesmo recuo das etapas (.pxpr-fe) */ font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); }
 [data-ui="precision"] .pxpr-fluxo__hd-metas { display: grid; grid-template-columns: repeat(6, minmax(52px, 84px)); gap: 0 8px; position: relative; }
 [data-ui="precision"] .pxpr-fluxo__hd-rot { position: absolute; left: 0; bottom: 100%; white-space: nowrap; }
+[data-ui="precision"] .pxpr-fluxo__hd-metas > span:not(.pxpr-fluxo__hd-rot) { text-align: right; padding-right: 9px; }
 [data-ui="precision"] .pxpr-fluxo__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 [data-ui="precision"] .pxpr-fe { display: grid; grid-template-columns: 22px minmax(180px, 260px) minmax(0, 1fr) 36px; grid-template-areas: "n op metas rm" ". maqs maqs maqs"; gap: 8px 12px; align-items: start; background: var(--px-plate-2); border-radius: var(--px-radius-md); padding: 10px 12px; }
 [data-ui="precision"] .pxpr-fe__n { grid-area: n; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: var(--px-fw-semibold); background: var(--px-plate); color: var(--px-ink-2); margin-top: 7px; }
@@ -233,3 +271,4 @@
   [data-ui="precision"] .pxpr-fe__metas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   [data-ui="precision"] .pxpr-form-plate { padding: 14px 12px; }
 }
+[data-ui="precision"] .pxpr-fluxo__vazio { clear: both; }

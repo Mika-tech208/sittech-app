@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Button, Checkbox, IconButton, Input, Select } from "@/components/precision";
 import type { Maquina, Periodo } from "@/types/domain";
 import type { ProdutoForm as ProdutoFormState, RoteiroEtapaForm } from "@/features/produtos/types";
+import { IconeExcluir } from "./LinhaProduto";
 
 export interface ProdutoFormProps {
   form: ProdutoFormState;
@@ -78,6 +79,8 @@ export default function ProdutoForm({
 
       <fieldset className="pxpr-fluxo">
         <legend className="pxpr-fluxo__t">Fluxo de produção (etapas até a peça pronta)</legend>
+        {/* Fase 5b: cadastro sem etapas ganha a mesma orientação que a edição já mostra pelo cabeçalho (só texto de ajuda) */}
+        {roteiro.length === 0 && <p className="pxpr-fe__vazio pxpr-fluxo__vazio">Nenhuma etapa ainda. Use “+ Adicionar etapa” para montar o fluxo, da primeira operação até a peça pronta.</p>}
         {roteiro.length > 0 && (
           <div className="pxpr-fluxo__hd" aria-hidden="true">
             <span>#</span><span>Etapa / operação</span>
@@ -134,7 +137,7 @@ export default function ProdutoForm({
                 ))}
               </div>
 
-              <IconButton label="Remover etapa" icon="✕" tone="danger" onClick={() => onRemoverEtapa(e.id)} className="pxpr-fe__rm" />
+              <IconButton label="Remover etapa" icon={<IconeExcluir />} tone="danger" onClick={() => onRemoverEtapa(e.id)} className="pxpr-fe__rm" />
 
               <div className="pxpr-fe__maqs">
                 <p className="pxpr-fe__sub">Máquinas disponíveis pra essa etapa</p>
