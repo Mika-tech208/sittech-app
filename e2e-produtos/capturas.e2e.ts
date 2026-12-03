@@ -40,3 +40,25 @@ test("capturas da tela de Produtos", async ({ browser }) => {
   const filtro = process.env.CAP;
   for (const c of CAPTURAS) if (!filtro || c.nome.includes(filtro)) await capturar(browser, c);
 });
+
+// Antes × depois lado a lado (mesmos dados, mesmo tamanho de tela), montado a partir das imagens já gravadas.
+test("comparações antes × depois", async ({ page }) => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { PASTA_IMAGENS } = await import("./comum");
+  const pares = [
+    ["antes-01-produtos-1920-claro", "01-produtos-1920-claro", "30-antes-depois-1920-claro"],
+    ["antes-03-produtos-1366-claro", "03-produtos-1366-claro", "31-antes-depois-1366-claro"],
+    ["antes-05-produtos-tablet-768", "19-tablet-768-claro", "32-antes-depois-tablet-768"],
+    ["antes-06-produtos-smartphone-390", "22-smartphone-390-claro", "33-antes-depois-smartphone-390"],
+    ["antes-07-formulario-cadastro-1920-claro", "13-formulario-cadastro-1920-claro", "34-antes-depois-formulario-cadastro-1920"],
+  ];
+  for (const [a, d, saida] of pares) {
+    const b64 = (n: string) => fs.readFileSync(path.join(PASTA_IMAGENS, `${n}.png`)).toString("base64");
+    await page.setViewportSize({ width: 2000, height: 800 });
+    await page.setContent(`<body style="margin:0;font:600 22px Arial;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px">
+      <div><p style="margin:0 0 8px">ANTES (produção)</p><img style="width:100%;border:1px solid #ccc" src="data:image/png;base64,${b64(a)}"></div>
+      <div><p style="margin:0 0 8px">DEPOIS (Precision UI — Fase 4)</p><img style="width:100%;border:1px solid #ccc" src="data:image/png;base64,${b64(d)}"></div></body>`);
+    await page.screenshot({ path: path.join(PASTA_IMAGENS, `${saida}.png`), fullPage: true });
+  }
+});

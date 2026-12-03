@@ -118,7 +118,7 @@
 
 /* ---------- 1024–1799: identidade | economia | ações em cima; roteiro inteiro embaixo (metas continuam alinhadas) ---------- */
 @media (max-width: 1799px) {
-  [data-ui="precision"] .pxpr-grid { grid-template-columns: minmax(0, 1fr) var(--pxpr-ec) var(--pxpr-ac); grid-template-areas: "id ec ac" "rt rt ."; row-gap: 8px; }
+  [data-ui="precision"] .pxpr-grid { grid-template-columns: minmax(0, 1fr) var(--pxpr-ec) var(--pxpr-ac); grid-template-areas: "id ec ac" "rt rt rt"; row-gap: 8px; }
   [data-ui="precision"] .pxpr-rt, [data-ui="precision"] .pxpr-pu-chip { padding-left: 56px; }
   [data-ui="precision"] .pxpr-hd__rt { display: none; }
   [data-ui="precision"] .pxpr-hd { grid-template-areas: "id ec ac"; }
