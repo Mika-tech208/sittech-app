@@ -33,5 +33,8 @@ export default defineConfig({
     // DEPOIS: lista idêntica à referência, fluxos de gravação, perfis, modo privado.
     { name: "produtos", testMatch: /produtos\.e2e\.ts$/, use: desktop },
     { name: "capturas", testMatch: /capturas\.e2e\.ts$/, use: desktop },
+    // Fase 5b (refino): régua = integração 988cc99 (rodar antes de codar) e testes de teclado/toque/extremos.
+    { name: "base", testMatch: /base-integracao\.e2e\.ts$/, use: desktop },
+    { name: "refino", testMatch: /refino\.e2e\.ts$/, use: desktop },
   ],
 });
