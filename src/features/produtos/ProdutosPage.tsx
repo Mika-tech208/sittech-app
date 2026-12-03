@@ -140,7 +140,8 @@ export default function ProdutosPage() {
   const precoOcultoNaLista = algumPrecoOculto(produtos);
   // Sem Financeiro (ex.: perfil só Produtos) os custos chegam vazios pela RLS: custo "R$ 0,00", margem 100% e lucro/hora
   // inflado seriam números falsos => custo, margem e lucro/hora "—" com o aviso (o valor recebido continua: V15 permite).
-  const custosOcultos = !podeVerPainelFinanceiro(auth.usuarioLogado);
+  const verMargem = podeVerPainelFinanceiro(auth.usuarioLogado); // PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
+  const custosOcultos = !verMargem;
   const semRentabilidade = precoOcultoNaLista || custosOcultos;
 
   // ---- formulário ----

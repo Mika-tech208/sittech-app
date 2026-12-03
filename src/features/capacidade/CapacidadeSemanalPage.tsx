@@ -104,7 +104,7 @@ export default function CapacidadeSemanalPage() {
   const prioridadeAlocacao = verPreco ? getLucroHora : prioridadeNeutra;
   // Apresentação (integração 03/12): sem Financeiro os custos chegam vazios (RLS) e o lucro/hora exibido seria o preço/hora,
   // sem custo => a COLUNA some com o aviso. A ordem da alocação (motor) não muda.
-  const verCustos = podeVerPainelFinanceiro(auth.usuarioLogado);
+  const verMargem = podeVerPainelFinanceiro(auth.usuarioLogado); // PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
 
   const [semanaAtual, setSemanaAtual] = useState(() => toISODate(mondayOf(new Date())));
   const semanaAtualRec = useMemo(() => selecionarSemana(previsoes, semanaAtual), [previsoes, semanaAtual]);
@@ -317,9 +317,9 @@ export default function CapacidadeSemanalPage() {
                   <AlocacaoPorProduto
                     resultados={alocacaoSemanal.resultados}
                     refOrdenacao={verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}
-                    rotuloLucroHora={verPreco && verCustos ? "Lucro/hora" : ""}
+                    rotuloLucroHora={verPreco && verMargem ? "Lucro/hora" : ""}
                     lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${getLucroHora(r.produto).toFixed(0)}` : "—")}
-                    aviso={!verPreco || !verCustos ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
+                    aviso={!verPreco || !verMargem ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
                   />
                   <CapacidadePorOperacao usoPorOperacao={alocacaoSemanal.usoPorOperacao} />
                 </div>

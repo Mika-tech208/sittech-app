@@ -246,13 +246,13 @@ export default function PrevisaoSemanalPage() {
   // verPrecoTela: o perfil pode ver preço E nenhum produto/item da semana veio com preço oculto. Sem isso, os R$ derivados
   // do preço (simulação, Resultado da semana, colunas R$ do Histórico) ficam AUSENTES com o aviso — nunca "R$ 0,00" — e a
   // observação de setup não cita "maior lucro/hora" (o motor ordena com preço 0 ou, sem Financeiro, com custo 0; o texto é que some).
-  // verFinanceiro: a Meta de faturamento usa custos (Financeiro); sem a permissão a RLS devolve custos vazios e a tela
+  // verMargem: a Meta de faturamento usa custos (Financeiro); sem a permissão a RLS devolve custos vazios e a tela
   // mostraria "R$ 0,00/mês" => bloco com o aviso (mesma regra do painel financeiro do Início: podeVerPainelFinanceiro).
   const verPrecoTela = podeVerPrecoVenda(auth.usuarioLogado) && !algumPrecoOculto(produtos) && !algumPrecoOculto(semanaAtualRec.itens);
-  const verFinanceiro = podeVerPainelFinanceiro(auth.usuarioLogado);
+  const verMargem = podeVerPainelFinanceiro(auth.usuarioLogado); // PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
   const observacoesSetupTela = useMemo(
-    () => (verPrecoTela && verFinanceiro ? observacoesSetup : observacoesSetup.map((o) => ({ ...o, ordenados: o.ordenados.map((p) => ({ ...p, lucroHora: -Infinity })) }))),
-    [observacoesSetup, verPrecoTela, verFinanceiro]
+    () => (verPrecoTela && verMargem ? observacoesSetup : observacoesSetup.map((o) => ({ ...o, ordenados: o.ordenados.map((p) => ({ ...p, lucroHora: -Infinity })) }))),
+    [observacoesSetup, verPrecoTela, verMargem]
   );
 
   // ---- meta de faturamento ----
@@ -700,7 +700,7 @@ export default function PrevisaoSemanalPage() {
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Meta de faturamento</h2>
                   </div>
-                  {!verFinanceiro ? (
+                  {!verMargem ? (
                     <AvisoPrecoOculto />
                   ) : (<>
                   <p className="stx-prev-ref pxpv-meta__ref">
