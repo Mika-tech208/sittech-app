@@ -39,10 +39,10 @@ test("telas (resoluções × tema)", async ({ browser }) => {
   for (const c of lista) await capturar(browser, c);
 });
 
-test("sobrecarga 167% (21/12) e 200%+ (28/12, cenário só de captura) — recortes da régua", async ({ browser }) => {
+test("sobrecarga 167% (21/12) e 187% + 115% (28/12, cenário só de captura) — recortes da régua", async ({ browser }) => {
   test.setTimeout(600_000);
   for (const t of ["light", "dark"] as const) {
-    for (const [semana, rot] of [[S21, "167"], [S28, "280"]] as const) {
+    for (const [semana, rot] of [[S21, "167"], [S28, "187-e-115"]] as const) {
       for (const w of [1920, 390]) {
         const { ctx, page } = await novaPagina(browser, "admin", { w, h: w > 1000 ? 1080 : 844, tema: t });
         await abrirCapacidade(page);
@@ -126,4 +126,30 @@ test("antes × depois lado a lado (só quando as duas imagens existem)", async (
     await page.screenshot({ path: path.join(PASTA_IMAGENS, "lado-a-lado", a.replace(/^antes-/, "")), fullPage: true });
   }
   await ctx.close();
+});
+
+test("200%+ (fixture do componente real: o motor não chega a 200% com dados reais)", async ({ browser }) => {
+  const arq = process.env.E2E_FIXTURE_HTML;
+  test.skip(!arq || !fs.existsSync(arq) || PRE !== "depois", "precisa do HTML gerado por reguaSobrecarga.test.tsx");
+  const raiz = path.join(__dirname, "..");
+  const css = ["src/components/precision/tokens.css", "src/components/precision/precision.css", "src/features/capacidade/capacidade.css"]
+    .map((f) => fs.readFileSync(path.join(raiz, f), "utf8")).join("\n");
+  const fonte = fs.readFileSync(path.join(raiz, "src/app/fonts/archivo/Archivo-wdth-wght.ttf")).toString("base64");
+  for (const t of ["light", "dark"] as const) {
+    for (const w of [1280, 390]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+      const page = await ctx.newPage();
+      await page.setContent(`<!doctype html><html><head><style>
+        @font-face { font-family: "ArchivoFx"; src: url(data:font/ttf;base64,${fonte}); font-stretch: 62% 125%; font-weight: 100 900; }
+        ${css}
+        body { margin: 0; background: ${t === "light" ? "#EFEFEC" : "#101010"}; }
+        [data-ui="precision"] { --font-archivo: "ArchivoFx"; padding: 16px; }
+      </style></head><body><div data-ui="precision" data-theme="${t}" data-density="comfortable" class="px-root">
+        <p style="font:600 12px Arial;color:${t === "light" ? "#45453F" : "#C2C2BC"};margin:0 0 8px">Fixture do componente CapacidadePorOperacao (código real do refino, dados fictícios de 40% a 400%)</p>
+        ${fs.readFileSync(arq!, "utf8")}</div></body></html>`);
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: path.join(PASTA_IMAGENS, `${PRE}-20-fixture-200-250-400-${w}-${tema(t)}.png`), fullPage: true });
+      await ctx.close();
+    }
+  }
 });
