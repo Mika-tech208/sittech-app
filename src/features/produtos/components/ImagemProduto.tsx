@@ -9,22 +9,47 @@ export interface ImagemProdutoProps {
   tamanho?: number;
 }
 
+/**
+ * Foto ampliada (modal compartilhado: Produtos e Previsão). Comportamento preservado: abre por cima de tudo, fecha com Esc ou com
+ * clique em qualquer lugar, `data-testid="visualizador-imagem"`. Fase 5 (só apresentação): fundo Sittech Black, legenda com o nome,
+ * botão "Fechar foto" com foco inicial, `aria-modal`, e o foco volta para quem abriu (a miniatura) ao fechar.
+ * Estilos inline de propósito: o componente também aparece fora do escopo do Precision UI.
+ */
 export function VisualizadorImagem({ url, nome, onFechar }: { url: string; nome: string; onFechar: () => void }) {
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") onFechar(); };
     window.addEventListener("keydown", tecla);
     return () => window.removeEventListener("keydown", tecla);
   }, [onFechar]);
+  // quem tinha o foco ANTES do autoFocus do botão Fechar (capturado na 1ª renderização) recebe o foco de volta ao fechar
+  const [origem] = useState(() => (typeof document !== "undefined" && document.activeElement instanceof HTMLElement ? document.activeElement : null));
+  useEffect(() => () => { if (origem && origem.isConnected) origem.focus(); }, [origem]);
   return (
     <div
       role="dialog"
+      aria-modal="true"
       aria-label={`Foto de ${nome}`}
       data-testid="visualizador-imagem"
       onClick={onFechar}
-      style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(0,0,0,.8)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "zoom-out", padding: 24 }}
+      style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(29,29,27,.88)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "zoom-out", padding: 24 }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada temporária do Storage (não passa pelo otimizador de imagens) */}
-      <img src={url} alt={nome} style={{ maxWidth: "90vw", maxHeight: "90vh", borderRadius: 8, background: "#fff" }} />
+      <button
+        type="button"
+        aria-label="Fechar foto"
+        autoFocus
+        onClick={onFechar}
+        style={{ position: "absolute", top: 16, right: 16, width: 40, height: 40, display: "grid", placeItems: "center", padding: 0, borderRadius: 8, border: "1px solid rgba(255,255,255,.28)", background: "#1D1D1B", color: "#fff", cursor: "pointer" }}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+      <figure style={{ margin: 0, display: "grid", gap: 10, justifyItems: "center", maxWidth: "min(90vw, 1100px)" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada temporária do Storage (não passa pelo otimizador de imagens) */}
+        <img src={url} alt={nome} style={{ maxWidth: "min(90vw, 1100px)", maxHeight: "calc(90vh - 48px)", borderRadius: 8, background: "#fff", display: "block" }} />
+        <figcaption style={{ display: "flex", gap: 14, alignItems: "baseline", flexWrap: "wrap", justifyContent: "center", color: "#fff", fontSize: 14, lineHeight: 1.4 }}>
+          <span style={{ fontWeight: 600 }}>{nome}</span>
+          <span style={{ color: "rgba(255,255,255,.66)", fontSize: 12.5 }}>Esc ou clique para fechar</span>
+        </figcaption>
+      </figure>
     </div>
   );
 }
