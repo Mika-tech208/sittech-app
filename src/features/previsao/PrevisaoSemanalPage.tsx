@@ -58,6 +58,10 @@ import ProdutosProgramadosLegado from "@/features/previsao/components/ProdutosPr
 import { formatPct } from "@/features/previsao/formatPct";
 import Recolhivel from "@/features/previsao/components/Recolhivel";
 import type { Produto, PrevisaoItem, Previsao } from "@/types/domain";
+import { FileDown, FlaskConical } from "lucide-react";
+import { Button, CapacityMeter, PageHeader, PrecisionRoot, WeekSelector } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/previsao/previsao.css";
 import { supabase } from "@/services/supabase-client";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
 import UnificarConectorBanner from "@/features/produto-canonico/components/UnificarConectorBanner";
@@ -457,204 +461,173 @@ export default function PrevisaoSemanalPage() {
             abaAtiva="previsao"
             onAbrirMenu={shell.abrirGaveta}
           />
-          {cadastrosBase.erro && <p className="stx-save-error">{cadastrosBase.erro}</p>}
-          {funcionariosHook.erro && <p className="stx-save-error">{funcionariosHook.erro}</p>}
-          {elegiveisHook.erro && <p className="stx-save-error">{elegiveisHook.erro}</p>}
-          {operacoesIdHook.erro && <p className="stx-save-error">{operacoesIdHook.erro}</p>}
-          {maquinasHook.erro && <p className="stx-save-error">{maquinasHook.erro}</p>}
-          {produtosHook.erro && <p className="stx-save-error">{produtosHook.erro}</p>}
-          {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
-          {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
-          <div className="stx-prev-header">
-            <div>
-              <div className="stx-prev-week-nav">
-                <button className="stx-prev-week-pill" onClick={() => setSemanaAtual(shiftWeek(semanaAtual, -1))}>‹</button>
-                <span className="stx-prev-week-label">{weekLabel(semanaAtual)}</span>
-                <button className="stx-prev-week-pill" onClick={() => setSemanaAtual(shiftWeek(semanaAtual, 1))}>›</button>
-              </div>
-              <h1 className="stx-prev-h1">Previsão semanal</h1>
+          {/* Precision UI (Fase 5): só o conteúdo da Previsão fica no escopo do design system; o tema é o mesmo do app.
+              Tudo abaixo é APRESENTAÇÃO: os valores, handlers e componentes filhos são exatamente os de antes, só reagrupados
+              em três domínios — Programação, Capacidade e Andamento. `data-pv` marca cada bloco (testes ANTES × DEPOIS);
+              `data-pv-novo` marca os textos que só existem na apresentação nova (títulos e descrições dos domínios). */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxpv-root">
+          <div className="pxpv-page">
+          {[cadastrosBase.erro, funcionariosHook.erro, elegiveisHook.erro, operacoesIdHook.erro, maquinasHook.erro, produtosHook.erro, previsoesHook.erro, custosHook.erro].some(Boolean) && (
+            <div className="pxpv-erros" data-pv="erros">
+              {cadastrosBase.erro && <p className="stx-save-error" role="alert">{cadastrosBase.erro}</p>}
+              {funcionariosHook.erro && <p className="stx-save-error" role="alert">{funcionariosHook.erro}</p>}
+              {elegiveisHook.erro && <p className="stx-save-error" role="alert">{elegiveisHook.erro}</p>}
+              {operacoesIdHook.erro && <p className="stx-save-error" role="alert">{operacoesIdHook.erro}</p>}
+              {maquinasHook.erro && <p className="stx-save-error" role="alert">{maquinasHook.erro}</p>}
+              {produtosHook.erro && <p className="stx-save-error" role="alert">{produtosHook.erro}</p>}
+              {previsoesHook.erro && <p className="stx-save-error" role="alert">{previsoesHook.erro}</p>}
+              {custosHook.erro && <p className="stx-save-error" role="alert">{custosHook.erro}</p>}
             </div>
+          )}
 
-            {semanaAtualRec.itens.length > 0 && (
-              <div className="stx-prev-header-actions">
-                {!modoSimulacao ? (
-                  <button className="stx-prev-pill-btn" onClick={() => { setItensSimulados(semanaAtualRec.itens.map((it) => ({ ...it }))); setModoSimulacao(true); }}>🧪 Modo simulação</button>
-                ) : (
-                  <>
-                    <button className="stx-prev-pill-btn" onClick={() => { setModoSimulacao(false); setItensSimulados(null); }}>Sair sem aplicar</button>
-                    <button className="stx-prev-pill-btn-primary" onClick={async () => { await upsertSemana({ itens: itensSimulados! }); setModoSimulacao(false); setItensSimulados(null); }}>Aplicar simulação</button>
-                  </>
-                )}
-                <div>
-                  <button className="stx-prev-pill-btn" onClick={() => baixarProgramacaoSemanaPDF({
-                    semanaAtual, semanaAtualRec, produtos, maquinas, periodosComDuracao, horasPorMaquinaSemana,
-                    duracaoMediaPeriodo, diasProdutivosSemana: diasProdutivos.length, equipeProdutivaCount, getLucroHora, modelosRotas,
-                  })}>Exportar PDF</button>
-                  <p className="stx-prev-pdf-hint">Cmd/Ctrl+P → Salvar como PDF</p>
+          <div className="pxpv-cab" data-pv="cabecalho">
+            <PageHeader
+              title="Previsão semanal"
+              extra={
+                <WeekSelector
+                  className="pxpv-semana"
+                  label={<span className="stx-prev-week-label">{weekLabel(semanaAtual)}</span>}
+                  onPrevious={() => setSemanaAtual(shiftWeek(semanaAtual, -1))}
+                  onNext={() => setSemanaAtual(shiftWeek(semanaAtual, 1))}
+                />
+              }
+              actions={semanaAtualRec.itens.length > 0 ? (
+                <div className="pxpv-acoes">
+                  {!modoSimulacao ? (
+                    <Button variant="secondary" icon={<FlaskConical size={16} aria-hidden="true" />} onClick={() => { setItensSimulados(semanaAtualRec.itens.map((it) => ({ ...it }))); setModoSimulacao(true); }}>Modo simulação</Button>
+                  ) : (
+                    <>
+                      <Button variant="secondary" onClick={() => { setModoSimulacao(false); setItensSimulados(null); }}>Sair sem aplicar</Button>
+                      <Button variant="primary" onClick={async () => { await upsertSemana({ itens: itensSimulados! }); setModoSimulacao(false); setItensSimulados(null); }}>Aplicar simulação</Button>
+                    </>
+                  )}
+                  <div className="pxpv-pdf">
+                    <Button variant="secondary" icon={<FileDown size={16} aria-hidden="true" />} onClick={() => baixarProgramacaoSemanaPDF({
+                      semanaAtual, semanaAtualRec, produtos, maquinas, periodosComDuracao, horasPorMaquinaSemana,
+                      duracaoMediaPeriodo, diasProdutivosSemana: diasProdutivos.length, equipeProdutivaCount, getLucroHora, modelosRotas,
+                    })}>Exportar PDF</Button>
+                    <p className="pxpv-pdf__dica">Cmd/Ctrl+P → Salvar como PDF</p>
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : undefined}
+            />
           </div>
 
-          <div>
-            {modoSimulacao && (
-              <div className="stx-simulacao-faixa">
-                <p className="stx-simulacao-titulo">🧪 MODO SIMULAÇÃO — nada aqui está salvo ainda</p>
-                <p className="stx-simulacao-sub">Muda as quantidades abaixo pra testar cenários. Os painéis de capacidade recalculam na hora. Só grava de verdade se você clicar &quot;Aplicar simulação&quot;.</p>
-                {itensSimulados && itensSimulados.length > 0 && (
-                  <div className="stx-simulacao-lista">
-                    {itensSimulados.map((it) => (
-                      <div className="stx-simulacao-item" key={it.id}>
-                        <span className="stx-simulacao-item-nome">{it.produtoNome}</span>
-                        <input
-                          className="stx-input stx-simulacao-input"
-                          type="number"
-                          value={it.quantidade}
-                          onChange={(e) => setItensSimulados((prev) => prev!.map((x) => (x.id === it.id ? { ...x, quantidade: toNumber(e.target.value) } : x)))}
-                        />
-                        <span className="stx-simulacao-item-valor">{formatBRL(it.quantidade * it.valorUnitario)}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {metodologia === "legado" && produtosProgramadosLegado.length > 0 && (
-              <>
-                <div className="stx-prev-hero-row">
-                  <div>
-                    <p className="stx-prev-hero-label">Previsto</p>
-                    <p className="stx-prev-hero-value">{formatQtd(resumoProgramacaoPecasLegado.totalPrevisto)}</p>
-                  </div>
-                  <div>
-                    <p className="stx-prev-hero-label">Possível</p>
-                    <p className="stx-prev-sec-value" style={{ color: "var(--warning)" }}>{formatQtd(resumoProgramacaoPecasLegado.totalPossivel)}</p>
-                  </div>
-                  <div>
-                    <p className="stx-prev-hero-label">Realizado</p>
-                    <p className="stx-prev-sec-value" style={{ color: "var(--accent)" }}>{formatQtd(resumoProgramacaoPecasLegado.totalRealizado)}</p>
-                  </div>
-                  <div>
-                    <p className="stx-prev-hero-label">Falta</p>
-                    <p className="stx-prev-sec-value">{formatQtd(resumoProgramacaoPecasLegado.totalFalta)}</p>
-                  </div>
-                </div>
-                <p className="stx-prev-hero-caption">
-                  <b>{resumoProgramacaoPecasLegado.concluidoPct === null ? "N/A" : `${resumoProgramacaoPecasLegado.concluidoPct.toFixed(0)}%`}</b> concluído da previsão em peças — soma simples entre produtos, indicador de acompanhamento, não de capacidade fabril.
-                </p>
-              </>
-            )}
-
-            {metodologia === "apontado_real" && produtosProgramados.length > 0 && (
-              <>
-                <div className="stx-prev-hero-row">
-                  <div>
-                    <p className="stx-prev-hero-label">Previsto</p>
-                    <p className="stx-prev-hero-value">{formatQtd(resumoProgramacaoPecas.totalPrevisto)}</p>
-                  </div>
-                  <div>
-                    <p className="stx-prev-hero-label">Possível</p>
-                    <p className="stx-prev-sec-value" style={{ color: "var(--warning)" }}>{resumoProgramacaoPecas.totalPossivel === null ? "—" : formatQtd(resumoProgramacaoPecas.totalPossivel)}</p>
-                  </div>
-                  <div>
-                    <p className="stx-prev-hero-label">Apontado real</p>
-                    <p className="stx-prev-sec-value" style={{ color: "var(--accent)" }}>{resumoProgramacaoPecas.totalApontadoReal === null ? "—" : formatQtd(resumoProgramacaoPecas.totalApontadoReal)}</p>
-                  </div>
-                  <div>
-                    <p className="stx-prev-hero-label">Falta</p>
-                    <p className="stx-prev-sec-value">{resumoProgramacaoPecas.totalFalta === null ? "—" : formatQtd(resumoProgramacaoPecas.totalFalta)}</p>
-                  </div>
-                </div>
-                {resumoProgramacaoPecas.totalPossivel === null && <IndicadorIndisponivel titulo="Possível" />}
-                <p className="stx-prev-hero-caption">
-                  <b>{formatPct(resumoProgramacaoPecas.concluidoPct)}</b> concluído da previsão em peças (apontado real ÷ previsto operacional) — soma simples entre produtos, indicador de acompanhamento, não de capacidade fabril.{resumoProgramacaoPecas.itensEncerrados > 0 && <> Previsto = meta original; produto encerrado na semana: {resumoProgramacaoPecas.totalCancelado === null ? "—" : formatQtd(resumoProgramacaoPecas.totalCancelado)} peças canceladas não contam como falta.</>} Possível é capacidade, não andamento.
-                </p>
-              </>
-            )}
-
-            <div className="stx-prev-grid">
-              <div className="stx-prev-primary">
-                {metodologia === "apontado_real" ? (
-                  <ProdutosProgramados
-                    produtos={produtosProgramados}
-                    naoPrevistos={produtosNaoPrevistos}
-                    resumoPecas={resumoProgramacaoPecas}
-                    apontadoIndisponivel={apontadoRealHook.erro}
-                    fotos={fotosProdutos}
-                  />
-                ) : (
-                  <ProdutosProgramadosLegado
-                    produtos={produtosProgramadosLegado}
-                    naoPrevistos={produtosNaoPrevistosLegado}
-                    resumoPecas={resumoProgramacaoPecasLegado}
-                    fotos={fotosProdutos}
-                  />
-                )}
-
-                <div className="stx-prev-section">
-                  <div className="stx-prev-section-head">
-                    <h2 className="stx-prev-section-title">Meta de faturamento</h2>
-                  </div>
-                  <p className="stx-prev-ref" style={{ marginBottom: 14 }}>
-                    Com os custos fixos e de funcionários de hoje ({formatBRL(custoTotalMensalAtual)}/mês) e 9% de imposto, quanto precisa faturar pra bater a margem desejada.
-                  </p>
-                  <div style={{ maxWidth: 220, marginBottom: 14 }}>
-                    <label className="stx-label">Margem de lucro líquido desejada (%)</label>
-                    <input className="stx-input" value={margemDesejada} onChange={(e) => setMargemDesejada(e.target.value)} placeholder="20" inputMode="decimal" />
-                  </div>
-                  {metaInvalida ? (
-                    <p className="stx-import-resultado" style={{ color: "var(--danger)" }}>
-                      Essa margem + os 9% de imposto passam de 100% do faturamento — não tem valor que feche essa conta. Tenta uma margem menor.
-                    </p>
-                  ) : (
-                    <div className="stx-destaque-grid">
-                      <div className="stx-destaque-box">
-                        <p className="stx-destaque-label">Faturamento mensal necessário</p>
-                        <p className="stx-destaque-value">{formatBRL(faturamentoMensalNecessario)}</p>
-                        <p className="stx-destaque-sub">lucro líquido de {formatBRL(lucroMeta)} ({margemDesejada}%)</p>
-                      </div>
-                      <div className="stx-destaque-box">
-                        <p className="stx-destaque-label">Meta semanal</p>
-                        <p className="stx-destaque-value">{formatBRL(faturamentoSemanalNecessario)}</p>
-                        <p className="stx-destaque-sub">considerando 4,33 semanas/mês</p>
-                      </div>
+          {modoSimulacao && (
+            <div className="stx-simulacao-faixa pxpv-sim" data-pv="simulacao" role="region" aria-label="Modo simulação">
+              <p className="stx-simulacao-titulo"><FlaskConical size={16} aria-hidden="true" className="pxpv-sim__icone" />MODO SIMULAÇÃO — nada aqui está salvo ainda</p>
+              <p className="stx-simulacao-sub">Muda as quantidades abaixo pra testar cenários. Os painéis de capacidade recalculam na hora. Só grava de verdade se você clicar &quot;Aplicar simulação&quot;.</p>
+              {itensSimulados && itensSimulados.length > 0 && (
+                <div className="stx-simulacao-lista">
+                  {itensSimulados.map((it) => (
+                    <div className="stx-simulacao-item" key={it.id}>
+                      <span className="stx-simulacao-item-nome">{it.produtoNome}</span>
+                      <input
+                        className="stx-input stx-simulacao-input"
+                        type="number"
+                        aria-label={`Quantidade simulada de ${it.produtoNome}`}
+                        value={it.quantidade}
+                        onChange={(e) => setItensSimulados((prev) => prev!.map((x) => (x.id === it.id ? { ...x, quantidade: toNumber(e.target.value) } : x)))}
+                      />
+                      <span className="stx-simulacao-item-valor">{formatBRL(it.quantidade * it.valorUnitario)}</span>
                     </div>
-                  )}
+                  ))}
                 </div>
+              )}
+            </div>
+          )}
 
-                <DiasEEquipeSemana
-                  diasDaSemana={diasSemana}
-                  diasProdutivos={diasProdutivos}
-                  onToggleDia={(dia) => salvarConfigSemana({ diasProdutivos: alternarDia(diasProdutivos, dia) })}
-                  equipe={equipeProdutiva}
-                  nomePorId={nomePorFuncionarioId}
-                  inativos={funcionariosInativos}
-                  onToggleMembro={(id) => salvarConfigSemana({ equipeSemana: alternarMembro(equipeProdutiva, id) })}
-                  onMarcarTodos={() => salvarConfigSemana({ equipeSemana: marcarTodos(equipeProdutiva, true) })}
-                  onLimpar={() => salvarConfigSemana({ equipeSemana: marcarTodos(equipeProdutiva, false) })}
-                  operacoes={operacoesIdHook.operacoes}
-                  operacaoCadastroPorId={operacaoCadastroPorId}
-                  onDefinirOperacao={(id, operacaoId) => salvarConfigSemana({ equipeSemana: definirOperacao(equipeProdutiva, id, operacaoId) })}
-                  salvando={salvandoConfigSemana}
-                  horasPorDia={horasPorDiaCalc}
-                  horasPorMaquinaSemana={horasPorMaquinaSemana}
-                />
+          {metodologia === "legado" && produtosProgramadosLegado.length > 0 && (
+            <section className="pxpv-painel" data-pv="painel" aria-label="Painel da semana">
+              <div className="pxpv-painel__grade">
+                <div className="pxpv-painel__dom" data-dominio="programacao">
+                  <p className="pxpv-painel__tag" data-pv-novo>Programação</p>
+                  <div className="pxpv-leitura pxpv-leitura--hero">
+                    <p className="pxpv-leitura__l">Previsto</p>
+                    <p className="pxpv-leitura__v">{formatQtd(resumoProgramacaoPecasLegado.totalPrevisto)}</p>
+                  </div>
+                </div>
+                <div className="pxpv-painel__dom" data-dominio="capacidade">
+                  <p className="pxpv-painel__tag" data-pv-novo>Capacidade</p>
+                  <div className="pxpv-leitura">
+                    <p className="pxpv-leitura__l">Possível</p>
+                    <p className="pxpv-leitura__v">{formatQtd(resumoProgramacaoPecasLegado.totalPossivel)}</p>
+                  </div>
+                </div>
+                <div className="pxpv-painel__dom" data-dominio="andamento">
+                  <p className="pxpv-painel__tag" data-pv-novo>Andamento</p>
+                  <div className="pxpv-painel__par">
+                    <div className="pxpv-leitura">
+                      <p className="pxpv-leitura__l">Realizado</p>
+                      <p className="pxpv-leitura__v pxpv-leitura__v--real">{formatQtd(resumoProgramacaoPecasLegado.totalRealizado)}</p>
+                    </div>
+                    <div className="pxpv-leitura">
+                      <p className="pxpv-leitura__l">Falta</p>
+                      <p className="pxpv-leitura__v">{formatQtd(resumoProgramacaoPecasLegado.totalFalta)}</p>
+                    </div>
+                  </div>
+                  <div className="pxpv-painel__regua" data-pv-novo>
+                    <CapacityMeter percent={resumoProgramacaoPecasLegado.concluidoPct} tone="positive" overflow="aboveForecast" label="Concluído da previsão em peças" valueText={resumoProgramacaoPecasLegado.concluidoPct === null ? "N/A" : `${resumoProgramacaoPecasLegado.concluidoPct.toFixed(0)}%`} showValue={false} showScale />
+                  </div>
+                </div>
+              </div>
+              <p className="pxpv-painel__legenda">
+                <b>{resumoProgramacaoPecasLegado.concluidoPct === null ? "N/A" : `${resumoProgramacaoPecasLegado.concluidoPct.toFixed(0)}%`}</b> concluído da previsão em peças — soma simples entre produtos, indicador de acompanhamento, não de capacidade fabril.
+              </p>
+            </section>
+          )}
 
-                {semanaAtualRec.itens.length > 0 && (
-                  <CoberturaEquipe
-                    semanaInicio={semanaAtual}
-                    itens={itensParaAnalise}
-                    modoSimulacao={modoSimulacao}
-                    salvando={salvandoConfigSemana}
-                    onSalvarAdicional={salvarAdicional}
-                    produtos={produtos}
-                    modelosRotas={modelosRotas}
-                  />
-                )}
+          {metodologia === "apontado_real" && produtosProgramados.length > 0 && (
+            <section className="pxpv-painel" data-pv="painel" aria-label="Painel da semana">
+              <div className="pxpv-painel__grade">
+                <div className="pxpv-painel__dom" data-dominio="programacao">
+                  <p className="pxpv-painel__tag" data-pv-novo>Programação</p>
+                  <div className="pxpv-leitura pxpv-leitura--hero">
+                    <p className="pxpv-leitura__l">Previsto</p>
+                    <p className="pxpv-leitura__v">{formatQtd(resumoProgramacaoPecas.totalPrevisto)}</p>
+                  </div>
+                </div>
+                <div className="pxpv-painel__dom" data-dominio="capacidade">
+                  <p className="pxpv-painel__tag" data-pv-novo>Capacidade</p>
+                  <div className="pxpv-leitura">
+                    <p className="pxpv-leitura__l">Possível</p>
+                    <p className="pxpv-leitura__v">{resumoProgramacaoPecas.totalPossivel === null ? "—" : formatQtd(resumoProgramacaoPecas.totalPossivel)}</p>
+                    {resumoProgramacaoPecas.totalPossivel === null && <p className="pxpv-leitura__na" data-pv-novo>estimativa indisponível</p>}
+                  </div>
+                </div>
+                <div className="pxpv-painel__dom" data-dominio="andamento">
+                  <p className="pxpv-painel__tag" data-pv-novo>Andamento</p>
+                  <div className="pxpv-painel__par">
+                    <div className="pxpv-leitura">
+                      <p className="pxpv-leitura__l">Apontado real</p>
+                      <p className="pxpv-leitura__v pxpv-leitura__v--real">{resumoProgramacaoPecas.totalApontadoReal === null ? "—" : formatQtd(resumoProgramacaoPecas.totalApontadoReal)}</p>
+                    </div>
+                    <div className="pxpv-leitura">
+                      <p className="pxpv-leitura__l">Falta</p>
+                      <p className="pxpv-leitura__v">{resumoProgramacaoPecas.totalFalta === null ? "—" : formatQtd(resumoProgramacaoPecas.totalFalta)}</p>
+                    </div>
+                  </div>
+                  <div className="pxpv-painel__regua" data-pv-novo>
+                    <CapacityMeter percent={resumoProgramacaoPecas.concluidoPct} tone="positive" overflow="aboveForecast" label="Concluído da previsão em peças" valueText={formatPct(resumoProgramacaoPecas.concluidoPct)} showValue={false} showScale />
+                  </div>
+                </div>
+              </div>
+              {resumoProgramacaoPecas.totalPossivel === null && <IndicadorIndisponivel titulo="Possível" />}
+              <p className="pxpv-painel__legenda">
+                <b>{formatPct(resumoProgramacaoPecas.concluidoPct)}</b> concluído da previsão em peças (apontado real ÷ previsto operacional) — soma simples entre produtos, indicador de acompanhamento, não de capacidade fabril.{resumoProgramacaoPecas.itensEncerrados > 0 && <> Previsto = meta original; produto encerrado na semana: {resumoProgramacaoPecas.totalCancelado === null ? "—" : formatQtd(resumoProgramacaoPecas.totalCancelado)} peças canceladas não contam como falta.</>} Possível é capacidade, não andamento.
+              </p>
+            </section>
+          )}
 
-                <EstoqueIntermediario semanaInicio={semanaAtual} produtos={produtos} modelosRotas={modelosRotas} />
-
+          {/* ---------- 1 · PROGRAMAÇÃO ---------- */}
+          <section className="pxpv-dominio" data-dominio="programacao" aria-labelledby="pxpv-dom-programacao">
+            <header className="pxpv-dominio__cab" data-pv-novo>
+              <span className="pxpv-dominio__n" aria-hidden="true">1</span>
+              <h2 id="pxpv-dom-programacao" className="pxpv-dominio__t">Programação</h2>
+              <p className="pxpv-dominio__d">O que foi programado para a semana: produtos, quantidades, valores, máquinas, dias trabalhados, equipe produtiva e metas.</p>
+            </header>
+            <div className="pxpv-dominio__grade">
+              <div className="pxpv-col pxpv-col--principal">
                 {ofertasUnificarSemana.map((oferta) => (
                   <UnificarConectorBanner key={oferta.produtoCanonicoId ?? "unico"} oferta={oferta} onUnificar={() => unificarConector(oferta.produtoCanonicoId)} formatarQuantidade={(v) => v.toLocaleString("pt-BR")} />
                 ))}
@@ -687,6 +660,128 @@ export default function PrevisaoSemanalPage() {
                   guardaProdutos={guardaProdutos}
                   fotos={fotosProdutos}
                 />
+              </div>
+
+              <div className="pxpv-col pxpv-col--lateral">
+                <DiasEEquipeSemana
+                  diasDaSemana={diasSemana}
+                  diasProdutivos={diasProdutivos}
+                  onToggleDia={(dia) => salvarConfigSemana({ diasProdutivos: alternarDia(diasProdutivos, dia) })}
+                  equipe={equipeProdutiva}
+                  nomePorId={nomePorFuncionarioId}
+                  inativos={funcionariosInativos}
+                  onToggleMembro={(id) => salvarConfigSemana({ equipeSemana: alternarMembro(equipeProdutiva, id) })}
+                  onMarcarTodos={() => salvarConfigSemana({ equipeSemana: marcarTodos(equipeProdutiva, true) })}
+                  onLimpar={() => salvarConfigSemana({ equipeSemana: marcarTodos(equipeProdutiva, false) })}
+                  operacoes={operacoesIdHook.operacoes}
+                  operacaoCadastroPorId={operacaoCadastroPorId}
+                  onDefinirOperacao={(id, operacaoId) => salvarConfigSemana({ equipeSemana: definirOperacao(equipeProdutiva, id, operacaoId) })}
+                  salvando={salvandoConfigSemana}
+                  horasPorDia={horasPorDiaCalc}
+                  horasPorMaquinaSemana={horasPorMaquinaSemana}
+                />
+
+                <div className="stx-prev-section pxpv-placa" data-pv="meta">
+                  <div className="stx-prev-section-head">
+                    <h2 className="stx-prev-section-title">Meta de faturamento</h2>
+                  </div>
+                  <p className="stx-prev-ref pxpv-meta__ref">
+                    Com os custos fixos e de funcionários de hoje ({formatBRL(custoTotalMensalAtual)}/mês) e 9% de imposto, quanto precisa faturar pra bater a margem desejada.
+                  </p>
+                  <div className="pxpv-meta__campo">
+                    <label className="stx-label" htmlFor="pxpv-margem">Margem de lucro líquido desejada (%)</label>
+                    <input id="pxpv-margem" className="stx-input" value={margemDesejada} onChange={(e) => setMargemDesejada(e.target.value)} placeholder="20" inputMode="decimal" />
+                  </div>
+                  {metaInvalida ? (
+                    <p className="stx-import-resultado pxpv-meta__invalida" role="alert">
+                      Essa margem + os 9% de imposto passam de 100% do faturamento — não tem valor que feche essa conta. Tenta uma margem menor.
+                    </p>
+                  ) : (
+                    <div className="stx-destaque-grid">
+                      <div className="stx-destaque-box">
+                        <p className="stx-destaque-label">Faturamento mensal necessário</p>
+                        <p className="stx-destaque-value">{formatBRL(faturamentoMensalNecessario)}</p>
+                        <p className="stx-destaque-sub">lucro líquido de {formatBRL(lucroMeta)} ({margemDesejada}%)</p>
+                      </div>
+                      <div className="stx-destaque-box">
+                        <p className="stx-destaque-label">Meta semanal</p>
+                        <p className="stx-destaque-value">{formatBRL(faturamentoSemanalNecessario)}</p>
+                        <p className="stx-destaque-sub">considerando 4,33 semanas/mês</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ---------- 2 · CAPACIDADE ---------- */}
+          <section className="pxpv-dominio" data-dominio="capacidade" aria-labelledby="pxpv-dom-capacidade">
+            <header className="pxpv-dominio__cab" data-pv-novo>
+              <span className="pxpv-dominio__n" aria-hidden="true">2</span>
+              <h2 id="pxpv-dom-capacidade" className="pxpv-dominio__t">Capacidade</h2>
+              <p className="pxpv-dominio__d">O que a fábrica consegue produzir com as máquinas, os dias e a equipe da semana. É capacidade, não andamento.</p>
+            </header>
+            {semanaAtualRec.itens.length === 0 && (
+              <p className="pxpv-dominio__vazio" data-pv-novo>A análise de capacidade aparece quando a semana tiver itens previstos.</p>
+            )}
+            <div className="pxpv-dominio__grade pxpv-dominio__grade--capacidade">
+              {semanaAtualRec.itens.length > 0 && (
+                <div className="pxpv-col pxpv-col--status">
+                  <StatusProgramacao
+                    analise={analiseCapacidadeSemana}
+                    capacidadeMaximaSemana={capacidadeMaximaSemana}
+                    observacoesSetup={observacoesSetup}
+                    modoSimulacao={modoSimulacao}
+                    onAjustar={() => setShowAjustarModal(true)}
+                    formatBRL={formatBRL}
+                  />
+                </div>
+              )}
+              {semanaAtualRec.itens.length > 0 && (
+                <div className="pxpv-col pxpv-col--cobertura">
+                  <CoberturaEquipe
+                    semanaInicio={semanaAtual}
+                    itens={itensParaAnalise}
+                    modoSimulacao={modoSimulacao}
+                    salvando={salvandoConfigSemana}
+                    onSalvarAdicional={salvarAdicional}
+                    produtos={produtos}
+                    modelosRotas={modelosRotas}
+                  />
+                </div>
+              )}
+              <div className="pxpv-col pxpv-col--wip">
+                <EstoqueIntermediario semanaInicio={semanaAtual} produtos={produtos} modelosRotas={modelosRotas} />
+              </div>
+            </div>
+          </section>
+
+          {/* ---------- 3 · ANDAMENTO ---------- */}
+          <section className="pxpv-dominio" data-dominio="andamento" aria-labelledby="pxpv-dom-andamento">
+            <header className="pxpv-dominio__cab" data-pv-novo>
+              <span className="pxpv-dominio__n" aria-hidden="true">3</span>
+              <h2 id="pxpv-dom-andamento" className="pxpv-dominio__t">Andamento</h2>
+              <p className="pxpv-dominio__d">{metodologia === "apontado_real" ? "O que já foi produzido (apontado real da última etapa), o que falta e os resultados da semana." : `Semana anterior a ${APONTADO_REAL_PROGRESSO_DESDE.split("-").reverse().join("/")}: o andamento segue o realizado manual, como sempre foi.`}</p>
+            </header>
+            <div className="pxpv-dominio__grade">
+              <div className="pxpv-col pxpv-col--principal">
+                {metodologia === "apontado_real" ? (
+                  <ProdutosProgramados
+                    produtos={produtosProgramados}
+                    naoPrevistos={produtosNaoPrevistos}
+                    resumoPecas={resumoProgramacaoPecas}
+                    apontadoIndisponivel={apontadoRealHook.erro}
+                    fotos={fotosProdutos}
+                  />
+                ) : (
+                  <ProdutosProgramadosLegado
+                    produtos={produtosProgramadosLegado}
+                    naoPrevistos={produtosNaoPrevistosLegado}
+                    resumoPecas={resumoProgramacaoPecasLegado}
+                    fotos={fotosProdutos}
+                  />
+                )}
 
                 {metodologia === "apontado_real" ? (
                   <div className="stx-panel">
@@ -719,20 +814,9 @@ export default function PrevisaoSemanalPage() {
                 )}
               </div>
 
-              <div className="stx-prev-context">
-                {semanaAtualRec.itens.length > 0 && (
-                  <StatusProgramacao
-                    analise={analiseCapacidadeSemana}
-                    capacidadeMaximaSemana={capacidadeMaximaSemana}
-                    observacoesSetup={observacoesSetup}
-                    modoSimulacao={modoSimulacao}
-                    onAjustar={() => setShowAjustarModal(true)}
-                    formatBRL={formatBRL}
-                  />
-                )}
-
+              <div className="pxpv-col pxpv-col--lateral">
                 {metodologia === "legado" && (
-                <div className="stx-prev-section" style={{ marginTop: 0 }}>
+                <div className="stx-prev-section pxpv-placa" data-pv="resultado">
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Resultado da semana</h2>
                   </div>
@@ -746,11 +830,11 @@ export default function PrevisaoSemanalPage() {
                   </div>
                   <div className="stx-rateio-line">
                     <span className="l">Diferença</span>
-                    <span className="v" style={resumoSemana.diferenca < 0 ? { color: "var(--danger)" } : { color: "var(--blueprint)" }}>
+                    <span className={`v ${resumoSemana.diferenca < 0 ? "pxpv-neg" : "pxpv-pos"}`}>
                       {resumoSemana.diferenca >= 0 ? "+" : ""}{formatBRL(resumoSemana.diferenca)}
                     </span>
                   </div>
-                  <div className="stx-destaque-box" style={{ marginTop: 12 }}>
+                  <div className="stx-destaque-box pxpv-concluido">
                     <p className="stx-destaque-label">Concluído da previsão</p>
                     <p className="stx-destaque-value">{resumoSemana.percentualConcluido.toFixed(1)}%</p>
                     <p className="stx-destaque-sub">{formatBRL(resumoSemana.valorRealizado)} de {formatBRL(resumoSemana.valorPrevisto)} previstos</p>
@@ -759,7 +843,7 @@ export default function PrevisaoSemanalPage() {
                 )}
 
                 {metodologia === "apontado_real" && (
-                <div className="stx-prev-section" style={{ marginTop: 0 }}>
+                <div className="stx-prev-section pxpv-placa" data-pv="resultado">
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Resultado da semana</h2>
                   </div>
@@ -773,9 +857,9 @@ export default function PrevisaoSemanalPage() {
                   </div>
                   <div className="stx-rateio-line">
                     <span className="l">Falta realizar</span>
-                    <span className="v" style={{ color: "var(--blueprint)" }}>{resumoFinanceiroSemana.valorFalta === null ? "—" : formatBRL(resumoFinanceiroSemana.valorFalta)}</span>
+                    <span className="v pxpv-falta">{resumoFinanceiroSemana.valorFalta === null ? "—" : formatBRL(resumoFinanceiroSemana.valorFalta)}</span>
                   </div>
-                  <div className="stx-destaque-box" style={{ marginTop: 12 }}>
+                  <div className="stx-destaque-box pxpv-concluido">
                     <p className="stx-destaque-label">Concluído da previsão</p>
                     <p className="stx-destaque-value">{formatPct(resumoFinanceiroSemana.concluidoPct)}</p>
                     <p className="stx-destaque-sub">
@@ -787,19 +871,27 @@ export default function PrevisaoSemanalPage() {
                 </div>
                 )}
 
-                <div className="stx-prev-section" style={{ marginTop: 0 }}>
+                <div className="stx-prev-section pxpv-placa" data-pv="historico">
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Histórico semanal</h2>
                   </div>
                   {historicoSemanas.length === 0 ? (
                     <div className="stx-empty">Nenhuma semana lançada ainda.</div>
                   ) : (
-                    <div className="stx-hist-table">
+                    <div className="stx-hist-table pxpv-hist">
                       <div className="stx-hist-row stx-hist-head">
                         <span>Semana</span><span>Previsto</span><span>Realizado</span><span>%</span>
                       </div>
                       {historicoSemanas.map((h) => (
-                        <div className="stx-hist-row" key={h.semanaInicio} onClick={() => setSemanaAtual(h.semanaInicio)} style={{ gridTemplateColumns: "1.4fr 1fr 1fr 0.7fr" }}>
+                        <div
+                          className={`stx-hist-row${h.semanaInicio === semanaAtual ? " pxpv-hist--atual" : ""}`}
+                          key={h.semanaInicio}
+                          role="button"
+                          tabIndex={0}
+                          aria-current={h.semanaInicio === semanaAtual ? "true" : undefined}
+                          onClick={() => setSemanaAtual(h.semanaInicio)}
+                          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSemanaAtual(h.semanaInicio); } }}
+                        >
                           <span>{weekLabel(h.semanaInicio).replace("Semana de ", "")}</span>
                           <span>{formatBRL(h.previsto)}</span>
                           <span title={h.metodologia === "apontado_real" ? "Apontado real × preço congelado da Previsão" : "Realizado manual (metodologia histórica)"}>{h.realizado === null ? "—" : formatBRL(h.realizado)}{h.metodologia === "apontado_real" ? " *" : ""}</span>
@@ -809,12 +901,12 @@ export default function PrevisaoSemanalPage() {
                     </div>
                   )}
                   {historicoSemanas.some((h) => h.metodologia === "apontado_real") && (
-                    <p className="stx-prev-ref" style={{ margin: "8px 0 0" }}>* A partir da semana de {APONTADO_REAL_PROGRESSO_DESDE.split("-").reverse().join("/")} o realizado vem do Apontado real (preço congelado da Previsão). Semanas anteriores seguem o Realizado manual, como sempre foram.</p>
+                    <p className="stx-prev-ref pxpv-hist__nota">* A partir da semana de {APONTADO_REAL_PROGRESSO_DESDE.split("-").reverse().join("/")} o realizado vem do Apontado real (preço congelado da Previsão). Semanas anteriores seguem o Realizado manual, como sempre foram.</p>
                   )}
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
           <AjustarCapacidadeModal
             aberto={showAjustarModal}
@@ -823,6 +915,8 @@ export default function PrevisaoSemanalPage() {
             capacidadeMaximaSemana={capacidadeMaximaSemana}
             formatBRL={formatBRL}
           />
+          </div>
+          </PrecisionRoot>
         </div>
       </div>
 
