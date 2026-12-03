@@ -23,7 +23,9 @@ import TopBarActions from "@/components/shell/TopBarActions";
 import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
-import { temPermissao } from "@/lib/permissoes";
+import { podeVerPainelFinanceiro, temPermissao } from "@/lib/permissoes";
+import { algumPrecoOculto, podeVerPrecoVenda } from "@/lib/precoVenda";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { formatBRL, formatQtd, toNumber, setModoPrivadoAtivo } from "@/lib/format";
@@ -239,6 +241,18 @@ export default function PrevisaoSemanalPage() {
   const observacoesSetup = useMemo(
     () => (ehIndisponivel(analiseCapacidadeSemana) ? [] : calcularObservacoesSetup(analiseCapacidadeSemana, produtos, getLucroHora)),
     [analiseCapacidadeSemana, produtos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
+  );
+  // ---- V15 (integração 03/12, SÓ apresentação; motores, hooks e consultas intactos) ----
+  // verPrecoTela: o perfil pode ver preço E nenhum produto/item da semana veio com preço oculto. Sem isso, os R$ derivados
+  // do preço (simulação, Resultado da semana, colunas R$ do Histórico) ficam AUSENTES com o aviso — nunca "R$ 0,00" — e a
+  // observação de setup não cita "maior lucro/hora" (o motor ordena com preço 0; o texto é que some).
+  // verFinanceiro: a Meta de faturamento usa custos (Financeiro); sem a permissão a RLS devolve custos vazios e a tela
+  // mostraria "R$ 0,00/mês" => bloco com o aviso (mesma regra do painel financeiro do Início: podeVerPainelFinanceiro).
+  const verPrecoTela = podeVerPrecoVenda(auth.usuarioLogado) && !algumPrecoOculto(produtos) && !algumPrecoOculto(semanaAtualRec.itens);
+  const verFinanceiro = podeVerPainelFinanceiro(auth.usuarioLogado);
+  const observacoesSetupTela = useMemo(
+    () => (verPrecoTela ? observacoesSetup : observacoesSetup.map((o) => ({ ...o, ordenados: o.ordenados.map((p) => ({ ...p, lucroHora: -Infinity })) }))),
+    [observacoesSetup, verPrecoTela]
   );
 
   // ---- meta de faturamento ----
@@ -530,7 +544,7 @@ export default function PrevisaoSemanalPage() {
                         value={it.quantidade}
                         onChange={(e) => setItensSimulados((prev) => prev!.map((x) => (x.id === it.id ? { ...x, quantidade: toNumber(e.target.value) } : x)))}
                       />
-                      <span className="stx-simulacao-item-valor">{formatBRL(it.quantidade * it.valorUnitario)}</span>
+                      {verPrecoTela && <span className="stx-simulacao-item-valor">{formatBRL(it.quantidade * it.valorUnitario)}</span>}
                     </div>
                   ))}
                 </div>
@@ -686,6 +700,9 @@ export default function PrevisaoSemanalPage() {
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Meta de faturamento</h2>
                   </div>
+                  {!verFinanceiro ? (
+                    <AvisoPrecoOculto />
+                  ) : (<>
                   <p className="stx-prev-ref pxpv-meta__ref">
                     Com os custos fixos e de funcionários de hoje ({formatBRL(custoTotalMensalAtual)}/mês) e 9% de imposto, quanto precisa faturar pra bater a margem desejada.
                   </p>
@@ -711,6 +728,7 @@ export default function PrevisaoSemanalPage() {
                       </div>
                     </div>
                   )}
+                  </>)}
                 </div>
               </div>
             </div>
@@ -732,7 +750,7 @@ export default function PrevisaoSemanalPage() {
                   <StatusProgramacao
                     analise={analiseCapacidadeSemana}
                     capacidadeMaximaSemana={capacidadeMaximaSemana}
-                    observacoesSetup={observacoesSetup}
+                    observacoesSetup={observacoesSetupTela}
                     modoSimulacao={modoSimulacao}
                     onAjustar={() => setShowAjustarModal(true)}
                     formatBRL={formatBRL}
@@ -816,7 +834,15 @@ export default function PrevisaoSemanalPage() {
               </div>
 
               <div className="pxpv-col pxpv-col--lateral">
-                {metodologia === "legado" && (
+                {metodologia === "legado" && !verPrecoTela && (
+                <div className="stx-prev-section pxpv-placa" data-pv="resultado">
+                  <div className="stx-prev-section-head">
+                    <h2 className="stx-prev-section-title">Resultado da semana</h2>
+                  </div>
+                  <AvisoPrecoOculto />
+                </div>
+                )}
+                {metodologia === "legado" && verPrecoTela && (
                 <div className="stx-prev-section pxpv-placa" data-pv="resultado">
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Resultado da semana</h2>
@@ -843,7 +869,15 @@ export default function PrevisaoSemanalPage() {
                 </div>
                 )}
 
-                {metodologia === "apontado_real" && (
+                {metodologia === "apontado_real" && !verPrecoTela && (
+                <div className="stx-prev-section pxpv-placa" data-pv="resultado">
+                  <div className="stx-prev-section-head">
+                    <h2 className="stx-prev-section-title">Resultado da semana</h2>
+                  </div>
+                  <AvisoPrecoOculto />
+                </div>
+                )}
+                {metodologia === "apontado_real" && verPrecoTela && (
                 <div className="stx-prev-section pxpv-placa" data-pv="resultado">
                   <div className="stx-prev-section-head">
                     <h2 className="stx-prev-section-title">Resultado da semana</h2>
@@ -879,9 +913,9 @@ export default function PrevisaoSemanalPage() {
                   {historicoSemanas.length === 0 ? (
                     <div className="stx-empty">Nenhuma semana lançada ainda.</div>
                   ) : (
-                    <div className="stx-hist-table pxpv-hist">
+                    <div className="stx-hist-table pxpv-hist" data-sem-preco={verPrecoTela ? undefined : true}>
                       <div className="stx-hist-row stx-hist-head">
-                        <span>Semana</span><span>Previsto</span><span>Realizado</span><span>%</span>
+                        <span>Semana</span>{verPrecoTela && <><span>Previsto</span><span>Realizado</span></>}<span>%</span>
                       </div>
                       {historicoSemanas.map((h) => (
                         <div
@@ -894,14 +928,17 @@ export default function PrevisaoSemanalPage() {
                           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSemanaAtual(h.semanaInicio); } }}
                         >
                           <span>{weekLabel(h.semanaInicio).replace("Semana de ", "")}</span>
+                          {verPrecoTela && <>
                           <span>{formatBRL(h.previsto)}</span>
                           <span title={h.metodologia === "apontado_real" ? "Apontado real × preço congelado da Previsão" : "Realizado manual (metodologia histórica)"}>{h.realizado === null ? "—" : formatBRL(h.realizado)}{h.metodologia === "apontado_real" ? " *" : ""}</span>
+                          </>}
                           <span className={h.pct === null ? "" : h.pct >= 100 ? "positivo" : h.pct >= 70 ? "" : "negativo"}>{h.pct === null ? "—" : `${h.pct.toFixed(0)}%`}</span>
                         </div>
                       ))}
                     </div>
                   )}
-                  {historicoSemanas.some((h) => h.metodologia === "apontado_real") && (
+                  {!verPrecoTela && historicoSemanas.length > 0 && <AvisoPrecoOculto />}
+                  {verPrecoTela && historicoSemanas.some((h) => h.metodologia === "apontado_real") && (
                     <p className="stx-prev-ref pxpv-hist__nota">* A partir da semana de {APONTADO_REAL_PROGRESSO_DESDE.split("-").reverse().join("/")} o realizado vem do Apontado real (preço congelado da Previsão). Semanas anteriores seguem o Realizado manual, como sempre foram.</p>
                   )}
                 </div>

@@ -367,6 +367,8 @@
 [data-ui="precision"] .pxpv-hist { display: grid; }
 [data-ui="precision"] .pxpv-hist .stx-hist-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.1fr) minmax(0, 1.15fr) 42px; gap: 6px; padding: 7px 6px; white-space: nowrap; border-bottom: 1px solid var(--px-rule); font-size: var(--px-fs-sm); font-variant-numeric: tabular-nums; align-items: baseline; }
 [data-ui="precision"] .pxpv-hist .stx-hist-row > span:not(:first-child) { text-align: right; }
+/* V15: sem preço visível as colunas Previsto/Realizado (R$) ficam ausentes */
+[data-ui="precision"] .pxpv-hist[data-sem-preco] .stx-hist-row { grid-template-columns: minmax(0, 1fr) 42px; }
 [data-ui="precision"] .pxpv-hist .stx-hist-head { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--px-ink); }
 [data-ui="precision"] .pxpv-hist .stx-hist-row[role="button"] { cursor: pointer; border-radius: 0; }
 [data-ui="precision"] .pxpv-hist .stx-hist-row[role="button"]:hover { background: var(--px-plate-2); }

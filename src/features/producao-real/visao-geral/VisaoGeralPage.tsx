@@ -40,6 +40,7 @@ import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { temPermissao } from "@/lib/permissoes";
 import { formatBRL, setModoPrivadoAtivo, toNumber } from "@/lib/format";
+import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
 import { Alert, Badge, InstrumentConsole, LoadingState, PageHeader, PrecisionRoot } from "@/components/precision";
@@ -219,7 +220,7 @@ export default function VisaoGeralPage() {
                 <div className="pxvg-cols">
                   <div className="pxvg-col">
                     <SituacaoSemanaCard forecast={resultado.forecast} />
-                    <ParadasResumoCard downtime={resultado.downtime} drillDown={resultado.drillDown.paradas} />
+                    <ParadasResumoCard downtime={resultado.downtime} drillDown={resultado.drillDown.paradas} verPreco={podeVerPrecoVenda(auth.usuarioLogado)} />
                   </div>
                   <div className="pxvg-col">
                     <RecursoPressionadoCard recurso={resultado.pressuredResource} indisponivel={resultado.pressuredResourceIndisponivel} />

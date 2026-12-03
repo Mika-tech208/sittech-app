@@ -24,8 +24,12 @@ import { Button, FinancialMetric, Metric, Plate, SectionHeader } from "@/compone
 import type { DowntimeResumo } from "@/features/producao-real/visao-geral/types";
 import { formatarMinutos, formatarPecas } from "@/features/producao-real/indicadores/format";
 import { formatBRL } from "@/lib/format";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 
-export default function ParadasResumoCard({ downtime, drillDown }: { downtime: DowntimeResumo; drillDown: { dataInicial: string; dataFinal: string } }) {
+// V15 (integração 03/12): o "Impacto econômico estimado" inclui o valor de produção não realizada (derivado do preço de
+// venda) => sem autorização de preço o card some (nunca "R$ 0,00"), com o aviso; mesma regra da tela Paradas da main.
+// O custo do tempo ocioso vem do custo/hora (não do preço) e continua.
+export default function ParadasResumoCard({ downtime, drillDown, verPreco = true }: { downtime: DowntimeResumo; drillDown: { dataInicial: string; dataFinal: string }; verPreco?: boolean }) {
   const router = useRouter();
 
   function verParadas() {
@@ -53,17 +57,19 @@ export default function ParadasResumoCard({ downtime, drillDown }: { downtime: D
               label="Custo do tempo ocioso"
               value={downtime.custoTempoOciosoTotal !== null ? formatBRL(downtime.custoTempoOciosoTotal) : "N/A"}
             />
-            <FinancialMetric
+            {verPreco && <FinancialMetric
               label={<>Impacto econômico estimado{downtime.impactoParcial ? " (parcial)" : ""}</>}
               value={downtime.impactoEconomicoEstimadoTotal !== null ? formatBRL(downtime.impactoEconomicoEstimadoTotal) : "N/A"}
               sub={downtime.impactoParcial ? (
                 <>{downtime.quantidadeSemContextoEconomico} parada{downtime.quantidadeSemContextoEconomico > 1 ? "s" : ""} sem contexto econômico</>
               ) : undefined}
-            />
+            />}
             {downtime.maquinaMaisAfetada && (
               <Metric size="sm" label="Máquina mais afetada" value={downtime.maquinaMaisAfetada.maquinaNome} />
             )}
           </div>
+
+          {!verPreco && <AvisoPrecoOculto />}
 
           {downtime.paretoPorMotivo.length > 0 && (
             <ul className="pxvg-causas" aria-label="Paradas por motivo">

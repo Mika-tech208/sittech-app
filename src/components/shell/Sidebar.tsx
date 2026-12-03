@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Moon, Sun, X, PanelLeftClose, PanelLeftOpen, KeyRound, LogOut } from "lucide-react";
-import { temPermissao } from "@/lib/permissoes";
+import { podeVerPainelFinanceiro } from "@/lib/permissoes";
 import { useTema } from "@/hooks/useTema";
 import { PrecisionRoot } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
@@ -209,7 +209,8 @@ export default function Sidebar({
   const admin = itensAdministracao(usuarioLogado);
   const grupos = gruposDoContexto(ctxLista, usuarioLogado);
   const nomeCtxLista = CONTEXTOS.find((c) => c.id === ctxLista)?.nome ?? "";
-  const mostrarMeta = temPermissao(usuarioLogado, "financeiro");
+  // V15: card "Meta semanal R$" = painel financeiro => só admin/Financeiro (a mesma função do Início da main).
+  const mostrarMeta = podeVerPainelFinanceiro(usuarioLogado);
 
   function renderItem(item: ItemNav, classe = "pxn-item") {
     const ativo = atual?.id === item.id;
