@@ -245,14 +245,14 @@ export default function PrevisaoSemanalPage() {
   // ---- V15 (integração 03/12, SÓ apresentação; motores, hooks e consultas intactos) ----
   // verPrecoTela: o perfil pode ver preço E nenhum produto/item da semana veio com preço oculto. Sem isso, os R$ derivados
   // do preço (simulação, Resultado da semana, colunas R$ do Histórico) ficam AUSENTES com o aviso — nunca "R$ 0,00" — e a
-  // observação de setup não cita "maior lucro/hora" (o motor ordena com preço 0; o texto é que some).
+  // observação de setup não cita "maior lucro/hora" (o motor ordena com preço 0 ou, sem Financeiro, com custo 0; o texto é que some).
   // verFinanceiro: a Meta de faturamento usa custos (Financeiro); sem a permissão a RLS devolve custos vazios e a tela
   // mostraria "R$ 0,00/mês" => bloco com o aviso (mesma regra do painel financeiro do Início: podeVerPainelFinanceiro).
   const verPrecoTela = podeVerPrecoVenda(auth.usuarioLogado) && !algumPrecoOculto(produtos) && !algumPrecoOculto(semanaAtualRec.itens);
   const verFinanceiro = podeVerPainelFinanceiro(auth.usuarioLogado);
   const observacoesSetupTela = useMemo(
-    () => (verPrecoTela ? observacoesSetup : observacoesSetup.map((o) => ({ ...o, ordenados: o.ordenados.map((p) => ({ ...p, lucroHora: -Infinity })) }))),
-    [observacoesSetup, verPrecoTela]
+    () => (verPrecoTela && verFinanceiro ? observacoesSetup : observacoesSetup.map((o) => ({ ...o, ordenados: o.ordenados.map((p) => ({ ...p, lucroHora: -Infinity })) }))),
+    [observacoesSetup, verPrecoTela, verFinanceiro]
   );
 
   // ---- meta de faturamento ----

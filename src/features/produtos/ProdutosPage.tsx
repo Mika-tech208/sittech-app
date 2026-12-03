@@ -27,7 +27,7 @@ import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { algumPrecoOculto } from "@/lib/precoVenda";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
-import { temPermissao } from "@/lib/permissoes";
+import { podeVerPainelFinanceiro, temPermissao } from "@/lib/permissoes";
 import { formatBRL, toNumber, setModoPrivadoAtivo, corPorMargemPct, corPorLucroHora } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularPeriodosComDuracao, filtrarPeriodosValidos, calcularHorasPorDia } from "@/lib/calculations/periodos";
@@ -138,6 +138,10 @@ export default function ProdutosPage() {
   // V15 (apresentação): algum produto veio sem preço (perfil sem autorização) => aviso no lugar dos valores e sem o
   // texto de ordenação por lucro (a ordem calculada com preço 0 não é rentabilidade). Nenhum cálculo muda.
   const precoOcultoNaLista = algumPrecoOculto(produtos);
+  // Sem Financeiro (ex.: perfil só Produtos) os custos chegam vazios pela RLS: custo "R$ 0,00", margem 100% e lucro/hora
+  // inflado seriam números falsos => custo, margem e lucro/hora "—" com o aviso (o valor recebido continua: V15 permite).
+  const custosOcultos = !podeVerPainelFinanceiro(auth.usuarioLogado);
+  const semRentabilidade = precoOcultoNaLista || custosOcultos;
 
   // ---- formulário ----
   const [showProdutoForm, setShowProdutoForm] = useState(false);
@@ -307,7 +311,7 @@ export default function ProdutosPage() {
           <div className="pxpr-page">
           <PageHeader
             title="Produtos"
-            subtitle={<span className="stx-prod-count">{produtosOrdenados.filter((p) => p.ativo).length} produtos ativos{precoOcultoNaLista ? "" : " · ordenados por lucro por hora"}</span>}
+            subtitle={<span className="stx-prod-count">{produtosOrdenados.filter((p) => p.ativo).length} produtos ativos{semRentabilidade ? "" : " · ordenados por lucro por hora"}</span>}
             actions={!showProdutoForm ? <Button variant="primary" onClick={() => setShowProdutoForm(true)}>+ Novo produto</Button> : undefined}
           />
 
@@ -356,8 +360,8 @@ export default function ProdutosPage() {
               <EmptyState title="Nenhum produto cadastrado ainda." />
             ) : (
               <>
-                {precoOcultoNaLista && <AvisoPrecoOculto style={{ margin: "0 0 10px" }} />}
-                <CabecalhoLista periodos={periodos} precoOculto={precoOcultoNaLista} />
+                {semRentabilidade && <AvisoPrecoOculto style={{ margin: "0 0 10px" }} />}
+                <CabecalhoLista periodos={periodos} precoOculto={semRentabilidade} />
                 <div className="pxpr-lista">
                 {produtosOrdenados.map((p, i) => {
                   const modelo = modeloDe(p.id);
@@ -381,6 +385,7 @@ export default function ProdutosPage() {
                         foto={<ImagemProduto url={imagensHook.urls[p.id]} nome={p.nome} />}
                         valorRecebido={p.precoOculto ? "—" : formatBRL(p.valorUnitario)}
                         precoOculto={p.precoOculto === true}
+                        custoOculto={custosOcultos}
                         rotas={canonico ? rotas : null}
                         melhorLucroHoraRotas={canonico ? melhorLucroHora(rotas) : undefined}
                         corMargem={corMargem}
@@ -388,12 +393,12 @@ export default function ProdutosPage() {
                         roteiro={canonico ? null : {
                           roteiro: p.roteiro,
                           temRoteiro,
-                          custo: temRoteiro ? formatBRL(custo) : "—",
+                          custo: temRoteiro && !custosOcultos ? formatBRL(custo) : "—",
                           // V15: margem e lucro/hora vêm do preço; preço oculto => "—", nunca calculado com 0 (nem cor)
-                          margem: temRoteiro && !p.precoOculto ? `${margemPct.toFixed(0)}%` : "—",
-                          lucroHora: temRoteiro && !p.precoOculto ? formatBRL(lucroHora) : "—",
-                          corMargem: temRoteiro && !p.precoOculto && corMargem ? corMargem(margemPct) : undefined,
-                          corLucro: temRoteiro && !p.precoOculto && corLucro ? corLucro(lucroHora) : undefined,
+                          margem: temRoteiro && !p.precoOculto && !custosOcultos ? `${margemPct.toFixed(0)}%` : "—",
+                          lucroHora: temRoteiro && !p.precoOculto && !custosOcultos ? formatBRL(lucroHora) : "—",
+                          corMargem: temRoteiro && !p.precoOculto && !custosOcultos && corMargem ? corMargem(margemPct) : undefined,
+                          corLucro: temRoteiro && !p.precoOculto && !custosOcultos && corLucro ? corLucro(lucroHora) : undefined,
                         }}
                         maquinas={maquinas}
                         periodos={periodos}

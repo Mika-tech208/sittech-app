@@ -20,7 +20,7 @@ import TopBarActions from "@/components/shell/TopBarActions";
 import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
-import { temPermissao } from "@/lib/permissoes";
+import { podeVerPainelFinanceiro, temPermissao } from "@/lib/permissoes";
 import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { THEMES } from "@/lib/constants";
@@ -102,6 +102,9 @@ export default function CapacidadeSemanalPage() {
   // V15 (03/12): sem autorização de preço, a alocação NÃO prioriza por lucro/hora (seria calculado com preço 0 e,
   // com o preço real, revelaria a rentabilidade) — segue a ordem dos itens da previsão. Quem vê preço: sem mudança.
   const prioridadeAlocacao = verPreco ? getLucroHora : prioridadeNeutra;
+  // Apresentação (integração 03/12): sem Financeiro os custos chegam vazios (RLS) e o lucro/hora exibido seria o preço/hora,
+  // sem custo => a COLUNA some com o aviso. A ordem da alocação (motor) não muda.
+  const verCustos = podeVerPainelFinanceiro(auth.usuarioLogado);
 
   const [semanaAtual, setSemanaAtual] = useState(() => toISODate(mondayOf(new Date())));
   const semanaAtualRec = useMemo(() => selecionarSemana(previsoes, semanaAtual), [previsoes, semanaAtual]);
@@ -314,9 +317,9 @@ export default function CapacidadeSemanalPage() {
                   <AlocacaoPorProduto
                     resultados={alocacaoSemanal.resultados}
                     refOrdenacao={verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}
-                    rotuloLucroHora={verPreco ? "Lucro/hora" : ""}
+                    rotuloLucroHora={verPreco && verCustos ? "Lucro/hora" : ""}
                     lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${getLucroHora(r.produto).toFixed(0)}` : "—")}
-                    aviso={!verPreco ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
+                    aviso={!verPreco || !verCustos ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
                   />
                   <CapacidadePorOperacao usoPorOperacao={alocacaoSemanal.usoPorOperacao} />
                 </div>

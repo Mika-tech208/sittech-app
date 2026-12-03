@@ -78,6 +78,8 @@ export interface LinhaProdutoProps {
   valorRecebido: string;
   /** V15: preço oculto para o perfil => margem e lucro/hora "—" (nunca calculados com 0) e sem selo de rentabilidade */
   precoOculto?: boolean;
+  /** custos não legíveis pelo perfil (sem Financeiro) => custo, margem e lucro/hora "—" (nunca "R$ 0,00"/100%) */
+  custoOculto?: boolean;
   /** produto comum */
   roteiro: { roteiro: import("@/types/domain").RoteiroEtapa[]; temRoteiro: boolean; custo: string; margem: string; lucroHora: string; corMargem?: string; corLucro?: string } | null;
   /** produto único com rotas (margemPorRota já calculado) */
@@ -147,8 +149,10 @@ export default function LinhaProduto(props: LinhaProdutoProps) {
         </div>
         {rotas.map((r) => {
           const etapas = etapasDoFluxo(r.roteiro, maquinas, periodos);
-          const melhor = rotas.length > 1 && !pausado && !props.precoOculto && props.melhorLucroHoraRotas !== undefined && r.margem.lucroHora === props.melhorLucroHoraRotas;
+          const semRent = props.precoOculto || props.custoOculto;
+          const melhor = rotas.length > 1 && !pausado && !semRent && props.melhorLucroHoraRotas !== undefined && r.margem.lucroHora === props.melhorLucroHoraRotas;
           const campo = (c: CampoRota) => {
+            if (props.custoOculto) return "—"; // sem Financeiro: custo/margem/lucro-hora seriam calculados com custo 0
             if (props.precoOculto && c !== "custo") return "—"; // V15: margem/lucro-hora dependem do preço
             const v = valorDaRota(r, c);
             return c === "margem" ? `${v.toFixed(0)}%` : formatarMoeda(v);
@@ -166,8 +170,8 @@ export default function LinhaProduto(props: LinhaProdutoProps) {
               <div className="pxpr-ec">
                 <span className="pxpr-ec__c pxpr-ec__v pxpr-ec__vazio" aria-hidden="true" />
                 <span className="pxpr-ec__c" data-rotulo={ROTULO.custo}><span className="px-sr-only">{ROTULO.custo}: </span><span data-testid="custo">{campo("custo")}</span></span>
-                <span className="pxpr-ec__c" data-rotulo={ROTULO.margem}><span className="px-sr-only">{ROTULO.margem}: </span><ValorDestacado testId="margem" texto={campo("margem")} cor={props.precoOculto ? undefined : props.corMargem?.(valorDaRota(r, "margem"))} /></span>
-                <span className="pxpr-ec__c pxpr-ec__l" data-rotulo={ROTULO.lucroHora}><span className="px-sr-only">{ROTULO.lucroHora}: </span><ValorDestacado testId="lucro-hora" texto={campo("lucroHora")} cor={props.precoOculto ? undefined : props.corLucro?.(valorDaRota(r, "lucroHora"))} /></span>
+                <span className="pxpr-ec__c" data-rotulo={ROTULO.margem}><span className="px-sr-only">{ROTULO.margem}: </span><ValorDestacado testId="margem" texto={campo("margem")} cor={semRent ? undefined : props.corMargem?.(valorDaRota(r, "margem"))} /></span>
+                <span className="pxpr-ec__c pxpr-ec__l" data-rotulo={ROTULO.lucroHora}><span className="px-sr-only">{ROTULO.lucroHora}: </span><ValorDestacado testId="lucro-hora" texto={campo("lucroHora")} cor={semRent ? undefined : props.corLucro?.(valorDaRota(r, "lucroHora"))} /></span>
               </div>
               <span aria-hidden="true" />
             </section>
