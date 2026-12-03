@@ -49,3 +49,6 @@
 | R3 | **Último administrador protegido só na tela**: um admin pode rebaixar todos os admins pelo banco | **Baixo** (disponibilidade administrativa; exige conta admin) | 3 admins ativos | Gatilho em `usuarios` que recusa desativar ou rebaixar o último admin ativo |
 
 Ordem sugerida, depois da V15: R1 (junto da V15) → R2 → R3. Cada uma com teste no isolado e reversão.
+
+## Acompanhamento de segurança — 03/12 09:18
+Atividade normal: 22 lançamentos (1 período), último às 08:50, 0 erros na Escala. Logs do Postgres (última hora): 0 "permission denied", 0 "AUTZ".

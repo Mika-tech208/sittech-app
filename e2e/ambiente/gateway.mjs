@@ -61,7 +61,7 @@ function sessao(u) {
   const rt = crypto.randomBytes(16).toString("hex"); refresh.set(rt, u.auth_user_id);
   return { access_token, token_type: "bearer", expires_in: 3600, expires_at: agora + 3600, refresh_token: rt, user };
 }
-const ORIGENS = new Set(["http://127.0.0.1:3100", "http://localhost:3100", "http://127.0.0.1:3101", "http://127.0.0.1:3102", "http://127.0.0.1:3103"]); // só servidores locais de DEV
+const ORIGENS = new Set(["http://127.0.0.1:3100", "http://localhost:3100", "http://127.0.0.1:3101", "http://127.0.0.1:3102", "http://127.0.0.1:3103", "http://127.0.0.1:3104"]); // só servidores locais de DEV
 let origemAtual = "http://127.0.0.1:3100";
 const json = (res, status, obj) => { res.writeHead(status, { "content-type": "application/json", "access-control-allow-origin": origemAtual, vary: "origin" }); res.end(obj === undefined ? "" : JSON.stringify(obj)); };
 const lerCorpo = (req) => new Promise((ok) => { const c = []; req.on("data", (x) => c.push(x)); req.on("end", () => ok(Buffer.concat(c))); });
@@ -112,7 +112,7 @@ http.createServer(async (req, res) => {
   try {
     // Só o app local (porta 3100) e chamadas sem Origin (testes/servidor Next) são aceitos; Host precisa ser o próprio gateway.
     const origem = req.headers.origin;
-    if ((origem && !ORIGENS.has(origem)) || !/^(127\.0\.0\.1|localhost):54321$/.test(req.headers.host || "")) { res.writeHead(403); return res.end(); }
+    if ((origem && !ORIGENS.has(origem)) || !new RegExp(`^(127\.0\.0\.1|localhost):${PORTA}$`).test(req.headers.host || "")) { res.writeHead(403); return res.end(); }
     origemAtual = origem || "http://127.0.0.1:3100";
     if (req.method === "OPTIONS") { res.writeHead(204, { "access-control-allow-origin": origemAtual, "access-control-allow-headers": "*", "access-control-allow-methods": "*", vary: "origin" }); return res.end(); }
     log.push({ t: Date.now(), m: req.method, u: req.url.split("?")[0], papel: (verificar((req.headers.authorization || "").replace(/^Bearer /i, "")) || {}).role || null });
