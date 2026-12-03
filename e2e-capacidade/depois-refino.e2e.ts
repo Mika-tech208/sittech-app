@@ -71,7 +71,8 @@ test("sobrecarga: acima de 100% é sobrecarga (régua, selo, aviso) e o valor re
   await expect(etq).toHaveAttribute("data-sobrecarga", "true");
   if (REFINO) {
     await expect(op.getByTestId("cap-excesso")).toHaveText("+67% acima da capacidade · 23,2 h a mais");
-    await expect(op.getByTestId("cap-marca-100")).toBeVisible();
+    await expect(page.getByTestId("cap-marca-100")).toBeVisible(); // escala 0 · 100% · 125% sobre as réguas
+    await expect(page.getByTestId("cap-legenda-teto")).toHaveCount(1); // 167% passa do teto visual (125%)
     await expect(etq.getByTestId("cap-excesso")).toHaveText("+0% acima da capacidade · 0,0 h a mais");
   }
 });
@@ -132,6 +133,8 @@ test("configuração TEMPORÁRIA (mouse): desligar e religar grava só na semana
   await expect(linha().getByRole("switch")).toHaveAttribute("aria-checked", "false");
   await linha().getByRole("switch").click();
   await expect.poll(() => indisp("2026-12-14")).toEqual([]);
+  await expect(linha().getByRole("switch")).toHaveAttribute("aria-checked", "true"); // espera a tela recarregar a semana antes de comparar
+  await page.waitForTimeout(500);
   expect(desformatarEstado(await extrairDepois(page))).toEqual(ref<Record<string, EstadoCap>>("ref-admin.json")["14-12"]);
 });
 
@@ -219,5 +222,7 @@ test("déficit × fora da alocação: a tela explica a sobreposição (refino)",
   test.skip(!REFINO, "elemento novo do refino");
   await abrirCapacidade(page);
   await avancarSemanas(page, 3);
-  await expect(page.getByTestId("cap-numeros-nota")).toContainText("Um produto sem nenhuma peça alocada conta nos dois");
+  await expect(page.getByTestId("cap-numeros-nota")).toContainText("um produto com fluxo e nenhuma peça alocada conta em “Com déficit” e em “Fora da alocação”");
+  await expect(page.getByTestId("cap-numero").filter({ hasText: "Com déficit" })).toContainText("faltou peça (parte ou tudo)");
+  await expect(page.getByTestId("cap-numero").filter({ hasText: "Fora da alocação" })).toContainText("nenhuma peça alocada");
 });

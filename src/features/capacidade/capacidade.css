@@ -31,19 +31,29 @@
 [data-ui="precision"] .pxcap-indisp .stx-panel-sub { margin: 0 !important; font-size: var(--px-fs-sm); line-height: 1.5; }
 
 /* ---------- topo: leitura da semana + números ---------- */
-[data-ui="precision"] .pxcap-topo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
-[data-ui="precision"] .pxcap-leitura { background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 16px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-[data-ui="precision"] .pxcap-leitura__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-[data-ui="precision"] .pxcap-lr { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: var(--px-fs-body); line-height: 1.5; color: var(--px-ink); }
-[data-ui="precision"] .pxcap-lr b { font-weight: var(--px-fw-semibold); }
+/* Fase 5b: painel mais baixo — leitura em corpo 13 px / entrelinha 1,45 e os 4 números numa linha só, alinhados pela base. */
+[data-ui="precision"] .pxcap-topo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+[data-ui="precision"] .pxcap-leitura { background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 14px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+[data-ui="precision"] .pxcap-leitura__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+[data-ui="precision"] .pxcap-lr { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: var(--px-fs-sm); line-height: 1.45; color: var(--px-ink-2); }
+[data-ui="precision"] .pxcap-lr b { font-weight: var(--px-fw-semibold); color: var(--px-ink); }
 [data-ui="precision"] .pxcap-lr__ic {
-  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: var(--px-fw-bold);
+  width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: var(--px-fw-bold);
   margin-top: 1px; background: var(--px-plate-2); color: var(--px-ink-2);
 }
 [data-ui="precision"] .pxcap-lr--on .pxcap-lr__ic { background: var(--px-green-wash); color: var(--px-green-ink); }
 [data-ui="precision"] .pxcap-lr--danger .pxcap-lr__ic { background: var(--px-red-wash); color: var(--px-red); }
-[data-ui="precision"] .pxcap-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 18px 0; }
-[data-ui="precision"] .pxcap-numeros > :nth-child(odd) { border-left: 0; }
+[data-ui="precision"] .pxcap-numeros-wrap { background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 14px 0 12px; display: grid; gap: 10px; align-content: space-between; min-width: 0; }
+[data-ui="precision"] .pxcap-numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 0; align-items: stretch; }
+[data-ui="precision"] .pxcap-numeros > * { padding: 0 16px; }
+[data-ui="precision"] .pxcap-numeros > :first-child { border-left: 0; }
+/* rótulo em 2 linhas reservadas: os numerais ficam na mesma linha de base nas 4 colunas */
+[data-ui="precision"] .pxcap-num .px-metric { grid-template-rows: calc(2 * 1.3 * var(--px-fs-label)) auto auto; height: 100%; }
+[data-ui="precision"] .pxcap-num .px-metric__label { line-height: 1.3; align-self: end; }
+[data-ui="precision"] .pxcap-num .px-metric--lg .px-metric__value { font-size: 34px; line-height: 1.05; }
+[data-ui="precision"] .pxcap-num .px-metric__sub { line-height: 1.3; }
+[data-ui="precision"] .pxcap-num__un { font-size: var(--px-fs-body); font-weight: var(--px-fw-medium); color: var(--px-ink-3); letter-spacing: 0; }
+[data-ui="precision"] .pxcap-numeros__nota { margin: 0; padding: 8px 16px 0; border-top: 1px solid var(--px-rule); font-size: var(--px-fs-xs); line-height: 1.4; color: var(--px-ink-3); }
 
 /* ---------- grade principal ---------- */
 [data-ui="precision"] .pxcap-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
@@ -54,9 +64,14 @@
 [data-ui="precision"] .pxcap-tabela-wrap { min-width: 0; overflow-x: auto; }
 [data-ui="precision"] .pxcap-tabela { width: 100%; border-collapse: collapse; font-size: var(--px-fs-body); font-variant-numeric: tabular-nums; }
 [data-ui="precision"] .pxcap-tabela th, [data-ui="precision"] .pxcap-tabela td { padding: 10px 12px; text-align: left; border-top: 1px solid var(--px-rule); vertical-align: middle; }
-[data-ui="precision"] .pxcap-tabela thead th { border-top: 0; font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); padding-top: 0; padding-bottom: 6px; white-space: nowrap; }
+[data-ui="precision"] .pxcap-tabela thead th {
+  border-top: 0; border-bottom: 1px solid var(--px-rule-2); font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--px-ink-2); padding-top: 0; padding-bottom: 7px; white-space: nowrap; vertical-align: bottom;
+}
+[data-ui="precision"] .pxcap-tabela tbody tr:first-child > * { border-top: 0; }
 [data-ui="precision"] .pxcap-tabela tbody th { font-weight: var(--px-fw-medium); color: var(--px-ink); overflow-wrap: anywhere; }
-[data-ui="precision"] .pxcap-tabela .num { text-align: right; white-space: nowrap; width: 1%; }
+[data-ui="precision"] .pxcap-tabela .num { text-align: right; white-space: nowrap; width: 1%; min-width: 92px; }
+[data-ui="precision"] .pxcap-tabela .sit { text-align: left; white-space: nowrap; width: 1%; min-width: 150px; padding-left: 28px; }
 [data-ui="precision"] .pxcap-tabela th:first-child, [data-ui="precision"] .pxcap-tabela td:first-child { padding-left: 0; }
 [data-ui="precision"] .pxcap-tabela th:last-child, [data-ui="precision"] .pxcap-tabela td:last-child { padding-right: 0; }
 [data-ui="precision"] .pxcap-lucro { color: var(--px-ink-2); }
@@ -71,34 +86,50 @@
 [data-ui="precision"] .pxcap-alerta-sobrecarga { margin: 0; }
 [data-ui="precision"] .pxcap-alerta-sobrecarga .px-alert__text b { font-weight: var(--px-fw-semibold); }
 [data-ui="precision"] .pxcap-ops { list-style: none; margin: 0; padding: 0; display: grid; }
+/* Fase 5b: colunas FIXAS — todas as réguas com o mesmo comprimento e a marca de 100% na mesma vertical em todas as linhas. */
 [data-ui="precision"] .pxcap-op, [data-ui="precision"] .pxcap-ops__escala {
-  display: grid; grid-template-columns: minmax(130px, 200px) minmax(160px, 1fr) minmax(150px, auto) 112px; gap: 4px 16px; align-items: center;
+  display: grid; grid-template-columns: 176px minmax(160px, 1fr) 184px 112px; gap: 4px 16px; align-items: center;
 }
 [data-ui="precision"] .pxcap-op { padding: 10px 0; border-top: 1px solid var(--px-rule); }
 [data-ui="precision"] .pxcap-op:first-child { border-top: 0; }
-[data-ui="precision"] .pxcap-ops__escala { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); margin-bottom: -6px; }
-/* a marca de 100% fica a 80% da largura da régua (geometria do CapacityMeter) */
-[data-ui="precision"] .pxcap-ops__marca { width: 80%; text-align: right; white-space: nowrap; }
+[data-ui="precision"] .pxcap-ops__escala { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); padding-bottom: 6px; border-bottom: 1px solid var(--px-rule-2); letter-spacing: 0.02em; }
+[data-ui="precision"] .pxcap-ops__col-uso { text-align: right; }
+/* escala alinhada à geometria do CapacityMeter: 0–100% em 80% do trilho, excedente até 125% nos 20% finais */
+[data-ui="precision"] .pxcap-ops__regua-escala { position: relative; height: 16px; }
+[data-ui="precision"] .pxcap-ops__tick { position: absolute; top: 0; white-space: nowrap; line-height: 16px; }
+[data-ui="precision"] .pxcap-ops__tick--0 { left: 0; }
+[data-ui="precision"] .pxcap-ops__tick--100 { left: 80%; transform: translateX(-50%); color: var(--px-ink); font-weight: var(--px-fw-bold); }
+[data-ui="precision"] .pxcap-ops__tick--teto { right: 0; }
+/* na linha, o "100%" sob a régua só aparece no celular (no desktop a escala do topo cumpre o papel) */
+[data-ui="precision"] .pxcap-op__regua .px-meter__scale { display: none; }
+[data-ui="precision"] .pxcap-op__regua .px-meter__more { font-size: 16px; margin-left: 4px; }
+[data-ui="precision"] .pxcap-op__exc { grid-column: 3 / -1; grid-row: 2; margin: 0; text-align: right; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-red); font-variant-numeric: tabular-nums; line-height: 1.4; }
+[data-ui="precision"] .pxcap-ops__legenda { margin: 4px 0 0; font-size: var(--px-fs-xs); color: var(--px-ink-3); line-height: 1.4; }
+[data-ui="precision"] .pxcap-ops__legenda b { color: var(--px-red); font-size: 14px; margin-right: 4px; }
 [data-ui="precision"] .pxcap-op__nome { font-weight: var(--px-fw-medium); color: var(--px-ink); overflow-wrap: anywhere; }
 [data-ui="precision"] .pxcap-op__regua { width: 100%; }
 [data-ui="precision"] .pxcap-op__uso { font-size: var(--px-fs-sm); color: var(--px-ink-2); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
 [data-ui="precision"] .pxcap-op__uso b { color: var(--px-ink); font-weight: var(--px-fw-bold); margin-left: 2px; }
 [data-ui="precision"] .pxcap-op--over .pxcap-op__uso b { color: var(--px-red); }
 [data-ui="precision"] .pxcap-op__selo { display: flex; justify-content: flex-end; }
-[data-ui="precision"] .pxcap-op__det { grid-column: 2 / -1; font-size: var(--px-fs-xs); color: var(--px-ink-3); margin: 0; line-height: 1.4; }
+[data-ui="precision"] .pxcap-op__det { grid-column: 2 / 3; grid-row: 2; font-size: var(--px-fs-xs); color: var(--px-ink-3); margin: 0; line-height: 1.4; }
 
 /* ---------- configuração da semana (temporária) ---------- */
 [data-ui="precision"] .pxcap-temp { border-top: 3px solid var(--px-ink); }
 [data-ui="precision"] .pxcap-temp__topo { display: flex; justify-content: flex-start; }
 [data-ui="precision"] .pxcap-temp .px-sh { margin-top: -6px; }
 [data-ui="precision"] .pxcap-maqs { display: grid; gap: 12px; }
-[data-ui="precision"] .pxcap-maqs__op { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); margin: 0 0 2px; }
+[data-ui="precision"] .pxcap-maqs__op {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.05em; text-transform: uppercase; color: var(--px-ink-2);
+  margin: 0; padding-bottom: 5px; border-bottom: 1px solid var(--px-rule-2);
+}
+[data-ui="precision"] .pxcap-maqs ul > li:first-child { border-top: 0; }
 [data-ui="precision"] .pxcap-maqs ul { list-style: none; margin: 0; padding: 0; }
 [data-ui="precision"] .pxcap-maq { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid var(--px-rule); min-height: 40px; }
 [data-ui="precision"] .pxcap-maq__txt { display: grid; min-width: 0; }
 [data-ui="precision"] .pxcap-maq__nome { font-size: var(--px-fs-body); font-weight: var(--px-fw-medium); color: var(--px-ink); overflow-wrap: anywhere; }
 [data-ui="precision"] .pxcap-maq__estado { font-size: var(--px-fs-xs); color: var(--px-ink-3); }
-[data-ui="precision"] .pxcap-maq--off .pxcap-maq__nome { color: var(--px-ink-3); }
+[data-ui="precision"] .pxcap-maq--off .pxcap-maq__nome { color: var(--px-ink-2); text-decoration: line-through; text-decoration-color: var(--px-rule-2); }
 [data-ui="precision"] .pxcap-maq--off .pxcap-maq__estado { color: var(--px-amber); font-weight: var(--px-fw-semibold); }
 [data-ui="precision"] .pxcap-maq[data-em-parada="true"] .pxcap-maq__estado { color: var(--px-red); }
 [data-ui="precision"] .pxcap-disp { display: grid; gap: 8px; border-top: 1px solid var(--px-rule); padding-top: 14px; }
@@ -127,6 +158,9 @@
 /* ---------- responsivo ---------- */
 @media (max-width: 1499px) {
   [data-ui="precision"] .pxcap-grid { grid-template-columns: minmax(0, 1fr) 340px; }
+  [data-ui="precision"] .pxcap-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"] .pxcap-numeros > :nth-child(odd) { border-left: 0; }
+  [data-ui="precision"] .pxcap-op, [data-ui="precision"] .pxcap-ops__escala { grid-template-columns: 150px minmax(140px, 1fr) 164px 108px; gap: 4px 12px; }
 }
 @media (max-width: 1279px) {
   [data-ui="precision"] .pxcap-grid { grid-template-columns: minmax(0, 1fr); }
@@ -139,21 +173,29 @@
   [data-ui="precision"] .pxcap-numeros > :nth-child(odd) { border-left: 1px solid var(--px-rule); }
   [data-ui="precision"] .pxcap-numeros > :first-child { border-left: 0; }
   [data-ui="precision"] .pxcap-context { grid-template-columns: minmax(0, 1fr); }
-  [data-ui="precision"] .pxcap-op, [data-ui="precision"] .pxcap-ops__escala { grid-template-columns: minmax(110px, 160px) minmax(120px, 1fr) auto; }
+  /* tablet: nome | régua | uso (largura fixa) — o selo desce para a 2ª linha, a régua não encolhe por causa dele */
+  [data-ui="precision"] .pxcap-op, [data-ui="precision"] .pxcap-ops__escala { grid-template-columns: 128px minmax(120px, 1fr) 156px; }
+  [data-ui="precision"] .pxcap-ops__escala > :last-child { display: none; }
   [data-ui="precision"] .pxcap-op__selo { grid-column: 3; grid-row: 2; }
-  [data-ui="precision"] .pxcap-op__det { grid-column: 1 / 3; }
+  [data-ui="precision"] .pxcap-op__det { grid-column: 1 / 3; grid-row: 2; }
+  [data-ui="precision"] .pxcap-op__exc { grid-column: 1 / -1; grid-row: 3; text-align: left; }
 }
 @media (max-width: 767px) {
   [data-ui="precision"] .pxcap-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [data-ui="precision"] .pxcap-numeros > :nth-child(odd) { border-left: 0; }
+  [data-ui="precision"] .pxcap-num .px-metric--lg .px-metric__value { font-size: 28px; }
   [data-ui="precision"] .pxcap-op, [data-ui="precision"] .pxcap-ops__escala { grid-template-columns: minmax(0, 1fr) auto; }
   [data-ui="precision"] .pxcap-op__nome { grid-column: 1; }
   [data-ui="precision"] .pxcap-op__uso { grid-column: 2; grid-row: 1; }
   [data-ui="precision"] .pxcap-op__regua { grid-column: 1 / -1; grid-row: 2; }
+  [data-ui="precision"] .pxcap-op__regua .px-meter__scale { display: block; } /* "100%" sob cada régua: marca sempre visível */
   [data-ui="precision"] .pxcap-op__selo { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
   [data-ui="precision"] .pxcap-op__selo:empty { display: none; }
-  [data-ui="precision"] .pxcap-op__det { grid-column: 1 / -1; }
+  [data-ui="precision"] .pxcap-op__det { grid-column: 1 / -1; grid-row: auto; }
+  [data-ui="precision"] .pxcap-op__exc { grid-column: 1 / -1; grid-row: auto; text-align: left; }
   [data-ui="precision"] .pxcap-ops__escala { display: none; }
+  [data-ui="precision"] .pxcap-tabela .sit { padding-left: 0; min-width: 0; }
+  [data-ui="precision"] .pxcap-tabela .num { min-width: 0; }
   /* tabela vira lista rotulada */
   [data-ui="precision"] .pxcap-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   [data-ui="precision"] .pxcap-tabela tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--px-rule); }

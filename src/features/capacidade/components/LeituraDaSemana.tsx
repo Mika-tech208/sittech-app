@@ -1,6 +1,8 @@
-// Leitura da semana (resumo em frases) + faixa de números. Só apresentação: textos copiados LITERALMENTE da tela antiga
+// Leitura da semana (resumo em frases) + faixa de números. Fase 5b: números em pt-BR (só pontuação) e semântica dos números explicada. Só apresentação: textos copiados LITERALMENTE da tela antiga
 // (CapacidadeSemanalPage.tsx antes da Fase 5, :277-330); os valores chegam prontos (contagens já calculadas na página).
+import type { ReactNode } from "react";
 import { Metric, MetricGroup } from "@/components/precision";
+import { fixoBR, horasBR, numeroBR } from "@/features/capacidade/apresentacao";
 import type { AlocacaoSemanal } from "@/features/capacidade/types";
 
 function Linha({ tipo, children }: { tipo: "on" | "danger" | "info"; children: React.ReactNode }) {
@@ -31,14 +33,14 @@ export function ResumoDaSemana({ resumo, verPreco = true }: { resumo: AlocacaoSe
         )}
         {resumo.comDeficit.map((r) => (
           <Linha tipo="danger" key={r.produtoId}>
-            <b>{r.produtoNome}</b> ficou faltando <b>{Math.ceil(r.deficit)}</b> peça{Math.ceil(r.deficit) > 1 ? "s" : ""}
+            <b>{r.produtoNome}</b> ficou faltando <b>{numeroBR(Math.ceil(r.deficit))}</b> peça{Math.ceil(r.deficit) > 1 ? "s" : ""}
             {r.gargalo ? ` — travado pela capacidade de "${r.gargalo}"` : r.semFluxo ? " — sem fluxo de produção cadastrado" : ""}.
           </Linha>
         ))}
         {resumo.operacoesComSobra.length > 0 && (
           <Linha tipo="info">
             Sobrou capacidade sem uso em{" "}
-            <b>{resumo.operacoesComSobra.map((u) => `${u.operacao} (${u.restante.toFixed(1)}h)`).join(", ")}</b>
+            <b>{resumo.operacoesComSobra.map((u) => `${u.operacao} (${horasBR(u.restante)})`).join(", ")}</b>
             {" "}— se tiver outro produto que passe por aí, vale lançar mais previsto pra aproveitar essa hora de máquina em vez de deixar parada.
           </Linha>
         )}
@@ -53,29 +55,41 @@ export function ResumoDaSemana({ resumo, verPreco = true }: { resumo: AlocacaoSe
 type Tom = "neutral" | "positive" | "warning" | "critical";
 const GLIFO: Record<Tom, string | undefined> = { neutral: undefined, positive: "✓", warning: "◆", critical: "▲" };
 
-function Numero({ rotulo, valor, tom, size = "md" }: { rotulo: string; valor: string; tom: Tom; size?: "md" | "lg" }) {
+function Numero({ rotulo, valor, unidade, apoio, tom }: { rotulo: string; valor: string; unidade?: string; apoio: ReactNode; tom: Tom }) {
   return (
-    <div data-testid="cap-numero" data-tom={tom}>
+    <div data-testid="cap-numero" data-tom={tom} className="pxcap-num">
       <Metric
         label={<span data-testid="cap-numero-rotulo">{rotulo}</span>}
         value={valor}
-        valueOverride={<span data-testid="cap-numero-valor">{valor}</span>}
+        valueOverride={<span data-testid="cap-numero-valor">{valor}{unidade ? <small className="pxcap-num__un"> {unidade}</small> : null}</span>}
         tone={tom}
         glyph={GLIFO[tom]}
-        size={size}
+        sub={apoio}
+        size="lg"
       />
     </div>
   );
 }
 
-/** Faixa de números. O tom só aparece quando há o que destacar (0 fica neutro); os valores são os da tela antiga. */
+/**
+ * Faixa de números. O tom só aparece quando há o que destacar (0 fica neutro); os valores são os da tela antiga.
+ * Fase 5b: a linha de apoio e a nota explicam a semântica JÁ EXISTENTE (calculations.ts / página, não alteradas):
+ * - "Com déficit" = resumo.comDeficit: produto com fluxo e produto cadastrado que ficou com déficit > 0 (parcial OU nenhuma peça);
+ * - "Fora da alocação" = resultados com quantidade > 0 e NENHUMA peça alocada, inclusive sem fluxo e produto excluído.
+ * Logo podem se sobrepor: produto com fluxo e 0 peça alocada ("Sem capacidade") conta nos dois.
+ */
 export function NumerosDaSemana({ atendidos, comDeficit, foraDaAlocacao, horasOciosas }: { atendidos: number; comDeficit: number; foraDaAlocacao: number; horasOciosas: number }) {
   return (
-    <MetricGroup label="Resultado da alocação nesta semana" className="pxcap-numeros">
-      <Numero rotulo="Atendidos por completo" valor={String(atendidos)} tom={atendidos > 0 ? "positive" : "neutral"} size="lg" />
-      <Numero rotulo="Com déficit" valor={String(comDeficit)} tom={comDeficit > 0 ? "warning" : "neutral"} size="lg" />
-      <Numero rotulo="Fora da alocação" valor={String(foraDaAlocacao)} tom={foraDaAlocacao > 0 ? "critical" : "neutral"} size="lg" />
-      <Numero rotulo="Horas ociosas" valor={`${horasOciosas.toFixed(0)}h`} tom="neutral" size="lg" />
-    </MetricGroup>
+    <div className="pxcap-numeros-wrap">
+      <MetricGroup label="Resultado da alocação nesta semana" variant="bare" className="pxcap-numeros">
+        <Numero rotulo="Atendidos por completo" valor={String(atendidos)} apoio="saem 100% da previsão" tom={atendidos > 0 ? "positive" : "neutral"} />
+        <Numero rotulo="Com déficit" valor={String(comDeficit)} apoio="faltou peça (parte ou tudo)" tom={comDeficit > 0 ? "warning" : "neutral"} />
+        <Numero rotulo="Fora da alocação" valor={String(foraDaAlocacao)} apoio="nenhuma peça alocada" tom={foraDaAlocacao > 0 ? "critical" : "neutral"} />
+        <Numero rotulo="Horas ociosas" valor={fixoBR(horasOciosas, 0)} unidade="h" apoio="hora de máquina sem uso" tom="neutral" />
+      </MetricGroup>
+      <p className="pxcap-numeros__nota" data-testid="cap-numeros-nota">
+        Podem se sobrepor: um produto com fluxo e nenhuma peça alocada conta em “Com déficit” e em “Fora da alocação”. Sem fluxo conta só em “Fora”.
+      </p>
+    </div>
   );
 }
