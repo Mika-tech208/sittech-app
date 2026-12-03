@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { temPermissao } from "@/lib/permissoes";
 import { modeloLinha, montarQuery, nomeArquivoPdf, rotuloSemana, SECOES, TAMANHO_PAGINA, urlVerificar, type ItemArquivo } from "../arquivo";
 import { ESTILOS_RELATORIOS } from "../estilos";
+import { itemAtual, itemPorId } from "@/components/shell/navegacao/mapa";
 
 const item = (extra: Partial<ItemArquivo> = {}): ItemArquivo => ({
   id: "00000000-0000-4000-8000-000000000001", semanaInicio: "2026-10-26", tipo: "executada", codigo: "ESC-EXEC-2026-44-0001", versao: 2, nVersoes: 2, status: "final", geradoEm: "2026-10-30T21:07:00Z", consolidadoAte: "2026-10-30T21:00:00Z",
@@ -19,10 +20,14 @@ describe("aba Relatórios — permissão e navegação", () => {
     expect(temPermissao(null, "escala_relatorios")).toBe(false);
   });
   it("o item do sidebar aponta para /relatorios e só renderiza com a permissão; a página também barra quem não tem", () => {
-    const sidebar = fonte("../../../components/shell/Sidebar.tsx");
-    expect(sidebar).toMatch(/temPermissao\(usuarioLogado, "escala_relatorios"\) && \(\s*<Link href="\/relatorios"/);
-    expect(sidebar).toContain('abaAtiva === "relatorios"');
-    expect(sidebar).toContain('"/escala-producao"'); // o acesso pela Escala continua
+    // Fase 3 (navegação global): o menu é montado a partir de navegacao/mapa.ts (mesma regra de antes).
+    const rel = itemPorId("relatorios");
+    expect(rel?.href).toBe("/relatorios");
+    expect(rel?.visivel({ papel: "usuario", permissoes: ["escala_relatorios"] })).toBe(true);
+    expect(rel?.visivel({ papel: "usuario", permissoes: ["escala_producao"] })).toBe(false);
+    expect(rel?.visivel({ papel: "admin", permissoes: [] })).toBe(true);
+    expect(itemAtual("/relatorios", "relatorios")?.id).toBe("relatorios");
+    expect(itemPorId("escalaProducao")?.href).toBe("/escala-producao"); // o acesso pela Escala continua
     const pagina = fonte("../RelatoriosPage.tsx");
     expect(pagina).toContain('temPermissao(auth.usuarioLogado, "escala_relatorios")');
     expect(pagina).toMatch(/if \(!permitido\)[\s\S]*AcessoNegado/);

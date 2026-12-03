@@ -3,6 +3,7 @@
 // Campo "Foto do produto" do formulário: escolher, trocar ou tirar a foto. Nada é enviado aqui — a foto escolhida fica guardada até "Salvar"/"Adicionar produto".
 import { useEffect, useMemo, useRef, useState } from "react";
 import { validarArquivoImagem } from "../imagem";
+import { Button } from "@/components/precision";
 
 export type EscolhaImagem = { tipo: "manter" } | { tipo: "nova"; arquivo: File } | { tipo: "remover" };
 
@@ -29,22 +30,26 @@ export default function CampoImagemProduto({ urlAtual, escolha, onEscolha }: Cam
     if (!invalida) onEscolha({ tipo: "nova", arquivo });
   }
 
+  // Fase 4 (Precision UI): só a apresentação mudou (classes pxpr-foto*, botões do design system); textos, test ids, tipos aceitos,
+  // validação (validarArquivoImagem) e o ciclo da prévia (blob:) são os mesmos.
   return (
-    <div className="stx-form-full" data-testid="campo-imagem-produto">
-      <label className="stx-label">Foto do produto</label>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <div style={{ width: 96, height: 96, borderRadius: 8, border: "1px solid var(--line)", overflow: "hidden", background: mostrada ? "#fff" : "var(--surface-hover)", flex: "0 0 auto", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-3)", fontSize: 12 }}>
+    <div className="pxpr-foto" data-testid="campo-imagem-produto">
+      <span className="pxpr-foto__l" id="pxpr-foto-rotulo">Foto do produto</span>
+      <div className="pxpr-foto__c">
+        <div className="pxpr-foto__q" data-vazia={mostrada ? undefined : true}>
           {mostrada
             // eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) ou URL assinada do Storage
-            ? <img src={mostrada} alt="Foto do produto" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ? <img src={mostrada} alt="Foto do produto" />
             : "sem foto"}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-start" }}>
+        <div className="pxpr-foto__acoes" role="group" aria-labelledby="pxpr-foto-rotulo">
           <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden data-testid="arquivo-imagem" onChange={(e) => { escolher(e.target.files?.[0]); e.target.value = ""; }} />
-          <button type="button" className="stx-btn-secondary" onClick={() => input.current?.click()}>{mostrada ? "Trocar foto" : "Escolher foto"}</button>
-          {mostrada && <button type="button" className="stx-btn-secondary" onClick={() => onEscolha({ tipo: "remover" })}>Tirar foto</button>}
-          <span className="stx-prod-ref" style={{ marginLeft: 0 }}>JPG, PNG ou WebP. A foto é reduzida automaticamente.</span>
-          {erro && <span role="alert" style={{ color: "var(--danger)", fontSize: 12 }}>{erro}</span>}
+          <span className="pxpr-foto__bts">
+            <Button onClick={() => input.current?.click()}>{mostrada ? "Trocar foto" : "Escolher foto"}</Button>
+            {mostrada && <Button variant="ghost" onClick={() => onEscolha({ tipo: "remover" })}>Tirar foto</Button>}
+          </span>
+          <span className="pxpr-foto__dica">JPG, PNG ou WebP. A foto é reduzida automaticamente.</span>
+          {erro && <span role="alert" className="pxpr-foto__erro"><span aria-hidden="true">▲ </span>{erro}</span>}
         </div>
       </div>
     </div>

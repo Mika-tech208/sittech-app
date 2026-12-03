@@ -1,0 +1,159 @@
+/*
+ * Visão geral (Produção real) — layout da tela sobre o Sittech Precision UI (Fase 2).
+ * SÓ apresentação: tudo escopado em [data-ui="precision"] + prefixo `pxvg-` (nada vaza para o resto do app).
+ * Referência visual: V5 (`index.html` → .vg-c, .vg-2, .t-sit, .gar, .at, .pd, .ca).
+ */
+
+/* A placa de fundo (canvas) ocupa a área de conteúdo inteira abaixo da barra superior global. */
+[data-ui="precision"].pxvg-root {
+  margin: -22px -32px -48px;
+  padding: 8px 32px 48px;
+  min-height: calc(100vh - 90px);
+}
+@media (max-width: 767px) {
+  [data-ui="precision"].pxvg-root { margin: -22px -20px -40px; padding: 6px 20px 40px; }
+}
+[data-ui="precision"] .pxvg-page { display: grid; gap: 14px; min-width: 0; }
+[data-ui="precision"] .pxvg-alert { margin: 12px 0 0; }
+
+/* ---------- console grafite: OEE · Performance · Disponibilidade · Qualidade · Agora ---------- */
+[data-ui="precision"] .px-console.pxvg-console { grid-template-columns: minmax(200px, 1fr) repeat(3, minmax(0, 0.8fr)); row-gap: 14px; }
+@media (min-width: 1600px) {
+  [data-ui="precision"] .px-console.pxvg-console { grid-template-columns: minmax(220px, 1.1fr) repeat(3, minmax(140px, 0.8fr)) minmax(400px, 1.9fr); }
+}
+@media (max-width: 1023px) {
+  /* tablet: 2 × 2 leituras (V5 768), sem filete na coluna que abre linha */
+  [data-ui="precision"] .px-console.pxvg-console { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"] .px-console.pxvg-console > :is(:nth-child(1), :nth-child(3)) { padding-left: 0; border-left: 0; }
+  [data-ui="precision"] .pxvg-console .px-metric--hero .px-metric__value { font-size: var(--px-fs-hero); }
+}
+@media (max-width: 767px) {
+  [data-ui="precision"] .px-console.pxvg-console { grid-template-columns: minmax(0, 1fr); }
+}
+[data-ui="precision"] .pxvg-console .px-metric__value { overflow-wrap: normal; white-space: nowrap; }
+[data-ui="precision"] .pxvg-console .px-metric { gap: 2px; }
+[data-ui="precision"] .pxvg-console .px-metric__value { margin: 2px 0 8px; }
+[data-ui="precision"] .pxvg-console .px-metric--hero .px-metric__value { margin: 4px 0 10px; }
+[data-ui="precision"] .pxvg-console .px-metric__sub { font-size: var(--px-fs-xs); margin-top: 4px; }
+[data-ui="precision"] .pxvg-kpi { display: grid; gap: 6px; align-content: start; min-width: 0; }
+[data-ui="precision"] .pxvg-kpi__note { font-size: var(--px-fs-xs); color: var(--px-ink-3); }
+[data-ui="precision"] .pxvg-link { justify-self: start; padding-left: 0; padding-right: 0; color: var(--px-green-ink); }
+[data-ui="precision"] .pxvg-link:hover:not(:disabled) { background: transparent; color: var(--px-green-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Agora (ocorrências abertas) — coluna larga no 1920; abaixo disso vira faixa inteira dentro do console */
+[data-ui="precision"] .pxvg-agora { display: grid; gap: 6px; align-content: start; min-width: 0; }
+@media (max-width: 1599px) {
+  [data-ui="precision"] .px-console > .pxvg-agora { grid-column: 1 / -1; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--px-console-rule); }
+}
+[data-ui="precision"] .pxvg-agora__head { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+[data-ui="precision"] .pxvg-agora__title { font-size: 15px; font-weight: var(--px-fw-semibold); display: inline-flex; align-items: baseline; gap: 7px; }
+[data-ui="precision"] .pxvg-agora__title::before { content: ""; width: 7px; height: 7px; background: var(--px-red); display: inline-block; transform: translateY(-1px); }
+[data-ui="precision"] .pxvg-agora__count { color: var(--px-red); font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"] .pxvg-agora__head .pxvg-link { margin-left: auto; }
+[data-ui="precision"] .pxvg-agora__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+[data-ui="precision"] .pxvg-agora__item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline;
+  padding: 6px 10px; background: var(--px-console-2); border-radius: 4px; box-shadow: inset 3px 0 0 var(--px-red); font-size: var(--px-fs-sm);
+}
+[data-ui="precision"] .pxvg-agora__maq { font-weight: var(--px-fw-semibold); overflow-wrap: anywhere; }
+[data-ui="precision"] .pxvg-agora__tempo { color: var(--px-red); font-weight: var(--px-fw-semibold); white-space: nowrap; }
+[data-ui="precision"] .pxvg-agora__desc { grid-column: 1 / -1; color: var(--px-ink-2); overflow-wrap: anywhere; }
+@media (min-width: 1024px) and (max-width: 1599px) {
+  [data-ui="precision"] .pxvg-agora__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+}
+[data-ui="precision"] .pxvg-agora .pxvg-empty { color: var(--px-ink-2); }
+/* Refinamento 02/12: sem ocorrências, "Agora" vira uma linha só (título · mensagem · link). */
+[data-ui="precision"] .pxvg-agora__vazio { margin: 0; font-size: var(--px-fs-sm); }
+@media (max-width: 1599px) {
+  [data-ui="precision"] .px-console > .pxvg-agora--vazio { padding-top: 8px; }
+  [data-ui="precision"] .px-console.pxvg-console:has(> .pxvg-agora--vazio) { row-gap: 8px; }
+}
+/* Refinamento 03/12: de 1200 a 1599 px, sem ocorrências, "Agora" vira a 5ª coluna do console (sem faixa
+   extra embaixo das leituras) — o console fica com a altura das leituras. Com ocorrências, nada muda. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  [data-ui="precision"] .px-console.pxvg-console:has(> .pxvg-agora--vazio) {
+    grid-template-columns: minmax(190px, 1fr) repeat(3, minmax(0, 0.8fr)) minmax(160px, 0.85fr);
+  }
+  [data-ui="precision"] .px-console > .pxvg-agora--vazio {
+    grid-column: auto; padding: 0 0 0 20px; border-top: 0; border-left: 1px solid var(--px-console-rule);
+  }
+  [data-ui="precision"] .pxvg-agora--vazio .pxvg-agora__head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  [data-ui="precision"] .pxvg-agora--vazio .pxvg-agora__head .pxvg-link { margin-left: 0; }
+}
+
+/* ---------- duas colunas: (Situação + Paradas) | (Recurso + Atenções) ---------- */
+[data-ui="precision"] .pxvg-cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
+@media (min-width: 1600px) { [data-ui="precision"] .pxvg-cols { grid-template-columns: minmax(0, 1fr) 540px; } }
+@media (max-width: 1199px) { [data-ui="precision"] .pxvg-cols { grid-template-columns: minmax(0, 1fr); } }
+[data-ui="precision"] .pxvg-col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+[data-ui="precision"] .pxvg-empty { font-size: var(--px-fs-body); color: var(--px-ink-2); }
+[data-ui="precision"] .pxvg-note { font-size: var(--px-fs-label); color: var(--px-ink-3); line-height: 1.45; }
+
+/* Situação da semana: a linha inteira continua clicável (o botão do produto se estende sobre a linha) */
+[data-ui="precision"] .pxvg-sit .px-table tbody tr { position: relative; }
+[data-ui="precision"] .pxvg-sit .px-table tbody td,
+[data-ui="precision"] .pxvg-sit .px-table tbody th { height: 38px; padding-top: 5px; padding-bottom: 5px; }
+[data-ui="precision"] .pxvg-row-btn {
+  border: 0; background: none; padding: 0; margin: 0; color: inherit; font: inherit; font-weight: var(--px-fw-medium);
+  text-align: left; cursor: pointer; overflow-wrap: anywhere;
+}
+[data-ui="precision"] .pxvg-row-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+[data-ui="precision"] .pxvg-row-btn:focus-visible { outline: none; }
+[data-ui="precision"] .pxvg-sit .px-table tbody tr:has(.pxvg-row-btn:focus-visible) { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: -2px; }
+[data-ui="precision"] .pxvg-sit .px-table tbody tr:active > :is(td, th) { background: var(--px-selected); }
+[data-ui="precision"] .pxvg-sit .px-meter { max-width: 240px; }
+[data-ui="precision"] .pxvg-deficit b { font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); color: var(--px-amber); font-stretch: 112%; }
+
+/* Paradas */
+[data-ui="precision"] .pxvg-pd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+[data-ui="precision"] .pxvg-pd .px-metric__value { font-size: var(--px-fs-metric-sm, 24px); }
+[data-ui="precision"] .pxvg-causas { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+[data-ui="precision"] .pxvg-causas li { display: grid; grid-template-columns: minmax(110px, 200px) minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: var(--px-fs-sm); }
+[data-ui="precision"] .pxvg-causas i { display: block; height: 8px; background: var(--px-plate-2); border-radius: 2px; overflow: hidden; }
+[data-ui="precision"] .pxvg-causas i b { display: block; height: 100%; background: var(--px-ink-2); }
+[data-ui="precision"] .pxvg-causas li:first-child i b { background: var(--px-ink); }
+[data-ui="precision"] .pxvg-causas .px-num { font-weight: var(--px-fw-semibold); }
+@media (max-width: 600px) { [data-ui="precision"] .pxvg-pd { grid-template-columns: minmax(0, 1fr); } }
+
+/* Recurso mais pressionado */
+[data-ui="precision"] .pxvg-gar .px-metric__label { font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); color: var(--px-ink); }
+[data-ui="precision"] .pxvg-gar .px-meter { max-width: 480px; }
+
+/* Principais atenções */
+[data-ui="precision"] .pxvg-at { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+[data-ui="precision"] .pxvg-at__item {
+  display: grid; gap: 4px; width: 100%; text-align: left; padding: 10px 12px; border: 0; border-radius: var(--px-radius-md);
+  background: var(--px-plate-2); color: var(--px-ink);
+}
+[data-ui="precision"] .pxvg-at__item[data-com-destino="true"]:hover { box-shadow: inset 0 0 0 1px var(--px-rule-2); }
+[data-ui="precision"] .pxvg-at__item[data-com-destino="true"]:active { background: var(--px-selected); }
+[data-ui="precision"] .pxvg-at__titulo { font-weight: var(--px-fw-semibold); font-size: var(--px-fs-body); line-height: 1.35; }
+[data-ui="precision"] .pxvg-at__sub { font-size: var(--px-fs-label); color: var(--px-ink-3); line-height: 1.45; }
+
+/* ---------- Refinamento 02/12: selo "Estimativa indisponível" (rotas alternativas) ----------
+ * Tom neutro/informativo: contorno tracejado + ícone "i" — não é "0", nem "sem produção" (—), nem erro (vermelho/âmbar).
+ * A mensagem original fica no Tooltip (aria-describedby). */
+[data-ui="precision"] .pxvg-na { position: relative; z-index: 2; display: inline-flex; }
+[data-ui="precision"] .pxvg-na__selo {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 1px 8px; margin: 0;
+  border: 1px dashed var(--px-rule-2); border-radius: var(--px-radius-xs); background: transparent;
+  color: var(--px-ink-2); font: inherit; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); line-height: 20px;
+  white-space: nowrap; cursor: help;
+}
+[data-ui="precision"] .pxvg-na__selo:hover { background: var(--px-plate-2); color: var(--px-ink); }
+[data-ui="precision"] .pxvg-na__icone { flex: none; color: var(--px-ink-3); }
+[data-ui="precision"] .pxvg-na .px-tip { text-align: left; white-space: normal; }
+/* Na tabela o selo fica encostado à direita: a dica abre alinhada à direita (sem vazar da página). */
+[data-ui="precision"] .pxvg-na--tabela .px-tip { left: auto; right: 0; transform: none; }
+[data-ui="precision"] .pxvg-na-linha { margin: 4px 0 2px; }
+/* A dica não pode ser cortada pela rolagem horizontal da tabela; a tabela cabe sem rolagem do tablet para cima. */
+@media (min-width: 768px) {
+  [data-ui="precision"] .pxvg-sit .px-table-wrap { overflow: visible; }
+}
+/* Celular: a tabela pode rolar na horizontal (e cortaria a dica) — a dica abre logo abaixo do selo, no fluxo. */
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxvg-na--tabela .px-tip-wrap { flex-direction: column; align-items: flex-end; }
+  [data-ui="precision"] .pxvg-na--tabela .px-tip { position: static; transform: none; display: none; margin-top: 4px; max-width: 220px; }
+  [data-ui="precision"] .pxvg-na--tabela .px-tip[data-open="true"] { display: block; }
+}

@@ -13,13 +13,17 @@
 // pareto de motivos já calculado em calcularParetoParadasPorMetrica
 // (percentualDoTotal oficial, nunca recalculado aqui) — Pareto completo
 // continua exclusivo da tela própria de Paradas.
+//
+// Precision UI (Fase 2): placa com leituras (Metric) e motivos em barras
+// (V5 `.pd`/`.ca`). Valores em R$ continuam saindo de formatBRL (o modo
+// privado global continua mascarando do mesmo jeito). A barra de cada
+// motivo usa o percentualDoTotal oficial como largura — nada recalculado.
 
 import { useRouter } from "next/navigation";
+import { Button, FinancialMetric, Metric, Plate, SectionHeader } from "@/components/precision";
 import type { DowntimeResumo } from "@/features/producao-real/visao-geral/types";
 import { formatarMinutos, formatarPecas } from "@/features/producao-real/indicadores/format";
 import { formatBRL } from "@/lib/format";
-
-const CORES_FATIA = ["var(--accent)", "var(--accent-deep)", "var(--warning)", "#B87A33", "var(--faint)"];
 
 export default function ParadasResumoCard({ downtime, drillDown }: { downtime: DowntimeResumo; drillDown: { dataInicial: string; dataFinal: string } }) {
   const router = useRouter();
@@ -32,62 +36,48 @@ export default function ParadasResumoCard({ downtime, drillDown }: { downtime: D
   }
 
   return (
-    <div>
-      <div className="stx-vg-ctx-head">
-        <h2 className="stx-vg-ctx-title">Paradas</h2>
-        <button type="button" className="stx-vg-section-link" onClick={verParadas}>Ver →</button>
-      </div>
+    <Plate aria-label="Paradas">
+      <SectionHeader title="Paradas" action={<Button variant="ghost" size="sm" className="pxvg-link" onClick={verParadas}>Ver →</Button>} />
 
       {!downtime.temDados ? (
-        <p className="stx-vg-empty">0 min parado no período.</p>
+        <p className="pxvg-empty">0 min parado no período.</p>
       ) : (
         <>
-          <div className="stx-vg-stat-list">
-            <div className="stx-vg-stat-row">
-              <span className="stx-vg-stat-label">Minutos parados</span>
-              <span className="stx-vg-stat-value">{formatarMinutos(downtime.minutosParadosTotal)}</span>
-            </div>
-            <div className="stx-vg-stat-row">
-              <span className="stx-vg-stat-label">Custo do tempo ocioso</span>
-              <span className="stx-vg-stat-value">{downtime.custoTempoOciosoTotal !== null ? formatBRL(downtime.custoTempoOciosoTotal) : "N/A"}</span>
-            </div>
-            <div className="stx-vg-stat-row">
-              <span className="stx-vg-stat-label">Capacidade local perdida</span>
-              <span className="stx-vg-stat-value">{downtime.capacidadePerdidaTotal !== null ? formatarPecas(downtime.capacidadePerdidaTotal) : "N/A"} pç</span>
-            </div>
-            <div className="stx-vg-stat-row">
-              <span className="stx-vg-stat-label">
-                Impacto econômico estimado{downtime.impactoParcial ? " (parcial)" : ""}
-              </span>
-              <span className="stx-vg-stat-value">{downtime.impactoEconomicoEstimadoTotal !== null ? formatBRL(downtime.impactoEconomicoEstimadoTotal) : "N/A"}</span>
-            </div>
-            {downtime.impactoParcial && (
-              <p className="stx-vg-empty" style={{ margin: 0, fontSize: 11 }}>
-                {downtime.quantidadeSemContextoEconomico} parada{downtime.quantidadeSemContextoEconomico > 1 ? "s" : ""} sem contexto econômico
-              </p>
-            )}
+          <div className="pxvg-pd">
+            <Metric label="Minutos parados" value={formatarMinutos(downtime.minutosParadosTotal)} />
+            <Metric
+              label="Capacidade local perdida"
+              value={downtime.capacidadePerdidaTotal !== null ? formatarPecas(downtime.capacidadePerdidaTotal) : "N/A"} unit="pç"
+            />
+            <FinancialMetric
+              label="Custo do tempo ocioso"
+              value={downtime.custoTempoOciosoTotal !== null ? formatBRL(downtime.custoTempoOciosoTotal) : "N/A"}
+            />
+            <FinancialMetric
+              label={<>Impacto econômico estimado{downtime.impactoParcial ? " (parcial)" : ""}</>}
+              value={downtime.impactoEconomicoEstimadoTotal !== null ? formatBRL(downtime.impactoEconomicoEstimadoTotal) : "N/A"}
+              sub={downtime.impactoParcial ? (
+                <>{downtime.quantidadeSemContextoEconomico} parada{downtime.quantidadeSemContextoEconomico > 1 ? "s" : ""} sem contexto econômico</>
+              ) : undefined}
+            />
             {downtime.maquinaMaisAfetada && (
-              <div className="stx-vg-stat-row">
-                <span className="stx-vg-stat-label">Máquina mais afetada</span>
-                <span className="stx-vg-stat-value">{downtime.maquinaMaisAfetada.maquinaNome}</span>
-              </div>
+              <Metric size="sm" label="Máquina mais afetada" value={downtime.maquinaMaisAfetada.maquinaNome} />
             )}
           </div>
 
           {downtime.paretoPorMotivo.length > 0 && (
-            <>
-              <div className="stx-vg-stacked-bar">
-                {downtime.paretoPorMotivo.map((f, i) => (
-                  <span key={f.motivoNome} style={{ flex: Math.max(f.percentualDoTotal, 1), background: CORES_FATIA[i % CORES_FATIA.length] }} />
-                ))}
-              </div>
-              <div className="stx-vg-stacked-legend">
-                {downtime.paretoPorMotivo.map((f) => `${f.motivoNome} ${f.percentualDoTotal.toFixed(0)}%`).join(" · ")}
-              </div>
-            </>
+            <ul className="pxvg-causas" aria-label="Paradas por motivo">
+              {downtime.paretoPorMotivo.map((f) => (
+                <li key={f.motivoNome}>
+                  <span>{f.motivoNome}</span>
+                  <i aria-hidden="true"><b style={{ width: `${Math.min(100, Math.max(f.percentualDoTotal, 1))}%` }} /></i>
+                  <span className="px-num">{f.percentualDoTotal.toFixed(0)}%</span>
+                </li>
+              ))}
+            </ul>
           )}
         </>
       )}
-    </div>
+    </Plate>
   );
 }

@@ -1,0 +1,54 @@
+/* Layout do catálogo /dev/precision-ui (só DEV). Escopado em .cat-root dentro do Precision UI. */
+[data-ui="precision"].cat-root { min-height: 100dvh; }
+[data-ui="precision"] .cat-top { position: sticky; top: 0; z-index: 20; background: var(--px-console); color: var(--px-console-ink); }
+[data-ui="precision"] .cat-top__in {
+  max-width: 1560px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-left, 0px)) 4px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+[data-ui="precision"] .cat-top__t { font-weight: 600; font-stretch: 116%; font-size: 17px; }
+[data-ui="precision"] .cat-top__t span { font-weight: 400; font-stretch: 100%; font-size: 13px; color: var(--px-console-ink-2); margin-left: 10px; }
+[data-ui="precision"] .cat-top__acoes { display: flex; gap: 4px; align-items: center; }
+[data-ui="precision"] .cat-top__dens { color: var(--px-console-ink-2); }
+[data-ui="precision"] .cat-top__dens:hover:not(:disabled) { background: var(--px-console-2); color: var(--px-console-ink); }
+[data-ui="precision"] .cat-nav {
+  max-width: 1560px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); display: flex; gap: 2px;
+  overflow-x: auto; scrollbar-width: none;
+}
+[data-ui="precision"] .cat-nav a {
+  color: var(--px-console-ink-2); text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 8px 10px 10px;
+  border-bottom: 3px solid transparent; white-space: nowrap;
+}
+[data-ui="precision"] .cat-nav a:hover { color: var(--px-console-ink); }
+[data-ui="precision"] .cat-nav a[aria-current="page"] { color: var(--px-console-ink); border-bottom-color: var(--px-green); font-weight: 600; }
+[data-ui="precision"] .cat-nav a:focus-visible { outline-color: #45C4AF; outline-offset: -2px; }
+[data-ui="precision"] .cat-main {
+  max-width: 1560px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-left, 0px)) 64px;
+  display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr);
+}
+[data-ui="precision"] .cat-sec { display: grid; gap: 14px; min-width: 0; scroll-margin-top: 110px; }
+[data-ui="precision"] .cat-sec__h { display: grid; gap: 2px; border-bottom: 1px solid var(--px-rule-2); padding-bottom: 8px; }
+[data-ui="precision"] .cat-sec__h h2 { font-size: var(--px-fs-h1); font-weight: 600; font-stretch: 116%; letter-spacing: -0.015em; }
+[data-ui="precision"] .cat-sec__h p { color: var(--px-ink-3); font-size: var(--px-fs-sm); max-width: 100ch; }
+[data-ui="precision"] .cat-rot { font-size: var(--px-fs-label); font-weight: 600; color: var(--px-ink-3); }
+[data-ui="precision"] .cat-row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+[data-ui="precision"] .cat-row--end { align-items: flex-end; }
+[data-ui="precision"] .cat-row--tip { padding-top: 40px; }
+[data-ui="precision"] .cat-col { display: grid; gap: 10px; align-content: start; min-width: 0; }
+[data-ui="precision"] .cat-2 { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+[data-ui="precision"] .cat-grid3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+[data-ui="precision"] .cat-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+@media (min-width: 1024px) {
+  [data-ui="precision"] .cat-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+[data-ui="precision"] .cat-sw { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px 14px; }
+[data-ui="precision"] .cat-sw li { display: grid; grid-template-columns: 30px 1fr; gap: 0 10px; align-items: center; }
+[data-ui="precision"] .cat-sw i { grid-row: span 2; width: 30px; height: 30px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--px-rule-2); }
+[data-ui="precision"] .cat-sw b { font-size: 13px; font-weight: 600; }
+[data-ui="precision"] .cat-sw code { font-size: 12px; color: var(--px-ink-3); }
+[data-ui="precision"] .cat-type { display: grid; gap: 4px; overflow-x: auto; }
+[data-ui="precision"] .cat-type p { line-height: 1.15; white-space: nowrap; }
+[data-ui="precision"] .cat-space { display: inline-grid; justify-items: center; gap: 4px; font-size: 12px; color: var(--px-ink-3); }
+[data-ui="precision"] .cat-space i { display: block; background: var(--px-ink-3); }
+[data-ui="precision"] .cat-radius { display: inline-block; padding: 10px 12px; background: var(--px-plate-2); box-shadow: inset 0 0 0 1px var(--px-rule-2); font-size: 12px; }
+[data-ui="precision"] .cat-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 42ch; }
+[data-ui="precision"] .cat-na { color: var(--px-ink-3); font-weight: 600; }

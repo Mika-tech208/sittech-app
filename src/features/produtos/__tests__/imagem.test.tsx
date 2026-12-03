@@ -32,6 +32,21 @@ describe("ImagemProduto (lista)", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByTestId("visualizador-imagem")).toBeNull();
   });
+  it("foto ampliada: modal com nome, botão Fechar foto focado e foco devolvido à miniatura", () => {
+    render(<ImagemProduto nome="Conector 1" url="https://x/foto.webp" />);
+    const miniatura = screen.getByTitle("Ver foto");
+    miniatura.focus();
+    fireEvent.click(miniatura);
+    const dialogo = screen.getByTestId("visualizador-imagem");
+    expect(dialogo.getAttribute("aria-modal")).toBe("true");
+    expect(dialogo.getAttribute("aria-label")).toBe("Foto de Conector 1");
+    expect(dialogo.querySelector("figcaption")?.textContent).toContain("Conector 1");
+    const fechar = screen.getByRole("button", { name: "Fechar foto" });
+    expect(document.activeElement).toBe(fechar);
+    fireEvent.click(fechar);
+    expect(screen.queryByTestId("visualizador-imagem")).toBeNull();
+    expect(document.activeElement).toBe(miniatura);
+  });
 });
 
 describe("CampoImagemProduto (formulário)", () => {
