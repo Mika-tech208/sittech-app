@@ -84,3 +84,12 @@ Gateway local aceita as portas 3100 a 3103. Depois: integrar os refinamentos da 
 
 ## Checkpoint 02/12 (Fase 3 concluída em DEV)
 Branch feat/precision-ui-navegacao (navegação + refinamentos). Relatório: fase3/RELATORIO-FASE-3.md. Aguarda avaliação visual. V15 ajustada (ecd8f2c, b7fddce), não publicada.
+
+## Checkpoint 03/12 09:30 (Fase 4 iniciada)
+Frentes em andamento:
+- feat-navegacao: refinamentos e atualização da suíte antiga (3100/3102).
+- feat-produtos: porta 3101, gateway 54323, PostgREST 54333, banco sittech_e2e_produtos.
+- Investigação da meta semanal no Início: banco sittech_e2e_inicio.
+- V15 pendências: porta 3103, gateway 54322, PostgREST 54332, banco sittech_e2e_v15b.
+
+Acompanhamento de segurança 09:18 OK. Próximos horários: 13:30 e 16:30.
