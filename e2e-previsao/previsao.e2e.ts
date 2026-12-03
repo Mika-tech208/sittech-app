@@ -70,7 +70,7 @@ test("rotas alternativas: indicador indisponível é role=status e o Possível n
   await irParaSemana(page, SEMANAS.rotas);
   const ind = page.locator("[data-pv=painel] [data-indicador-indisponivel]");
   await expect(ind.first()).toHaveAttribute("role", "status");
-  await expect(page.locator("[data-pv=painel] .pxpv-painel__dom[data-dominio=capacidade] .pxpv-leitura__v")).toHaveText("—");
+  await expect(page.locator("[data-pv=painel] :is(.pxpv-painel__dom, .pxpv-kpi)[data-dominio=capacidade] .pxpv-leitura__v")).toHaveText("—");
   await expect(page.locator("[data-pv=painel]")).toContainText("estimativa indisponível");
   // a régua de capacidade não mostra percentual inventado: sem valor quando o Possível é desconhecido
   await expect(page.locator("[data-pv=painel] .pxpv-leitura__v", { hasText: /^0$/ })).toHaveCount(0);
@@ -199,10 +199,28 @@ test.describe("simulação (semana 14/12, dados restaurados ao final)", () => {
     await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").fill("2000");
     await page.waitForTimeout(500);
     expect(escritas).toEqual([]);
+    // refino (Fase 5b): o estado da faixa diz que é simulação; recalcular (nova quantidade) e "Ajustar para capacidade" dentro da
+    // simulação mudam só a quantidade simulada — o banco continua com a quantidade gravada até o clique em "Aplicar simulação"
+    await expect(page.locator(".pxpv-estado")).toHaveText(/Simulação · não gravada/);
+    await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").fill("90000");
+    await page.waitForTimeout(500);
+    const exp = page.locator(".stx-prev-status button.stx-status-header", { hasText: "Expandir" });
+    if (await exp.count()) await exp.first().click();
+    await page.getByRole("button", { name: "AJUSTAR PARA CAPACIDADE" }).click();
+    await page.locator(".stx-modal-card").getByRole("button", { name: /Aplicar|Ajustar|Confirmar/ }).last().click();
+    await page.waitForTimeout(500);
+    const ajustada = await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").inputValue();
+    expect(Number(ajustada)).toBeLessThan(90000); // o ajuste agiu sobre a simulação…
+    expect(escritas).toEqual([]); // …sem nenhuma gravação
+    expect(await qtdGargalo()).toBe(q0); // conferido no banco
+    await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").fill("2000");
+    await page.waitForTimeout(500);
+    expect(await qtdGargalo()).toBe(q0);
     page.on("dialog", (d) => d.accept());
     await page.getByRole("button", { name: "Aplicar simulação" }).click();
     await expect.poll(qtdGargalo, { timeout: 30_000 }).toBe(2000);
     expect(escritas.length).toBeGreaterThan(0);
+    await expect(page.locator(".pxpv-estado")).toHaveText(/Dados gravados/);
   });
 });
 

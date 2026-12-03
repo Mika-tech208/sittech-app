@@ -26,6 +26,8 @@ export const CENARIOS: Cenario[] = [
   { nome: "admin-privado-atingivel", perfil: "admin", semana: SEMANAS.atingivel, acoes: async (p) => { await ocultarValores(p); await expandirStatus(p); } },
   { nome: "previsao-sem-financeiro-atingivel", perfil: "previsao", semana: SEMANAS.atingivel, acoes: expandirStatus },
   { nome: "previsao-sem-financeiro-rotas", perfil: "previsao", semana: SEMANAS.rotas },
+  // refino (Fase 5b): perfil Financeiro sem admin (financeiro-integ@, existe nos bancos *_integ_modelo e cópias)
+  { nome: "financeiro-atingivel", perfil: "financeiro", semana: SEMANAS.atingivel, acoes: expandirStatus },
   {
     nome: "admin-simulacao", perfil: "admin", semana: SEMANAS.naoAtingivel,
     acoes: async (p) => {

@@ -33,5 +33,7 @@ export default defineConfig({
     // DEPOIS: conteúdo idêntico à referência, gravação/persistência, simulação, PDF, permissões.
     { name: "previsao", testMatch: /previsao\.e2e\.ts$/, use: desktop },
     { name: "capturas", testMatch: /capturas\.e2e\.ts$/, use: desktop },
+    // refino de ergonomia (Fase 5b): faixa única, atalho Novo item, status espelhado, perfis, nomes longos/valores extremos.
+    { name: "refino", testMatch: /refino\.e2e\.ts$/, use: desktop },
   ],
 });

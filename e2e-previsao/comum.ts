@@ -17,6 +17,7 @@ export const PERFIS = [
   { id: "admin", email: "admin1@e2e.invalid" },
   { id: "previsao", email: "previsao@e2e.invalid" }, // sintético: só a permissão "previsao" (sem Financeiro)
   { id: "usuario1", email: "usuario1@e2e.invalid" }, // sem a permissão "previsao"
+  { id: "financeiro", email: "financeiro-integ@e2e.invalid" }, // integração (03/12): Financeiro sem admin (existe só nos bancos *_integ_modelo e cópias)
 ] as const;
 export type PerfilId = (typeof PERFIS)[number]["id"];
 export const estadoDe = (id: PerfilId) => path.join(PASTA_AUTH, `${id}.json`);
@@ -196,6 +197,12 @@ export async function capturar(browser: Browser, c: Captura) {
   await p.mouse.move(c.w - 2, c.h - 2);
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(PASTA_IMAGENS, `${c.nome}.png`), fullPage: !!c.inteira });
+  // refino (Fase 5b): altura total da página, para medir a redução de rolagem antes × depois
+  const altura = await p.evaluate(() => document.documentElement.scrollHeight);
+  const arq = path.join(PASTA_IMAGENS, "alturas.json");
+  const alturas = fs.existsSync(arq) ? JSON.parse(fs.readFileSync(arq, "utf8")) : {};
+  alturas[c.nome] = { w: c.w, h: c.h, tema: c.tema, altura };
+  fs.writeFileSync(arq, JSON.stringify(alturas, null, 2));
   await ctx.close();
 }
 
@@ -256,7 +263,15 @@ export function normalizarApresentacao(c: Conteudo): Conteudo {
  * Ordem dos blocos na tela NOVA: os mesmos blocos, agrupados em Programação → Capacidade → Andamento (mudança de layout pedida e
  * documentada). O teste exige o MESMO conjunto de blocos da referência, nesta ordem relativa.
  */
-export const ORDEM_NOVA: Bloco[] = ["erros", "cabecalho", "simulacao", "painel", "unificar", "itens", "dias", "meta", "status", "cobertura", "wip", "andamento", "realizado", "resultado", "historico"];
+export const ORDEM_FASE5: Bloco[] = ["erros", "cabecalho", "simulacao", "painel", "unificar", "itens", "dias", "meta", "status", "cobertura", "wip", "andamento", "realizado", "resultado", "historico"];
+/**
+ * Refino de ergonomia (Fase 5b): faixa única no topo (cabeçalho + painel; a faixa da simulação logo abaixo) e área de trabalho em
+ * duas colunas — principal (itens → andamento → realizado → cobertura → WIP → dias | meta) e lateral (status → resultado → histórico).
+ * Mesmo conjunto de blocos; só a ordem relativa muda (documentado em docs/precision-ui/fase5b/previsao-refino.md).
+ * E2E_ORDEM=fase5 volta à régua anterior (para rodar a suíte contra o código da integração 988cc99).
+ */
+export const ORDEM_REFINO: Bloco[] = ["erros", "cabecalho", "painel", "simulacao", "unificar", "itens", "andamento", "realizado", "cobertura", "wip", "dias", "meta", "status", "resultado", "historico"];
+export const ORDEM_NOVA: Bloco[] = process.env.E2E_ORDEM === "fase5" ? ORDEM_FASE5 : ORDEM_REFINO;
 export const ordemEsperada = (antiga: Bloco[]) => [...antiga].sort((a, b) => ORDEM_NOVA.indexOf(a) - ORDEM_NOVA.indexOf(b));
 
 /** Volta o banco isolado aos dados sintéticos (idempotente) e regrava as fotos sintéticas no gateway (ids de produto mudam). */

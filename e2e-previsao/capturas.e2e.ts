@@ -51,16 +51,48 @@ const CAPTURAS: Captura[] = [
   { nome: "26-smartphone-390-claro", perfil: "admin", w: 390, h: 844, tema: "light", semana: A },
   { nome: "27-smartphone-390-escuro", perfil: "admin", w: 390, h: 844, tema: "dark", semana: A },
   { nome: "28-smartphone-390-pagina-inteira-claro", perfil: "admin", w: 390, h: 844, tema: "light", inteira: true, semana: A },
+  // refino (Fase 5b): mesmas capturas nos dois códigos (integração 988cc99 = antes/, refino = depois/)
+  { nome: "40-tablet-768-escuro", perfil: "admin", w: 768, h: 1024, tema: "dark", semana: A },
+  { nome: "41-pagina-inteira-gargalos-1366-claro", perfil: "admin", w: 1366, h: 768, tema: "light", inteira: true, semana: G, antes: expandirStatus },
+  { nome: "42-pagina-inteira-simulacao-1920-claro", perfil: "admin", w: 1920, h: 1080, tema: "light", inteira: true, semana: G, antes: simulacao },
+  { nome: "43-pagina-inteira-rotas-1920-escuro", perfil: "admin", w: 1920, h: 1080, tema: "dark", inteira: true, semana: R, antes: expandirStatus },
+  { nome: "44-smartphone-390-pagina-inteira-escuro", perfil: "admin", w: 390, h: 844, tema: "dark", inteira: true, semana: G },
+  { nome: "45-pagina-inteira-financeiro-1920-claro", perfil: "financeiro", w: 1920, h: 1080, tema: "light", inteira: true, semana: A, antes: expandirStatus },
+  { nome: "46-simulacao-390-claro", perfil: "admin", w: 390, h: 844, tema: "light", semana: G, antes: simulacao },
 ];
 
 test("capturas da tela de Previsão", async ({ browser }) => {
   test.setTimeout(1_800_000);
   const filtro = process.env.CAP;
-  for (const c of CAPTURAS) if (!filtro || c.nome.includes(filtro)) await capturar(browser, c);
+  for (const c of CAPTURAS) if (!filtro || new RegExp(filtro).test(c.nome)) await capturar(browser, c);
+});
+
+// Refino (Fase 5b): antes (integração 988cc99) × depois (refino), mesmo nome de captura nas pastas antes/ e depois/ de
+// E2E_PASTA_COMPARAR; grava comparacoes/<nome>.png e alturas-comparadas.json (altura total da página antes × depois).
+test("comparações refino antes × depois", async ({ page }) => {
+  const raiz = process.env.E2E_PASTA_COMPARAR;
+  test.skip(!raiz, "só com E2E_PASTA_COMPARAR");
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const a = JSON.parse(fs.readFileSync(path.join(raiz!, "antes", "alturas.json"), "utf8"));
+  const d = JSON.parse(fs.readFileSync(path.join(raiz!, "depois", "alturas.json"), "utf8"));
+  fs.mkdirSync(path.join(raiz!, "comparacoes"), { recursive: true });
+  const tabela: Record<string, unknown> = {};
+  for (const nome of Object.keys(d).filter((n) => a[n])) {
+    tabela[nome] = { antes: a[nome].altura, depois: d[nome].altura, reducaoPct: Math.round((1 - d[nome].altura / a[nome].altura) * 1000) / 10 };
+    const b64 = (pasta: string) => fs.readFileSync(path.join(raiz!, pasta, `${nome}.png`)).toString("base64");
+    await page.setViewportSize({ width: 2000, height: 800 });
+    await page.setContent(`<body style="margin:0;font:600 22px Arial;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;align-items:start">
+      <div><p style="margin:0 0 8px">ANTES — integração 988cc99 · altura ${a[nome].altura}px</p><img style="width:100%;border:1px solid #ccc" src="data:image/png;base64,${b64("antes")}"></div>
+      <div><p style="margin:0 0 8px">DEPOIS — refino Fase 5b · altura ${d[nome].altura}px</p><img style="width:100%;border:1px solid #ccc" src="data:image/png;base64,${b64("depois")}"></div></body>`);
+    await page.screenshot({ path: path.join(raiz!, "comparacoes", `${nome}.png`), fullPage: true });
+  }
+  fs.writeFileSync(path.join(raiz!, "alturas-comparadas.json"), JSON.stringify(tabela, null, 2));
 });
 
 // Antes × depois lado a lado (mesmos dados, mesmo tamanho de tela), montado a partir das imagens já gravadas.
 test("comparações antes × depois", async ({ page }) => {
+  test.skip(!!process.env.E2E_PASTA_COMPARAR, "refino usa a comparação acima");
   const fs = await import("node:fs");
   const path = await import("node:path");
   const { PASTA_IMAGENS } = await import("./comum");
