@@ -43,7 +43,7 @@ savepoint sem_v15;
 \set ret_sem :ret
 rollback to savepoint sem_v15;
 
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 
 savepoint com_v15;
 \ir _cenario_lancamento.sql

@@ -4,7 +4,7 @@
 -- views, gatilhos, default ACL). Não mexe em dados.
 -- =====================================================================================================
 do $$ begin
-  if current_database() <> 'sittech_isolado'
+  if current_database() !~ '^sittech_isolado(_[a-z0-9]+)?$'
      and coalesce(current_setting('sittech.aplicar_proposta_v15', true), '') <> 'sim' then
     raise exception 'REVERSÃO V15: este arquivo só roda no banco isolado (teste).';
   end if;

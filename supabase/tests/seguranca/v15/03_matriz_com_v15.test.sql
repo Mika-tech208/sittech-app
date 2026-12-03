@@ -5,7 +5,7 @@
 begin;
 \ir ../_seg_comum.sql
 \ir ../proposta-correcao.sql
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 \set fase v15
 \ir ../_matriz.sql
 

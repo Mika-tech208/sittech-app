@@ -57,7 +57,7 @@ select pg_temp.medir('antes');
 select pg_temp.chk(pg_temp.v('antes', 'admin', 'linhas')::int > 0 and pg_temp.v('antes', 'admin', 'com_preco')::int > 0, 'antes: admin recebe linhas e preço');
 select pg_temp.chk(pg_temp.v('antes', 'so_historico', 'com_preco')::int > 0, 'antes (prova): histórico SEM financeiro recebe produto_valor_unitario');
 
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 select pg_temp.medir('v15');
 
 -- (1) quem pode ver preço: idêntico
@@ -92,7 +92,7 @@ select pg_temp.chk(pg_temp.v('v15', 'so_historico', 'paradas_valor') = '0' and p
   'V15: obter_paradas_producao.valor_atribuido_operacao NULL p/ histórico sem financeiro; admin igual (' || pg_temp.v('antes', 'so_historico', 'paradas_valor') || ' antes)');
 
 -- (6) reversão
-\ir v15-reversao.sql
+\ir _v15_reverter.sql
 select pg_temp.medir('rev');
 select pg_temp.chk(pg_temp.v('rev', p, 'md5_tudo') = pg_temp.v('antes', p, 'md5_tudo'), 'reversão: ' || p || ' volta exatamente ao de hoje')
   from unnest(array['admin', 'hist_fin', 'so_historico']) p;

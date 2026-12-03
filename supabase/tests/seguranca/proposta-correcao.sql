@@ -25,7 +25,7 @@
 -- =====================================================================================================
 
 do $$ begin
-  if current_database() <> 'sittech_isolado'
+  if current_database() !~ '^sittech_isolado(_[a-z0-9]+)?$'
      and coalesce(current_setting('sittech.aplicar_proposta_autorizacao', true), '') <> 'sim' then
     raise exception 'PROPOSTA NÃO APROVADA: este arquivo só roda no banco isolado (teste). Para aplicar de verdade, transforme em migration revisada.';
   end if;

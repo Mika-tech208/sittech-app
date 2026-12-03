@@ -3,7 +3,7 @@
 -- e na transação do teste, que termina SEMPRE em rollback.
 -- Só pode rodar no banco isolado `sittech_isolado` (trava abaixo).
 do $$ begin
-  if current_database() <> 'sittech_isolado' then
+  if current_database() !~ '^sittech_isolado(_[a-z0-9]+)?$' then
     raise exception 'TRAVA: estes testes só rodam no banco isolado sittech_isolado (atual: %)', current_database();
   end if;
 end $$;

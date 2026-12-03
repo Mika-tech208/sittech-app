@@ -92,3 +92,10 @@ Conclusão: não é só a tela. Qualquer usuário ativo, mesmo sem permissão, o
 ## Reprodução
 
 Script de sonda usado (cópia descartável, trava por nome do banco): criar `sittech_e2e_inicio` a partir de `sittech_isolado`, aplicar etapas 1–3, inserir o sintético de `perfis-sinteticos.sql`, `set local role authenticated; set_config('request.jwt.claim.sub', '<auth id do sintético>', true)` e somar `quantidade*valor_unitario` de `previsao_itens` da semana corrente. Observação: o `auth.uid()` do banco local lê `request.jwt.claim.sub` (não `request.jwt.claims`).
+
+## Resolução (03/12, branch `feat/v15-preco-protegido` commit `63aee5f`; não publicado)
+
+- Recomendações 1 e 4 implementadas: painel financeiro do Início só para admin ou `financeiro` (`podeVerPainelFinanceiro`); os demais veem o aviso "Valores financeiros ocultos para o seu perfil." e só contagens, sem "R$ 0,00" e sem "já cobre o ponto de equilíbrio".
+- Rede: sem `financeiro`, `useProdutos`/`usePrevisoes` não leem preço (nem pela coluna); meta/previsto/realizado não chegam ao navegador.
+- Recomendação 2: redirecionamento mantido como está (não ampliar/reduzir rotas sem aprovação); o Início sem painel financeiro atende quem não tem Financeiro.
+- Recomendação 3: V15-1/V15-4 preparadas (runbook). Validação: `v15-publicacao-resultados.md` §2 e §4.

@@ -9,7 +9,9 @@
 #   (f) 06  obter_indicadores_producao: admin/financeiro idênticos; histórico sem financeiro sem preço (bloco F, 03/12)
 #   (g) 07  varredura: nenhuma coluna jsonb legível por authenticated traz preço a perfis sem preço (03/12)
 #   (h) 08  preço congelado: sem × com V15 grava o mesmo valor; trocar o preço do produto não altera apontamentos antigos (03/12)
+param([string]$Banco = "sittech_isolado")  # 03/12: aceita cópia própria (ex.: sittech_isolado_v15c); a trava dos testes exige o prefixo sittech_isolado
 $ErrorActionPreference = "Stop"
+if ($Banco -notmatch '^sittech_isolado(_[a-z0-9]+)?$') { throw "Banco recusado: $Banco (só sittech_isolado ou cópias sittech_isolado_*)" }
 $dirWin = Split-Path -Parent $MyInvocation.MyCommand.Path
 $segWin = Split-Path -Parent $dirWin
 $baseWin = Join-Path (Split-Path -Parent $segWin) "linha-de-base"
@@ -17,15 +19,26 @@ function ConvertTo-Wsl([string]$p) { "/mnt/" + $p.Substring(0,1).ToLower() + ($p
 $dirWsl = ConvertTo-Wsl $dirWin; $baseWsl = ConvertTo-Wsl $baseWin
 $saida = Join-Path $dirWin "saida"; $reg = Join-Path $saida "regressao"
 New-Item -ItemType Directory -Force $saida, $reg | Out-Null
-$psql = "psql -X -q -h /tmp -p 55432 -U postgres -d sittech_isolado -v ON_ERROR_STOP=1 -P pager=off -P format=unaligned"
+$psql = "psql -X -q -h /tmp -p 55432 -U postgres -d $Banco -v ON_ERROR_STOP=1 -P pager=off -P format=unaligned"
 
 function Invoke-Psql([string]$arquivoWsl, [string]$logWsl) { wsl.exe -d Ubuntu-24.04 -- bash -c "cd '$dirWsl' && $psql -f '$arquivoWsl' > '$logWsl' 2>&1; echo `$?" }
-function Get-Contagens { (wsl.exe -d Ubuntu-24.04 -- bash -c "psql -X -At -h /tmp -p 55432 -U postgres -d sittech_isolado -f '$baseWsl/contagens.sql'") -join "" }
+function Get-Contagens { (wsl.exe -d Ubuntu-24.04 -- bash -c "psql -X -At -h /tmp -p 55432 -U postgres -d $Banco -f '$baseWsl/contagens.sql'") -join "" }
 function Read-Log([string]$p) { if (Test-Path $p) { Get-Content $p -Encoding utf8 -Raw } else { "" } }
 function Get-Resultado([string]$texto, [string]$codigo) {
   $falhou = [regex]::Match($texto, "FALHOU: [^\r\n]*").Value; $erro = [regex]::Match($texto, "ERROR:\s+[^\r\n]*").Value
   $ok = ($codigo -eq "0") -and -not $falhou -and -not $erro
   @{ ok = $ok; pass = ([regex]::Matches($texto, "PASS: ")).Count; det = $(if ($ok) { "" } elseif ($falhou) { $falhou } else { $erro }) }
+}
+
+# 03/12: os testes aplicam as MIGRATIONS de publicação (cópias em migracoes/). Se a branch de segurança estiver no
+# worktree feat-v15, confere que as cópias são byte a byte iguais às da branch.
+$branchSeg = "C:\dev\sittech-app\.worktrees\feat-v15\supabase"
+foreach ($m in Get-ChildItem (Join-Path $dirWin "migracoes") -Recurse -Filter "*.sql") {
+  $orig = Join-Path $branchSeg (Join-Path $m.Directory.Name $m.Name)
+  if (Test-Path $orig) {
+    if ((Get-FileHash $orig).Hash -ne (Get-FileHash $m.FullName).Hash) { throw "migracoes/$($m.Directory.Name)/$($m.Name) DIFERENTE da branch de segurança" }
+    Write-Host "migration conferida com a branch: $($m.Directory.Name)/$($m.Name)"
+  } else { Write-Host "AVISO: branch de segurança não encontrada para conferir $($m.Name)" }
 }
 
 $antes = Get-Contagens
@@ -40,7 +53,8 @@ foreach ($t in @(@{ g = "a PROVA (hoje)"; f = "01_hoje_operador_le_preco.test.sq
                  @{ g = "e DESEMPENHO"; f = "05_desempenho.sql" },
                  @{ g = "f INDICADORES (bloco F)"; f = "06_indicadores_preco.test.sql" },
                  @{ g = "g VARREDURA jsonb"; f = "07_vias_jsonb_preco.sql" },
-                 @{ g = "h PRECO CONGELADO"; f = "08_preco_congelado.test.sql" })) {
+                 @{ g = "h PRECO CONGELADO"; f = "08_preco_congelado.test.sql" },
+                 @{ g = "i V15-1 SOZINHA (compatível)"; f = "09_v15_1_compativel.test.sql" })) {
   $nome = [IO.Path]::GetFileNameWithoutExtension($t.f)
   $codigo = Invoke-Psql "$dirWsl/$($t.f)" "$dirWsl/saida/$nome.log"
   $r = Get-Resultado (Read-Log (Join-Path $saida "$nome.log")) $codigo
@@ -52,23 +66,23 @@ $arquivos = @(Get-ChildItem $baseWin -Filter "*.test.sql" | Sort-Object Name) + 
 foreach ($a in $arquivos) {
   $conteudo = Get-Content $a.FullName -Encoding utf8 -Raw
   if ($conteudo -notmatch '(?m)^\\ir _comum\.sql\s*$') { throw "não achei \ir _comum.sql em $($a.Name)" }
-  foreach ($variante in @("v15") + $(if ($a.Name -like "02_rls_matriz*") { @("proposta") } else { @() })) {
-    $inj = "\ir ../../../../linha-de-base/_comum.sql`n\ir ../../../proposta-correcao.sql`n" + $(if ($variante -eq "v15") { "\ir ../../v15-proposta.sql`n" } else { "" }) + "\ir ../../../_regressao_chk.sql"
+  foreach ($variante in @("v15", "v15_1") + $(if ($a.Name -like "02_rls_matriz*") { @("proposta") } else { @() })) {
+    $inj = "\ir ../../../../linha-de-base/_comum.sql`n\ir ../../../proposta-correcao.sql`n" + $(if ($variante -eq "v15") { "\ir ../../_v15_aplicar.sql`n" } elseif ($variante -eq "v15_1") { "\ir ../../_v15_1_aplicar.sql`n" } else { "" }) + "\ir ../../../_regressao_chk.sql"
     $novo = [regex]::Replace($conteudo, '(?m)^\\ir _comum\.sql\s*$', $inj.Replace('$', '$$'), 1)
     $nomeGer = "$($a.BaseName).com-$variante.sql"
-    [IO.File]::WriteAllText((Join-Path $reg $nomeGer), "-- GERADO por v15/executar.ps1 a partir de linha-de-base/$($a.Name) (proposta$(if ($variante -eq 'v15') { ' + V15' }) injetada). Não editar.`n" + $novo, (New-Object Text.UTF8Encoding $false))
+    [IO.File]::WriteAllText((Join-Path $reg $nomeGer), "-- GERADO por v15/executar.ps1 a partir de linha-de-base/$($a.Name) (proposta$(if ($variante -eq 'v15') { ' + V15-1 + V15-4' } elseif ($variante -eq 'v15_1') { ' + V15-1' }) injetada). Não editar.`n" + $novo, (New-Object Text.UTF8Encoding $false))
     $codigo = Invoke-Psql "$dirWsl/saida/regressao/$nomeGer" "$dirWsl/saida/regressao/$($a.BaseName).$variante.log"
-    if ($variante -ne "v15") { continue }
-    $texto = Read-Log (Join-Path $reg "$($a.BaseName).v15.log")
+    if ($variante -eq "proposta") { continue }
+    $texto = Read-Log (Join-Path $reg "$($a.BaseName).$variante.log")
     $r = Get-Resultado $texto $codigo
     $det = if ($r.ok) { "brechas fechadas: $(([regex]::Matches($texto, 'BRECHA-FECHADA')).Count); recusas com mensagem nova: $(([regex]::Matches($texto, 'RECUSA-MANTIDA-MENSAGEM-NOVA')).Count)" } else { $r.det }
     $ok = $r.ok
     if ($a.Name -eq "90_golden_master.sql" -and $ok) {
-      $gm = (Get-Content (Join-Path $reg "90_golden_master.v15.log") -Encoding utf8 | Where-Object { $_ -like "GM|*" }) -join "`n"
+      $gm = (Get-Content (Join-Path $reg "90_golden_master.$variante.log") -Encoding utf8 | Where-Object { $_ -like "GM|*" }) -join "`n"
       $ref = (Get-Content (Join-Path $baseWin "esperado\golden_master.out") -Encoding utf8 -Raw).TrimEnd()
       if ($gm.TrimEnd() -ne $ref) { $ok = $false; $det = "golden master DIFERENTE da referência da Fase 0" } else { $det = "golden master idêntico à referência da Fase 0" }
     }
-    $res += [pscustomobject]@{ Grupo = "c REGRESSAO linha de base + proposta + V15"; Teste = $a.Name; Resultado = $(if ($ok) { "APROVADO" } else { "REPROVADO" }); Asserts_OK = $r.pass; Detalhe = $det }
+    $res += [pscustomobject]@{ Grupo = "c REGRESSAO linha de base + etapas 1-3 + $(if ($variante -eq 'v15') { 'V15-1+V15-4' } else { 'V15-1' })"; Teste = $a.Name; Resultado = $(if ($ok) { "APROVADO" } else { "REPROVADO" }); Asserts_OK = $r.pass; Detalhe = $det }
   }
 }
 # matriz RLS da Fase 0: células que o V15 muda em relação à proposta sozinha
@@ -78,6 +92,10 @@ $mv = Get-Content (Join-Path $reg "02_rls_matriz.test.v15.log") -Encoding utf8 |
 $dif = Compare-Object $mp $mv | Sort-Object { $_.InputObject } | ForEach-Object { "{0} {1}" -f $(if ($_.SideIndicator -eq "<=") { "PROPOSTA" } else { "V15     " }), $_.InputObject }
 [IO.File]::WriteAllText((Join-Path $reg "rls_matriz_diferencas_v15.txt"), ($dif -join "`n"), (New-Object Text.UTF8Encoding $false))
 Write-Host "Matriz RLS da Fase 0: $(@($dif).Count) linha(s) diferentes entre proposta e proposta+V15 (saida/regressao/rls_matriz_diferencas_v15.txt)"
+$mv1 = Get-Content (Join-Path $reg "02_rls_matriz.test.v15_1.log") -Encoding utf8 | Where-Object { $_ -match $padrao }
+$dif1 = Compare-Object $mp $mv1 | ForEach-Object { "{0} {1}" -f $(if ($_.SideIndicator -eq "<=") { "PROPOSTA" } else { "V15-1   " }), $_.InputObject }
+[IO.File]::WriteAllText((Join-Path $reg "rls_matriz_diferencas_v15_1.txt"), ($dif1 -join "`n"), (New-Object Text.UTF8Encoding $false))
+Write-Host "Matriz RLS da Fase 0: $(@($dif1).Count) linha(s) diferentes entre proposta e proposta+V15-1 (esperado 0: a V15-1 não muda leitura/escrita de tabela)"
 
 $depois = Get-Contagens
 Write-Host "Banco isolado DEPOIS: $depois"

@@ -37,9 +37,25 @@ create or replace function pg_temp.impressao() returns table (item text) languag
 $f$;
 
 create temp table imp_antes as select item from pg_temp.impressao();
-\ir v15-proposta.sql
+-- 03/12: reversão POR ETAPA das migrations de publicação. base → V15-1 → V15-4 → reverte V15-4 (= V15-1) → reverte V15-1 (= base)
+\ir migracoes/migrations/20261203120000_seguranca_v15_1_preco_protegido.sql
+create temp table imp_v1 as select item from pg_temp.impressao();
+\ir migracoes/migrations/20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql
 create temp table imp_meio as select item from pg_temp.impressao();
-\ir v15-reversao.sql
+\ir migracoes/rollbacks/20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql
+create temp table imp_v1_rev as select item from pg_temp.impressao();
+\echo '== V15-1 x (V15-1 + V15-4 + reversão da V15-4) (deve ser vazio) =='
+select 'SO_V1|' || item from (select item from imp_v1 except select item from imp_v1_rev) x
+union all select 'SO_V1REV|' || item from (select item from imp_v1_rev except select item from imp_v1) y;
+select pg_temp.chk(not exists (select item from imp_v1 except select item from imp_v1_rev) and not exists (select item from imp_v1_rev except select item from imp_v1),
+  'REVERSÃO V15-4: V15-1 + V15-4 + reversão da V15-4 = catálogo idêntico ao da V15-1 (inclui privilégios por coluna)');
+select pg_temp.chk(not exists (select item from imp_antes where item like 'TAB|%' or item like 'COL|%' except select item from imp_v1)
+                   and not exists (select item from imp_v1 where (item like 'TAB|%' or item like 'COL|%') and item not like '%preco_venda|%' except select item from imp_antes),
+  'V15-1: privilégios de tabela e de coluna das tabelas existentes IDÊNTICOS aos de hoje (só entram as 3 views novas) — compatível com o app atual');
+select pg_temp.chk((select count(*) from imp_v1 where item like 'TAB|%preco_venda|authenticated|select') = 3
+                   and not exists (select 1 from imp_v1 where item like 'TAB|%preco_venda|anon|%_%'),
+  'V15-1: as 3 views de preço: authenticated só SELECT; anon nada');
+\ir migracoes/rollbacks/20261203120000_seguranca_v15_1_preco_protegido.sql
 create temp table imp_depois as select item from pg_temp.impressao();
 
 select 'DIF_V15|' || count(*) from ((select item from imp_antes except select item from imp_meio) union all (select item from imp_meio except select item from imp_antes)) x;

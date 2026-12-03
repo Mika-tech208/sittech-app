@@ -35,7 +35,7 @@ rollback to savepoint sem_v15;
 insert into pc values ('sem', null, :'sem_ok'::boolean, null, :'sem_preco'::numeric);
 
 -- (1b) COM o V15
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 do $$ declare v uuid; begin
   v := pg_temp.lancar('00000000-0000-4000-8000-0000000e0801');
   insert into pc select 'com', null, a.valor_unitario_produto_vigente = p.valor_unitario, a.id, a.valor_unitario_produto_vigente

@@ -195,3 +195,8 @@ Branch local `feat/v15-preco-protegido` (worktree `.worktrees/feat-v15`), commit
 2. **Decidir (R2):** esconder custos de quem tem histórico sem financeiro (não feito).
 3. **Resíduo:** inferência indireta pelas quantidades da Escala/sugestão (motor usa o preço real).
 4. Não verificado: Supabase real (DEV/Preview/PROD), tablet/celular nessas telas, PDF da Previsão.
+
+## 7. Atualização 03/12
+
+- Pendência 3 (perfis `previsao`/`produtos` sem `financeiro` vendo custos como R$ 0,00 no Início) resolvida no commit `63aee5f`.
+- Compatibilidade com telas reais (app atual/novo × V15-1 × V15-1+V15-4): `v15-publicacao-resultados.md` §4.

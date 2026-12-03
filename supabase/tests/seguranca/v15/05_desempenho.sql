@@ -47,19 +47,19 @@ select pg_temp.como_teste(); rollback to savepoint base;
 
 select pg_temp.como('comum'); select pg_temp.lote(50, 2) as r \gset a1_
 select pg_temp.como_teste(); rollback to savepoint base;
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 select pg_temp.como('comum'); select pg_temp.lote(50, 3) as r \gset b1_
 select pg_temp.como_teste(); rollback to savepoint base;
 
 select pg_temp.como('comum'); select pg_temp.lote(50, 4) as r \gset a2_
 select pg_temp.como_teste(); rollback to savepoint base;
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 select pg_temp.como('comum'); select pg_temp.lote(50, 5) as r \gset b2_
 select pg_temp.como_teste(); rollback to savepoint base;
 
 select pg_temp.como('comum'); select pg_temp.lote(50, 6) as r \gset a3_
 select pg_temp.como_teste(); rollback to savepoint base;
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 select pg_temp.como('comum'); select pg_temp.lote(50, 7) as r \gset b3_
 select pg_temp.como_teste(); rollback to savepoint base;
 
@@ -81,7 +81,7 @@ select pg_temp.como('comum');
 explain (analyze, costs off, summary on) select * from public.registrar_apontamento_producao_retroativo((select maq from esc15), (select prod from esc15), (select func from esc15), 100, 1,
   '00000000-0000-4000-8000-00000000ff01', (select dia from vagas where n = 1), (select per from vagas where n = 1), 'v15 explain', '[]'::jsonb);
 select pg_temp.como_teste(); rollback to savepoint base;
-\ir v15-proposta.sql
+\ir _v15_aplicar.sql
 select pg_temp.como('comum');
 explain (analyze, costs off, summary on) select * from public.registrar_apontamento_producao_retroativo((select maq from esc15), (select prod from esc15), (select func from esc15), 100, 1,
   '00000000-0000-4000-8000-00000000ff02', (select dia from vagas where n = 1), (select per from vagas where n = 1), 'v15 explain', '[]'::jsonb);

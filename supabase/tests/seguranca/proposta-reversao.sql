@@ -5,7 +5,7 @@
 -- Gerada a partir do catálogo do banco isolado (políticas e GRANTs originais copiados literalmente).
 -- =====================================================================================================
 do $$ begin
-  if current_database() <> 'sittech_isolado'
+  if current_database() !~ '^sittech_isolado(_[a-z0-9]+)?$'
      and coalesce(current_setting('sittech.aplicar_proposta_autorizacao', true), '') <> 'sim' then
     raise exception 'REVERSÃO: só roda no banco isolado (teste) ou com aprovação explícita.';
   end if;
