@@ -112,3 +112,9 @@ Branch `feat/precision-ui-produtos` (Produtos e navegação refinada). Relatóri
 - Onda 2 (depois da integração): refinamentos de Produtos, Previsão (ergonomia/menos rolagem) e Capacidade, a partir de feat/precision-ui-integracao.
 - Onda 3: Fase 6 (Escala de Produção e Apontamento) em DEV.
 - 04/12: acompanhamento V15 às 09:00, 13:30, 16:30 (runbook §3 + 04-turno-validacao.sql). V15-4 só com autorização.
+
+## Checkpoint 03/12 noite (onda 1 concluída, onda 2 em andamento)
+- feat/precision-ui-integracao 988cc99 = main f10e322 + redesign + regras V15 (doc integracao/INTEGRACAO-MAIN.md).
+- sec/v15-ajustes 2bd0796 (E1/E2: custo/margem só admin ou Financeiro+Custo/hora); sec/r2-custos-historico 7c83c9c (R2 em supabase/pendentes; afeta os 2 operadores). Auditoria: seguranca/AUDITORIA-PERFIS-POS-V15.md. SQL do turno: v15/runbook/04-turno-validacao.sql (prod-leitura exige -ExecutionPolicy Bypass).
+- fix/previsao-analisar-cobertura 6ac0e77 (ocorre em PROD, semana 23/11); fix/previsao-historico-semanal 17d1c3d.
+- Onda 2: ref-produtos (3101), ref-previsao (3102), ref-capacidade (3103), branches feat/precision-ui-*-refino a partir de 988cc99. Depois: Fase 6.
