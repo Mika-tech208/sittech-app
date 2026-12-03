@@ -5,10 +5,10 @@ import { test as base, expect, type Browser, type Page } from "@playwright/test"
 
 export const FASE0 = "C:/dev/sittech-app/.worktrees/precision-ui-fase0";
 export const PASTA_AUTH = path.join(__dirname, ".auth");
-export const PASTA_REF = path.join(__dirname, "referencia");
-export const PASTA_IMAGENS = "C:/dev/Sittech-Fase5/capacidade";
-export const BASE = "http://127.0.0.1:3102";
-export const GATEWAY = "http://127.0.0.1:54324";
+export const PASTA_REF = process.env.E2E_PASTA_REF || path.join(__dirname, "referencia"); // integração: régua "main atual sem redesign"
+export const PASTA_IMAGENS = process.env.E2E_PASTA_IMAGENS || "C:/dev/Sittech-Fase5/capacidade"; // integração: não sobrescrever as imagens das fases
+export const BASE = process.env.E2E_BASE || "http://127.0.0.1:3102";
+export const GATEWAY = process.env.E2E_GATEWAY || "http://127.0.0.1:54324";
 
 /** Relógio do NAVEGADOR fixo (terça 01/12/2026 10:30 em São Paulo), o mesmo das Fases 0–4. A tela abre na semana de 30/11. */
 export const AGORA_E2E = new Date("2026-12-01T10:30:00-03:00");

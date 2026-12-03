@@ -5,9 +5,9 @@ import { test as base, expect, type Page } from "@playwright/test";
 
 export const FASE0 = "C:/dev/sittech-app/.worktrees/precision-ui-fase0";
 export const PASTA_AUTH = path.join(__dirname, ".auth");
-export const PASTA_REF = path.join(__dirname, "referencia");
-export const PASTA_IMAGENS = path.join(FASE0, "docs", "precision-ui", "fase4", "imagens");
-export const GATEWAY = "http://127.0.0.1:54323";
+export const PASTA_REF = process.env.E2E_PASTA_REF || path.join(__dirname, "referencia"); // integração: régua "main atual sem redesign"
+export const PASTA_IMAGENS = process.env.E2E_PASTA_IMAGENS || path.join(FASE0, "docs", "precision-ui", "fase4", "imagens"); // integração: não sobrescrever as imagens das fases
+export const GATEWAY = process.env.E2E_GATEWAY || "http://127.0.0.1:54323";
 
 /** Relógio do NAVEGADOR fixo (terça 01/12/2026 10:30 em São Paulo), o mesmo das Fases 0–3. */
 export const AGORA_E2E = new Date("2026-12-01T10:30:00-03:00");
@@ -95,7 +95,7 @@ export type Captura = { nome: string; perfil: PerfilId; w: number; h: number; te
 export async function capturar(browser: import("@playwright/test").Browser, c: Captura) {
   fs.mkdirSync(PASTA_IMAGENS, { recursive: true });
   const ctx = await browser.newContext({
-    storageState: estadoDe(c.perfil), baseURL: "http://127.0.0.1:3101", viewport: { width: c.w, height: c.h },
+    storageState: estadoDe(c.perfil), baseURL: process.env.E2E_BASE || "http://127.0.0.1:3101", viewport: { width: c.w, height: c.h },
     locale: "pt-BR", timezoneId: "America/Sao_Paulo", serviceWorkers: "block", hasTouch: c.w < 1024,
   });
   await ctx.addInitScript(([tema]) => { try { localStorage.setItem("sittech-theme", tema as string); localStorage.setItem("sittech_sidebar_recolhida", "0"); } catch { /* */ } }, [c.tema] as const);

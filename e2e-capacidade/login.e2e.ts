@@ -11,7 +11,7 @@ for (const perfil of PERFIS) {
     await page.getByPlaceholder("seu@email.com").fill(perfil.email);
     await page.getByPlaceholder("senha").fill(senhaDeTeste());
     await page.getByRole("button", { name: "Entrar" }).click();
-    await expect(page.locator(".pxn-topo")).toBeVisible({ timeout: 90_000 });
+    await expect(page.locator(".pxn-topo, .stx-sidebar").first()).toBeVisible( /* moldura nova OU antiga (régua da main atual) */{ timeout: 90_000 });
     await page.context().storageState({ path: estadoDe(perfil.id) });
   });
 }

@@ -39,7 +39,8 @@ for (const c of CENARIOS) {
     const depois = comparavel(await extrairConteudo(page));
     const antes = comparavel(ref(c.nome));
     expect(depois.ordem, "mesmos blocos, agrupados por domínio").toEqual(ordemEsperada(antes.ordem));
-    for (const b of antes.ordem) expect(depois.blocos[b], `bloco ${b}`).toEqual(antes.blocos[b]);
+    // soft (integração 03/12): compara TODOS os blocos e lista cada diferença, em vez de parar no primeiro
+    for (const b of antes.ordem) expect.soft(depois.blocos[b], `bloco ${b}`).toEqual(antes.blocos[b]);
     if (c.extras) expect(await c.extras(page)).toEqual(ref(c.nome).extras);
     expect(escritas, "abrir e navegar não grava nada").toEqual([]);
     await ctx.close();

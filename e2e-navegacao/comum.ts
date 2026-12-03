@@ -5,7 +5,7 @@ import { test as base, expect, type Browser, type Page } from "@playwright/test"
 
 export const FASE0 = "C:\\dev\\sittech-app\\.worktrees\\precision-ui-fase0";
 export const PASTA_AUTH = path.join(__dirname, ".auth");
-export const PASTA_IMAGENS = path.join(FASE0, "docs", "precision-ui", "fase3", "imagens");
+export const PASTA_IMAGENS = process.env.E2E_PASTA_IMAGENS || path.join(FASE0, "docs", "precision-ui", "fase3", "imagens"); // integração: não sobrescrever as imagens das fases
 
 /** Relógio do NAVEGADOR fixo (terça 01/12/2026 10:30 em São Paulo), alinhado ao banco anonimizado (mesmo da Fase 0). */
 export const AGORA_E2E = new Date("2026-12-01T10:30:00-03:00");
@@ -30,6 +30,13 @@ export function senhaDeTeste(): string {
 /** Referência da Fase 0 (software ANTES da Precision UI): menu antigo e mapa rota→permitido/negado. */
 export function referenciaAntes(id: PerfilId): { menu: string[]; acesso: Record<string, string> } {
   const p = PERFIS.find((x) => x.id === id)!;
+  // Integração (03/12): E2E_REF_NAVEGACAO = pasta com rotas-<perfil>-desktop.json gravada contra a main atual SEM redesign
+  // (suíte antiga). O mapa rota→permitido/negado é o mesmo formato; o menu antigo não entra nessa régua.
+  const dirIntegracao = process.env.E2E_REF_NAVEGACAO;
+  if (dirIntegracao) {
+    const { acesso } = JSON.parse(fs.readFileSync(path.join(dirIntegracao, p.ref.replace(/^acesso-/, "rotas-")), "utf8"));
+    return { menu: [], acesso };
+  }
   return JSON.parse(fs.readFileSync(path.join(FASE0, "e2e", ".referencias", "navegacao-permissoes.e2e.ts", p.ref), "utf8"));
 }
 

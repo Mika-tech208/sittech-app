@@ -36,7 +36,7 @@ test("capturas da navegação global", async ({ browser }) => {
   for (const c of CAPTURAS) {
     const recolhido = c.nome.includes("recolhido");
     const ctx = await browser.newContext({
-      storageState: estadoDe(c.perfil), baseURL: "http://127.0.0.1:3102", viewport: { width: c.w, height: c.h },
+      storageState: estadoDe(c.perfil), baseURL: process.env.E2E_BASE || "http://127.0.0.1:3102", viewport: { width: c.w, height: c.h },
       locale: "pt-BR", timezoneId: "America/Sao_Paulo", serviceWorkers: "block", hasTouch: c.w < 1024,
     });
     await ctx.addInitScript(([tema, rec]) => {

@@ -4,7 +4,7 @@
 import zlib from "node:zlib";
 import fs from "node:fs";
 
-const GW = "http://127.0.0.1:54323";
+const GW = process.env.E2E_GATEWAY || "http://127.0.0.1:54323";
 const env = fs.readFileSync("C:/dev/sittech-app/.worktrees/precision-ui-fase0/e2e/.env.e2e.local", "utf8");
 const senha = env.split(/\r?\n/).find((l) => l.startsWith("E2E_SENHA_TESTE=")).slice(16);
 

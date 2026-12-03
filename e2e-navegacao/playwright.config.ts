@@ -16,7 +16,7 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   reporter: [["list"], ["json", { outputFile: "resultados/resultado.json" }]],
   use: {
-    baseURL: "http://127.0.0.1:3102",
+    baseURL: process.env.E2E_BASE || "http://127.0.0.1:3102", // E2E_BASE: integração (03/12) usa outra porta LOCAL
     locale: "pt-BR",
     timezoneId: "America/Sao_Paulo",
     trace: "retain-on-failure",
