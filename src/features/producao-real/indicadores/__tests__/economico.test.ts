@@ -279,3 +279,23 @@ describe("Restrição operacional observada — nunca 'gargalo confirmado', mín
     expect(etapaEmb.temSemProducaoNaMaquina).toBe(false);
   });
 });
+
+// ---- V15 (03/12) — preço oculto pelo banco (obter_indicadores_producao devolve NULL a quem não pode ver preço) ----
+describe("V15 — produtoValorUnitario NULL (preço oculto) vira 'não disponível', nunca zero", () => {
+  it("receita e margem ficam null (a tela mostra oculto/N/A); custo continua calculado igual", () => {
+    const rosca = apontamento({ apontamentoId: "a1", etapaId: "e-rosca", etapaOrdem: 0, isUltimaEtapa: false, produtoValorUnitario: null, custoOperacionalPeriodoVigente: 40 });
+    const emb = apontamento({ apontamentoId: "a2", etapaId: "e-emb", etapaOrdem: 1, isUltimaEtapa: true, quantidadeProduzida: 90, produtoValorUnitario: null, custoOperacionalPeriodoVigente: 50 });
+    const oculto = calcularMargemProcessamento([rosca, emb]);
+    expect(oculto.receitaPorPeca).toBeNull();
+    expect(oculto.receitaProducaoAcabada).toBeNull();
+    expect(oculto.margemPorPecaAcabada).toBeNull();
+    expect(oculto.margemPct).toBeNull();
+    expect(oculto.margemTotalAproximada).toBeNull();
+    expect(oculto.margemPorHora).toBeNull();
+    // o custo não depende do preço: idêntico ao de quem vê o preço
+    const visivel = calcularMargemProcessamento([{ ...rosca, produtoValorUnitario: 2 }, { ...emb, produtoValorUnitario: 2 }]);
+    expect(oculto.custoIndustrialTotal).toBe(visivel.custoIndustrialTotal);
+    expect(oculto.custoIndustrialPorPecaAcabada).toBe(visivel.custoIndustrialPorPecaAcabada);
+    expect(calcularResumoEconomico([rosca, emb])).toEqual(calcularResumoEconomico([{ ...rosca, produtoValorUnitario: 2 }, { ...emb, produtoValorUnitario: 2 }]));
+  });
+});

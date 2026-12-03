@@ -37,6 +37,8 @@ import {
 import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from "@/lib/date";
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { podeVerPainelFinanceiro } from "@/lib/permissoes";
 import { formatBRL, toNumber, monthLabelShort, setModoPrivadoAtivo, corPorMargemPct } from "@/lib/format";
 import { uid } from "@/lib/id";
 import { serializeBackup } from "@/services/backup-service";
@@ -188,9 +190,13 @@ export default function SittechApp() {
   // "Custos mensais" e "Faturamento mensal", nunca extraídas na Fase 1).
   const funcionariosHook = useFuncionarios(autenticado && !cadastrosBase.loading);
   const maquinasHook = useMaquinas(autenticado && !cadastrosBase.loading && !funcionariosHook.loading);
-  const produtosHook = useProdutos(autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading);
+  // Segurança 03/12: nesta tela o preço (de produtos e dos itens da previsão) só alimenta o painel financeiro
+  // do Início (previsto/realizado em R$, meta semanal) e o backup (admin). Sem Financeiro, nem é pedido ao banco.
+  const verPainelFinanceiro = podeVerPainelFinanceiro(usuarioLogado);
+  const produtosHook = useProdutos(autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading, { lerPreco: verPainelFinanceiro });
   const previsoesHook = usePrevisoes(
-    autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading
+    autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading,
+    { lerPreco: verPainelFinanceiro }
   );
   const custosHook = useCustos(
     autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading && !previsoesHook.loading
@@ -1120,7 +1126,7 @@ export default function SittechApp() {
               <p className="stx-total-split">lucro acumulado {formatBRL(totalLucroAcumulado)}</p>
             </>
           )}
-          {abaAtiva === "previsao" && (
+          {abaAtiva === "previsao" && verPainelFinanceiro && (
             <>
               <p className="stx-total-label">Previsão da semana</p>
               <p className="stx-total-value">{formatBRL(valorPrevistoSemana)}</p>
@@ -1133,7 +1139,28 @@ export default function SittechApp() {
 
         <div className="stx-content">
 
-      {abaAtiva === "inicio" && (
+      {abaAtiva === "inicio" && !verPainelFinanceiro && (
+        // Segurança 03/12: o painel financeiro do Início (lucro, faturamento, meta semanal, previsto/realizado
+        // em R$, ponto de equilíbrio, custos) é de Financeiro (ou admin) — mesma regra do card do Sidebar.
+        // Os demais perfis continuam entrando no Início (rotas inalteradas), mas sem "R$ 0,00" nem conclusões
+        // como "já cobre o ponto de equilíbrio": só o aviso e as contagens.
+        <div>
+          <AvisoPrecoOculto style={{ margin: 0 }} />
+          <div className="stx-section" style={{ marginTop: 24 }}>
+            <p className="stx-panel-title">Outros indicadores</p>
+            <div className="stx-rateio-line">
+              <span className="l"><Users size={14} className="stx-indicador-icon" />Funcionários ativos</span>
+              <span className="v">{funcionariosAtivos.length}</span>
+            </div>
+            <div className="stx-rateio-line">
+              <span className="l"><Package size={14} className="stx-indicador-icon" />Produtos cadastrados</span>
+              <span className="v">{produtosHook.produtos.filter((p) => p.ativo).length}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {abaAtiva === "inicio" && verPainelFinanceiro && (
         <div>
           <div className="stx-home-hero-row">
             <div>

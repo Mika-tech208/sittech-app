@@ -285,6 +285,7 @@ export default function PrevisaoSemanalPage() {
       const item: PrevisaoItem = {
         id: editingPrevItemId || uid(), produtoId: produto.id, produtoNome: produto.nome, valorUnitario: produto.valorUnitario,
         quantidade: quantidadeNum, maquinasPorEtapa: prevItemForm.maquinasPorEtapa,
+        ...(produto.precoOculto ? { precoOculto: true as const } : {}), // V15: nunca salvar 0 no lugar do preço
       };
       const novosItens = editingPrevItemId
         ? semanaAtualRec.itens.map((it) => (it.id === editingPrevItemId ? item : it))
@@ -873,7 +874,7 @@ function ItensRealizados({
     if (!produto) return;
     setSalvando(true);
     try {
-      const item = { id: editingId || uid(), produtoId: produto.id, produtoNome: produto.nome, valorUnitario: produto.valorUnitario, quantidade: toNumber(form.quantidade) };
+      const item = { id: editingId || uid(), produtoId: produto.id, produtoNome: produto.nome, valorUnitario: produto.valorUnitario, quantidade: toNumber(form.quantidade), ...(produto.precoOculto ? { precoOculto: true as const } : {}) };
       const itensAtuais = semana.itensRealizados || [];
       const novosItens = editingId ? itensAtuais.map((it) => (it.id === editingId ? item : it)) : [...itensAtuais, item];
       const ok = await upsertSemana({ itensRealizados: novosItens });
@@ -906,7 +907,7 @@ function ItensRealizados({
                 <select className="stx-select" value={form.produtoId} onChange={(e) => setForm({ ...form, produtoId: e.target.value })}>
                   <option value="">Selecione um produto…</option>
                   {produtos.filter((p) => p.ativo).map((p) => (
-                    <option key={p.id} value={p.id}>{p.nome} ({formatBRL(p.valorUnitario)})</option>
+                    <option key={p.id} value={p.id}>{p.precoOculto ? p.nome : `${p.nome} (${formatBRL(p.valorUnitario)})`}</option>
                   ))}
                 </select>
               </div>

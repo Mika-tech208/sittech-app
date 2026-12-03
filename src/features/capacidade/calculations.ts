@@ -473,6 +473,13 @@ export function calcularMaquinasSelecionadasPorProdutoEtapa(itens: PrevisaoItem[
 // de volta pro roteiro padrão do produto (calcularMaquinasDaEtapa) quando
 // não existe nenhuma seleção específica pra aquela etapa — dado legado ou
 // item ainda não configurado.
+//
+// V15 (03/12): quem NÃO pode ver o preço de venda recebe preço 0 (oculto) — ordenar por lucro/hora com esse 0
+// seria uma ordem falsa (na prática, "menor custo primeiro") e, com o preço real, a ordem revelaria a
+// rentabilidade relativa. Para esses perfis a tela passa `prioridadeNeutra`: todos com a mesma prioridade, e
+// o sort estável mantém a ORDEM DOS ITENS DA PREVISÃO. Para quem vê o preço nada muda (continua getLucroHora).
+export const prioridadeNeutra: (produto: Produto) => number = () => 0;
+
 export function calcularAlocacaoSemanal(
   itensAgregados: ItemSemanaAgregado[],
   itensOriginais: PrevisaoItem[],

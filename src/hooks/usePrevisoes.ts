@@ -30,6 +30,7 @@ import { dispararProcessamentoEscala } from "@/lib/escala/disparar";
 import { useMaquinasIndisponiveisAgora } from "@/hooks/useMaquinasIndisponiveisAgora";
 import { aplicarIndisponibilidadeEfetiva } from "@/features/capacidade/indisponibilidadeEfetiva";
 import { aplicarEncerramentosAosItens, lerEncerramentos } from "@/features/previsao/encerramento";
+import { comPreco, lerPrecosItensPrevisao, temPrecoOculto } from "@/lib/precoVenda";
 
 type TipoItem = "previsto" | "realizado";
 
@@ -38,7 +39,6 @@ interface PrevisaoItemRow {
   tipo: TipoItem;
   produto_id: string;
   produto_nome: string;
-  valor_unitario: number;
   quantidade: number;
   quantidade_adicional: number | null;
   adicional_atualizado_em: string | null;
@@ -58,10 +58,12 @@ interface PrevisaoRow {
   previsao_equipe_semana: { funcionario_id: string; produtivo: boolean; operacao_id: string | null }[] | null;
 }
 
+// V15: o preço do item NÃO vem nesta leitura (a coluna será revogada do papel
+// do navegador); vem de previsao_itens_preco_venda via lerPrecosItensPrevisao.
 const PREVISAO_SELECT = `
   id, semana_inicio,
   previsao_itens(
-    id, tipo, produto_id, produto_nome, valor_unitario, quantidade, quantidade_adicional, adicional_atualizado_em, registrado_em, registrado_por_nome,
+    id, tipo, produto_id, produto_nome, quantidade, quantidade_adicional, adicional_atualizado_em, registrado_em, registrado_por_nome,
     previsao_item_maquinas(etapa_id, maquina_id),
     previsao_item_adicional_etapa(etapa_id, quantidade)
   ),
@@ -80,10 +82,10 @@ function agruparMaquinasPorEtapa(linhas: { etapa_id: string; maquina_id: string 
   return mapa;
 }
 
-function linhaParaItem(i: PrevisaoItemRow): PrevisaoItem {
-  return {
+function linhaParaItem(i: PrevisaoItemRow, precos: Map<string, number>): PrevisaoItem {
+  return comPreco({
     id: i.id, produtoId: i.produto_id, produtoNome: i.produto_nome,
-    valorUnitario: Number(i.valor_unitario), quantidade: Number(i.quantidade),
+    valorUnitario: 0, quantidade: Number(i.quantidade), // preço aplicado por comPreco
     maquinasPorEtapa: agruparMaquinasPorEtapa(i.previsao_item_maquinas),
     registradoEm: i.registrado_em,
     registradoPorNome: i.registrado_por_nome,
@@ -92,16 +94,16 @@ function linhaParaItem(i: PrevisaoItemRow): PrevisaoItem {
     ...((i.previsao_item_adicional_etapa || []).length > 0
       ? { adicionalPorEtapa: Object.fromEntries((i.previsao_item_adicional_etapa || []).map((a) => [a.etapa_id, Number(a.quantidade)])) }
       : {}),
-  };
+  }, precos);
 }
 
-function linhaParaPrevisao(p: PrevisaoRow): Previsao {
+function linhaParaPrevisao(p: PrevisaoRow, precos: Map<string, number>): Previsao {
   const linhas = p.previsao_itens || [];
   return {
     semanaInicio: p.semana_inicio,
     // PRODUTO ENCERRADO NA SEMANA: o banco mantém quantidade 0 (o motor nunca programa); aqui os itens ganham a meta original para a tela (encerramento.ts)
-    itens: aplicarEncerramentosAosItens(linhas.filter((i) => i.tipo === "previsto").map(linhaParaItem), lerEncerramentos(p.previsao_encerramentos)),
-    itensRealizados: linhas.filter((i) => i.tipo === "realizado").map(linhaParaItem),
+    itens: aplicarEncerramentosAosItens(linhas.filter((i) => i.tipo === "previsto").map((i) => linhaParaItem(i, precos)), lerEncerramentos(p.previsao_encerramentos)),
+    itensRealizados: linhas.filter((i) => i.tipo === "realizado").map((i) => linhaParaItem(i, precos)),
     maquinasIndisponiveis: (p.previsao_maquinas_indisponiveis || []).map((m) => m.maquina_id),
     // sem nenhuma linha = semana sem snapshot (undefined), diferente de
     // "snapshot com zero dias ativos" (linhas existem, todas ativo=false).
@@ -134,7 +136,20 @@ function itemParaPayloadRPC(it: PrevisaoItem) {
   };
 }
 
-export function usePrevisoes(pronto: boolean) {
+// Lê previsões (sem preço) + o preço dos itens delas pela view de preço.
+// `lerPreco: false` (Início sem painel financeiro, 03/12): não pede o preço ao
+// banco — os itens saem com precoOculto, e a gravação continua recusada.
+async function lerPrevisoesComPreco(filtro?: { id: string }, lerPreco = true) {
+  const base = supabase.from("previsoes").select(PREVISAO_SELECT);
+  const { data, error } = filtro ? await base.eq("id", filtro.id) : await base.order("semana_inicio");
+  if (error || !data) return { previsoes: null };
+  const linhas = data as unknown as PrevisaoRow[];
+  const precos = lerPreco ? await lerPrecosItensPrevisao(supabase, linhas.map((p) => p.id)) : new Map<string, number>();
+  return { previsoes: linhas.map((p) => linhaParaPrevisao(p, precos)) };
+}
+
+export function usePrevisoes(pronto: boolean, opcoes?: { lerPreco?: boolean }) {
+  const lerPreco = opcoes?.lerPreco ?? true;
   const [previsoes, setPrevisoes] = useState<Previsao[]>([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -143,18 +158,18 @@ export function usePrevisoes(pronto: boolean) {
     if (!pronto) return;
     let montado = true;
     (async () => {
-      const { data, error } = await supabase.from("previsoes").select(PREVISAO_SELECT).order("semana_inicio");
+      const { previsoes: lidas } = await lerPrevisoesComPreco(undefined, lerPreco);
       if (!montado) return;
-      if (error) {
+      if (!lidas) {
         setErro("Não foi possível carregar as previsões.");
         setLoading(false);
         return;
       }
-      setPrevisoes(((data || []) as unknown as PrevisaoRow[]).map(linhaParaPrevisao));
+      setPrevisoes(lidas);
       setLoading(false);
     })();
     return () => { montado = false; };
-  }, [pronto]);
+  }, [pronto, lerPreco]);
 
   // Mesma assinatura do upsertSemana que já existia nas páginas — só troca
   // o destino (Supabase em vez do blob). `campos` só grava as partes que
@@ -163,6 +178,11 @@ export function usePrevisoes(pronto: boolean) {
   // nos campos que não vieram em `campos`, que é o sinal de "não mexe"
   // dentro da function (ver migration 7).
   const upsertSemana = useCallback(async (semanaInicio: string, campos: Partial<Previsao>): Promise<boolean> => {
+    // V15: item com preço oculto (quem salva não pode ver o preço) nunca é enviado — gravaria 0 por cima do preço real.
+    if (temPrecoOculto(campos)) {
+      setErro("Sem permissão para ver o preço de venda: a previsão não foi salva para não alterar os preços gravados.");
+      return false;
+    }
     const { data: previsaoId, error: rpcErro } = await supabase.rpc("upsert_previsao_semana", {
       p_semana_inicio: semanaInicio,
       p_itens_previsto: campos.itens !== undefined ? campos.itens.map(itemParaPayloadRPC) : null,
@@ -182,19 +202,19 @@ export function usePrevisoes(pronto: boolean) {
     // Best-effort — nunca afeta o resultado do save.
     void dispararProcessamentoEscala();
 
-    const { data, error } = await supabase.from("previsoes").select(PREVISAO_SELECT).eq("id", previsaoId).single();
-    if (error || !data) {
+    const { previsoes: recarregadas } = await lerPrevisoesComPreco({ id: String(previsaoId) }, lerPreco);
+    const atualizada = recarregadas?.[0];
+    if (!atualizada) {
       setErro("Previsão salva, mas não foi possível recarregar os dados atualizados.");
       return true;
     }
-    const atualizada = linhaParaPrevisao(data as unknown as PrevisaoRow);
     setPrevisoes((prev) => {
       const idx = prev.findIndex((p) => p.semanaInicio === semanaInicio);
       if (idx === -1) return [...prev, atualizada];
       return prev.map((p, i) => (i === idx ? atualizada : p));
     });
     return true;
-  }, []);
+  }, [lerPreco]);
 
   // ENCERRAR PRODUTO NA SEMANA (RPC previsao_produto_encerrar): guarda a meta original e zera a demanda restante no banco; depois recarrega a semana.
   const encerrarProduto = useCallback(async (semanaInicio: string, produtoId: string, motivo: string | null): Promise<boolean> => {
@@ -203,12 +223,12 @@ export function usePrevisoes(pronto: boolean) {
     const { error: rpcErro } = await supabase.rpc("previsao_produto_encerrar", { p_previsao_id: prev.data.id, p_produto_id: produtoId, p_motivo: motivo });
     if (rpcErro) { setErro(rpcErro.message.includes("PREVISAO_PRODUTO_JA_ENCERRADO") ? "Este produto já está encerrado nesta semana." : "Não foi possível encerrar o produto nesta semana."); return false; }
     void dispararProcessamentoEscala();
-    const { data, error } = await supabase.from("previsoes").select(PREVISAO_SELECT).eq("id", prev.data.id).single();
-    if (error || !data) { setErro("Produto encerrado, mas não foi possível recarregar os dados atualizados."); return true; }
-    const atualizada = linhaParaPrevisao(data as unknown as PrevisaoRow);
+    const { previsoes: recarregadas } = await lerPrevisoesComPreco({ id: prev.data.id }, lerPreco);
+    const atualizada = recarregadas?.[0];
+    if (!atualizada) { setErro("Produto encerrado, mas não foi possível recarregar os dados atualizados."); return true; }
     setPrevisoes((p) => p.map((x) => (x.semanaInicio === semanaInicio ? atualizada : x)));
     return true;
-  }, []);
+  }, [lerPreco]);
 
   // Paradas de máquina (e bloqueios manuais da Escala) abertas agora: mesma verdade da Escala. O estado bruto `previsoes` segue só com o que está gravado.
   const indisponiveis = useMaquinasIndisponiveisAgora(pronto);

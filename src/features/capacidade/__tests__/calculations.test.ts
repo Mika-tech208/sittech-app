@@ -4,7 +4,7 @@ import {
   calcularMaquinasDaEtapa, calcularHorasPorMaquina, calcularAnaliseCapacidadeSemanal, calcularCapacidadeMaximaSemana,
   calcularUsoPorMaquina, calcularCapacidadeMaximaProduto, calcularViabilidadeItem, calcularObservacoesSetup,
   calcularItensSemanaAgregados, calcularCapacidadeInicialPorMaquina, calcularHistoricoSemanas, calcularAlocacaoSemanal,
-  calcularMaquinasSelecionadasPorProdutoEtapa, encontrarSelecoesInvalidas,
+  calcularMaquinasSelecionadasPorProdutoEtapa, encontrarSelecoesInvalidas, prioridadeNeutra,
 } from "@/features/capacidade/calculations";
 import type { Produto, Maquina, PeriodoComDuracao, PrevisaoItem, RoteiroEtapaMetas, Previsao } from "@/types/domain";
 
@@ -141,6 +141,20 @@ describe("Caso 4 — dois produtos disputando a mesma máquina", () => {
     expect(resA.gargalo).toBe("Corte");
     // Confirma que é uma resposta diferente da redução proporcional (27/36) acima.
     expect([resA.quantidadeAlocada, resB.quantidadeAlocada]).not.toEqual([27, 36]);
+  });
+
+  it("V15: prioridadeNeutra (perfil sem preço) segue a ORDEM DA PREVISÃO, sem usar lucro/hora nem preço 0", () => {
+    // A antes de B na previsão -> A atendido primeiro, mesmo com B 'mais lucrativo'
+    const ab = calcularAlocacaoSemanal(calcularItensSemanaAgregados([itA, itB]), [itA, itB], produtos, { maq1: 40 }, PERIODOS, [maq1], ["Corte"], HORAS_MAQUINA_SEMANA, DURACAO_MEDIA_PERIODO, prioridadeNeutra);
+    expect(ab.resultados.map((r) => r.produtoId)).toEqual(["produtoA", "produtoB"]);
+    expect(ab.resultados.map((r) => r.quantidadeAlocada)).toEqual([30, 32]);
+    // invertendo a previsão, inverte a prioridade (prova de que nada do preço/custo entra na ordem)
+    const ba = calcularAlocacaoSemanal(calcularItensSemanaAgregados([itB, itA]), [itB, itA], produtos, { maq1: 40 }, PERIODOS, [maq1], ["Corte"], HORAS_MAQUINA_SEMANA, DURACAO_MEDIA_PERIODO, prioridadeNeutra);
+    expect(ba.resultados.map((r) => r.produtoId)).toEqual(["produtoB", "produtoA"]);
+    // o resultado é o mesmo com os preços zerados (o que o perfil sem preço recebe) e com os preços reais
+    const zerados = produtos.map((p) => ({ ...p, valorUnitario: 0, precoOculto: true as const }));
+    const abZ = calcularAlocacaoSemanal(calcularItensSemanaAgregados([itA, itB]), [itA, itB], zerados, { maq1: 40 }, PERIODOS, [maq1], ["Corte"], HORAS_MAQUINA_SEMANA, DURACAO_MEDIA_PERIODO, prioridadeNeutra);
+    expect(abZ.resultados.map((r) => [r.produtoId, r.quantidadeAlocada])).toEqual(ab.resultados.map((r) => [r.produtoId, r.quantidadeAlocada]));
   });
 });
 

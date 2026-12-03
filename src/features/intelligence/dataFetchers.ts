@@ -14,6 +14,7 @@ import type { ParadaComContexto } from "@/features/producao-real/paradas/calcula
 import type { Produto, Maquina, Periodo, PeriodoComDuracao, Previsao, PrevisaoItem, Prioridade } from "@/types/domain";
 import { calcularPeriodosComDuracao } from "@/lib/calculations/periodos";
 import { toNumber } from "@/lib/format";
+import { comPreco, lerPrecosItensPrevisao, lerPrecosProdutos } from "@/lib/precoVenda";
 
 // ---------------------------------------------------------------------
 // Apontamentos + Paradas — obter_indicadores_producao/obter_paradas_producao
@@ -120,7 +121,7 @@ interface RoteiroEtapaRow {
   roteiro_etapa_maquinas: { maquina_id: string }[] | null;
 }
 interface ProdutoRow {
-  id: string; nome: string; referencia: string | null; valor_unitario: number; ativo: boolean; prioridade: Prioridade;
+  id: string; nome: string; referencia: string | null; ativo: boolean; prioridade: Prioridade;
   roteiro_etapas: RoteiroEtapaRow[] | null;
 }
 
@@ -129,8 +130,9 @@ function primeiro<T>(v: T | T[] | null): T | null {
   return Array.isArray(v) ? (v[0] ?? null) : v;
 }
 
+// V15: preço fora desta leitura; vem de produtos_preco_venda (lib/precoVenda).
 const PRODUTO_COM_ROTEIRO_SELECT = `
-  id, nome, referencia, valor_unitario, ativo, prioridade,
+  id, nome, referencia, ativo, prioridade,
   roteiro_etapas(
     id, ordem, meta_m1, meta_m2, meta_m3, meta_t1, meta_t2, meta_t3,
     operacoes(nome),
@@ -140,7 +142,7 @@ const PRODUTO_COM_ROTEIRO_SELECT = `
 
 function linhaParaProduto(p: ProdutoRow): Produto {
   return {
-    id: p.id, nome: p.nome, referencia: p.referencia || "", valorUnitario: Number(p.valor_unitario),
+    id: p.id, nome: p.nome, referencia: p.referencia || "", valorUnitario: 0, // preço aplicado por comPreco
     ativo: p.ativo, prioridade: p.prioridade,
     roteiro: (p.roteiro_etapas || [])
       .slice()
@@ -155,9 +157,12 @@ function linhaParaProduto(p: ProdutoRow): Produto {
 }
 
 export async function buscarProdutos(supabase: SupabaseClient): Promise<Produto[] | ErroConsulta> {
-  const { data, error } = await supabase.from("produtos").select(PRODUTO_COM_ROTEIRO_SELECT).eq("ativo", true);
+  const [{ data, error }, precos] = await Promise.all([
+    supabase.from("produtos").select(PRODUTO_COM_ROTEIRO_SELECT).eq("ativo", true),
+    lerPrecosProdutos(supabase),
+  ]);
   if (error) return { erro: error.message };
-  return ((data || []) as unknown as ProdutoRow[]).map(linhaParaProduto);
+  return ((data || []) as unknown as ProdutoRow[]).map((r) => comPreco(linhaParaProduto(r), precos));
 }
 
 // ---------------------------------------------------------------------
@@ -195,7 +200,7 @@ export async function buscarPeriodosEDiasUteis(supabase: SupabaseClient): Promis
 // ---------------------------------------------------------------------
 type TipoItemPrevisao = "previsto" | "realizado";
 interface PrevisaoItemRow {
-  id: string; tipo: TipoItemPrevisao; produto_id: string; produto_nome: string; valor_unitario: number; quantidade: number;
+  id: string; tipo: TipoItemPrevisao; produto_id: string; produto_nome: string; quantidade: number;
   previsao_item_maquinas: { etapa_id: string; maquina_id: string }[] | null;
 }
 interface PrevisaoRow {
@@ -205,7 +210,7 @@ interface PrevisaoRow {
 }
 const PREVISAO_SELECT = `
   id, semana_inicio,
-  previsao_itens(id, tipo, produto_id, produto_nome, valor_unitario, quantidade, previsao_item_maquinas(etapa_id, maquina_id)),
+  previsao_itens(id, tipo, produto_id, produto_nome, quantidade, previsao_item_maquinas(etapa_id, maquina_id)),
   previsao_maquinas_indisponiveis(maquina_id)
 `;
 
@@ -217,15 +222,15 @@ function agruparMaquinasPorEtapa(linhas: { etapa_id: string; maquina_id: string 
   });
   return mapa;
 }
-function linhaParaItemPrevisao(i: PrevisaoItemRow): PrevisaoItem {
-  return { id: i.id, produtoId: i.produto_id, produtoNome: i.produto_nome, valorUnitario: Number(i.valor_unitario), quantidade: Number(i.quantidade), maquinasPorEtapa: agruparMaquinasPorEtapa(i.previsao_item_maquinas) };
+function linhaParaItemPrevisao(i: PrevisaoItemRow, precos: Map<string, number>): PrevisaoItem {
+  return comPreco({ id: i.id, produtoId: i.produto_id, produtoNome: i.produto_nome, valorUnitario: 0, quantidade: Number(i.quantidade), maquinasPorEtapa: agruparMaquinasPorEtapa(i.previsao_item_maquinas) }, precos);
 }
-function linhaParaPrevisao(p: PrevisaoRow): Previsao {
+function linhaParaPrevisao(p: PrevisaoRow, precos: Map<string, number>): Previsao {
   const linhas = p.previsao_itens || [];
   return {
     semanaInicio: p.semana_inicio,
-    itens: linhas.filter((i) => i.tipo === "previsto").map(linhaParaItemPrevisao),
-    itensRealizados: linhas.filter((i) => i.tipo === "realizado").map(linhaParaItemPrevisao),
+    itens: linhas.filter((i) => i.tipo === "previsto").map((i) => linhaParaItemPrevisao(i, precos)),
+    itensRealizados: linhas.filter((i) => i.tipo === "realizado").map((i) => linhaParaItemPrevisao(i, precos)),
     maquinasIndisponiveis: (p.previsao_maquinas_indisponiveis || []).map((m) => m.maquina_id),
   };
 }
@@ -234,7 +239,8 @@ export async function buscarPrevisaoSemana(supabase: SupabaseClient, semanaInici
   const { data, error } = await supabase.from("previsoes").select(PREVISAO_SELECT).eq("semana_inicio", semanaInicioISO).maybeSingle();
   if (error) return { erro: error.message };
   if (!data) return null;
-  return linhaParaPrevisao(data as unknown as PrevisaoRow);
+  const linha = data as unknown as PrevisaoRow;
+  return linhaParaPrevisao(linha, await lerPrecosItensPrevisao(supabase, [linha.id]));
 }
 
 // ---------------------------------------------------------------------

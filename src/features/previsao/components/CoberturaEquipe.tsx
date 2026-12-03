@@ -162,7 +162,7 @@ export default function CoberturaEquipe({ semanaInicio, itens, modoSimulacao, sa
         return {
           produto_id: i.produtoId,
           quantidade: i.quantidade,
-          valor_unitario: i.valorUnitario,
+          valor_unitario: i.precoOculto ? undefined : i.valorUnitario, // V15: sem preço visível, o servidor usa o gravado
           quantidade_adicional: modoWip ? acabadoDe(etapas, re[i.id] ?? {}) : Math.max(0, toNumber(r[i.id] ?? 0) || 0),
           ...(modoWip ? { adicional_etapas: numerosDeEtapas(etapas, re[i.id] ?? {}) } : {}),
           maquinas_por_etapa: i.maquinasPorEtapa ?? {},
@@ -490,7 +490,7 @@ export default function CoberturaEquipe({ semanaInicio, itens, modoSimulacao, sa
             <p className="stx-cob-sub">
               <b>+{formatQtd(sugestao.totalPecas)} peças</b> de produto acabado. Cobertura sobe de {pct(analise?.somentePrevisto.percentual ?? 0)} para <b>{pct(sugestao.coberturaApos.percentual)}</b>;
               ainda sem posto: {sugestao.coberturaApos.pessoasPeriodoSemPosto} períodos-pessoa / {horas(sugestao.coberturaApos.minutosSemPosto)}.
-              {" "}Faturamento potencial do adicional (indicador à parte, <u>não</u> soma ao previsto): <b>{formatBRL(sugestao.valorPotencial)}</b>.
+              {typeof sugestao.valorPotencial === "number" && <>{" "}Faturamento potencial do adicional (indicador à parte, <u>não</u> soma ao previsto): <b>{formatBRL(sugestao.valorPotencial)}</b>.</>}
             </p>
           ) : (
             <p className="stx-cob-alerta">Nenhuma carga adicional fecha produto acabado com as máquinas atualmente selecionadas — veja abaixo o que limita cada produto.</p>

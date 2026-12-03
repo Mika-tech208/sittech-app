@@ -38,6 +38,7 @@ import GlobalStyles from "@/components/shell/GlobalStyles";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { temPermissao } from "@/lib/permissoes";
+import { podeVerPrecoVenda } from "@/lib/precoVenda";
 import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
@@ -119,15 +120,20 @@ export default function DesviosPage() {
   const modelosRotas = useModelosRotasAlternativas(auth.autenticado);
   const resultado = useMemo(() => gerarFilaDesvios(desviosHook.apontamentos, desviosHook.paradas, undefined, idsComRotasAlternativas(modelosRotas)), [desviosHook.apontamentos, desviosHook.paradas, modelosRotas]);
 
+  // V15 (02/12): a margem de processamento vem do preço de venda; sem autorização, o desvio de margem não aparece.
+  const verPreco = podeVerPrecoVenda(auth.usuarioLogado);
   const incidentesFiltrados = useMemo(() => {
-    return resultado.incidentes.filter((inc) => {
+    const visiveis = verPreco ? resultado.incidentes : resultado.incidentes
+      .filter((inc) => inc.desvioPrincipal.tipo !== "margem_deteriorou")
+      .map((inc) => ({ ...inc, efeitos: inc.efeitos.filter((e) => e.tipo !== "margem_deteriorou") }));
+    return visiveis.filter((inc) => {
       if (domFiltro && inc.desvioPrincipal.dominio !== domFiltro) return false;
       if (sevFiltro && inc.severidade !== sevFiltro) return false;
       if (produtoFiltro && inc.contexto.produtoId !== produtoFiltro) return false;
       if (maquinaFiltro && inc.contexto.maquinaId !== maquinaFiltro) return false;
       return true;
     });
-  }, [resultado.incidentes, domFiltro, sevFiltro, produtoFiltro, maquinaFiltro]);
+  }, [resultado.incidentes, verPreco, domFiltro, sevFiltro, produtoFiltro, maquinaFiltro]);
 
   if (auth.emModoRecovery) {
     return (

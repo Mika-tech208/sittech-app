@@ -84,6 +84,7 @@ export interface Produto {
   nome: string;
   referencia: string;
   valorUnitario: number;
+  precoOculto?: true; // V15: quem não pode ver preço recebe valorUnitario 0 e esta marca (nunca gravar esse 0)
   ativo: boolean;
   prioridade: Prioridade; // ainda não usado em cálculo
   roteiro: RoteiroEtapa[];
@@ -101,6 +102,7 @@ export interface PrevisaoItem {
   produtoId: string;
   produtoNome: string; // cópia no momento do lançamento, não referência viva
   valorUnitario: number; // cópia no momento do lançamento
+  precoOculto?: true; // V15: idem Produto.precoOculto
   quantidade: number;
   // Presente em `previsoes[].itens`. Ausente em `previsoes[].itensRealizados`
   // na prática (apesar do briefing dizer "mesmo formato de itens") — o

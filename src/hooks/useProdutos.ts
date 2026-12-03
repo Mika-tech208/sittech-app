@@ -18,6 +18,7 @@ import { dispararProcessamentoEscala } from "@/lib/escala/disparar";
 import type { Produto, RoteiroEtapa, Prioridade } from "@/types/domain";
 import { produtosVisiveis } from "@/features/produto-canonico/guard";
 import { lerParametrosProdutoUnico, primeiraVigencia, type ClienteGuarda } from "@/features/produto-canonico/guardaDb";
+import { comPreco, lerPrecosProdutos } from "@/lib/precoVenda";
 
 interface ProdutoPayload {
   nome: string;
@@ -40,7 +41,6 @@ interface ProdutoRow {
   id: string;
   nome: string;
   referencia: string | null;
-  valor_unitario: number;
   ativo: boolean;
   prioridade: Prioridade;
   roteiro_etapas: RoteiroEtapaRow[] | null;
@@ -60,8 +60,10 @@ async function resolverOperacaoId(nome: string): Promise<string | null> {
 // null, vira INSERT) na function atualizar_produto_com_roteiro.
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// V15: o preço NÃO vem nesta leitura (a coluna será revogada do papel do
+// navegador); vem de produtos_preco_venda via lerPrecosProdutos (lib/precoVenda).
 const PRODUTO_COM_ROTEIRO_SELECT = `
-  id, nome, referencia, valor_unitario, ativo, prioridade,
+  id, nome, referencia, ativo, prioridade,
   roteiro_etapas(
     id, ordem, meta_m1, meta_m2, meta_m3, meta_t1, meta_t2, meta_t3,
     operacoes(nome),
@@ -102,7 +104,7 @@ async function salvarRoteiro(produtoId: string, roteiro: RoteiroEtapa[]): Promis
 
 function linhaParaProduto(p: ProdutoRow): Produto {
   return {
-    id: p.id, nome: p.nome, referencia: p.referencia || "", valorUnitario: Number(p.valor_unitario),
+    id: p.id, nome: p.nome, referencia: p.referencia || "", valorUnitario: 0, // preço aplicado depois por comPreco
     ativo: p.ativo, prioridade: p.prioridade,
     roteiro: (p.roteiro_etapas || [])
       .slice()
@@ -119,7 +121,10 @@ function linhaParaProduto(p: ProdutoRow): Produto {
   };
 }
 
-export function useProdutos(pronto: boolean) {
+// `lerPreco: false` (Início sem painel financeiro, 03/12): não pede o preço ao banco; os produtos saem com
+// precoOculto (a gravação de preço continua protegida pela marca).
+export function useProdutos(pronto: boolean, opcoes?: { lerPreco?: boolean }) {
+  const lerPreco = opcoes?.lerPreco ?? true;
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -128,18 +133,21 @@ export function useProdutos(pronto: boolean) {
     if (!pronto) return;
     let montado = true;
     (async () => {
-      const { data, error } = await supabase
-        .from("produtos")
-        .select(PRODUTO_COM_ROTEIRO_SELECT)
-        .order("created_at")
-        .order("ordem", { referencedTable: "roteiro_etapas" });
+      const [{ data, error }, precos] = await Promise.all([
+        supabase
+          .from("produtos")
+          .select(PRODUTO_COM_ROTEIRO_SELECT)
+          .order("created_at")
+          .order("ordem", { referencedTable: "roteiro_etapas" }),
+        lerPreco ? lerPrecosProdutos(supabase) : Promise.resolve(new Map<string, number>()),
+      ]);
       if (!montado) return;
       if (error) {
         setErro("Não foi possível carregar os produtos.");
         setLoading(false);
         return;
       }
-      const lista = ((data || []) as unknown as ProdutoRow[]).map(linhaParaProduto);
+      const lista = ((data || []) as unknown as ProdutoRow[]).map((r) => comPreco(linhaParaProduto(r), precos));
       // GUARD do produto canônico (Conector 3/4 com rotas): sem NENHUMA vigência (nem planejamento antecipado nem cutover) os produtos canônicos ficam escondidos de todas as listas.
       // Tabela ausente (migration não aplicada) ou sem canônico => lista idêntica à de antes. Erro ao ler os parâmetros => tratado como "sem vigência" (esconde).
       let canonicos = new Set<string>();
@@ -159,7 +167,7 @@ export function useProdutos(pronto: boolean) {
       setLoading(false);
     })();
     return () => { montado = false; };
-  }, [pronto]);
+  }, [pronto, lerPreco]);
 
   const criarProduto = useCallback(async (payload: ProdutoPayload): Promise<Produto | null> => {
     const { data: prodRow, error: prodErro } = await supabase
@@ -168,7 +176,7 @@ export function useProdutos(pronto: boolean) {
         nome: payload.nome, referencia: payload.referencia || null,
         valor_unitario: payload.valorUnitario, prioridade: payload.prioridade, ativo: true,
       })
-      .select("id, nome, referencia, valor_unitario, ativo, prioridade")
+      .select("id, nome, referencia, ativo, prioridade") // V15: sem RETURNING do preço; vale o valor digitado
       .single();
     if (prodErro || !prodRow) {
       setErro("Não foi possível criar o produto.");
@@ -178,7 +186,7 @@ export function useProdutos(pronto: boolean) {
     if (roteiroSalvo === null) setErro("Produto criado, mas não foi possível salvar o roteiro de fabricação.");
     const novo: Produto = {
       id: prodRow.id, nome: prodRow.nome, referencia: prodRow.referencia || "",
-      valorUnitario: Number(prodRow.valor_unitario), ativo: prodRow.ativo, prioridade: prodRow.prioridade,
+      valorUnitario: payload.valorUnitario, ativo: prodRow.ativo, prioridade: prodRow.prioridade,
       roteiro: roteiroSalvo || [],
     };
     setProdutos((prev) => [...prev, novo]);
@@ -233,16 +241,19 @@ export function useProdutos(pronto: boolean) {
 
     // Salvou de verdade — busca o produto de novo só pra pegar os ids
     // reais das etapas que eram novas (a function não devolve isso).
-    const { data, error: fetchErro } = await supabase
-      .from("produtos")
-      .select(PRODUTO_COM_ROTEIRO_SELECT)
-      .eq("id", id)
-      .single();
+    const [{ data, error: fetchErro }, precos] = await Promise.all([
+      supabase
+        .from("produtos")
+        .select(PRODUTO_COM_ROTEIRO_SELECT)
+        .eq("id", id)
+        .single(),
+      lerPrecosProdutos(supabase),
+    ]);
     if (fetchErro || !data) {
       setErro("Produto salvo, mas não foi possível recarregar os dados atualizados.");
       return true;
     }
-    const atualizado = linhaParaProduto(data as unknown as ProdutoRow);
+    const atualizado = comPreco(linhaParaProduto(data as unknown as ProdutoRow), precos);
     setProdutos((prev) => prev.map((p) => (p.id === id ? atualizado : p)));
     return true;
   }, []);

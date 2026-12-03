@@ -14,10 +14,14 @@ import { useState } from "react";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
 import type { EconomicoProduto } from "@/features/producao-real/indicadores/economico";
 import { formatarBRLIndicador, formatarPecas, formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
+import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 
 const TEMPLATE_COLUNAS = "1.6fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr";
+// V15 (02/12): sem autorização de preço, receita e margem (derivadas do preço de venda) saem da tabela.
+const TEMPLATE_COLUNAS_SEM_PRECO = "1.6fr 1fr 1fr";
 
-export default function EconomiaPorProduto({ itens }: { itens: EconomicoProduto[] }) {
+export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: EconomicoProduto[]; verPreco?: boolean }) {
+  const colunas = verPreco ? TEMPLATE_COLUNAS : TEMPLATE_COLUNAS_SEM_PRECO;
   const [expandido, setExpandido] = useState<string | null>(null);
 
   if (itens.length === 0) return <div className="stx-empty">Nenhum apontamento no período/filtro.</div>;
@@ -28,16 +32,21 @@ export default function EconomiaPorProduto({ itens }: { itens: EconomicoProduto[
       <p className="stx-panel-sub">
         Custo industrial e margem são aproximações agregadas do período (sem rastreamento de lote/WIP) — não são custo contábil exato. Receita reconhecida só na última etapa do roteiro (produtos.valor_unitario), nunca em etapa intermediária. Clique num produto para ver a possível restrição operacional (estimativa).
       </p>
+      {!verPreco && <AvisoPrecoOculto />}
       <div className="stx-ind-tabela-wrap" style={{ marginTop: 8 }}>
-        <div className="stx-ind-tabela-header" style={{ gridTemplateColumns: TEMPLATE_COLUNAS }}>
+        <div className="stx-ind-tabela-header" style={{ gridTemplateColumns: colunas }}>
           <span>Produto</span>
           <span>Prod. acabada</span>
           <span>Custo industrial/peça</span>
-          <span>Receita/peça</span>
-          <span>Margem/peça</span>
-          <span>Margem %</span>
-          <span>Margem total</span>
-          <span>Margem/hora</span>
+          {verPreco && (
+            <>
+              <span>Receita/peça</span>
+              <span>Margem/peça</span>
+              <span>Margem %</span>
+              <span>Margem total</span>
+              <span>Margem/hora</span>
+            </>
+          )}
         </div>
         {itens.map((item) => {
           const aberto = expandido === item.produtoId;
@@ -45,17 +54,21 @@ export default function EconomiaPorProduto({ itens }: { itens: EconomicoProduto[
             <div key={item.produtoId}>
               <div
                 className="stx-ind-tabela-linha"
-                style={{ gridTemplateColumns: TEMPLATE_COLUNAS }}
+                style={{ gridTemplateColumns: colunas }}
                 onClick={() => setExpandido(aberto ? null : item.produtoId)}
               >
                 <span style={{ fontFamily: "inherit" }}>{item.produtoNome || "(sem produto)"}</span>
                 <span>{formatarPecas(item.custoIndustrial.producaoBoaAcabada)}</span>
                 <span>{formatarBRLIndicador(item.custoIndustrial.custoIndustrialPorPecaAcabada)}</span>
-                <span>{formatarBRLIndicador(item.margem.receitaPorPeca)}</span>
-                <span>{formatarBRLIndicador(item.margem.margemPorPecaAcabada)}</span>
-                <span>{formatarPercentualIndicador(item.margem.margemPct)}</span>
-                <span>{formatarBRLIndicador(item.margem.margemTotalAproximada)}</span>
-                <span>{formatarBRLIndicador(item.margem.margemPorHora)}</span>
+                {verPreco && (
+                  <>
+                    <span>{formatarBRLIndicador(item.margem.receitaPorPeca)}</span>
+                    <span>{formatarBRLIndicador(item.margem.margemPorPecaAcabada)}</span>
+                    <span>{formatarPercentualIndicador(item.margem.margemPct)}</span>
+                    <span>{formatarBRLIndicador(item.margem.margemTotalAproximada)}</span>
+                    <span>{formatarBRLIndicador(item.margem.margemPorHora)}</span>
+                  </>
+                )}
               </div>
               {aberto && (
                 <div className="stx-ind-drilldown">
