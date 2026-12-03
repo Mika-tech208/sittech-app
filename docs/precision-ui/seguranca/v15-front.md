@@ -125,3 +125,73 @@ Branch local `feat/v15-preco-protegido`, commits `ecd8f2c` (telas) e `b7fddce` (
 2. Para quem não vê preço, a **ordem** "maior lucro/hora" da Capacidade e a prioridade por valor no navegador usam preço 0 (cálculo não alterado, como pedido). Não mostra R$, mas a ordem difere da do admin.
 3. Perfis com `previsao`/`produtos` sem `financeiro` continuam vendo no Início custos/faturamento como "R$ 0,00" quando a RLS de custos os bloqueia — é autorização de financeiro, não de preço; fora deste ajuste.
 4. Não verificado: tablet/celular nessas telas, PDF da Previsão, Supabase real.
+
+## 6. Pendências finais 03/12
+
+Branch local `feat/v15-preco-protegido` (worktree `.worktrees/feat-v15`), commits novos acima de `b7fddce`. SQL e testes neste worktree (`chore/precision-ui-fase0`). **Sem push.** Nada em DEV, Preview ou PROD.
+
+### 6.1 `obter_indicadores_producao` (bloco F de `v15-proposta.sql`)
+
+- **Antes:** devolvia `produto_valor_unitario` (preço congelado) a qualquer perfil com `producao_real_historico`, mesmo sem `financeiro`.
+- **Mudança:** mesmo padrão dos blocos B–D. O corpo original vira `obter_indicadores_producao__nucleo` (byte a byte igual, sem EXECUTE para o navegador). Um invólucro DEFINER com o mesmo nome, assinatura e padrões devolve as mesmas linhas, trocando só `produto_valor_unitario` por NULL para quem não pode ver preço (`pode_ver_preco_venda()`: admin, `financeiro`, `produtos`, `previsao`). Reversão no `v15-reversao.sql`.
+- **Custos NÃO mudam (decisão).** `custo_hora_operacao_vigente`, `custo_operacional_periodo_vigente` e `custo_unitario_referencia_periodo_vigente` não derivam do preço. Restringi-los a `financeiro` reduziria o acesso de quem tem histórico (a tela Economia e Paradas mostram custo para esse perfil). Isso é o risco **R2**, decisão de negócio à parte. **Aprovação pendente se quiserem incluir.**
+- `obter_paradas_producao.valor_atribuido_operacao` já sai NULL para esse perfil (herda o bloco D); conferido.
+- **Tela:** o hook já mapeia NULL como `null` (nunca 0). O motor devolve receita/margem `null` e o custo igual (teste novo em `economico.test.ts`). A aba Economia já escondia as colunas com o aviso para quem não vê preço.
+
+### 6.2 Ordenação por lucro/hora (Capacidade)
+
+- Para quem não pode ver preço, a alocação **não** prioriza mais por lucro/hora (era calculada com preço 0 = na prática "menor custo primeiro"; com o preço real revelaria a rentabilidade relativa).
+- Usa `prioridadeNeutra` (`src/features/capacidade/calculations.ts`): mesma prioridade para todos, o sort estável mantém a **ordem dos itens da previsão**. Rótulos trocados por "na ordem da previsão"; a frase "quem dá mais lucro por hora" some.
+- **Quem vê preço: sem mudança** (ordem e textos idênticos). Mudança de comportamento só para perfis sem preço com `capacidade` (0 contas reais hoje). As quantidades alocadas para esses perfis passam a seguir a ordem da previsão. **Precisa de aprovação.**
+- Outras ordenações por lucro/hora (Produtos, Previsão, observações de setup) exigem `produtos`/`previsao`, que veem o preço: sem mudança.
+
+### 6.3 Reverificação de APIs e funções
+
+- `/api/escala/simular-cobertura`: resposta do só-escala = resposta do admin sem as chaves de valor (semanas 26/10 e 02/11). A lista de chaves removidas ficou mais defensiva: `valorPosto`, `valorGrupo`, `receita`, `margemPorPeca` (hoje não aparecem na resposta; a margem de atingibilidade, que é tolerância, continua). A ordem de `sugestao.porProduto` é por id (neutra).
+- **Resíduo (não corrigido):** a sugestão de adicional e a Escala oficial usam o preço real no cálculo. Quem só vê as quantidades pode, em tese, inferir qual produto "ganhou" a capacidade. Mudar isso mudaria o motor oficial: fora do escopo.
+- Demais rotas `src/app/api`: nenhuma outra devolve preço ou valor derivado (`gerar`, `processar`, `wip`, `fechamento/*`, `relatorios/*` devolvem resumos e contagens).
+- Funções executáveis por `authenticated`: `calcular_valor_atribuido_operacao` (bloco D), `editar`/`converter`/`registrar_*` (B/C), `obter_paradas_producao`/`obter_trechos_*` (herdam D), `obter_indicadores_producao` (F). `regularizar_*` devolvem jsonb sem preço. `upsert_previsao_semana` e `atualizar_produto_com_roteiro` não devolvem preço.
+- **Achado novo (bloco E ampliado, precisa de aprovação):** varredura `07_vias_jsonb_preco.sql` em todas as colunas jsonb legíveis por `authenticated`. Com o V15 de 02/12, o perfil só-`escala_producao` ainda lia o preço em `escala_plano_versoes.entrada` (122 linhas) e `escala_sombra_decisoes.entrada` (82 linhas): é a entrada do motor, com `valorUnitario` dos pools. Nenhuma tela lê essas colunas (só o servidor, como service_role). O bloco E agora tira o SELECT de `escala_plano_versoes.entrada` e `escala_sombra_decisoes.entrada/entradas`; as outras colunas continuam legíveis. Com isso a varredura dá 0.
+
+### 6.4 Preço congelado no apontamento (`08_preco_congelado.test.sql`)
+
+- Lançamento do operador sem e com V15, mesma transação: grava o **mesmo** valor congelado, igual ao preço do produto.
+- O perfil `produtos` troca o preço (literal, por id, como a tela faz): **nenhum** apontamento antigo muda (md5 de id + preço congelado de todas as 6.588 linhas).
+- O lançamento seguinte congela o preço novo; o anterior mantém o antigo.
+- No e2e, os 2 apontamentos gravados pela bateria têm o preço congelado = preço do produto.
+
+### 6.5 Validação
+
+**Banco isolado** (`executar.ps1`): **20/20 aprovados**; banco inalterado antes/depois. Inclui:
+- 06 indicadores: 28 asserts. Admin e histórico+financeiro idênticos antes/depois (md5 com ordem); histórico sem financeiro com as mesmas linhas e colunas, só o preço NULL; custos iguais; recusas com a mesma mensagem; núcleo fora do navegador; reversão volta ao de hoje.
+- 07 varredura jsonb: 0 vias.
+- 08 preço congelado: 10 asserts.
+- 04 reversão: catálogo idêntico (agora 8 núcleos e as colunas da Escala).
+- Linha de base 01–11 + golden master idêntico.
+
+**Front** (`feat-v15`):
+- `tsc` 0 erros. `eslint` nos arquivos tocados: 0 erros; os avisos equivalem aos do HEAD.
+- `next build` ok.
+- Vitest em lib, capacidade, produção real e previsão: 448/456. As 8 falhas são idênticas no HEAD sem as mudanças (pré-existentes, provavelmente sensíveis à data).
+
+**E2E** (banco descartável `sittech_e2e_v15b` = cópia anonimizada de `sittech_isolado` + etapas 1–3 + V15 completo com F e G; PostgREST 54332; gateway 54322; app 3103):
+- Bateria `npm run e2e` (cópia temporária do harness apontada para 3103/54322, sem recriar o `sittech_e2e`): **36/36** + 3 pulados por desenho.
+- Verificação própria: **28/28**. Destaques:
+  - API real: histórico sem financeiro recebe 0 preços e as demais colunas iguais às do admin; histórico+financeiro = admin (md5).
+  - Só-escala recebe 403 em `entrada`, mas lê as demais colunas.
+  - Simular-cobertura conferida.
+  - Capacidade do só-capacidade sem lucro/hora e sem R$, na ordem exata da previsão; admin mantém os rótulos e a ordem por lucro/hora.
+  - Indicadores > Economia: histórico sem financeiro sem receita/margem e com aviso; histórico+financeiro com a tabela igual à do admin.
+  - Nenhuma resposta de rede com preço para os perfis sem preço.
+
+**Notas de ambiente:**
+- No Windows, a porta 54332 fica na faixa reservada 54332–54431. O PostgREST ficou na 54332 dentro do WSL, ligado ao IP do WSL, com uma ponte local 127.0.0.1:54460.
+- O Next 16 bloqueia recursos de dev para a origem 127.0.0.1 se o servidor não for iniciado com `-H 127.0.0.1`.
+- No fim, os processos foram parados, o banco apagado e o `.env.development.local` restaurado (mesmo md5).
+
+### 6.6 Pendências e aprovações
+
+1. **Aprovar:** máscara de `obter_indicadores_producao` (F); revogação de `entrada`/`entradas` da Escala (E ampliado); ordem neutra na Capacidade para perfis sem preço.
+2. **Decidir (R2):** esconder custos de quem tem histórico sem financeiro (não feito).
+3. **Resíduo:** inferência indireta pelas quantidades da Escala/sugestão (motor usa o preço real).
+4. Não verificado: Supabase real (DEV/Preview/PROD), tablet/celular nessas telas, PDF da Previsão.
