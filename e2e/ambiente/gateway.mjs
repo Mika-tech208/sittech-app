@@ -11,7 +11,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const PORTA = Number(process.env.GW_PORTA || 54321);
-const PGRST = { host: "127.0.0.1", port: Number(process.env.PGRST_PORTA || 54331) };
+// PGRST_HOST: quando o PostgREST do WSL não responde em 127.0.0.1 do Windows, use o IP do WSL (só endereço local da máquina).
+const PGRST = { host: process.env.PGRST_HOST || "127.0.0.1", port: Number(process.env.PGRST_PORTA || 54331) };
 const ARQ = process.env.E2E_ENV_ARQUIVO || path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..", ".env.e2e.local");
 const env = Object.fromEntries(fs.readFileSync(ARQ, "utf8").split(/\r?\n/).filter((l) => /^[A-Z0-9_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]));
 const SEGREDO = env.E2E_JWT_SECRET;
@@ -62,8 +63,13 @@ function sessao(u) {
   return { access_token, token_type: "bearer", expires_in: 3600, expires_at: agora + 3600, refresh_token: rt, user };
 }
 const ORIGENS = new Set(["http://127.0.0.1:3100", "http://localhost:3100", "http://127.0.0.1:3101", "http://127.0.0.1:3102", "http://127.0.0.1:3103", "http://127.0.0.1:3104"]); // só servidores locais de DEV
-let origemAtual = "http://127.0.0.1:3100";
-const json = (res, status, obj) => { res.writeHead(status, { "content-type": "application/json", "access-control-allow-origin": origemAtual, vary: "origin" }); res.end(obj === undefined ? "" : JSON.stringify(obj)); };
+// Origem CORS POR REQUISIÇÃO (correção 03/12): antes ficava numa variável global (origemAtual) e chamadas concorrentes
+// (navegador com Origin × servidor Next sem Origin, ex. processamento da Escala após gravar a semana) trocavam o cabeçalho
+// uma da outra => net::ERR_FAILED no navegador. Agora cada resposta usa a origem da SUA requisição (guardada no `res`).
+const ORIGEM_PADRAO = "http://127.0.0.1:3100";
+const origemDe = (req) => req.headers.origin || ORIGEM_PADRAO;
+const corsDe = (res) => res.origemCors || ORIGEM_PADRAO;
+const json = (res, status, obj) => { res.writeHead(status, { "content-type": "application/json", "access-control-allow-origin": corsDe(res), vary: "origin" }); res.end(obj === undefined ? "" : JSON.stringify(obj)); };
 const lerCorpo = (req) => new Promise((ok) => { const c = []; req.on("data", (x) => c.push(x)); req.on("end", () => ok(Buffer.concat(c))); });
 
 async function auth(req, res, rota) {
@@ -113,8 +119,8 @@ http.createServer(async (req, res) => {
     // Só o app local (porta 3100) e chamadas sem Origin (testes/servidor Next) são aceitos; Host precisa ser o próprio gateway.
     const origem = req.headers.origin;
     if ((origem && !ORIGENS.has(origem)) || !new RegExp(`^(127\.0\.0\.1|localhost):${PORTA}$`).test(req.headers.host || "")) { res.writeHead(403); return res.end(); }
-    origemAtual = origem || "http://127.0.0.1:3100";
-    if (req.method === "OPTIONS") { res.writeHead(204, { "access-control-allow-origin": origemAtual, "access-control-allow-headers": "*", "access-control-allow-methods": "*", vary: "origin" }); return res.end(); }
+    res.origemCors = origemDe(req);
+    if (req.method === "OPTIONS") { res.writeHead(204, { "access-control-allow-origin": res.origemCors, "access-control-allow-headers": "*", "access-control-allow-methods": "*", vary: "origin" }); return res.end(); }
     log.push({ t: Date.now(), m: req.method, u: req.url.split("?")[0], papel: (verificar((req.headers.authorization || "").replace(/^Bearer /i, "")) || {}).role || null });
     if (log.length > 5000) log.shift();
     if (req.url === "/__log") return json(res, 200, log);
@@ -125,7 +131,7 @@ http.createServer(async (req, res) => {
     if (req.url.startsWith("/auth/v1")) return await auth(req, res, req.url.slice(8).split("?")[0]);
     if (req.url.startsWith("/storage/v1")) return await storage(req, res, req.url.slice(11).split("?")[0]);
     if (req.url.startsWith("/rest/v1")) {
-      const p = http.request({ ...PGRST, path: req.url.slice(8) || "/", method: req.method, headers: { ...req.headers, host: `${PGRST.host}:${PGRST.port}` } }, (r) => { res.writeHead(r.statusCode, { ...r.headers, "access-control-allow-origin": origemAtual, vary: "origin" }); r.pipe(res); });
+      const p = http.request({ ...PGRST, path: req.url.slice(8) || "/", method: req.method, headers: { ...req.headers, host: `${PGRST.host}:${PGRST.port}` } }, (r) => { res.writeHead(r.statusCode, { ...r.headers, "access-control-allow-origin": res.origemCors, vary: "origin" }); r.pipe(res); });
       p.on("error", (e) => json(res, 502, { message: "postgrest local indisponível: " + e.message }));
       return req.pipe(p);
     }
