@@ -1,4 +1,4 @@
-# Runbook — publicação da V15 (preço de venda protegido) + proteção financeira do Início
+﻿# Runbook — publicação da V15 (preço de venda protegido) + proteção financeira do Início
 
 Preparado em 03/12/2026. **Nada foi aplicado em PROD.** Branch `feat/v15-preco-protegido` = `origin/main` 66038eb + V15 (front) + `15737f7` (migrations/reversões) + `63aee5f` (Início). R2: `sec/r2-custos-historico` `b901b83`. Resultados dos testes: `v15-publicacao-resultados.md`. Quem executa: o agente principal, uma etapa por vez, com a autorização do usuário para AQUELA etapa.
 
@@ -7,7 +7,7 @@ Preparado em 03/12/2026. **Nada foi aplicado em PROD.** Branch `feat/v15-preco-p
 | 1 | Banco **V15-1** (compatível com o app atual) | migration `supabase/migrations/20261203120000_seguranca_v15_1_preco_protegido.sql` | publicação V15 |
 | 2 | Deploy do app (PR da branch `feat/v15-preco-protegido` para `main`) | Vercel | publicação V15 |
 | 3 | Turno de validação (app novo + V15-1 em uso real) | — | — |
-| 4 | Banco **V15-4** (revogação da coluna de preço) | migration `20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql` | **autorização futura, separada** |
+| 4 | Banco **V15-4** (revogação da coluna de preço) | `supabase/pendentes/20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql` | **autorização futura, separada** |
 | (R2) | Custos só para Financeiro/Custo por hora | branch `sec/r2-custos-historico` | **decisão de negócio pendente** |
 
 Ordem obrigatória: 1 → 2 → 3 → 4. O app novo também funciona sem a V15-1 (lê a coluna como hoje), mas a V15-4 **quebra o app antigo** (Produtos e Previsão deixam de carregar para todos): nunca aplicar a 4 com o app antigo no ar.
@@ -81,7 +81,7 @@ Qualquer falha → seção 6 (reverter o app pela Vercel e/ou a V15-1); **não a
 
 Pré-condições: etapas 1 e 2 no ar e estáveis por 1 turno (seção 3 sem falhas) **e** autorização explícita do usuário para a etapa 4.
 1. Operação encerrada (seção 0.2). Backup: `C:\dev\backups-prod\antes-v15-4-preco-AAAAMMDD-HHMM`.
-2. Aplicar: `prod-executar.ps1 -Acao arquivo -Arquivo "$BR\migrations\20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql"` (recusa sozinha se a V15-1 não estiver aplicada).
+2. Aplicar: `prod-executar.ps1 -Acao arquivo -Arquivo "$BR\pendentes\20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql"` (recusa sozinha se a V15-1 não estiver aplicada).
 3. Impressão: 0 diferenças contra `$SEG\esperado-prod\apos-v15-1-v15-4.txt` (1327 itens; muda só o `S` de 7 tabelas) e `03-impressao-colunas-v15.sql` com `false` nas colunas de preço/jsonb (`valor_unitario`, `valor_unitario_produto_vigente`, `dados_anteriores`, `dados_novos`, `anterior`, `novo`, `entrada`, `entradas`) e `true` nas demais.
 4. Smoke de leitura: coluna `produtos.valor_unitario` → `ERRO 42501` para admin e operador; views iguais às da etapa 1.
 5. Repetir o checklist da seção 3 no turno seguinte.

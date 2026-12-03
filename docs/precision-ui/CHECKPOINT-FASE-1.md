@@ -102,3 +102,7 @@ Branch `feat/precision-ui-produtos` (Produtos e navegação refinada). Relatóri
 - Frentes: V15+Início (feat-v15, 3103/3104, 54322/54332), Previsão (feat-previsao, 3101, 54323/54333), Capacidade (feat-capacidade, 3102, 54324/54334).
 - V15 em PROD: etapa 1 (banco) e 2 (deploy) só com a operação encerrada; etapa 4 (revogação) aguarda autorização.
 - Acompanhamento 15:15: 87 lançamentos (média 130,6), último 14:22, 0 edições/exclusões, 0 erros na Escala.
+
+## Checkpoint 03/12 ~19:00 (Fase 5 concluída em DEV; V15-1 + app em PROD)
+- V15-1 aplicada em PROD (backup antes-v15-1-preco-*); app V15 + Início no ar (PR #36, f10e322). V15-4 em supabase/pendentes, aguarda autorização após o turno de 04/12. R2 pendente.
+- Previsão (feat/precision-ui-previsao) e Capacidade (feat/precision-ui-capacidade) prontas em DEV; aguardam avaliação visual. Relatório: fase5/RELATORIO-FASE-5.md.
