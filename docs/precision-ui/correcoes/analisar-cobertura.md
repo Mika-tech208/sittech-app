@@ -65,11 +65,11 @@ Nas semanas com o Conector a tela já esconde o bloco (só cairia se o clique ac
 
 Postgres 16 WSL (`/tmp:55432`), banco **`sittech_e2e_fix`** = cópia de `sittech_e2e` + migrations de segurança 1–3 + **V15-1**
 (`20261203120000_seguranca_v15_1_preco_protegido.sql`) + `e2e-previsao/dados-sinteticos.sql` (trava de banco renomeada); PostgREST 54334,
-gateway 54324 (cópia de `e2e/ambiente/gateway.mjs` com `PGRST_HOST`), Next dev 3102. Nada tocado nas portas/bancos de outros agentes.
+gateway 54324 (cópia de `e2e/ambiente/gateway.mjs` com `PGRST_HOST`), Next dev 3102. Nada tocado nas portas/bancos de outros agentes. Ao final: Next, gateway e PostgREST 54334 desligados; o banco `sittech_e2e_fix` foi mantido para reproduzir (pode ser apagado); o Postgres compartilhado continua ligado.
 
 ## 7. Evidências (`C:\dev\Sittech-Correcoes\analisar-cobertura\`)
 
-- `antes-0712-*`, `antes-2311-*`: antes do clique; painel de erro do Next com o TypeError; tela depois do clique.
+- `antes-0712-*`, `antes-2311-*`: `01` antes do clique; `02` painel de erros do Next (dev, 3 avisos — inclui o TypeError; o 1º exibido é o aviso preexistente de `<p>` dentro de `<p>`); `03` a tela depois do clique: **"This page couldn’t load"** (a Previsão inteira caiu).
 - `depois-0712-*`, `depois-2311-*`: antes do clique; bloco com a mensagem de indicador indisponível e a tela inteira de pé.
 - `antes-03-…` / `depois-03-semana-26-10-analise-normal.png`: semana anterior ao produto único, análise normal.
 - Testes de interface: `C:\dev\Sittech-Correcoes\e2e\` (`cobertura.e2e.ts`, `rodar.sh`; `ETAPA=antes|depois`).
