@@ -93,3 +93,6 @@ Frentes em andamento:
 - V15 pendências: porta 3103, gateway 54322, PostgREST 54332, banco sittech_e2e_v15b.
 
 Acompanhamento de segurança 09:18 OK. Próximos horários: 13:30 e 16:30.
+
+## Checkpoint 03/12 (Fase 4 concluída em DEV)
+Branch `feat/precision-ui-produtos` (Produtos e navegação refinada). Relatório: fase4/RELATORIO-FASE-4.md. Aguarda avaliação visual. Não iniciar a Previsão.
