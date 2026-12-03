@@ -12,11 +12,14 @@ do $$ begin if current_database() <> 'sittech_e2e_capacidade' then raise excepti
 --                                 Etiquetadora 16 marcada INDISPONÍVEL só nesta semana e 4 dias produtivos (configuração TEMPORÁRIA × padrão 5)
 --   todas ≥ 30/11 ............... Montagem 14 (Plug) "em Parada" (Parada aberta da Produção Real: não pode ser religada aqui)
 begin;
+delete from escala_recurso_indisponivel where origem_tipo = 'ocorrencia_maquina'
+  and origem_id in (select id from ocorrencias_maquina where descricao = 'Parada sintética da Fase 5 (Capacidade)');
+delete from ocorrencias_maquina where descricao = 'Parada sintética da Fase 5 (Capacidade)';
+update configuracoes_empresa set dias_uteis_semana = 5; -- valor da cópia (os testes alteram e restauram)
 delete from previsoes where semana_inicio in ('2026-12-07', '2026-12-14', '2026-12-21');
 delete from roteiro_etapa_maquinas where etapa_id in (select re.id from roteiro_etapas re join produtos p on p.id = re.produto_id where p.nome like 'Sintético Cap —%');
 delete from roteiro_etapas where produto_id in (select id from produtos where nome like 'Sintético Cap —%');
 delete from produtos where nome like 'Sintético Cap —%';
-delete from escala_recurso_indisponivel where origem_tipo = 'ocorrencia_maquina' and origem_id = '00000000-0000-4000-8000-00000000ca01';
 
 create temp table _p(nome text, valor numeric) on commit drop;
 insert into _p values
@@ -76,10 +79,15 @@ insert into previsao_dias_produtivos(previsao_id, dia, ativo)
 select pv.id, d::date, extract(isodow from d) <= 4
 from previsoes pv, generate_series('2026-12-21'::date, '2026-12-27'::date, interval '1 day') d where pv.semana_inicio = '2026-12-21';
 
--- Parada aberta (origem Produção Real) na Montagem 14 (Plug): a tela mostra "— em Parada" e não deixa religar
-insert into escala_recurso_indisponivel(maquina_id, motivo, desde, origem_tipo, origem_id)
-select m.id, 'manutencao', '2026-11-30 07:12-03', 'ocorrencia_maquina', '00000000-0000-4000-8000-00000000ca01'
-from maquinas m where trim(m.nome) = 'Montagem 14 (Plug)';
+-- Parada aberta REAL da Produção Real (ocorrencias_maquina) na Montagem 14 (Plug): o gatilho do banco a espelha em
+-- escala_recurso_indisponivel (origem ocorrencia_maquina) e a reconciliação da Escala a mantém. A tela mostra "— em Parada".
+insert into ocorrencias_maquina(maquina_id, tipo, motivo_id, produto_id, etapa_id, operacao_id, funcionario_id, periodo_id_abertura, descricao, aberta_em, criado_por)
+select m.id, 'manutencao', (select id from motivos_parada where categoria = 'manutencao' order by nome limit 1), p.id, re.id, re.operacao_id,
+       (select id from funcionarios where ativo order by id limit 1), 'm1', 'Parada sintética da Fase 5 (Capacidade)', '2026-11-30 07:12-03',
+       (select id from usuarios where email = 'admin1@e2e.invalid')
+from maquinas m, produtos p join roteiro_etapas re on re.produto_id = p.id and re.ordem = 2
+where trim(m.nome) = 'Montagem 14 (Plug)' and p.nome = 'Sintético Cap — Múltiplas etapas';
+select public.escala_sincronizar_ocorrencia(id) from ocorrencias_maquina where descricao = 'Parada sintética da Fase 5 (Capacidade)';
 commit;
 
 select pv.semana_inicio, it.produto_nome, it.quantidade, count(pim.*) maquinas_escolhidas
