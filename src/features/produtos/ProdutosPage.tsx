@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { useCadastrosBase } from "@/hooks/useCadastrosBase";
@@ -8,8 +8,7 @@ import { useFuncionarios } from "@/hooks/useFuncionarios";
 import { useMaquinas } from "@/hooks/useMaquinas";
 import { useProdutos } from "@/hooks/useProdutos";
 import { useModelosCanonicos } from "@/hooks/useModelosCanonicos";
-import RotasDoProduto from "@/features/produto-canonico/components/RotasDoProduto";
-import ValoresPorRota, { melhorLucroHora } from "@/features/produto-canonico/components/ValoresPorRota";
+import { melhorLucroHora } from "@/features/produto-canonico/components/ValoresPorRota";
 import ImagemProduto from "@/features/produtos/components/ImagemProduto";
 import CampoImagemProduto, { type EscolhaImagem } from "@/features/produtos/components/CampoImagemProduto";
 import { useImagensProdutos } from "@/hooks/useImagensProdutos";
@@ -42,19 +41,14 @@ import {
 } from "@/features/produtos/calculations";
 import { EMPTY_PRODUTO_FORM, type ProdutoForm as ProdutoFormState, type RoteiroEtapaForm } from "@/features/produtos/types";
 import ProdutoForm from "@/features/produtos/components/ProdutoForm";
+import LinhaProduto, { CabecalhoLista } from "@/features/produtos/components/LinhaProduto";
 import type { Produto } from "@/types/domain";
+import { Alert, Button, EmptyState, LoadingState, PageHeader, PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/produtos/produtos.css";
 
-// Produto PAUSADO: linha inteira em vermelho acinzentado (derivado do --danger do tema, misturado a um cinza neutro), com um fundo levemente avermelhado.
-// As variáveis de texto do tema são sobrescritas só dentro da linha, para nome, referência, fluxo e números herdarem a mesma cor.
-const COR_PAUSADO = "color-mix(in srgb, var(--danger) 40%, #8a8a8a)";
-const ESTILO_PAUSADO = {
-  background: "color-mix(in srgb, var(--danger) 7%, transparent)",
-  color: COR_PAUSADO,
-  "--text": COR_PAUSADO,
-  "--text-2": COR_PAUSADO,
-  "--text-3": COR_PAUSADO,
-  "--label": COR_PAUSADO,
-} as CSSProperties;
+// Produto PAUSADO: o tom vermelho acinzentado da linha (antes ESTILO_PAUSADO inline) agora vive em produtos.css
+// ([data-pausado] dentro de .pxpr-root), com a mesma regra: destaque de margem/lucro só para produto ativo.
 
 export default function ProdutosPage() {
   const router = useRouter();
@@ -302,26 +296,21 @@ export default function ProdutosPage() {
             abaAtiva="produtos"
             onAbrirMenu={shell.abrirGaveta}
           />
-          <div className="stx-prod-header">
-            <div>
-              <p className="stx-prod-count">{produtosOrdenados.filter((p) => p.ativo).length} produtos ativos · ordenados por lucro por hora</p>
-              <h1 className="stx-prod-h1">Produtos</h1>
-            </div>
-            {!showProdutoForm && (
-              <button className="stx-prod-btn-primary" onClick={() => setShowProdutoForm(true)}>+ Novo produto</button>
-            )}
-          </div>
+          {/* Precision UI (Fase 4): só o conteúdo de Produtos fica no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxpr-root">
+          <div className="pxpr-page">
+          <PageHeader
+            title="Produtos"
+            subtitle={<span className="stx-prod-count">{produtosOrdenados.filter((p) => p.ativo).length} produtos ativos · ordenados por lucro por hora</span>}
+            actions={!showProdutoForm ? <Button variant="primary" onClick={() => setShowProdutoForm(true)}>+ Novo produto</Button> : undefined}
+          />
 
-          {cadastrosBase.erro && <p className="stx-save-error">{cadastrosBase.erro}</p>}
-          {funcionariosHook.erro && <p className="stx-save-error">{funcionariosHook.erro}</p>}
-          {maquinasHook.erro && <p className="stx-save-error">{maquinasHook.erro}</p>}
-          {produtosHook.erro && <p className="stx-save-error">{produtosHook.erro}</p>}
-          {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
-          {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
-          {imagensHook.erro && <p className="stx-save-error">{imagensHook.erro}</p>}
+          {[cadastrosBase.erro, funcionariosHook.erro, maquinasHook.erro, produtosHook.erro, previsoesHook.erro, custosHook.erro, imagensHook.erro].map((erro, i) =>
+            erro ? <Alert key={i} tone="critical" className="pxpr-alert">{erro}</Alert> : null
+          )}
 
           {showProdutoForm && (
-            <div className="stx-section" style={{ marginTop: 28 }}>
+            <section className="pxpr-form-plate" aria-label={editingProdutoId ? "Editar produto" : "Novo produto"}>
               <ProdutoForm
                 form={produtoForm}
                 setForm={setProdutoForm}
@@ -351,101 +340,72 @@ export default function ProdutosPage() {
                   />
                 }
               />
-            </div>
+            </section>
           )}
 
-          <div className="stx-section" style={{ marginTop: 32 }}>
+          <div className="pxpr-lista-wrap">
             {produtosHook.loading ? (
-              <div className="stx-empty">Carregando…</div>
+              <LoadingState label="Carregando…" />
             ) : produtosOrdenados.length === 0 ? (
-              <div className="stx-empty">Nenhum produto cadastrado ainda.</div>
+              <EmptyState title="Nenhum produto cadastrado ainda." />
             ) : (
               <>
-                <div className="stx-prod-table-head">
-                  <span>Produto</span>
-                  <span className="num">Valor recebido</span>
-                  <span className="num">Custo de produção</span>
-                  <span className="num">Margem</span>
-                  <span className="num">Lucro/hora</span>
-                  <span></span>
-                </div>
-                {produtosOrdenados.map((p) => {
+                <CabecalhoLista periodos={periodos} />
+                <div className="pxpr-lista">
+                {produtosOrdenados.map((p, i) => {
                   const modelo = modeloDe(p.id);
                   const canonico = !!modelo; // produto único com rotas: custo/margem/lucro-hora são POR ROTA (uma linha por rota nas colunas), nunca o roteiro inteiro em série
                   const rotas = modelo ? margemPorRota(p, modelo, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao) : [];
                   const temRoteiro = produtoTemRoteiro(p) && !canonico;
-                  const { custo, margemRS, margemPct, lucroHora } = calcularMargem(p);
+                  const { custo, margemPct, lucroHora } = calcularMargem(p);
                   const pausado = !p.ativo;
                   // cores de destaque (margem/lucro-hora) só para produto ativo; o pausado fica todo em vermelho acinzentado
                   const corMargem = pausado ? undefined : corPorMargemPct;
                   const corLucro = pausado ? undefined : corPorLucroHora;
+                  const primeiroPausado = pausado && (i === 0 || produtosOrdenados[i - 1].ativo);
                   return (
-                    <div className="stx-prod-table-row" key={p.id} data-pausado={pausado || undefined} style={pausado ? ESTILO_PAUSADO : undefined}>
-                      <div style={{ display: "flex", gap: 12, alignItems: "flex-start", minWidth: 0 }}>
-                      <ImagemProduto url={imagensHook.urls[p.id]} nome={p.nome} />
-                      <div style={{ minWidth: 0 }}>
-                        <p className="stx-prod-nome">
-                          {p.nome}
-                          {p.referencia && <span className="stx-prod-ref">{p.referencia}</span>}
-                          {!p.ativo && <span className="stx-prod-ref">· pausado</span>}
-                        </p>
-                        {canonico ? (
-                          <RotasDoProduto
-                            rotas={rotas}
-                            maquinas={maquinas}
-                            formatarMoeda={formatBRL}
-                          />
-                        ) : (
-                        <p className="stx-prod-fluxo">
-                          {temRoteiro
-                            ? p.roteiro.map((e) => {
-                                const nomesMaquinas = maquinas.filter((m) => (e.maquinasIds || []).includes(m.id)).map((m) => m.nome);
-                                const metasTexto = periodos.map((per) => `${per.nome}:${(e.metas || {})[per.id as keyof typeof e.metas] || 0}`).join(" ");
-                                return `${e.operacao} (${metasTexto}${nomesMaquinas.length ? " · " + nomesMaquinas.join(", ") : ""})`;
-                              }).join(" → ")
-                            : "sem fluxo de produção cadastrado"}
-                        </p>
-                        )}
-                      </div>
-                      </div>
-                      <span className="num">{formatBRL(p.valorUnitario)}</span>
-                      {canonico && rotas.length > 0 ? (
-                        <>
-                          <ValoresPorRota rotas={rotas} campo="custo" formatarMoeda={formatBRL} />
-                          <ValoresPorRota rotas={rotas} campo="margem" formatarMoeda={formatBRL} cor={corMargem} />
-                          <ValoresPorRota rotas={rotas} campo="lucroHora" formatarMoeda={formatBRL} cor={corLucro} />
-                        </>
-                      ) : (
-                        <>
-                          <span className="num" style={{ color: "var(--text-2)" }}>{temRoteiro ? formatBRL(custo) : "—"}</span>
-                          <span className="num" style={temRoteiro && corMargem ? { color: corMargem(margemPct) } : undefined}>
-                            {temRoteiro ? `${margemPct.toFixed(0)}%` : "—"}
-                          </span>
-                          <span className="num" style={temRoteiro && corLucro ? { color: corLucro(lucroHora) } : undefined}>
-                            {temRoteiro ? formatBRL(lucroHora) : "—"}
-                          </span>
-                        </>
-                      )}
-                      <span className="stx-prod-actions">
-                        <button
-                          className={`stx-icon-btn ${p.ativo ? "on" : ""}`}
-                          title={p.ativo ? "Pausar" : "Retomar"}
-                          onClick={() => toggleProdutoAtivo(p.id)}
-                        >
-                          {p.ativo ? "⏸" : "▶"}
-                        </button>
-                        <button className="stx-icon-btn" title="Editar" onClick={() => editProduto(p)}>✎</button>
-                        <button className="stx-icon-btn danger" title="Excluir" onClick={() => deleteProduto(p.id)}>✕</button>
-                      </span>
+                    <div key={p.id} className="pxpr-item">
+                      {primeiroPausado && <p className="pxpr-grupo">Pausados ({produtosOrdenados.filter((x) => !x.ativo).length})</p>}
+                      <LinhaProduto
+                        id={p.id}
+                        nome={p.nome}
+                        referencia={p.referencia}
+                        pausado={pausado}
+                        foto={<ImagemProduto url={imagensHook.urls[p.id]} nome={p.nome} />}
+                        valorRecebido={formatBRL(p.valorUnitario)}
+                        rotas={canonico ? rotas : null}
+                        melhorLucroHoraRotas={canonico ? melhorLucroHora(rotas) : undefined}
+                        corMargem={corMargem}
+                        corLucro={corLucro}
+                        roteiro={canonico ? null : {
+                          roteiro: p.roteiro,
+                          temRoteiro,
+                          custo: temRoteiro ? formatBRL(custo) : "—",
+                          margem: temRoteiro ? `${margemPct.toFixed(0)}%` : "—",
+                          lucroHora: temRoteiro ? formatBRL(lucroHora) : "—",
+                          corMargem: temRoteiro && corMargem ? corMargem(margemPct) : undefined,
+                          corLucro: temRoteiro && corLucro ? corLucro(lucroHora) : undefined,
+                        }}
+                        maquinas={maquinas}
+                        periodos={periodos}
+                        formatarMoeda={formatBRL}
+                        onPausar={() => toggleProdutoAtivo(p.id)}
+                        onEditar={() => editProduto(p)}
+                        onExcluir={() => deleteProduto(p.id)}
+                      />
                     </div>
                   );
                 })}
-                <p className="stx-panel-sub" style={{ marginTop: 16, marginBottom: 0 }}>
+                </div>
+                <p className="pxpr-rodape">
                   Valor recebido é cadastrado; custo, margem e lucro/hora são calculados a partir do fluxo de produção e do custo por hora — nenhum dos três é editável aqui.
                 </p>
+                <p className="pxpr-legenda"><span><b aria-hidden="true">◆</b> margem ou lucro/hora em atenção</span><span><b aria-hidden="true">▼</b> negativo</span><span>M1…T3: meta de peças por período em cada etapa</span></p>
               </>
             )}
           </div>
+          </div>
+          </PrecisionRoot>
         </div>
       </div>
 
