@@ -1,0 +1,37 @@
+// Testes de interface da tela de CAPACIDADE SEMANAL (Precision UI — Fase 5). Só contra o ambiente LOCAL isolado:
+// Next dev em 127.0.0.1:3102 (este worktree) + gateway 127.0.0.1:54324 → PostgREST 54334 → banco sittech_e2e_capacidade
+// (cópia do sittech_e2e + dados-sinteticos.sql). Sem dependência nova: usa o Playwright do worktree precision-ui-fase0.
+//   $env:PLAYWRIGHT_BROWSERS_PATH="0"; $env:NODE_PATH="<fase0>\node_modules"
+//   node <fase0>\node_modules\@playwright\test\cli.js test -c e2e-capacidade\playwright.config.ts --project <projeto>
+import { defineConfig, devices } from "@playwright/test";
+
+const desktop = { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } };
+
+export default defineConfig({
+  testDir: ".",
+  testMatch: /.*\.e2e\.ts$/,
+  outputDir: "./resultados",
+  fullyParallel: false,
+  workers: 1,
+  retries: 0,
+  timeout: 180_000,
+  expect: { timeout: 30_000 },
+  reporter: [["list"], ["json", { outputFile: "resultados/resultado.json" }]],
+  use: {
+    baseURL: "http://127.0.0.1:3102",
+    locale: "pt-BR",
+    timezoneId: "America/Sao_Paulo",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+    video: "off",
+    serviceWorkers: "block",
+  },
+  projects: [
+    { name: "login", testMatch: /login\.e2e\.ts$/, use: desktop },
+    // ANTES: roda uma vez sobre o código ainda sem mudanças (grava referencia/*.json e imagens antes-*).
+    { name: "antes", testMatch: /antes\.e2e\.ts$/, use: desktop },
+    // DEPOIS: estado idêntico à referência (4 semanas, 2 perfis, modo privado), gravação da semana e do padrão permanente, perfis.
+    { name: "capacidade", testMatch: /capacidade\.e2e\.ts$/, use: desktop },
+    { name: "capturas", testMatch: /capturas\.e2e\.ts$/, use: desktop },
+  ],
+});

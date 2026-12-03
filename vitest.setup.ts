@@ -5,3 +5,8 @@
 // etapa de UX da Intelligence, primeiro uso de testes de componente do
 // projeto).
 import "@testing-library/jest-dom/vitest";
+
+// next/font/local é uma transformação do build do Next (não existe no vitest). Telas que usam a Archivo do Precision UI
+// (ex.: Capacidade semanal, Fase 5) recebem uma classe simulada; nenhum teste depende da fonte real.
+import { vi } from "vitest";
+vi.mock("next/font/local", () => ({ default: () => ({ variable: "font-archivo-mock", className: "font-archivo-mock", style: { fontFamily: "Archivo" } }) }));

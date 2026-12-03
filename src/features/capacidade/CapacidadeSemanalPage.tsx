@@ -38,7 +38,15 @@ import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/se
 import {
   calcularItensSemanaAgregados, calcularCapacidadeInicialPorMaquina, calcularAlocacaoSemanal, prioridadeNeutra,
 } from "@/features/capacidade/calculations";
+import { maquinasDaSemanaPorOperacao } from "@/features/capacidade/apresentacao";
+import { NumerosDaSemana, ResumoDaSemana } from "@/features/capacidade/components/LeituraDaSemana";
+import AlocacaoPorProduto from "@/features/capacidade/components/AlocacaoPorProduto";
+import CapacidadePorOperacao, { AvisoSobrecarga } from "@/features/capacidade/components/CapacidadePorOperacao";
+import { CadastroPermanente, MaquinasDaSemana } from "@/features/capacidade/components/ConfiguracaoDaSemana";
 import type { Produto } from "@/types/domain";
+import { Alert, EmptyState, PageHeader, PrecisionRoot, WeekSelector } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/capacidade/capacidade.css";
 
 export default function CapacidadeSemanalPage() {
   const router = useRouter();
@@ -255,213 +263,83 @@ export default function CapacidadeSemanalPage() {
             abaAtiva="capacidade"
             onAbrirMenu={shell.abrirGaveta}
           />
-          <div className="stx-cap-header">
-            <div>
-              <div className="stx-cap-week-nav">
-                <button className="stx-cap-week-pill" onClick={() => setSemanaAtual(shiftWeek(semanaAtual, -1))}>‹</button>
-                <span className="stx-cap-week-label">{weekLabel(semanaAtual)}</span>
-                <button className="stx-cap-week-pill" onClick={() => setSemanaAtual(shiftWeek(semanaAtual, 1))}>›</button>
-              </div>
-              <h1 className="stx-cap-h1">Capacidade semanal</h1>
-            </div>
-          </div>
+          {/* Precision UI (Fase 5): só o conteúdo da Capacidade fica no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxcap-root">
+          <div className="pxcap-page" data-testid="capacidade-pagina">
+          <PageHeader
+            title="Capacidade semanal"
+            extra={
+              <WeekSelector
+                label={<span data-testid="cap-semana">{weekLabel(semanaAtual)}</span>}
+                onPrevious={() => setSemanaAtual(shiftWeek(semanaAtual, -1))}
+                onNext={() => setSemanaAtual(shiftWeek(semanaAtual, 1))}
+              />
+            }
+            subtitle="100% = todas as horas de máquina disponíveis na semana. Acima de 100% é sobrecarga, não produção concluída."
+          />
 
-          {cadastrosBase.erro && <p className="stx-save-error">{cadastrosBase.erro}</p>}
-          {funcionariosHook.erro && <p className="stx-save-error">{funcionariosHook.erro}</p>}
-          {maquinasHook.erro && <p className="stx-save-error">{maquinasHook.erro}</p>}
-          {produtosHook.erro && <p className="stx-save-error">{produtosHook.erro}</p>}
-          {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
-          {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
+          {[cadastrosBase.erro, funcionariosHook.erro, maquinasHook.erro, produtosHook.erro, previsoesHook.erro, custosHook.erro].map((erro, i) =>
+            erro ? <Alert key={i} tone="critical" className="pxcap-alert"><span data-testid="cap-erro">{erro}</span></Alert> : null
+          )}
 
           {itensSemanaAgregados.length === 0 ? (
-            <div className="stx-empty">Nenhum item previsto pra {weekLabel(semanaAtual).replace("Semana de ", "")} ainda. Lance em &quot;Previsão semanal&quot;.</div>
+            <div className="px-plate pxcap-plate pxcap-vazia">
+              <EmptyState
+                title={<span data-testid="cap-vazio">Nenhum item previsto pra {weekLabel(semanaAtual).replace("Semana de ", "")} ainda. Lance em &quot;Previsão semanal&quot;.</span>}
+              />
+            </div>
           ) : (
             <>
               {ehIndisponivel(alocacaoSemanal) ? (
-                <IndicadorIndisponivel titulo="Capacidade semanal" />
-              ) : (<>
-              <div className="stx-cap-resumo">
-                {alocacaoSemanal.resumo.atendidos.length > 0 && (
-                  <p className="stx-cap-resumo-linha">
-                    <span className="stx-cap-resumo-icone on">✓</span>
-                    <span>
-                      <b>{alocacaoSemanal.resumo.atendidos.map((r) => r.produtoNome).join(", ")}</b> {alocacaoSemanal.resumo.atendidos.length > 1 ? "foram priorizados" : "foi priorizado"} e saem 100% da previsão — {verPreco ? <>{alocacaoSemanal.resumo.atendidos.length > 1 ? "são" : "é"} quem dá mais lucro por hora de máquina usada.</> : "na ordem dos itens da previsão."}
-                    </span>
-                  </p>
-                )}
-                {alocacaoSemanal.resumo.comDeficit.map((r) => (
-                  <p className="stx-cap-resumo-linha" key={r.produtoId}>
-                    <span className="stx-cap-resumo-icone danger">✕</span>
-                    <span>
-                      <b>{r.produtoNome}</b> ficou faltando <b>{Math.ceil(r.deficit)}</b> peça{Math.ceil(r.deficit) > 1 ? "s" : ""}
-                      {r.gargalo ? ` — travado pela capacidade de "${r.gargalo}"` : r.semFluxo ? " — sem fluxo de produção cadastrado" : ""}.
-                    </span>
-                  </p>
-                ))}
-                {alocacaoSemanal.resumo.operacoesComSobra.length > 0 && (
-                  <p className="stx-cap-resumo-linha">
-                    <span className="stx-cap-resumo-icone">ℹ</span>
-                    <span>
-                      Sobrou capacidade sem uso em{" "}
-                      <b>{alocacaoSemanal.resumo.operacoesComSobra.map((u) => `${u.operacao} (${u.restante.toFixed(1)}h)`).join(", ")}</b>
-                      {" "}— se tiver outro produto que passe por aí, vale lançar mais previsto pra aproveitar essa hora de máquina em vez de deixar parada.
-                    </span>
-                  </p>
-                )}
-                {alocacaoSemanal.resumo.comDeficit.length === 0 && alocacaoSemanal.resumo.operacoesComSobra.length === 0 && (
-                  <p className="stx-cap-resumo-linha">
-                    <span className="stx-cap-resumo-icone on">✓</span>
-                    <span>Capacidade batendo certinho com a previsão dessa semana, sem sobra nem falta relevante.</span>
-                  </p>
-                )}
-              </div>
+                <div className="px-plate pxcap-plate pxcap-indisp">
+                  <IndicadorIndisponivel titulo="Capacidade semanal" />
+                </div>
+              ) : (
+                <>
+                <AvisoSobrecarga usoPorOperacao={alocacaoSemanal.usoPorOperacao} />
+                <div className="pxcap-topo">
+                  <ResumoDaSemana resumo={alocacaoSemanal.resumo} verPreco={verPreco} />
+                  <NumerosDaSemana atendidos={capAtendidosCount} comDeficit={capComDeficitCount} foraDaAlocacao={capForaDaAlocacaoCount} horasOciosas={capHorasOciosas} />
+                </div>
+                </>
+              )}
 
-              <div className="stx-cap-hero-row">
-                <div>
-                  <p className="stx-cap-hero-label">Atendidos por completo</p>
-                  <p className="stx-cap-hero-value">{capAtendidosCount}</p>
-                </div>
-                <div>
-                  <p className="stx-cap-hero-label">Com déficit</p>
-                  <p className="stx-cap-sec-value" style={{ color: "var(--warning)" }}>{capComDeficitCount}</p>
-                </div>
-                <div>
-                  <p className="stx-cap-hero-label">Fora da alocação</p>
-                  <p className="stx-cap-sec-value" style={{ color: "var(--danger)" }}>{capForaDaAlocacaoCount}</p>
-                </div>
-                <div>
-                  <p className="stx-cap-hero-label">Horas ociosas</p>
-                  <p className="stx-cap-sec-value">{capHorasOciosas.toFixed(0)}h</p>
-                </div>
-              </div>
-
-              </>)}
-
-              <div className="stx-cap-grid">
+              <div className="pxcap-grid">
                 {ehIndisponivel(alocacaoSemanal) ? (
-                  <div className="stx-cap-primary" data-testid="capacidade-indisponivel"><IndicadorIndisponivel titulo="Alocação por produto e capacidade por operação" /></div>
+                  <div className="pxcap-primary px-plate pxcap-plate pxcap-indisp" data-testid="capacidade-indisponivel"><IndicadorIndisponivel titulo="Alocação por produto e capacidade por operação" /></div>
                 ) : (
-                <div className="stx-cap-primary">
-                  <div className="stx-cap-section">
-                    <div className="stx-cap-section-head">
-                      <h2 className="stx-cap-section-title">Alocação por produto</h2>
-                      <span className="stx-cap-ref">{verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}</span>
-                    </div>
-                    {!verPreco && <AvisoPrecoOculto style={{ margin: "0 0 10px" }} />}
-                    <div className="stx-cap-table-head">
-                      <span>Produto</span>
-                      {/* sem autorização de preço a coluna fica vazia (mesma grade da tela), nunca "R$ 0" */}
-                      <span className="num" aria-hidden={!verPreco || undefined}>{verPreco ? "Lucro/hora" : ""}</span>
-                      <span className="num">Previsto</span>
-                      <span className="num">Alocado</span>
-                      <span className="num">Situação</span>
-                    </div>
-                    {alocacaoSemanal.resultados.map((r) => (
-                      <div className="stx-cap-table-row" key={r.produtoId}>
-                        <span>{r.produtoNome}</span>
-                        <span className="num" aria-hidden={!verPreco || undefined}>{!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${getLucroHora(r.produto).toFixed(0)}` : "—"}</span>
-                        <span className="num">{r.quantidade}</span>
-                        <span className="num" style={r.deficit > 0 ? { color: "var(--warning)" } : undefined}>{Math.floor(r.quantidadeAlocada)}</span>
-                        <span className="num" style={{ color: r.semProduto || r.semFluxo ? "var(--text-3)" : r.deficit > 0 ? (r.quantidadeAlocada === 0 ? "var(--danger)" : "var(--warning)") : "var(--accent)" }}>
-                          {r.semProduto ? "produto excluído" : r.semFluxo ? "sem fluxo" : r.deficit === 0 ? "Atendido" : r.quantidadeAlocada === 0 ? "Sem capacidade" : `Déficit ${Math.ceil(r.deficit)}`}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="stx-cap-section">
-                    <h2 className="stx-cap-section-title">Capacidade por operação</h2>
-                    {alocacaoSemanal.usoPorOperacao.length === 0 ? (
-                      <div className="stx-empty">Cadastre máquinas na aba Máquinas pra ver a capacidade aqui.</div>
-                    ) : (
-                      <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 16 }}>
-                        {alocacaoSemanal.usoPorOperacao.map((u) => {
-                          const pct = u.total > 0 ? Math.min(100, (u.usado / u.total) * 100) : 0;
-                          return (
-                            <div key={u.operacao}>
-                              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 14, marginBottom: 8 }}>
-                                <span>{u.operacao}</span>
-                                <span style={{ color: "var(--text-2)" }}>{u.usado.toFixed(1)}h de {u.total.toFixed(1)}h · <b style={{ color: u.restante < 0 ? "var(--danger)" : "var(--text)" }}>{u.total > 0 ? `${((u.usado / u.total) * 100).toFixed(0)}%` : "—"}</b></span>
-                              </div>
-                              <div className="stx-prev-bar-track">
-                                <div className="stx-prev-bar-fill" style={{ width: `${pct}%`, background: u.restante < 0 ? "var(--danger)" : "var(--accent-deep)" }} />
-                              </div>
-                              <p className="stx-cap-ref" style={{ marginTop: 6 }}>
-                                {u.usado <= 0.01
-                                  ? "nenhuma máquina precisa rodar essa semana"
-                                  : [
-                                      u.maquinasIntegrais > 0 ? `${u.maquinasIntegrais} máquina${u.maquinasIntegrais > 1 ? "s" : ""} rodando a semana inteira` : null,
-                                      u.horasParcial > 0.05 ? `mais 1 máquina por ${u.horasParcial.toFixed(1)}h` : null,
-                                    ].filter(Boolean).join(" + ")}
-                                {" "}({u.numMaquinas} cadastrada{u.numMaquinas > 1 ? "s" : ""})
-                                {u.restante > 0.01 && ` · ${u.restante.toFixed(1)}h ociosas`}
-                              </p>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
+                <div className="pxcap-primary">
+                  {/* V15: sem autorização de preço, a coluna Lucro/hora fica AUSENTE (nunca "R$ 0"), a referência de ordem é
+                      neutra e o aviso fica acima da tabela; produto com preço oculto (quem vê preço) mostra "—". */}
+                  <AlocacaoPorProduto
+                    resultados={alocacaoSemanal.resultados}
+                    refOrdenacao={verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}
+                    rotuloLucroHora={verPreco ? "Lucro/hora" : ""}
+                    lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${getLucroHora(r.produto).toFixed(0)}` : "—")}
+                    aviso={!verPreco ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
+                  />
+                  <CapacidadePorOperacao usoPorOperacao={alocacaoSemanal.usoPorOperacao} />
                 </div>
                 )}
 
-                <div className="stx-cap-context">
-                  <div>
-                    <div className="stx-cap-section-head">
-                      <h2 className="stx-cap-section-title" style={{ fontSize: 15 }}>Máquinas nesta semana</h2>
-                    </div>
-                    <p className="stx-cap-ref" style={{ margin: "-6px 0 14px" }}>
-                      Vale só pra essa semana — o cadastro permanente não muda.
-                    </p>
-                    {operacoes.map((op) => {
-                      const maquinasDaOp = maquinas.filter((m) => m.operacao === op && m.ativo);
-                      if (maquinasDaOp.length === 0) return null;
-                      return (
-                        <div key={op} style={{ marginBottom: 14 }}>
-                          <p className="stx-cap-ref" style={{ marginBottom: 6 }}>{op}</p>
-                          {maquinasDaOp.map((m) => {
-                            const indisponivel = (semanaAtualRec.maquinasIndisponiveis || []).includes(m.id);
-                            const emParada = previsoesHook.maquinasEmParada.has(m.id) && !(semanaAtualRec.maquinasIndisponiveisManuais ?? []).includes(m.id);
-                            return (
-                              <label className="stx-cap-toggle-row" key={m.id} title={emParada ? "Máquina com Parada aberta: volta sozinha quando a Parada for encerrada em Produção Real" : undefined}>
-                                <span style={indisponivel ? { color: "var(--text-3)" } : undefined}>{m.nome}{emParada ? " — em Parada" : ""}</span>
-                                <span className={`stx-cap-toggle ${!indisponivel ? "on" : ""}`} onClick={() => { if (!emParada) toggleMaquinaIndisponivelSemana(m.id); }}>
-                                  <span className="stx-cap-toggle-dot" />
-                                </span>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      );
-                    })}
-                    {maquinas.filter((m) => m.ativo).length === 0 && (
-                      <p className="stx-empty">Nenhuma máquina ativa cadastrada — vai na aba Máquinas.</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <h2 className="stx-cap-section-title" style={{ fontSize: 15 }}>Capacidade disponível</h2>
-                    <p className="stx-cap-ref" style={{ margin: "8px 0 14px" }}>
-                      Cruza o previsto com as máquinas marcadas em cada etapa dos produtos, {verPreco ? "priorizando maior lucro/hora" : "na ordem dos itens da previsão"}.
-                    </p>
-                    <p className="stx-cap-ref" style={{ margin: "0 0 10px" }}>
-                      Esta semana: <b>{diasProdutivosSemana.length} dia{diasProdutivosSemana.length === 1 ? "" : "s"} produtivo{diasProdutivosSemana.length === 1 ? "" : "s"}</b> — definidos na Previsão Semanal.
-                    </p>
-                    <div style={{ maxWidth: 220 }}>
-                      <label className="stx-label">Padrão de dias úteis por semana (semanas novas)</label>
-                      <input
-                        className="stx-input"
-                        value={diasUteisSemana}
-                        onChange={(e) => cadastrosBase.atualizarConfiguracoesEmpresa({ diasUteisSemana: e.target.value })}
-                        placeholder="5"
-                        inputMode="decimal"
-                      />
-                    </div>
-                  </div>
+                <div className="pxcap-context">
+                  <MaquinasDaSemana
+                    grupos={maquinasDaSemanaPorOperacao(operacoes, maquinas, semanaAtualRec, previsoesHook.maquinasEmParada)}
+                    semMaquinaAtiva={maquinas.filter((m) => m.ativo).length === 0}
+                    onAlternar={(id) => { toggleMaquinaIndisponivelSemana(id); }}
+                    diasProdutivos={diasProdutivosSemana.length}
+                    explicacao={`Cruza o previsto com as máquinas marcadas em cada etapa dos produtos, ${verPreco ? "priorizando maior lucro/hora" : "na ordem dos itens da previsão"}.`}
+                  />
+                  <CadastroPermanente
+                    diasUteisSemana={diasUteisSemana}
+                    onAlterar={(valor) => cadastrosBase.atualizarConfiguracoesEmpresa({ diasUteisSemana: valor })}
+                  />
                 </div>
               </div>
             </>
           )}
+          </div>
+          </PrecisionRoot>
         </div>
       </div>
 
