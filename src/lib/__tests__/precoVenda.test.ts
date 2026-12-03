@@ -148,4 +148,17 @@ describe("apresentação: quem pode ver o preço (mesma regra de pode_ver_preco_
     });
     expect(original).toEqual(copia);
   });
+  it("semValoresDeVenda (03/12) remove também valorPosto/valorGrupo/receita/margemPorPeca, mas mantém 'margem' de atingibilidade (tolerância, não R$)", async () => {
+    const { semValoresDeVenda } = await import("@/lib/precoVenda");
+    const limpo = semValoresDeVenda({
+      atingibilidade: { margem: 0.1, produtos: [] },
+      postos: [{ maquinaId: "m", valorPosto: 7, pecas: 3 }], grupos: { valorGrupo: 1 },
+      plano: [{ produtoId: "a", receita: 50, entregavel: 5 }], config: { margemPorPeca: { a: 2 }, objetivo: "EQUILIBRIO" },
+    });
+    expect(limpo).toEqual({
+      atingibilidade: { margem: 0.1, produtos: [] },
+      postos: [{ maquinaId: "m", pecas: 3 }], grupos: {},
+      plano: [{ produtoId: "a", entregavel: 5 }], config: { objetivo: "EQUILIBRIO" },
+    });
+  });
 });

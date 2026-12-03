@@ -123,8 +123,13 @@ export function algumPrecoOculto(itens: readonly { precoOculto?: true }[] | null
 
 // Chaves de valor derivadas do preço de venda nas respostas do simulador da Escala
 // (/api/escala/simular-cobertura): preço unitário, faturamento potencial, valor em risco e o
-// valor marginal usado na ordem dos postos.
-const CHAVES_VALOR_DE_VENDA = new Set(["valorUnitario", "valor_unitario", "valorPotencial", "valorEmRisco", "valorMarginal"]);
+// valor marginal usado na ordem dos postos. Revisão 03/12 (defensiva): também o valor do posto/grupo da Escala
+// (peças × preço), a receita do plano reverso e a margem por peça do plano de corte, caso algum modo do motor
+// venha a incluí-los na resposta (hoje não aparecem; a remoção é inócua quando a chave não existe).
+const CHAVES_VALOR_DE_VENDA = new Set([
+  "valorUnitario", "valor_unitario", "valorPotencial", "valorEmRisco", "valorMarginal",
+  "valorPosto", "valorGrupo", "receita", "margemPorPeca",
+]);
 
 /** Cópia profunda SEM as chaves de valor de venda (para responder a quem não pode ver preço). */
 export function semValoresDeVenda<T>(obj: T): T {
