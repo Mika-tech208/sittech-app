@@ -27,8 +27,9 @@ export default defineConfig({
   projects: [
     { name: "login", testMatch: /login\.e2e\.ts$/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "desktop", testMatch: /navegacao\.e2e\.ts$/, grep: /@desktop/, dependencies: ["login"], use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "desktop-1366", testMatch: /navegacao\.e2e\.ts$/, grep: /@1366/, dependencies: ["login"], use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 768 } } },
     { name: "tablet", testMatch: /navegacao\.e2e\.ts$/, grep: /@tablet/, dependencies: ["login"], use: { ...devices["Desktop Chrome"], viewport: { width: 768, height: 1024 }, hasTouch: true } },
     { name: "smartphone", testMatch: /navegacao\.e2e\.ts$/, grep: /@smartphone/, dependencies: ["login"], use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 }, hasTouch: true } },
-    { name: "capturas", testMatch: /capturas\.e2e\.ts$/, dependencies: ["desktop", "tablet", "smartphone"], use: { ...devices["Desktop Chrome"] } },
+    { name: "capturas", testMatch: /capturas\.e2e\.ts$/, dependencies: ["desktop", "desktop-1366", "tablet", "smartphone"], use: { ...devices["Desktop Chrome"] } },
   ],
 });

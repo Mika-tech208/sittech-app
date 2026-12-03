@@ -256,6 +256,39 @@
 [data-ui="precision"] .pxn-recolher:hover { background: var(--px-selected); color: var(--px-ink); }
 [data-ui="precision"] .pxn-fundo { display: none; }
 
+/* Linha do topo do menu: nome do contexto + "Recolher menu" (ícone; nome acessível e dica no próprio botão). */
+[data-ui="precision"] .pxn-lateral-topo { display: flex; align-items: center; gap: 0; }
+[data-ui="precision"] .pxn-lateral-topo .pxn-ctx-nome { flex: 1; min-width: 0; padding-right: 0; letter-spacing: 0.05em; overflow: hidden; text-overflow: ellipsis; }
+[data-ui="precision"] .pxn-lateral-topo .pxn-recolher { flex-shrink: 0; width: 30px; min-height: 30px; padding: 0; justify-content: center; margin: -6px -8px 0 0; }
+[data-ui="precision"] .pxn-rodape:empty { display: none; }
+
+/*
+ * Refinamento 03/12 — densidade do menu lateral no desktop (≥1024 px): o contexto mais longo (Gestão e
+ * inteligência do admin, 15 itens + Administração + Meta semanal) cabe em 1366×768 sem rolagem. Só espaçamentos;
+ * tela de toque (pointer: coarse) mantém alvos de 44 px em qualquer largura (regra mais abaixo).
+ */
+@media (min-width: 1024px) {
+  [data-ui="precision"] .pxn-lateral { padding: 12px 10px 10px; }
+  [data-ui="precision"] .pxn-ctx-nome { padding-bottom: 6px; }
+  [data-ui="precision"] .pxn-itens { gap: 4px; }
+  [data-ui="precision"] .pxn-grupo { gap: 0; }
+  [data-ui="precision"] .pxn-grupo-rotulo { padding: 8px 10px 3px; line-height: 1.25; }
+  [data-ui="precision"] .pxn-item { min-height: 34px; }
+  [data-ui="precision"] .pxn-rodape { gap: 8px; padding-top: 8px; margin-top: 6px; }
+  [data-ui="precision"] .pxn-admin .pxn-grupo-rotulo { padding-bottom: 4px; }
+  [data-ui="precision"] .pxn-item-admin { padding: 4px 8px; min-height: 0; }
+  [data-ui="precision"] .pxn-meta { gap: 4px; }
+}
+/* telas baixas (ex.: 1366×768, 1280×720): um degrau a mais de compactação */
+@media (min-width: 1024px) and (max-height: 820px) {
+  [data-ui="precision"] .pxn-lateral { padding-top: 10px; padding-bottom: 8px; }
+  [data-ui="precision"] .pxn-itens { gap: 0; }
+  [data-ui="precision"] .pxn-grupo-rotulo { padding: 6px 10px 1px; }
+  [data-ui="precision"] .pxn-item { min-height: 30px; }
+  [data-ui="precision"] .pxn-rodape { gap: 6px; padding-top: 6px; margin-top: 4px; }
+  [data-ui="precision"] .pxn-meta { padding-top: 2px; padding-bottom: 2px; }
+}
+
 /* recolhido (só desktop): trilho de ícones, rótulos continuam acessíveis (sr-only) */
 @media (min-width: 1024px) {
   [data-ui="precision"].pxn-recolhida .pxn-lateral { width: var(--pxn-rail-w); padding-left: 14px; padding-right: 14px; }
@@ -270,6 +303,18 @@
   [data-ui="precision"].pxn-recolhida .pxn-grupo + .pxn-grupo { border-top: 1px solid var(--px-rule); padding-top: 6px; }
   [data-ui="precision"].pxn-recolhida .pxn-admin-itens { grid-template-columns: 1fr; }
   [data-ui="precision"].pxn-recolhida .pxn-item-admin { border: 0; background: transparent; }
+}
+/* recolhido com mouse: trilho um pouco mais denso (largura de 44 px mantida) */
+@media (min-width: 1024px) and (pointer: fine) {
+  [data-ui="precision"].pxn-recolhida .pxn-item { min-height: 38px; }
+}
+
+/* toque em tela larga (notebook/monitor touch): alvos de 44 px como na gaveta */
+@media (min-width: 1024px) and (pointer: coarse) {
+  [data-ui="precision"] .pxn-item,
+  [data-ui="precision"] .pxn-meta { min-height: 44px; }
+  [data-ui="precision"] .pxn-item-admin { min-height: 44px; }
+  [data-ui="precision"] .pxn-lateral-topo .pxn-recolher { width: 44px; min-height: 44px; margin-top: -10px; }
 }
 
 /* contextos com rótulo curto e usuário sem nome em larguras médias */

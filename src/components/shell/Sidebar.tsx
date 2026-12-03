@@ -291,7 +291,16 @@ export default function Sidebar({
             </button>
           ))}
         </div>
-        <p className="pxn-ctx-nome">{nomeCtxLista}</p>
+        {/* Refinamento 03/12: "Recolher menu" sobe para a linha do nome do contexto (libera uma linha no rodapé). */}
+        <div className="pxn-lateral-topo">
+          <p className="pxn-ctx-nome">{nomeCtxLista}</p>
+          <button
+            type="button" className="pxn-recolher" onClick={onToggleRecolhida}
+            aria-label={recolhida ? "Expandir menu" : "Recolher menu"} title={recolhida ? "Expandir menu" : "Recolher menu"}
+          >
+            {recolhida ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+          </button>
+        </div>
 
         <div className="pxn-itens">
           {grupos.map((g, gi) => (
@@ -316,13 +325,6 @@ export default function Sidebar({
               <span className="pxn-meta-sub">da previsão já lançada</span>
             </button>
           )}
-          <button
-            type="button" className="pxn-recolher" onClick={onToggleRecolhida}
-            aria-label={recolhida ? "Expandir menu" : "Recolher menu"} title={recolhida ? "Expandir menu" : "Recolher menu"}
-          >
-            {recolhida ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
-            <span className="pxn-item-rotulo">Recolher menu</span>
-          </button>
         </div>
       </nav>
     </PrecisionRoot>

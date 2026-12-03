@@ -249,3 +249,93 @@ for (const perfil of PERFIS) {
     expect(normal).toEqual(esperado);
   });
 }
+
+// ------------------------------------------------------------------ acessibilidade dos itens (refinamento 03/12)
+/** Todos os controles do menu lateral (itens, Administração, Meta semanal, Recolher). */
+const CONTROLES_LATERAL = ".pxn-lateral [data-nav-item], .pxn-lateral .pxn-meta, .pxn-lateral .pxn-recolher";
+
+/** O controle está inteiro na janela e nada o cobre (o clique/toque cai nele mesmo). */
+async function alcancavelNaTela(p: Page, sel: string, i: number) {
+  return p.locator(sel).nth(i).evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.height === 0 || r.top < 0 || r.bottom > window.innerHeight + 0.5 || r.left < 0 || r.right > window.innerWidth + 0.5) return false;
+    const alvo = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return !!alvo && (alvo === el || el.contains(alvo));
+  });
+}
+
+test("1366×768: menu inteiro sem rolagem, por mouse e por teclado (Tab/Enter), nos 3 contextos @1366", async ({ abrirComo }) => {
+  test.setTimeout(300_000);
+  const p = await abrirComo("admin", "/produtos");
+  await p.addStyleTag({ content: "nextjs-portal{display:none!important}" }); // indicador do Next dev (não existe em produção)
+  for (const [ctx, partida] of [["Gestão e inteligência", "/produtos"], ["Planejamento industrial", "/previsao"], ["Operação", "/producao-real/apontamentos"]] as const) {
+    await p.goto(partida);
+    await esperarShell(p);
+    await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+    await expect(p.locator(".pxn-ctx-nome")).toHaveText(ctx);
+    // nome do contexto inteiro (sem reticências) ao lado do botão de recolher
+    expect(await p.locator(".pxn-ctx-nome").evaluate((e) => e.scrollWidth - e.clientWidth), ctx).toBeLessThanOrEqual(0);
+    // sem rolagem: nenhuma lista com conteúdo escondido e todos os controles inteiros na tela, sem nada por cima
+    expect(await p.locator(".pxn-itens").evaluate((e) => e.scrollHeight - e.clientHeight), ctx).toBeLessThanOrEqual(0);
+    const n = await p.locator(CONTROLES_LATERAL).count();
+    for (let i = 0; i < n; i++) expect(await alcancavelNaTela(p, CONTROLES_LATERAL, i), `${ctx} #${i}`).toBe(true);
+    // teclado: Tab a partir do primeiro controle do menu passa por TODOS os itens, na ordem visual
+    const esperado = await p.locator(".pxn-lateral [data-nav-item]").evaluateAll((els) => els.map((e) => e.getAttribute("data-nav-item")));
+    await p.locator(".pxn-lateral-topo .pxn-recolher").focus();
+    const visitados: string[] = [];
+    for (let i = 0; i < esperado.length + 3; i++) {
+      await p.keyboard.press("Tab");
+      const id = await p.evaluate(() => (document.activeElement?.closest(".pxn-lateral") ? document.activeElement.getAttribute("data-nav-item") : "fora"));
+      if (id === "fora") break;
+      if (id) visitados.push(id);
+    }
+    expect(visitados, ctx).toEqual(esperado);
+  }
+  // Enter abre o item focado (link e item legado); clique de mouse no último item do contexto mais longo
+  await p.goto("/produtos");
+  await esperarShell(p);
+  await p.locator(".pxn-itens [data-nav-item='maquinas']").focus();
+  await p.keyboard.press("Enter");
+  await expect(p).toHaveURL(/\/maquinas$/);
+  await esperarShell(p);
+  await p.locator(".pxn-itens [data-nav-item='custos']").focus();
+  await p.keyboard.press("Enter");
+  await expect(p).toHaveURL(/\?aba=custos$/);
+  await esperarShell(p);
+  await p.locator(".pxn-itens [data-nav-item='prDadosImportados']").click();
+  await expect(p.locator(".pxn-itens [data-nav-item='prDadosImportados']")).toHaveAttribute("aria-current", "page");
+  // Recolher pelo teclado (ícone na linha do contexto) e voltar
+  await p.locator(".pxn-lateral-topo .pxn-recolher").focus();
+  await p.keyboard.press("Enter");
+  await expect(p.getByRole("button", { name: "Expandir menu" })).toBeVisible();
+  await p.getByRole("button", { name: "Expandir menu" }).click();
+  await expect(p.getByRole("button", { name: "Recolher menu" })).toBeVisible();
+});
+
+test("toque: todos os itens da gaveta alcançáveis por rolagem e acionáveis por toque @tablet @smartphone", async ({ abrirComo }) => {
+  test.setTimeout(300_000);
+  const p = await abrirComo("admin", "/produtos");
+  await p.addStyleTag({ content: "nextjs-portal{display:none!important}" }); // indicador do Next dev (não existe em produção)
+  await p.getByRole("button", { name: "Abrir menu" }).tap();
+  const abas = p.locator(".pxn-gaveta-cx .pxn-cx-aba:visible");
+  const nAbas = Math.max(1, await abas.count()); // tablet: contexto vem da barra superior (sem abas na gaveta)
+  for (let a = 0; a < nAbas; a++) {
+    if (await abas.count()) await abas.nth(a).tap();
+    const n = await p.locator(CONTROLES_LATERAL).count();
+    for (let i = 0; i < n; i++) {
+      const el = p.locator(CONTROLES_LATERAL).nth(i);
+      if (!(await el.isVisible())) continue; // "Recolher menu" não existe na gaveta
+      await el.scrollIntoViewIfNeeded();
+      expect(await alcancavelNaTela(p, CONTROLES_LATERAL, i), `aba ${a} #${i}`).toBe(true);
+      expect((await el.boundingBox())!.height, `alvo de toque aba ${a} #${i}`).toBeGreaterThanOrEqual(44);
+    }
+  }
+  // o último item da lista (depois de rolar) abre por toque e fecha a gaveta
+  if (await abas.count()) await abas.first().tap();
+  const ultimo = p.locator(".pxn-itens [data-nav-item]").last();
+  await ultimo.scrollIntoViewIfNeeded();
+  await ultimo.tap();
+  await expect(p).toHaveURL(/\?aba=prDadosImportados$/);
+  await esperarShell(p);
+  await expect(p.locator(".pxn-lateral")).toBeHidden();
+});

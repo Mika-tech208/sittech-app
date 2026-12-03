@@ -65,7 +65,20 @@
 /* Refinamento 02/12: sem ocorrências, "Agora" vira uma linha só (título · mensagem · link). */
 [data-ui="precision"] .pxvg-agora__vazio { margin: 0; font-size: var(--px-fs-sm); }
 @media (max-width: 1599px) {
-  [data-ui="precision"] .px-console > .pxvg-agora--vazio { padding-top: 10px; }
+  [data-ui="precision"] .px-console > .pxvg-agora--vazio { padding-top: 8px; }
+  [data-ui="precision"] .px-console.pxvg-console:has(> .pxvg-agora--vazio) { row-gap: 8px; }
+}
+/* Refinamento 03/12: de 1200 a 1599 px, sem ocorrências, "Agora" vira a 5ª coluna do console (sem faixa
+   extra embaixo das leituras) — o console fica com a altura das leituras. Com ocorrências, nada muda. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  [data-ui="precision"] .px-console.pxvg-console:has(> .pxvg-agora--vazio) {
+    grid-template-columns: minmax(190px, 1fr) repeat(3, minmax(0, 0.8fr)) minmax(160px, 0.85fr);
+  }
+  [data-ui="precision"] .px-console > .pxvg-agora--vazio {
+    grid-column: auto; padding: 0 0 0 20px; border-top: 0; border-left: 1px solid var(--px-console-rule);
+  }
+  [data-ui="precision"] .pxvg-agora--vazio .pxvg-agora__head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  [data-ui="precision"] .pxvg-agora--vazio .pxvg-agora__head .pxvg-link { margin-left: 0; }
 }
 
 /* ---------- duas colunas: (Situação + Paradas) | (Recurso + Atenções) ---------- */
