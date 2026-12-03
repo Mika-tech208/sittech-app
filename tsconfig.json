@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "e2e-navegacao", "e2e-produtos"]
+  "exclude": ["node_modules", "e2e-navegacao", "e2e-produtos", "e2e-previsao"]
 }
