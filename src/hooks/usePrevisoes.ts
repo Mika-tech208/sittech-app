@@ -137,16 +137,19 @@ function itemParaPayloadRPC(it: PrevisaoItem) {
 }
 
 // Lê previsões (sem preço) + o preço dos itens delas pela view de preço.
-async function lerPrevisoesComPreco(filtro?: { id: string }) {
+// `lerPreco: false` (Início sem painel financeiro, 03/12): não pede o preço ao
+// banco — os itens saem com precoOculto, e a gravação continua recusada.
+async function lerPrevisoesComPreco(filtro?: { id: string }, lerPreco = true) {
   const base = supabase.from("previsoes").select(PREVISAO_SELECT);
   const { data, error } = filtro ? await base.eq("id", filtro.id) : await base.order("semana_inicio");
   if (error || !data) return { previsoes: null };
   const linhas = data as unknown as PrevisaoRow[];
-  const precos = await lerPrecosItensPrevisao(supabase, linhas.map((p) => p.id));
+  const precos = lerPreco ? await lerPrecosItensPrevisao(supabase, linhas.map((p) => p.id)) : new Map<string, number>();
   return { previsoes: linhas.map((p) => linhaParaPrevisao(p, precos)) };
 }
 
-export function usePrevisoes(pronto: boolean) {
+export function usePrevisoes(pronto: boolean, opcoes?: { lerPreco?: boolean }) {
+  const lerPreco = opcoes?.lerPreco ?? true;
   const [previsoes, setPrevisoes] = useState<Previsao[]>([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -155,7 +158,7 @@ export function usePrevisoes(pronto: boolean) {
     if (!pronto) return;
     let montado = true;
     (async () => {
-      const { previsoes: lidas } = await lerPrevisoesComPreco();
+      const { previsoes: lidas } = await lerPrevisoesComPreco(undefined, lerPreco);
       if (!montado) return;
       if (!lidas) {
         setErro("Não foi possível carregar as previsões.");
@@ -166,7 +169,7 @@ export function usePrevisoes(pronto: boolean) {
       setLoading(false);
     })();
     return () => { montado = false; };
-  }, [pronto]);
+  }, [pronto, lerPreco]);
 
   // Mesma assinatura do upsertSemana que já existia nas páginas — só troca
   // o destino (Supabase em vez do blob). `campos` só grava as partes que
@@ -199,7 +202,7 @@ export function usePrevisoes(pronto: boolean) {
     // Best-effort — nunca afeta o resultado do save.
     void dispararProcessamentoEscala();
 
-    const { previsoes: recarregadas } = await lerPrevisoesComPreco({ id: String(previsaoId) });
+    const { previsoes: recarregadas } = await lerPrevisoesComPreco({ id: String(previsaoId) }, lerPreco);
     const atualizada = recarregadas?.[0];
     if (!atualizada) {
       setErro("Previsão salva, mas não foi possível recarregar os dados atualizados.");
@@ -211,7 +214,7 @@ export function usePrevisoes(pronto: boolean) {
       return prev.map((p, i) => (i === idx ? atualizada : p));
     });
     return true;
-  }, []);
+  }, [lerPreco]);
 
   // ENCERRAR PRODUTO NA SEMANA (RPC previsao_produto_encerrar): guarda a meta original e zera a demanda restante no banco; depois recarrega a semana.
   const encerrarProduto = useCallback(async (semanaInicio: string, produtoId: string, motivo: string | null): Promise<boolean> => {
@@ -220,12 +223,12 @@ export function usePrevisoes(pronto: boolean) {
     const { error: rpcErro } = await supabase.rpc("previsao_produto_encerrar", { p_previsao_id: prev.data.id, p_produto_id: produtoId, p_motivo: motivo });
     if (rpcErro) { setErro(rpcErro.message.includes("PREVISAO_PRODUTO_JA_ENCERRADO") ? "Este produto já está encerrado nesta semana." : "Não foi possível encerrar o produto nesta semana."); return false; }
     void dispararProcessamentoEscala();
-    const { previsoes: recarregadas } = await lerPrevisoesComPreco({ id: prev.data.id });
+    const { previsoes: recarregadas } = await lerPrevisoesComPreco({ id: prev.data.id }, lerPreco);
     const atualizada = recarregadas?.[0];
     if (!atualizada) { setErro("Produto encerrado, mas não foi possível recarregar os dados atualizados."); return true; }
     setPrevisoes((p) => p.map((x) => (x.semanaInicio === semanaInicio ? atualizada : x)));
     return true;
-  }, []);
+  }, [lerPreco]);
 
   // Paradas de máquina (e bloqueios manuais da Escala) abertas agora: mesma verdade da Escala. O estado bruto `previsoes` segue só com o que está gravado.
   const indisponiveis = useMaquinasIndisponiveisAgora(pronto);

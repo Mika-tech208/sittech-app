@@ -121,7 +121,10 @@ function linhaParaProduto(p: ProdutoRow): Produto {
   };
 }
 
-export function useProdutos(pronto: boolean) {
+// `lerPreco: false` (Início sem painel financeiro, 03/12): não pede o preço ao banco; os produtos saem com
+// precoOculto (a gravação de preço continua protegida pela marca).
+export function useProdutos(pronto: boolean, opcoes?: { lerPreco?: boolean }) {
+  const lerPreco = opcoes?.lerPreco ?? true;
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -136,7 +139,7 @@ export function useProdutos(pronto: boolean) {
           .select(PRODUTO_COM_ROTEIRO_SELECT)
           .order("created_at")
           .order("ordem", { referencedTable: "roteiro_etapas" }),
-        lerPrecosProdutos(supabase),
+        lerPreco ? lerPrecosProdutos(supabase) : Promise.resolve(new Map<string, number>()),
       ]);
       if (!montado) return;
       if (error) {
@@ -164,7 +167,7 @@ export function useProdutos(pronto: boolean) {
       setLoading(false);
     })();
     return () => { montado = false; };
-  }, [pronto]);
+  }, [pronto, lerPreco]);
 
   const criarProduto = useCallback(async (payload: ProdutoPayload): Promise<Produto | null> => {
     const { data: prodRow, error: prodErro } = await supabase

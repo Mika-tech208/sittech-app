@@ -122,3 +122,17 @@ export function temAlgumaPermissaoProducaoReal(
     temPermissao(usuarioLogado, "ausencias_funcionarios")
   );
 }
+
+// Painel financeiro do Início (lucro, faturamento, imposto, custo total, ponto de
+// equilíbrio, meta semanal, previsto/realizado da semana em R$, custos): só admin
+// ou Financeiro — a mesma regra do card "Meta semanal" do Sidebar. Os demais
+// perfis continuam entrando no Início pelas regras de rota de sempre (não muda
+// redirecionamento nem acesso a rota), mas veem só o aviso e as contagens.
+// Segurança 03/12: antes a tela usava a regra do PREÇO (admin, financeiro,
+// produtos, previsao), e perfis Produtos/Previsão sem Financeiro viam meta e
+// custos (estes como "R$ 0,00", pela RLS de custos).
+export function podeVerPainelFinanceiro(
+  usuarioLogado: { papel: "admin" | "usuario"; permissoes?: string[] } | null | undefined
+): boolean {
+  return temPermissao(usuarioLogado, "financeiro");
+}
