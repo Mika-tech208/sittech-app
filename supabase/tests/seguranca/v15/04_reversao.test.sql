@@ -49,8 +49,8 @@ union all select 'SO_DEPOIS|' || item from (select item from imp_depois except s
 
 select pg_temp.chk((select count(*) from imp_antes) > 2000, 'pré: impressão digital coletada (políticas, privilégios de tabela e de coluna, funções, views, gatilhos, default ACL)');
 select pg_temp.chk(exists (select item from imp_meio except select item from imp_antes), 'V15 altera o catálogo (sanidade)');
-select pg_temp.chk((select count(*) from imp_meio where item like 'FUN|%__nucleo%') - (select count(*) from imp_antes where item like 'FUN|%__nucleo%') = 7,
-  'V15: 7 corpos originais preservados como __nucleo (4 de lançamento + converter + editar sem produção + excluir)');
+select pg_temp.chk((select count(*) from imp_meio where item like 'FUN|%__nucleo%') - (select count(*) from imp_antes where item like 'FUN|%__nucleo%') = 8,
+  'V15: 8 corpos originais preservados como __nucleo (4 de lançamento + converter + editar sem produção + excluir + obter_indicadores_producao)');
 -- os corpos dos núcleos são byte a byte os originais (md5 do prosrc igual ao da função de mesmo nome antes)
 select pg_temp.chk(not exists (
     select 1 from imp_meio m where m.item like 'FUN|%__nucleo(%' and m.item not like 'FUN|editar_apontamento_producao__nucleo%' and m.item not like 'FUN|calcular_%' and m.item not like 'FUN|abrir_%'

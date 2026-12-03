@@ -19,6 +19,11 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
+-- F. obter_indicadores_producao (03/12): remove o invólucro e devolve o nome ao corpo original (EXECUTE de authenticated de antes)
+drop function public.obter_indicadores_producao(date, date, uuid, uuid, uuid, uuid, text);
+alter function public.obter_indicadores_producao__nucleo(date, date, uuid, uuid, uuid, uuid, text) rename to obter_indicadores_producao;
+grant execute on function public.obter_indicadores_producao(date, date, uuid, uuid, uuid, uuid, text) to authenticated;
+
 -- D. calcular_valor_atribuido_operacao: invólucro original da proposta (literal, bloco 4)
 create or replace function public.calcular_valor_atribuido_operacao(p_produto_id uuid, p_operacao_id uuid, p_periodo_id text) returns numeric
 language plpgsql stable security definer set search_path = public, pg_temp as $$
