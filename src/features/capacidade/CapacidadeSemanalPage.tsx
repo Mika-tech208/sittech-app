@@ -36,7 +36,7 @@ import {
 import { resolverDiasProdutivos } from "@/features/capacidade/diasEEquipe";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
 import {
-  calcularItensSemanaAgregados, calcularCapacidadeInicialPorMaquina, calcularAlocacaoSemanal,
+  calcularItensSemanaAgregados, calcularCapacidadeInicialPorMaquina, calcularAlocacaoSemanal, prioridadeNeutra,
 } from "@/features/capacidade/calculations";
 import type { Produto } from "@/types/domain";
 
@@ -91,6 +91,9 @@ export default function CapacidadeSemanalPage() {
     [funcionarios, fixedCosts, horasPorDiaCalc, diasUteis]
   );
   const getLucroHora = (produto: Produto) => calcularMargemProduto(produto, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao).lucroHora;
+  // V15 (03/12): sem autorização de preço, a alocação NÃO prioriza por lucro/hora (seria calculado com preço 0 e,
+  // com o preço real, revelaria a rentabilidade) — segue a ordem dos itens da previsão. Quem vê preço: sem mudança.
+  const prioridadeAlocacao = verPreco ? getLucroHora : prioridadeNeutra;
 
   const [semanaAtual, setSemanaAtual] = useState(() => toISODate(mondayOf(new Date())));
   const semanaAtualRec = useMemo(() => selecionarSemana(previsoes, semanaAtual), [previsoes, semanaAtual]);
@@ -120,9 +123,9 @@ export default function CapacidadeSemanalPage() {
   const alocacaoSemanal = useMemo(
     () => indicadorOuIndisponivel(semanaAtualRec.itens.map((i) => i.produtoId), modelosRotas, () => calcularAlocacaoSemanal(
       itensSemanaAgregados, semanaAtualRec.itens, produtos, capacidadeInicialPorMaquina, periodosComDuracao, maquinas, operacoes,
-      horasPorMaquinaSemana, duracaoMediaPeriodo, getLucroHora
+      horasPorMaquinaSemana, duracaoMediaPeriodo, prioridadeAlocacao
     )),
-    [itensSemanaAgregados, semanaAtualRec, produtos, capacidadeInicialPorMaquina, periodosComDuracao, custoHoraPorOperacao, custoHoraEmpresa, maquinas, operacoes, horasPorMaquinaSemana, duracaoMediaPeriodo, modelosRotas]
+    [itensSemanaAgregados, semanaAtualRec, produtos, capacidadeInicialPorMaquina, periodosComDuracao, custoHoraPorOperacao, custoHoraEmpresa, maquinas, operacoes, horasPorMaquinaSemana, duracaoMediaPeriodo, modelosRotas, verPreco]
   );
 
   // ---- estatísticas do resumo — puras contagens/somas sobre alocacaoSemanal
@@ -282,7 +285,7 @@ export default function CapacidadeSemanalPage() {
                   <p className="stx-cap-resumo-linha">
                     <span className="stx-cap-resumo-icone on">✓</span>
                     <span>
-                      <b>{alocacaoSemanal.resumo.atendidos.map((r) => r.produtoNome).join(", ")}</b> {alocacaoSemanal.resumo.atendidos.length > 1 ? "foram priorizados" : "foi priorizado"} e saem 100% da previsão — {alocacaoSemanal.resumo.atendidos.length > 1 ? "são" : "é"} quem dá mais lucro por hora de máquina usada.
+                      <b>{alocacaoSemanal.resumo.atendidos.map((r) => r.produtoNome).join(", ")}</b> {alocacaoSemanal.resumo.atendidos.length > 1 ? "foram priorizados" : "foi priorizado"} e saem 100% da previsão — {verPreco ? <>{alocacaoSemanal.resumo.atendidos.length > 1 ? "são" : "é"} quem dá mais lucro por hora de máquina usada.</> : "na ordem dos itens da previsão."}
                     </span>
                   </p>
                 )}
@@ -342,7 +345,7 @@ export default function CapacidadeSemanalPage() {
                   <div className="stx-cap-section">
                     <div className="stx-cap-section-head">
                       <h2 className="stx-cap-section-title">Alocação por produto</h2>
-                      <span className="stx-cap-ref">ordenado pelo maior lucro/hora</span>
+                      <span className="stx-cap-ref">{verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}</span>
                     </div>
                     {!verPreco && <AvisoPrecoOculto style={{ margin: "0 0 10px" }} />}
                     <div className="stx-cap-table-head">
@@ -439,7 +442,7 @@ export default function CapacidadeSemanalPage() {
                   <div>
                     <h2 className="stx-cap-section-title" style={{ fontSize: 15 }}>Capacidade disponível</h2>
                     <p className="stx-cap-ref" style={{ margin: "8px 0 14px" }}>
-                      Cruza o previsto com as máquinas marcadas em cada etapa dos produtos, priorizando maior lucro/hora.
+                      Cruza o previsto com as máquinas marcadas em cada etapa dos produtos, {verPreco ? "priorizando maior lucro/hora" : "na ordem dos itens da previsão"}.
                     </p>
                     <p className="stx-cap-ref" style={{ margin: "0 0 10px" }}>
                       Esta semana: <b>{diasProdutivosSemana.length} dia{diasProdutivosSemana.length === 1 ? "" : "s"} produtivo{diasProdutivosSemana.length === 1 ? "" : "s"}</b> — definidos na Previsão Semanal.
