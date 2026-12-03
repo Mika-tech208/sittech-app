@@ -1,0 +1,5 @@
+﻿# Migrations pendentes
+
+Arquivos aqui NÃO estão aplicados em PROD e não devem ser aplicados sem autorização explícita.
+
+- `20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql`: revogação final da V15 (etapa 4). Só depois de V15-1 + app V15 estáveis por um turno e autorização do usuário. Ao aplicar, mover para `supabase/migrations`. Reversão: `supabase/rollbacks/` (mesmo nome).
