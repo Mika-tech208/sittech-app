@@ -6,9 +6,11 @@
 -- Muda o que perfis de Produção Real sem Financeiro/Custo por hora veem: Economia (custo/peça, custo total),
 -- Paradas (custo ocioso), Desvios de custo passam a "não disponível" (as telas já tratam NULL). Admin, Financeiro e
 -- Custo por hora: idêntico. Nenhum motor, nenhum dado gravado muda.
--- RESÍDUO que esta migration NÃO fecha: calcular_custo_hora_operacao_vigente(operacao) continua executável por
--- quem tem chave de Produção Real, porque o núcleo do lançamento (registrar_apontamento_producao_core) o chama
--- para congelar o custo/hora no apontamento; fechar exigiria mudar o núcleo (fora do escopo).
+-- 04/12 (rebase sobre origin/main f10e322): fica em supabase/pendentes/ junto da V15-4, da qual depende.
+-- Também fecha a chamada DIRETA de calcular_custo_hora_operacao_vigente(operacao) pelo navegador (antes executável por
+-- quem tinha qualquer chave de Produção Real, inclusive o operador): o núcleo do lançamento
+-- (registrar_apontamento_producao_core), a edição, a conversão, a regularização e calcular_valor_atribuido_operacao__nucleo
+-- são SECURITY DEFINER (dono postgres) e continuam chamando a função normalmente; nenhuma tela a chama direto.
 -- Reversão: supabase/rollbacks/20261203120200_seguranca_r2_custos_so_financeiro.sql (antes de reverter a V15-4/V15-1).
 
 do $$ begin
@@ -91,3 +93,6 @@ grant execute on function public.obter_paradas_producao(date, date, uuid, uuid, 
 --    DEFINER e o servidor, service_role, continuam lendo)
 revoke select (custo_hora_operacao_vigente, custo_operacional_periodo_vigente, custo_unitario_referencia_periodo_vigente)
   on public.apontamentos_producao from authenticated;
+
+-- 4. custo/hora da operação: fora da chamada direta do navegador (os núcleos DEFINER continuam chamando)
+revoke execute on function public.calcular_custo_hora_operacao_vigente(uuid) from authenticated;

@@ -69,12 +69,41 @@ Caminhos abaixo: `SEG = C:\dev\sittech-app\.worktrees\precision-ui-fase0\supabas
 
 ## 3. Turno de validação (dia seguinte ao deploy)
 
+### 3.1 Consultas de leitura em PROD — 04/12/2026, às 09:00, 13:30 e 16:30 (atualizado 03/12 à noite)
+
+Todas somente leitura, pela ferramenta de sempre. Nesta máquina a política do PowerShell bloqueia `-File` sem `-ExecutionPolicy Bypass` (vale só para o processo; não muda configuração):
+
+```powershell
+$SEG = "C:\dev\sittech-app\.worktrees\precision-ui-fase0\supabase\tests\seguranca"
+# (1) nos 3 horários — checklist do turno (novo): apontamentos/preço congelado, histórico, ocorrências, previsões, produtos, Escala, erros
+& powershell -NoProfile -ExecutionPolicy Bypass -File C:\dev\ferramentas\prod-leitura.ps1 -Arquivo "$SEG\v15\runbook\04-turno-validacao.sql" -SoValores
+# (2) nos 3 horários — volume de hoje × média dos 5 dias úteis
+& powershell -NoProfile -ExecutionPolicy Bypass -File C:\dev\ferramentas\acompanhar-autorizacao.ps1
+# (3) só às 09:00 — smoke por perfil (views, coluna, apontamentos 7 dias) e privilégios por coluna (devem continuar "true" na V15-1)
+& powershell -NoProfile -ExecutionPolicy Bypass -File C:\dev\ferramentas\prod-leitura.ps1 -Arquivo "$SEG\v15\runbook\02-smoke-leitura-v15.sql" -SoValores
+& powershell -NoProfile -ExecutionPolicy Bypass -File C:\dev\ferramentas\prod-leitura.ps1 -Arquivo "$SEG\v15\runbook\03-impressao-colunas-v15.sql" -SoValores
+```
+
+Como ler o `04-turno-validacao.sql` (saída `secao|item|valor`, sem preço/custo/R$):
+- **Toda linha com `ALERTA` deve ser 0.** Qualquer valor diferente: anotar os ids da linha "ids com ALERTA", não corrigir nada, avisar o usuário e seguir a seção 6 se for preço congelado errado.
+- `0 contexto`: V15-1 = `true`; coluna legível = `true` (V15-4 ainda não aplicada); R2 = `false`.
+- `1 apontamentos`: "lançados no dia" deve acompanhar a média (09:00 ≈ faixa "até 09h"; 13:30 ≈ 50–60% da média; 16:30 ≈ 80–90%). Queda forte = possível bloqueio de permissão → olhar os logs do Postgres (painel Supabase, `42501`/`AUTZ_`/`permission denied`).
+- `preço congelado = preço vigente` deve ser igual ao número de apontamentos com status de produção. "Diferente, produto alterado DEPOIS" é esperado (troca de preço no dia, o congelado fica com o antigo).
+- `2 historico`: edições/exclusões na faixa da média; nenhuma edição pode mudar o preço congelado sem trocar o produto.
+- `4 previsoes` / `5 produtos`: nenhum item ou produto ativo com preço nulo/zero (a trava `precoOculto` da V15 impede gravar 0).
+- `6 escala` / `7 erros`: 0 eventos pendentes antigos, 0 erros (inclusive de permissão).
+
+Referência (03/12, dia da publicação, leitura às 19:04): 131 lançados (média 130,6), 72 com preço congelado = vigente (os outros 59 são "sem produção"), 1 edição, 0 em todos os ALERTA, Escala sem eventos pendentes.
+Testado no banco isolado (`sittech_e2e_aud` e `sittech_isolado`, dia 01/12) e com um caso negativo (preço congelado adulterado e evento da Escala com erro AUTZ, dentro de transação desfeita): os 3 ALERTA correspondentes acusaram 1.
+
+### 3.2 Checklist do turno
+
 Nos horários de sempre (≈09:00, 13:30, 16:30):
 - [ ] `acompanhar-autorizacao.ps1`: lançamentos ≥ 70% da média e edições/exclusões normais.
 - [ ] Logs do Postgres (painel Supabase → Logs → Postgres): 0 `42501`/`AUTZ_`/`permission denied` vindos de perfil legítimo.
 - [ ] Supervisão: lançar, editar, sem produção, retroativo e ausência funcionaram? Alguma tela mostrou "permissão negada" ou "—" onde antes havia número?
 - [ ] Admin: Início, Previsão, Indicadores, Capacidade e Produtos com os mesmos números do dia anterior (mesmo método da validação local).
-- [ ] Preço congelado: os apontamentos do dia têm `valor_unitario_produto_vigente` = preço do produto (consulta de leitura como admin).
+- [ ] Preço congelado: os apontamentos do dia têm `valor_unitario_produto_vigente` = preço do produto (`04-turno-validacao.sql`, seção 1, ALERTA = 0).
 Qualquer falha → seção 6 (reverter o app pela Vercel e/ou a V15-1); **não ampliar permissão às pressas**.
 
 ## 4. Etapa V15-4 (revogação final) — AGUARDA AUTORIZAÇÃO
@@ -87,13 +116,13 @@ Pré-condições: etapas 1 e 2 no ar e estáveis por 1 turno (seção 3 sem falh
 5. Repetir o checklist da seção 3 no turno seguinte.
 
 ## 5. R2 (custos operacionais) — decisão pendente, NÃO faz parte desta publicação
-Migration independente na branch `sec/r2-custos-historico`; exige V15-1 e V15-4. Hoje afeta 0 contas em PROD (nenhum usuário com histórico sem Financeiro). Detalhes e testes em `seguranca/v15-publicacao-resultados.md` §R2.
+Branch `sec/r2-custos-historico` (04/12: rebaseada sobre `origin/main` f10e322, commit `7c83c9c`), arquivo `supabase/pendentes/20261203120200_seguranca_r2_custos_so_financeiro.sql`; exige V15-1 e V15-4 (aplicar depois da etapa 4; ao aplicar, mover para `supabase/migrations`). Agora também tira do navegador a chamada direta de `calcular_custo_hora_operacao_vigente` (o lançamento continua: os chamadores são SECURITY DEFINER; teste r2/01 41/41). **Correção (auditoria 04/12):** não afeta 0 contas — os **2 operadores** de PROD (chaves de Produção Real, sem Financeiro/Custo por hora) hoje conseguem ler pela API direta as 3 colunas de custo do apontamento e chamar a função de custo/hora; nenhuma tela mostra. Detalhes: `seguranca/AUDITORIA-PERFIS-POS-V15.md` §R2.
 
 ## 6. Reversões (cada uma em transação única, segundos, sem mexer em dados)
 
 | Para desfazer | Comando | Estado resultante (impressão esperada) |
 |---|---|---|
-| R2 | `prod-executar.ps1 -Acao arquivo -Arquivo <branch sec/r2>\supabase\rollbacks\20261203120200_seguranca_r2_custos_so_financeiro.sql` | `apos-v15-1-v15-4.txt` |
+| R2 | `prod-executar.ps1 -Acao arquivo -Arquivo C:\dev\sittech-app\.worktrees\sec-r2\supabase\rollbacks\20261203120200_seguranca_r2_custos_so_financeiro.sql` | `apos-v15-1-v15-4.txt` |
 | V15-4 | `... -Arquivo "$BR\rollbacks\20261203120100_seguranca_v15_4_revogacao_coluna_preco.sql"` | `apos-v15-1.txt` |
 | V15-1 | `... -Arquivo "$BR\rollbacks\20261203120000_seguranca_v15_1_preco_protegido.sql"` (recusa se a V15-4 ainda estiver aplicada) | `apos-etapa-1-2-3.txt` |
 | App | Vercel → *Instant Rollback* do deploy anterior | — |

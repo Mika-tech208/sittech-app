@@ -5,6 +5,8 @@
 --   (3) colunas de custo congeladas no apontamento: 42501 para o navegador; demais colunas legíveis;
 --   (4) o lançamento do operador grava EXATAMENTE o mesmo (custo/hora congelado incluído) com e sem R2;
 --   (5) reversão do R2 = catálogo idêntico ao "V15 completo".
+--   (6) 04/12: calcular_custo_hora_operacao_vigente fora da chamada direta do navegador (42501 para todos os perfis),
+--       e todo chamador interno dela é SECURITY DEFINER (o lançamento continua: ver (4)).
 begin;
 \ir ../v15/_v15_comum.sql
 
@@ -33,6 +35,7 @@ insert into r2_expr values
   ('ind_conj',    '(select md5(coalesce(string_agg(to_jsonb(t)::text, ''|'' order by to_jsonb(t)::text), '''')) from public.obter_indicadores_producao(''2000-01-01'', ''2100-01-01'') t)'),
   ('ind_conj_sc', '(select md5(coalesce(string_agg(x, ''|'' order by x), '''')) from (select (to_jsonb(t) - ''custo_hora_operacao_vigente'' - ''custo_operacional_periodo_vigente'' - ''custo_unitario_referencia_periodo_vigente'')::text x from public.obter_indicadores_producao(''2000-01-01'', ''2100-01-01'') t) y)'),
   ('col_custo',   '(select count(custo_hora_operacao_vigente) from public.apontamentos_producao)'),
+  ('fn_custo',    '(select count(public.calcular_custo_hora_operacao_vigente(o.id)) from (select id from public.operacoes order by id limit 3) o)'),
   ('col_outras',  '(select count(*) from (select id, data, periodo_id, quantidade_produzida, meta_periodo_vigente, funcionario_id from public.apontamentos_producao) x)');
 grant select on r2_expr to public;
 create temp table r2_med (fase text, perfil text, nome text, valor text, primary key (fase, perfil, nome));
@@ -125,6 +128,13 @@ select pg_temp.chk(pg_temp.valor_como('so_historico', 'public.pode_ver_custo_ope
   'R2: pode_ver_custo_operacional — admin/financeiro/custo_hora true; histórico puro false; anon sem EXECUTE');
 select pg_temp.chk((:'cap_sem')::jsonb -> 'recusas' = 'null'::jsonb and :'cap_sem' = :'cap_com',
   'R2: o lançamento/edição/conversão/exclusão do operador grava EXATAMENTE o mesmo (custo/hora congelado incluído)');
+select pg_temp.chk(pg_temp.v('v15', 'comum', 'fn_custo')::int > 0 and pg_temp.v('v15', 'so_historico', 'fn_custo')::int > 0,
+  'antes do R2 (prova): operador e histórico chamam calcular_custo_hora_operacao_vigente direto e recebem o custo/hora');
+select pg_temp.chk(pg_temp.v('r2', p, 'fn_custo') like 'ERRO[42501]%', 'R2: ' || p || ' — calcular_custo_hora_operacao_vigente direto recusado (42501)')
+  from unnest(array['comum', 'so_historico', 'so_ocorr', 'so_custo_hora', 'hist_fin', 'admin']) p;
+select pg_temp.chk(not exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname <> 'calcular_custo_hora_operacao_vigente'
+                                  and p.prosrc ~ 'calcular_custo_hora_operacao_vigente' and not p.prosecdef),
+  'R2: todo chamador interno de calcular_custo_hora_operacao_vigente é SECURITY DEFINER (não depende do EXECUTE do navegador)');
 select pg_temp.chk(not exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'obter_paradas_producao__nucleo'
                                   and (has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute'))),
   'R2: núcleo de obter_paradas_producao fora do navegador');
@@ -136,6 +146,6 @@ select pg_temp.chk(not exists (select item from imp_v15 except select item from 
   'REVERSÃO R2: catálogo idêntico ao da V15 completa (funções com definição/ACL, privilégios por coluna e de tabela)');
 select pg_temp.medir('rev');
 select pg_temp.chk(pg_temp.v('rev', p, n) = pg_temp.v('v15', p, n), 'REVERSÃO R2: ' || p || ' volta ao de antes (' || n || ')')
-  from unnest(array['admin', 'so_historico', 'comum']) p, unnest(array['ind_conj', 'par_tudo', 'col_custo']) n;
+  from unnest(array['admin', 'so_historico', 'comum']) p, unnest(array['ind_conj', 'par_tudo', 'col_custo', 'fn_custo']) n;
 
 rollback;
