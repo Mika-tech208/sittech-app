@@ -137,6 +137,7 @@ export default function CoberturaEquipe({ semanaInicio, itens, modoSimulacao, sa
   const [aviso, setAviso] = useState<string | null>(null);
   const [expandido, setExpandido] = useState(false);
   const [gravando, setGravando] = useState(false);
+  const [indisponivelServidor, setIndisponivelServidor] = useState(false); // a rota respondeu "indisponível" (semana no modo produto único)
   const seq = useRef(0);
   const jaAnalisou = useRef(false);
 
@@ -152,6 +153,7 @@ export default function CoberturaEquipe({ semanaInicio, itens, modoSimulacao, sa
     setConfirmando(false);
     setErro(null);
     setAviso(null);
+    setIndisponivelServidor(false);
     jaAnalisou.current = false;
   }, [assinatura, salvos, salvosEtapas]);
 
@@ -181,6 +183,15 @@ export default function CoberturaEquipe({ semanaInicio, itens, modoSimulacao, sa
       setCarregando(false);
       if (!resp.ok) {
         setErro(resp.erro);
+        return;
+      }
+      if ("indisponivel" in resp) {
+        // sem números: nada de análise/sugestão (nunca zero); o bloco passa a mostrar só a mensagem, como no caso decidido pelos itens
+        setAnalise(null);
+        setSugestao(null);
+        setSugestaoWip(null);
+        setRecGlobal(null);
+        setIndisponivelServidor(true);
         return;
       }
       jaAnalisou.current = true;
@@ -283,7 +294,8 @@ export default function CoberturaEquipe({ semanaInicio, itens, modoSimulacao, sa
   if (cob && analise && cob.minutosDisponiveis > 0) resumoCab += ` · Previsto: ${ROTULO_STATUS[analise.atingibilidade.status]}`;
 
   // Produto com rotas alternativas: a simulação (gerarEscala por ordem) e as sugestões de adicional/WIP/máquina não valem. Nada é consultado; o bloco só mostra a mensagem.
-  if (algumProdutoComRotasAlternativas(itens.map((i) => i.produtoId), modelosRotas)) {
+  // O servidor decide também pela SEMANA (modo produto único), mesmo sem item de rotas alternativas: a resposta "indisponível" tem o mesmo tratamento.
+  if (indisponivelServidor || algumProdutoComRotasAlternativas(itens.map((i) => i.produtoId), modelosRotas)) {
     return (
       <div className="stx-panel" data-testid="cobertura-indisponivel">
         <p className="stx-panel-title">Cobertura da equipe</p>
