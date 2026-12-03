@@ -33,13 +33,16 @@ import { AVISO_PRIMEIRA_GERACAO } from "@/features/escala/types";
 import GradeEscala from "./components/GradeEscala";
 import AlertasEscala from "./components/AlertasEscala";
 import { BloquearModal, TrocaModal, MOTIVOS_INDISPONIBILIDADE } from "./components/ModaisEscala";
-import { ESTILOS_ESCALA } from "./components/estilos";
 import { validarTroca } from "./rotacao";
 import { primeiroPeriodoAfetado } from "./disponibilidade";
 import { epochMsNoFuso } from "./tempo";
 import { useLiberacaoDia } from "./fechamento/useLiberacaoDia";
 import RelatoriosEscalaModal from "./components/RelatoriosEscalaModal";
 import { buscarLista, finalAutomaticoDisponivel } from "./relatoriosApi";
+import { FileText, RefreshCw } from "lucide-react";
+import { Alert, Button, PageHeader, PrecisionRoot, Spinner, WeekSelector } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "./escala.css";
 
 function rotuloDia(data: string): string {
   return new Date(data + "T00:00:00").toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
@@ -232,10 +235,12 @@ export default function EscalaProducaoPage() {
   const aEditar = edicao ? alocacoesDoDia.find((a) => a.periodoId === edicao.periodoId && a.funcionarioId === edicao.funcionarioId) : null;
   const ultimaAtualizacao = estado.dias.reduce((m, d) => (d.atualizadoEm > m ? d.atualizadoEm : m), "");
 
+  const hojeIso = toISODate(new Date(agoraMs));
+  const indisponiveisNoPainel = maquinasPainel.filter((mid) => estado.indisponibilidades.some((i) => i.maquinaId === mid)).length;
+
   return (
     <div className="stx-root">
       <GlobalStyles cores={cores} />
-      <style>{ESTILOS_ESCALA}</style>
       <div className="stx-layout">
         {sidebar}
         <div className="stx-content-wrapper">
@@ -244,66 +249,81 @@ export default function EscalaProducaoPage() {
             tema={tema} onToggleTema={() => setTema((t) => (t === "dark" ? "light" : "dark"))}
             usuarioLogado={auth.usuarioLogado} abaAtiva="escalaProducao" onAbrirMenu={shell.abrirGaveta}
           />
-          <div className="stx-header">
-            <div>
-              <div className="stx-esc-nav">
-                <button type="button" className="stx-esc-pill" aria-label="Semana anterior" onClick={() => setSemana(shiftWeek(semana, -1))}>‹</button>
-                <span style={{ fontSize: 14 }}>{weekLabel(semana)}</span>
-                <button type="button" className="stx-esc-pill" aria-label="Próxima semana" onClick={() => setSemana(shiftWeek(semana, 1))}>›</button>
+          {/* Precision UI (Fase 6): só o conteúdo da Escala fica no escopo do design system; dados, ações e textos são os mesmos. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxesc-root">
+          <div className="pxesc-page" data-testid="escala-pagina">
+          <PageHeader
+            title="Escala de Produção"
+            extra={<WeekSelector label={<span data-testid="esc-semana">{weekLabel(semana)}</span>} onPrevious={() => setSemana(shiftWeek(semana, -1))} onNext={() => setSemana(shiftWeek(semana, 1))} />}
+            actions={
+              <>
+                <span className="pxesc-selo" data-testid="esc-selo"><SeloFechamento /></span>
+                {podeRelatorios && (
+                  <Button data-testid="esc-acao" icon={<FileText size={17} />} onClick={() => setRelatoriosAberto(true)} disabled={!estado.previsaoId}>GERAR PDF{finalDisponivel ? ` · FINAL DISPONÍVEL (v${finalDisponivel.versao})` : ""}</Button>
+                )}
+                <Button data-testid="esc-acao" variant="primary" icon={<RefreshCw size={17} />} onClick={onGerar} disabled={escala.acaoEmAndamento || !estado.previsaoId}>
+                  {escala.acaoEmAndamento ? "Processando…" : estado.dias.length === 0 ? "Gerar escala" : "Regerar a partir do próximo período"}
+                </Button>
+              </>
+            }
+          />
+
+          <div className="pxesc-avisos">
+            {planoFuturo && <div className="pxesc-aviso-plano" data-testid="esc-aviso"><PlanoFuturoSelo /></div>}
+            {mensagem && <div data-testid="esc-aviso"><Alert tone={mensagem.tipo === "erro" ? "critical" : mensagem.tipo === "ok" ? "success" : "info"} live={mensagem.tipo === "erro" ? "assertive" : "polite"}>{mensagem.texto}</Alert></div>}
+            {escala.erro && <div data-testid="esc-aviso"><Alert tone="critical">{escala.erro}</Alert></div>}
+            {estado.primeiraGeracaoEmAndamento && <div data-testid="esc-aviso"><Alert tone="warning">{AVISO_PRIMEIRA_GERACAO}</Alert></div>}
+            {estado.eventosEsgotados > 0 && (
+              <div data-testid="esc-aviso">
+                <Alert tone="critical" action={
+                  <Button size="sm" onClick={async () => {
+                    const msg = await escala.tentarNovamente();
+                    setMensagem(msg ? { tipo: "erro", texto: msg } : { tipo: "ok", texto: "Atualização reenviada para processamento." });
+                  }} disabled={escala.acaoEmAndamento}>Tentar novamente</Button>
+                }>
+                  Uma atualização automática da escala não pôde ser processada.{" "}
+                </Alert>
               </div>
-              <h1 className="stx-title">Escala de Produção</h1>
-              <SeloFechamento />
-            </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {podeRelatorios && (
-                <button type="button" className="stx-add-btn" onClick={() => setRelatoriosAberto(true)} disabled={!estado.previsaoId}>GERAR PDF{finalDisponivel ? ` · FINAL DISPONÍVEL (v${finalDisponivel.versao})` : ""}</button>
-              )}
-              <button type="button" className="stx-add-btn" onClick={onGerar} disabled={escala.acaoEmAndamento || !estado.previsaoId}>
-                {escala.acaoEmAndamento ? "Processando…" : estado.dias.length === 0 ? "Gerar escala" : "Regerar a partir do próximo período"}
-              </button>
-            </div>
+            )}
+            {(estado.eventosPendentes > 0 || estado.eventosComErro > 0) && (
+              <div data-testid="esc-aviso">
+                <Alert tone="warning" action={<Button size="sm" onClick={() => escala.processarPendentes()} disabled={escala.acaoEmAndamento}>Processar agora</Button>}>
+                  {estado.eventosPendentes > 0 && `${estado.eventosPendentes} alteração(ões) aguardando recálculo. `}
+                  {estado.eventosComErro > 0 && `${estado.eventosComErro} com erro (nova tentativa automática). `}
+                </Alert>
+              </div>
+            )}
           </div>
-          {relatoriosAberto && podeRelatorios && <RelatoriosEscalaModal semanaInicio={semana} onFechar={() => { setRelatoriosAberto(false); setRelatoriosVersao((v) => v + 1); }} />}
 
-          {planoFuturo && <PlanoFuturoSelo />}
-          {mensagem && <div className={`stx-esc-banner ${mensagem.tipo === "erro" ? "erro" : "info"}`}>{mensagem.texto}</div>}
-          {escala.erro && <div className="stx-esc-banner erro">{escala.erro}</div>}
-          {estado.primeiraGeracaoEmAndamento && <div className="stx-esc-banner">{AVISO_PRIMEIRA_GERACAO}</div>}
-          {estado.eventosEsgotados > 0 && (
-            <div className="stx-esc-banner">
-              Uma atualização automática da escala não pôde ser processada.{" "}
-              <button type="button" className="stx-esc-btn" onClick={async () => {
-                const msg = await escala.tentarNovamente();
-                setMensagem(msg ? { tipo: "erro", texto: msg } : { tipo: "ok", texto: "Atualização reenviada para processamento." });
-              }} disabled={escala.acaoEmAndamento}>Tentar novamente</button>
-            </div>
-          )}
-          {(estado.eventosPendentes > 0 || estado.eventosComErro > 0) && (
-            <div className="stx-esc-banner">
-              {estado.eventosPendentes > 0 && `${estado.eventosPendentes} alteração(ões) aguardando recálculo. `}
-              {estado.eventosComErro > 0 && `${estado.eventosComErro} com erro (nova tentativa automática). `}
-              <button type="button" className="stx-esc-btn" onClick={() => escala.processarPendentes()} disabled={escala.acaoEmAndamento}>Processar agora</button>
-            </div>
-          )}
-
+          <div className={`pxesc-corpo${estado.previsaoId ? " pxesc-corpo--com-recursos" : ""}`}>
+          <div className="pxesc-principal">
           {escala.loading ? (
-            <div className="stx-empty">Carregando…</div>
+            <div className="px-plate pxesc-estado" data-testid="esc-vazio" role="status"><Spinner />Carregando…</div>
           ) : !estado.previsaoId ? (
-            <div className="stx-empty">Não existe Previsão Semanal para esta semana. Crie a Previsão (itens, máquinas, dias e equipe produtiva) para poder gerar a escala.</div>
+            <div className="px-plate pxesc-estado" data-testid="esc-vazio">Não existe Previsão Semanal para esta semana. Crie a Previsão (itens, máquinas, dias e equipe produtiva) para poder gerar a escala.</div>
           ) : estado.dias.length === 0 ? (
-            <div className="stx-empty">Nenhuma escala gerada para esta semana. Use “Gerar escala” — ela distribui a equipe produtiva entre os postos selecionados na Previsão.</div>
+            <div className="px-plate pxesc-estado" data-testid="esc-vazio">Nenhuma escala gerada para esta semana. Use “Gerar escala” — ela distribui a equipe produtiva entre os postos selecionados na Previsão.</div>
           ) : (
             <>
-              <div className="stx-esc-status">
+              <div className="pxesc-barra">
+                <div className="pxesc-dias" role="group" aria-label="Dia da semana">
+                  {estado.dias.map((d) => (
+                    <button key={d.data} type="button" data-testid="esc-dia" aria-pressed={d.data === diaAtual?.data} className={`pxesc-dia${d.data === diaAtual?.data ? " pxesc-dia--ativo" : ""}`} onClick={() => setDiaSel(d.data)}>
+                      {rotuloDia(d.data)}
+                      {d.data === hojeIso && <span className="pxesc-dia__hoje" data-decorativo> · hoje</span>}
+                    </button>
+                  ))}
+                </div>
+                <ul className="pxesc-legenda" data-decorativo aria-label="Legenda da grade">
+                  <li><i className="pxesc-legenda__m pxesc-legenda__m--passado" aria-hidden="true" />Concluído</li>
+                  <li><i className="pxesc-legenda__m pxesc-legenda__m--atual" aria-hidden="true" />Em andamento (congelado)</li>
+                  <li><i className="pxesc-legenda__m pxesc-legenda__m--futuro" aria-hidden="true" />{planoFuturo ? "Futuro" : "Futuro — clique para trocar"}</li>
+                  <li><i className="pxesc-legenda__m pxesc-legenda__m--nl" aria-hidden="true" />{planoFuturo ? "Plano futuro — não liberado" : "Estimado — não liberado"}</li>
+                </ul>
+              </div>
+              <p className="pxesc-status" data-testid="esc-status">
                 Atualizada em {ultimaAtualizacao ? formatarDataHoraBR(ultimaAtualizacao) : "—"} · períodos em andamento e concluídos ficam congelados; só os futuros são recalculados.
-              </div>
-              <div className="stx-esc-nav">
-                {estado.dias.map((d) => (
-                  <button key={d.data} type="button" className={`stx-esc-pill ${d.data === diaAtual?.data ? "ativo" : ""}`} onClick={() => setDiaSel(d.data)}>
-                    {rotuloDia(d.data)}
-                  </button>
-                ))}
-              </div>
+              </p>
               {diaAtual && (
                 <GradeEscala
                   dia={diaAtual}
@@ -317,50 +337,81 @@ export default function EscalaProducaoPage() {
                 />
               )}
               <AlertasEscala alocacoes={estado.alocacoes} alertas={estado.alertas} nomes={estado.nomes} />
-              <DivisaoEntreRotas linhas={estado.alocacoes} modelo={modeloUnico} nomeEtapa={(etapaId) => { const op = estado.alocacoes.find((a) => a.etapaId === etapaId)?.operacaoId; return op ? estado.nomes.operacoes.get(op) ?? null : null; }} />
+              <div className="pxesc-divisao">
+                <DivisaoEntreRotas linhas={estado.alocacoes} modelo={modeloUnico} nomeEtapa={(etapaId) => { const op = estado.alocacoes.find((a) => a.etapaId === etapaId)?.operacaoId; return op ? estado.nomes.operacoes.get(op) ?? null : null; }} />
+              </div>
             </>
           )}
+          </div>
 
           {estado.previsaoId && (
-            <div className="stx-esc-painel">
-              <h2>Recursos (postos da Previsão)</h2>
-              <p className="stx-esc-muted">Indisponível = não recebe funcionário nos períodos futuros. Parada de máquina (Produção Real) bloqueia sozinha e libera ao ser encerrada; o bloqueio manual só sai com «Liberar».</p>
-              <div className="stx-esc-lista">
-                {maquinasPainel.length === 0 && <p className="stx-esc-muted">Nenhuma máquina selecionada na Previsão desta semana.</p>}
+            <section className="px-plate pxesc-painel pxesc-recursos" data-testid="esc-recursos" aria-labelledby="esc-recursos-titulo">
+              <div className="pxesc-painel__cab">
+                <h2 id="esc-recursos-titulo" className="pxesc-painel__titulo">Recursos (postos da Previsão)</h2>
+                {indisponiveisNoPainel > 0 && <span className="pxesc-contador pxesc-contador--critico" data-decorativo aria-hidden="true">{indisponiveisNoPainel} {indisponiveisNoPainel === 1 ? "indisponível" : "indisponíveis"}</span>}
+              </div>
+              <p className="pxesc-muted" data-testid="esc-recursos-nota">Indisponível = não recebe funcionário nos períodos futuros. Parada de máquina (Produção Real) bloqueia sozinha e libera ao ser encerrada; o bloqueio manual só sai com «Liberar».</p>
+              <ul className="pxesc-recursos__lista">
+                {maquinasPainel.length === 0 && <li className="pxesc-muted">Nenhuma máquina selecionada na Previsão desta semana.</li>}
                 {maquinasPainel.map((mid) => {
                   // várias causas simultâneas: a máquina só fica disponível quando NENHUMA estiver ativa
                   const causas = estado.indisponibilidades.filter((i) => i.maquinaId === mid);
                   const manual = causas.find((i) => i.origemTipo === "manual");
+                  const parada = causas.some((c) => c.origemTipo === "ocorrencia_maquina");
                   return (
-                    <div className="stx-esc-linha" key={mid}>
-                      <span>
-                        <b>{estado.nomes.maquinas.get(mid) || "Máquina"}</b>{" "}
+                    <li className={`pxesc-recurso${causas.length > 0 ? (parada ? " pxesc-recurso--parada" : " pxesc-recurso--bloqueio") : ""}`} key={mid} data-testid="esc-recurso">
+                      <div className="pxesc-recurso__info">
+                        <span className="pxesc-recurso__nome" data-testid="esc-recurso-nome">{estado.nomes.maquinas.get(mid) || "Máquina"}</span>
                         {causas.length > 0 ? (
-                          <span className="stx-esc-muted">
-                            INDISPONÍVEL —{" "}
+                          <span className="pxesc-recurso__sit pxesc-recurso__sit--indisp" data-testid="esc-recurso-situacao">
+                            <span className="pxesc-recurso__rotulo">INDISPONÍVEL —</span>{" "}
                             {causas.map((c, k) => (
-                              <span key={c.id}>
-                                {k > 0 ? " · " : ""}
-                                {c.origemTipo === "ocorrencia_maquina" ? "Parada" : "Bloqueio manual"}: {MOTIVOS_INDISPONIBILIDADE.find((m) => m.valor === c.motivo)?.rotulo || c.motivo} desde {formatarDataHoraBR(c.desde)}
+                              <span className="pxesc-recurso__causa" key={c.id}>
+                                {k > 0 ? <span className="pxesc-recurso__sep"> · </span> : ""}
+                                <b className={c.origemTipo === "ocorrencia_maquina" ? "pxesc-recurso__tipo--parada" : "pxesc-recurso__tipo--manual"}>{c.origemTipo === "ocorrencia_maquina" ? "Parada" : "Bloqueio manual"}</b>: {MOTIVOS_INDISPONIBILIDADE.find((m) => m.valor === c.motivo)?.rotulo || c.motivo} desde {formatarDataHoraBR(c.desde)}
                                 {c.origemTipo === "manual" && c.observacao ? ` (${c.observacao})` : ""}
                                 {(() => { const a = primeiroPeriodoAfetado(Date.parse(c.desde), periodosCronologicos); return a ? ` — afeta a partir de ${a.nome} ${a.data.slice(8)}/${a.data.slice(5, 7)}${a.emAndamentoNoInicio ? " (já em andamento: não é reescrito)" : ""}` : ""; })()}
                               </span>
                             ))}
-                            {causas.some((c) => c.origemTipo === "ocorrencia_maquina") ? " — a Parada é encerrada em Produção Real (a máquina volta sozinha)" : ""}
+                            {parada ? <span className="pxesc-recurso__nota"> — a Parada é encerrada em Produção Real (a máquina volta sozinha)</span> : ""}
                           </span>
-                        ) : <span className="stx-esc-muted">disponível</span>}
-                      </span>
+                        ) : <span className="pxesc-recurso__sit pxesc-recurso__sit--ok" data-testid="esc-recurso-situacao">disponível</span>}
+                      </div>
                       {manual ? (
-                        <button type="button" className="stx-esc-btn" disabled={escala.acaoEmAndamento} onClick={() => onLiberar(manual.id)}>Liberar bloqueio manual</button>
+                        <Button size="sm" disabled={escala.acaoEmAndamento} onClick={() => onLiberar(manual.id)}>Liberar bloqueio manual</Button>
                       ) : (
-                        <button type="button" className="stx-esc-btn" disabled={escala.acaoEmAndamento} onClick={() => { setErroModal(null); setBloqueando(mid); }}>Tornar indisponível</button>
+                        <Button size="sm" variant="ghost" disabled={escala.acaoEmAndamento} onClick={() => { setErroModal(null); setBloqueando(mid); }}>Tornar indisponível</Button>
                       )}
-                    </div>
+                    </li>
                   );
                 })}
-              </div>
-            </div>
+              </ul>
+            </section>
           )}
+          </div>
+          </div>
+
+          {relatoriosAberto && podeRelatorios && <RelatoriosEscalaModal semanaInicio={semana} onFechar={() => { setRelatoriosAberto(false); setRelatoriosVersao((v) => v + 1); }} />}
+          {edicao && aEditar && (
+            <TrocaModal
+              titulo={`${estado.nomes.funcionarios.get(edicao.funcionarioId) || "Funcionário"} — ${aEditar.maquinaId ? estado.nomes.maquinas.get(aEditar.maquinaId) || "posto" : "sem posto"} (${edicao.periodoId.toUpperCase()} de ${rotuloDia(edicao.data)})`}
+              opcoes={opcoesTroca}
+              onConfirmar={onTrocar}
+              onFechar={() => setEdicao(null)}
+              salvando={escala.acaoEmAndamento}
+              erro={erroModal}
+            />
+          )}
+          {bloqueando && (
+            <BloquearModal
+              maquinaNome={estado.nomes.maquinas.get(bloqueando) || "Máquina"}
+              onConfirmar={onBloquear}
+              onFechar={() => setBloqueando(null)}
+              salvando={escala.acaoEmAndamento}
+              erro={erroModal}
+            />
+          )}
+          </PrecisionRoot>
         </div>
       </div>
 
@@ -373,26 +424,6 @@ export default function EscalaProducaoPage() {
         minhaSenhaConfirma={auth.minhaSenhaConfirma} setMinhaSenhaConfirma={auth.setMinhaSenhaConfirma}
         minhaContaMsg={auth.minhaContaMsg} onSalvar={auth.alterarMinhaSenha}
       />
-
-      {edicao && aEditar && (
-        <TrocaModal
-          titulo={`${estado.nomes.funcionarios.get(edicao.funcionarioId) || "Funcionário"} — ${aEditar.maquinaId ? estado.nomes.maquinas.get(aEditar.maquinaId) || "posto" : "sem posto"} (${edicao.periodoId.toUpperCase()} de ${rotuloDia(edicao.data)})`}
-          opcoes={opcoesTroca}
-          onConfirmar={onTrocar}
-          onFechar={() => setEdicao(null)}
-          salvando={escala.acaoEmAndamento}
-          erro={erroModal}
-        />
-      )}
-      {bloqueando && (
-        <BloquearModal
-          maquinaNome={estado.nomes.maquinas.get(bloqueando) || "Máquina"}
-          onConfirmar={onBloquear}
-          onFechar={() => setBloqueando(null)}
-          salvando={escala.acaoEmAndamento}
-          erro={erroModal}
-        />
-      )}
     </div>
   );
 }
