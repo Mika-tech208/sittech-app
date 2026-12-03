@@ -89,3 +89,6 @@ anteriores: `e2e/.referencias/_antes-moldura-03-12/`.
   (vírgula decimal "105,5%", ordem OEE primeiro, selo "Estimativa indisponível" no lugar do texto longo, tabela, "Principais
   atenções"). Os números são os mesmos. Expectativa **não** alterada: aceitar a nova linha de base da Visão geral é decisão
   pendente (regravar só `visao-geral-desktop.txt` quando a Fase 2 for aprovada para a suíte).
+
+### Referência da Visão geral regravada (03/12, após a aprovação visual da Fase 2)
+Só `telas-leitura.e2e.ts/visao-geral-desktop.txt`. A anterior foi guardada em `e2e/.referencias/_antes-fase2/`. Os valores são idênticos (0,0%, 26,5%, 29,8%, 55,0%, 100,0%, 105,5%); mudaram só a formatação (vírgula), a ordem dos blocos, o selo "Estimativa indisponível" e a marca de 100% da régua.
