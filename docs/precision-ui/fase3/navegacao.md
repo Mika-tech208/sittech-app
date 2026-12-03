@@ -171,3 +171,24 @@ O indicador do Next dev foi ocultado nas capturas (não existe em produção).
 - Classes antigas do shell em `GlobalStyles.tsx` ficaram mortas; `TRILHA_POR_ABA` (constants) não é mais usado pela barra.
 - Integração com o branch de refinamento da Visão geral: este branch **não** toca `src/features/producao-real/visao-geral/**`; a
   página só passou a ser exibida na moldura nova.
+
+## 7. Refinamentos de 03/12 (branch `feat/precision-ui-navegacao`, commit `2edccfb`)
+
+- **Menu lateral em 1366×768:** desktop (≥ 1024 px, mouse) com espaçamentos menores e, em telas baixas (altura ≤ 820 px),
+  itens de 30 px. O contexto mais longo (Gestão e inteligência do admin, 15 itens + Administração + Meta semanal) cabe inteiro
+  sem rolagem (antes ~250 px ficavam escondidos na lista). "Recolher menu" passou para a linha do nome do contexto, como ícone
+  (mesmo nome acessível e dica). Toque (`pointer: coarse`) mantém alvos de 44 px em qualquer largura; gaveta inalterada.
+- **Acesso aos itens verificado** (Playwright, projeto `desktop-1366` + tablet/smartphone): em 1366×768 nenhum item escondido
+  nem coberto nos 3 contextos; Tab percorre todos os itens na ordem visual; Enter abre link e aba legada; clique de mouse;
+  recolher pelo teclado. Na gaveta: todos os itens alcançáveis por rolagem e com alvo ≥ 44 px; toque no último item navega e
+  fecha a gaveta. O menu não usa setas (não é um `menu` ARIA; são links/botões em sequência de Tab).
+- **Visão geral:** sem ocorrências abertas, de 1200 a 1599 px "Agora" vira a 5ª coluna do console (altura 261 → 206 px em
+  1366 e 1440); abaixo de 1200 px a faixa ficou mais justa. Com ocorrências, nada muda.
+- Playwright `e2e-navegacao`: **23/23** (03/12); capturas 01–22 regeneradas nesta pasta.
+
+## 8. Futuro
+
+- **Página Início × Visão geral:** na modernização da página Início (fase própria), distinguir visualmente o **painel executivo**
+  (Início: resumo do negócio, meta semanal, atalhos) da **Visão geral industrial** (Produção real: OEE, ocorrências, situação da
+  semana). Hoje as duas ficam no mesmo contexto "Gestão e inteligência" e o risco é parecerem duas versões da mesma tela.
+  Nada foi alterado no Início agora.
