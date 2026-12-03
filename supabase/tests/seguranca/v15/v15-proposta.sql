@@ -241,6 +241,7 @@ comment on function public.obter_indicadores_producao(date, date, uuid, uuid, uu
 --    e os jsonb de histórico que guardam a linha inteira (inclusive o preço congelado):
 --    apontamento_producao_historico.dados_anteriores/dados_novos e apontamento_regularizacao_historica.anterior/novo
 --    (nenhuma tela lê essas tabelas direto; as funções que leem são DEFINER).
+--    03/12: também escala_plano_versoes.entrada e escala_sombra_decisoes.entrada/entradas (entrada do motor, com preço).
 --    INSERT/UPDATE/DELETE não mudam (quem grava o preço continua gravando).
 -- ---------------------------------------------------------------------------------------------------
 do $$ declare r record; v_cols text; begin
@@ -249,7 +250,12 @@ do $$ declare r record; v_cols text; begin
       ('previsao_itens',                      array['valor_unitario']),
       ('apontamentos_producao',               array['valor_unitario_produto_vigente']),
       ('apontamento_producao_historico',      array['dados_anteriores', 'dados_novos']),
-      ('apontamento_regularizacao_historica', array['anterior', 'novo'])) t(tabela, ocultas) loop
+      ('apontamento_regularizacao_historica', array['anterior', 'novo']),
+      -- 03/12: a ENTRADA do motor da Escala (pools com valorUnitario) gravada nas versões do plano e nas decisões
+      -- sombra era legível por quem tem só escala_producao (varredura 07). Nenhuma tela lê essas colunas (só o
+      -- servidor, como service_role); as demais colunas continuam legíveis.
+      ('escala_plano_versoes',                array['entrada']),
+      ('escala_sombra_decisoes',              array['entrada', 'entradas'])) t(tabela, ocultas) loop
     select string_agg(quote_ident(attname), ', ' order by attnum) into v_cols
       from pg_attribute where attrelid = ('public.' || r.tabela)::regclass and attnum > 0 and not attisdropped and attname <> all (r.ocultas);
     execute format('revoke select on public.%I from anon, authenticated', r.tabela);

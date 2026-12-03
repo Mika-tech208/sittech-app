@@ -13,7 +13,8 @@ end $$;
 -- E. views de preço e privilégio de coluna (REVOKE de tabela também remove os GRANTs de coluna)
 drop view if exists public.produtos_preco_venda, public.previsao_itens_preco_venda, public.apontamentos_producao_preco_venda;
 do $$ declare t text; begin
-  foreach t in array array['produtos', 'previsao_itens', 'apontamentos_producao', 'apontamento_producao_historico', 'apontamento_regularizacao_historica'] loop
+  foreach t in array array['produtos', 'previsao_itens', 'apontamentos_producao', 'apontamento_producao_historico', 'apontamento_regularizacao_historica',
+                           'escala_plano_versoes', 'escala_sombra_decisoes'] loop
     execute format('revoke select on public.%I from authenticated', t);
     execute format('grant select on public.%I to authenticated', t);
   end loop;

@@ -7,6 +7,7 @@
 #   (d) 04  reversão = catálogo idêntico (inclui privilégios por coluna)
 #   (e) 05  desempenho: 50 lançamentos sem × com (3 rodadas alternadas) + EXPLAIN ANALYZE
 #   (f) 06  obter_indicadores_producao: admin/financeiro idênticos; histórico sem financeiro sem preço (bloco F, 03/12)
+#   (g) 07  varredura: nenhuma coluna jsonb legível por authenticated traz preço a perfis sem preço (03/12)
 $ErrorActionPreference = "Stop"
 $dirWin = Split-Path -Parent $MyInvocation.MyCommand.Path
 $segWin = Split-Path -Parent $dirWin
@@ -36,7 +37,8 @@ foreach ($t in @(@{ g = "a PROVA (hoje)"; f = "01_hoje_operador_le_preco.test.sq
                  @{ g = "c MATRIZ seg + V15"; f = "03_matriz_com_v15.test.sql" },
                  @{ g = "d REVERSAO"; f = "04_reversao.test.sql" },
                  @{ g = "e DESEMPENHO"; f = "05_desempenho.sql" },
-                 @{ g = "f INDICADORES (bloco F)"; f = "06_indicadores_preco.test.sql" })) {
+                 @{ g = "f INDICADORES (bloco F)"; f = "06_indicadores_preco.test.sql" },
+                 @{ g = "g VARREDURA jsonb"; f = "07_vias_jsonb_preco.sql" })) {
   $nome = [IO.Path]::GetFileNameWithoutExtension($t.f)
   $codigo = Invoke-Psql "$dirWsl/$($t.f)" "$dirWsl/saida/$nome.log"
   $r = Get-Resultado (Read-Log (Join-Path $saida "$nome.log")) $codigo
