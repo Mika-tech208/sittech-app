@@ -96,3 +96,9 @@ Acompanhamento de segurança 09:18 OK. Próximos horários: 13:30 e 16:30.
 
 ## Checkpoint 03/12 (Fase 4 concluída em DEV)
 Branch `feat/precision-ui-produtos` (Produtos e navegação refinada). Relatório: fase4/RELATORIO-FASE-4.md. Aguarda avaliação visual. Não iniciar a Previsão.
+
+## Checkpoint 03/12 15:20 (Fase 5 iniciada)
+- Fase 4 aprovada tecnicamente; imagens de Produtos enviadas; melhorias futuras em BACKLOG-MELHORIAS-FUTURAS.md.
+- Frentes: V15+Início (feat-v15, 3103/3104, 54322/54332), Previsão (feat-previsao, 3101, 54323/54333), Capacidade (feat-capacidade, 3102, 54324/54334).
+- V15 em PROD: etapa 1 (banco) e 2 (deploy) só com a operação encerrada; etapa 4 (revogação) aguarda autorização.
+- Acompanhamento 15:15: 87 lançamentos (média 130,6), último 14:22, 0 edições/exclusões, 0 erros na Escala.
