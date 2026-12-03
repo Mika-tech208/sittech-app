@@ -106,3 +106,9 @@ Branch `feat/precision-ui-produtos` (Produtos e navegação refinada). Relatóri
 ## Checkpoint 03/12 ~19:00 (Fase 5 concluída em DEV; V15-1 + app em PROD)
 - V15-1 aplicada em PROD (backup antes-v15-1-preco-*); app V15 + Início no ar (PR #36, f10e322). V15-4 em supabase/pendentes, aguarda autorização após o turno de 04/12. R2 pendente.
 - Previsão (feat/precision-ui-previsao) e Capacidade (feat/precision-ui-capacidade) prontas em DEV; aguardam avaliação visual. Relatório: fase5/RELATORIO-FASE-5.md.
+
+## Checkpoint 03/12 ~18:50 (consolidação da Fase 5 + Fase 6 iniciadas)
+- Onda 1 (em andamento): integração redesign × main/V15 em feat/precision-ui-integracao (3101/54323/54333); auditoria por perfil pós-V15 + R2 (sec/*, 3103-3104/54322/54332); correções fix/previsao-analisar-cobertura e fix/previsao-historico-semanal (3102/54324/54334).
+- Onda 2 (depois da integração): refinamentos de Produtos, Previsão (ergonomia/menos rolagem) e Capacidade, a partir de feat/precision-ui-integracao.
+- Onda 3: Fase 6 (Escala de Produção e Apontamento) em DEV.
+- 04/12: acompanhamento V15 às 09:00, 13:30, 16:30 (runbook §3 + 04-turno-validacao.sql). V15-4 só com autorização.
