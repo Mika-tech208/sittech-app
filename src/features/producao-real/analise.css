@@ -357,7 +357,7 @@
 /* rótulos de 1 ou 2 linhas na faixa de estados: os números ficam na mesma linha de base */
 [data-ui="precision"].pxan-validacao .pxvp-resumo__faixa .px-metric__label { min-height: 2.6em; display: flex; align-items: flex-end; }
 
-/* ==============================================================================================================
+/* =====================================================================================================================
  * Fase 8 / Frente B — Resumo geral da Produtividade (ResumoCards). Só arrumação: 4 blocos lado a lado no desktop.
  * Grade por LARGURA DO CONTEINER (não da janela): a barra lateral aberta/recolhida muda o espaço útil.
  *   < 640 px  : 1 coluna — Acabada, Eficiência, Perdas, Processada.
@@ -473,6 +473,7 @@
 @media (max-width: 599px) {
   [data-ui="precision"].pxan-produtividade .stx-pr-filtros-grid > div:has(.stx-datepicker) { grid-column: 1 / -1; }
 }
+
 /* ---------- Funcionários (produção) — Fase 8 / Frente A (só apresentação) ---------- */
 /* FP9: glifo de estado nos selos (a cor nunca é a única pista), com os mesmos glifos de Desvios */
 [data-ui="precision"].pxan-funcionarios .stx-performance-badge.critico::before { content: "▲"; font-size: 9px; }
