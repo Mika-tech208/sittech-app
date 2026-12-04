@@ -73,9 +73,10 @@ import {
 } from "@/features/custo-hora/calculations";
 // Precision UI (Fase 7, Frentes A e C): só apresentação do Início e das abas Custos mensais, Faturamento mensal e
 // Análise de faturamento. Mesmos hooks, cálculos, handlers e textos; ver docs/precision-ui/fase7/frente-*.md.
-import { PageHeader, PrecisionRoot } from "@/components/precision";
+import { Button, IconButton, Input, PageHeader, PrecisionRoot, Select } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
-import { Leitura, LinhaValor, Secao, tomDaCor } from "@/features/financeiro-ui/componentes";
+import { Dinheiro, Leitura, LinhaValor, NavegacaoMes, Secao, oculto, rotuloDoTom, tomDaCor } from "@/features/financeiro-ui/componentes";
+import { Check, Pause, Pencil, Play, Trash2, X } from "lucide-react";
 import "@/features/financeiro-ui/financeiro.css";
 
 const emptyForm = { descricao: "", categoria: CATEGORIAS[0], valor: "" };
@@ -1083,49 +1084,22 @@ export default function SittechApp() {
       {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
       {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
       {faturamentosHook.erro && <p className="stx-save-error">{faturamentosHook.erro}</p>}
-      {/* Precision UI (Fase 7): o Início tem cabeçalho próprio (título "Início", saudação) dentro do escopo do design system. */}
-      {abaAtiva !== "inicio" && (
+      {/* Precision UI (Fase 7): Início, Custos mensais, Faturamento mensal e Análise de faturamento têm cabeçalho próprio
+          (título, navegação de mês e total) dentro do escopo do design system. */}
+      {!["inicio", "custos", "faturamento", "bi"].includes(abaAtiva) && (
       <div className="stx-header">
         <div>
             <h1 className="stx-title">
               {TITULOS_ABA[abaAtiva] || abaAtiva}
             </h1>
-          {(abaAtiva === "custos" || abaAtiva === "faturamento") && (
-            <div className="stx-month-nav" style={{ marginTop: 12 }}>
-              <button className="stx-nav-btn" onClick={() => setCurrentMonth(shiftMonth(currentMonth, -1))}>‹</button>
-              <span className="stx-month-label">{monthLabel(currentMonth)}</span>
-              <button className="stx-nav-btn" onClick={() => setCurrentMonth(shiftMonth(currentMonth, 1))}>›</button>
-            </div>
-          )}
         </div>
         <div className="stx-header-right" style={{ display: ["custos", "funcionarios", "faturamento", "bi", "previsao"].includes(abaAtiva) ? undefined : "none" }}>
           <div className="stx-total-box">
-          {abaAtiva === "custos" && (
-            <>
-              <p className="stx-total-label">Total do mês</p>
-              <p className="stx-total-value">{formatBRL(total)}</p>
-              <p className="stx-total-split">fixo {formatBRL(totalFixo)} · pontual {formatBRL(totalVariavel)}</p>
-            </>
-          )}
           {abaAtiva === "funcionarios" && (
             <>
               <p className="stx-total-label">Custo funcionários / mês</p>
               <p className="stx-total-value">{formatBRL(totalCustoFuncionariosAtivos)}</p>
               <p className="stx-total-split">{funcionariosAtivos.length} funcionário{funcionariosAtivos.length !== 1 ? "s" : ""} ativo{funcionariosAtivos.length !== 1 ? "s" : ""}</p>
-            </>
-          )}
-          {abaAtiva === "faturamento" && (
-            <>
-              <p className="stx-total-label">Lucro líquido do mês</p>
-              <p className="stx-total-value" style={{ color: corPorMargemPct(lucroLiquidoPctMes) }}>{formatBRL(lucroLiquidoMes)}</p>
-              <p className="stx-total-split">{lucroLiquidoPctMes.toFixed(1)}% · bruto {formatBRL(faturamentoBruto)}</p>
-            </>
-          )}
-          {abaAtiva === "bi" && (
-            <>
-              <p className="stx-total-label">Faturamento acumulado</p>
-              <p className="stx-total-value">{formatBRL(totalBrutoAcumulado)}</p>
-              <p className="stx-total-split">lucro acumulado {formatBRL(totalLucroAcumulado)}</p>
             </>
           )}
           {abaAtiva === "previsao" && verPainelFinanceiro && (
@@ -1273,217 +1247,233 @@ export default function SittechApp() {
       )}
 
       {abaAtiva === "custos" && (
-        <div className="stx-grid">
-          <div>
-            <div className="stx-section">
-              <p className="stx-panel-title">Custos fixos</p>
-              <p className="stx-panel-sub">Repetem automaticamente todo mês, até você pausar ou excluir.</p>
+        // Precision UI (Fase 7, Frente C): Custos mensais. Mesmos handlers, formulários, textos, ordem e regras.
+        // Sem Financeiro (a aba continua abrindo pela URL — PV1, decisão pendente): valores trocados por "—" + aviso (V15).
+        <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
+          <div className="pxf-page" data-f7-tela="custos">
+            <PageHeader
+              title="Custos mensais"
+              extra={<NavegacaoMes rotulo={monthLabel(currentMonth)} onAnterior={() => setCurrentMonth(shiftMonth(currentMonth, -1))} onProximo={() => setCurrentMonth(shiftMonth(currentMonth, 1))} />}
+              actions={
+                <Leitura
+                  campo="total"
+                  size="lg"
+                  className="pxf-total"
+                  label="Total do mês"
+                  valor={oculto(verPainelFinanceiro, formatBRL(total))}
+                  sub={`fixo ${oculto(verPainelFinanceiro, formatBRL(totalFixo))} · pontual ${oculto(verPainelFinanceiro, formatBRL(totalVariavel))}`}
+                />
+              }
+            />
+            {!verPainelFinanceiro && <div className="pxf-aviso"><AvisoPrecoOculto style={{ margin: 0 }} /></div>}
 
-              {!showFixedForm && (
-                <button className="stx-add-btn blueprint" onClick={() => setShowFixedForm(true)}>+ Novo custo fixo</button>
-              )}
-
-              {showFixedForm && (
-                <div className="stx-form">
-                  <div className="stx-form-full">
-                    <label className="stx-label">Descrição</label>
-                    <input
-                      className="stx-input"
-                      value={fixedForm.descricao}
-                      onChange={(e) => setFixedForm({ ...fixedForm, descricao: e.target.value })}
-                      placeholder="Ex: Aluguel do galpão"
-                      autoFocus
-                    />
-                  </div>
-                  <div>
-                    <label className="stx-label">Categoria</label>
-                    <select
-                      className="stx-select"
-                      value={fixedForm.categoria}
-                      onChange={(e) => {
-                        if (e.target.value === "__nova__") setNovaCategoriaFixed(true);
-                        else setFixedForm({ ...fixedForm, categoria: e.target.value });
-                      }}
-                    >
-                      {cadastrosBase.categorias.map((c) => <option key={c} value={c}>{c}</option>)}
-                      <option value="__nova__">+ Criar nova categoria…</option>
-                    </select>
-                    {novaCategoriaFixed && (
-                      <div className="stx-nova-cat-row">
-                        <input
-                          className="stx-input"
-                          value={textoNovaCategoriaFixed}
-                          onChange={(e) => setTextoNovaCategoriaFixed(e.target.value)}
-                          onKeyDown={(e) => e.key === "Enter" && confirmNovaCategoriaFixed()}
-                          placeholder="Nome da categoria"
-                          autoFocus
-                        />
-                        <button type="button" className="stx-icon-btn on" title="Adicionar categoria" onClick={confirmNovaCategoriaFixed}>✓</button>
-                        <button type="button" className="stx-icon-btn" title="Cancelar" onClick={() => { setNovaCategoriaFixed(false); setTextoNovaCategoriaFixed(""); }}>✕</button>
+            <div className="pxf-colunas">
+              <div className="pxf-coluna">
+                <Secao
+                  titulo="Custos fixos"
+                  descricao="Repetem automaticamente todo mês, até você pausar ou excluir."
+                  campo="fixos"
+                  id="pxf-custos-fixos"
+                  acao={!showFixedForm ? <Button variant="secondary" size="sm" onClick={() => setShowFixedForm(true)} data-f7-novo="">+ Novo custo fixo</Button> : undefined}
+                >
+                  {showFixedForm && (
+                    <div className="pxf-form" data-f7-form="">
+                      <Input
+                        className="pxf-form__cheio"
+                        label="Descrição"
+                        value={fixedForm.descricao}
+                        onChange={(e) => setFixedForm({ ...fixedForm, descricao: e.target.value })}
+                        placeholder="Ex: Aluguel do galpão"
+                        autoFocus
+                      />
+                      <div className="pxf-form__campo">
+                        <Select
+                          label="Categoria"
+                          value={fixedForm.categoria}
+                          onChange={(e) => {
+                            if (e.target.value === "__nova__") setNovaCategoriaFixed(true);
+                            else setFixedForm({ ...fixedForm, categoria: e.target.value });
+                          }}
+                        >
+                          {cadastrosBase.categorias.map((c) => <option key={c} value={c}>{c}</option>)}
+                          <option value="__nova__">+ Criar nova categoria…</option>
+                        </Select>
+                        {novaCategoriaFixed && (
+                          <div className="pxf-nova-cat">
+                            <Input
+                              label="Nome da categoria"
+                              hideLabel
+                              value={textoNovaCategoriaFixed}
+                              onChange={(e) => setTextoNovaCategoriaFixed(e.target.value)}
+                              onKeyDown={(e) => e.key === "Enter" && confirmNovaCategoriaFixed()}
+                              placeholder="Nome da categoria"
+                              autoFocus
+                            />
+                            <IconButton label="Adicionar categoria" icon={<Check size={16} />} onClick={confirmNovaCategoriaFixed} />
+                            <IconButton label="Cancelar" icon={<X size={16} />} onClick={() => { setNovaCategoriaFixed(false); setTextoNovaCategoriaFixed(""); }} />
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                  <div>
-                    <label className="stx-label">Valor (R$)</label>
-                    <input
-                      className="stx-input"
-                      value={fixedForm.valor}
-                      onChange={(e) => setFixedForm({ ...fixedForm, valor: e.target.value })}
-                      onKeyDown={(e) => e.key === "Enter" && submitFixed()}
-                      placeholder="0,00"
-                      inputMode="decimal"
-                    />
-                  </div>
-                  <div className="stx-form-actions">
-                    <button type="button" className="stx-btn-primary" onClick={submitFixed} disabled={salvandoFixed}>
-                      {salvandoFixed ? "Salvando…" : editingFixedId ? "Salvar alterações" : "Adicionar fixo"}
-                    </button>
-                    <button type="button" className="stx-btn-secondary" onClick={resetFixedForm} disabled={salvandoFixed}>Cancelar</button>
-                  </div>
-                </div>
-              )}
-
-              {custosHook.loading ? (
-                <div className="stx-empty">Carregando…</div>
-              ) : custosHook.fixedCosts.length === 0 ? (
-                <div className="stx-empty">Nenhum custo fixo cadastrado ainda.</div>
-              ) : (
-                custosHook.fixedCosts.map((f) => (
-                  <div className={`stx-entry ${!f.ativo ? "paused" : ""}`} key={f.id}>
-                    <div>
-                      <p className="stx-entry-desc">
-                        {f.descricao}
-                        {!f.ativo && <span className="stx-badge">pausado</span>}
-                      </p>
-                      <p className="stx-entry-meta">{f.categoria}</p>
-                    </div>
-                    <div className="stx-entry-right">
-                      <span className="stx-entry-value">{formatBRL(f.valor)}</span>
-                      <button
-                        className={`stx-icon-btn ${f.ativo ? "on" : ""}`}
-                        title={f.ativo ? "Pausar (não conta mais nos totais)" : "Retomar"}
-                        onClick={() => toggleFixedAtivo(f.id)}
-                      >
-                        {f.ativo ? "⏸" : "▶"}
-                      </button>
-                      <button className="stx-icon-btn" title="Editar" onClick={() => editFixed(f)}>✎</button>
-                      <button className="stx-icon-btn danger" title="Excluir" onClick={() => deleteFixed(f.id)}>✕</button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-
-            <div className="stx-section">
-              <p className="stx-panel-title">Custos pontuais de {monthLabel(currentMonth)}</p>
-              <p className="stx-panel-sub">Valem só para o mês selecionado.</p>
-
-              {!showVarForm && (
-                <button className="stx-add-btn" onClick={() => setShowVarForm(true)}>+ Novo custo pontual</button>
-              )}
-
-              {showVarForm && (
-                <div className="stx-form">
-                  <div className="stx-form-full">
-                    <label className="stx-label">Descrição</label>
-                    <input
-                      className="stx-input"
-                      value={varForm.descricao}
-                      onChange={(e) => setVarForm({ ...varForm, descricao: e.target.value })}
-                      onKeyDown={(e) => e.key === "Enter" && submitVar()}
-                      placeholder="Ex: Conserto da fresadora"
-                      autoFocus
-                    />
-                  </div>
-                  <div>
-                    <label className="stx-label">Categoria</label>
-                    <select
-                      className="stx-select"
-                      value={varForm.categoria}
-                      onChange={(e) => {
-                        if (e.target.value === "__nova__") setNovaCategoriaVar(true);
-                        else setVarForm({ ...varForm, categoria: e.target.value });
-                      }}
-                    >
-                      {cadastrosBase.categorias.map((c) => <option key={c} value={c}>{c}</option>)}
-                      <option value="__nova__">+ Criar nova categoria…</option>
-                    </select>
-                    {novaCategoriaVar && (
-                      <div className="stx-nova-cat-row">
-                        <input
-                          className="stx-input"
-                          value={textoNovaCategoriaVar}
-                          onChange={(e) => setTextoNovaCategoriaVar(e.target.value)}
-                          onKeyDown={(e) => e.key === "Enter" && confirmNovaCategoriaVar()}
-                          placeholder="Nome da categoria"
-                          autoFocus
-                        />
-                        <button type="button" className="stx-icon-btn on" title="Adicionar categoria" onClick={confirmNovaCategoriaVar}>✓</button>
-                        <button type="button" className="stx-icon-btn" title="Cancelar" onClick={() => { setNovaCategoriaVar(false); setTextoNovaCategoriaVar(""); }}>✕</button>
+                      <Input
+                        label="Valor (R$)"
+                        value={fixedForm.valor}
+                        onChange={(e) => setFixedForm({ ...fixedForm, valor: e.target.value })}
+                        onKeyDown={(e) => e.key === "Enter" && submitFixed()}
+                        placeholder="0,00"
+                        inputMode="decimal"
+                      />
+                      <div className="pxf-form__acoes">
+                        <Button variant="primary" onClick={submitFixed} disabled={salvandoFixed}>
+                          {salvandoFixed ? "Salvando…" : editingFixedId ? "Salvar alterações" : "Adicionar fixo"}
+                        </Button>
+                        <Button variant="secondary" onClick={resetFixedForm} disabled={salvandoFixed}>Cancelar</Button>
                       </div>
-                    )}
-                  </div>
-                  <div>
-                    <label className="stx-label">Valor (R$)</label>
-                    <input
-                      className="stx-input"
-                      value={varForm.valor}
-                      onChange={(e) => setVarForm({ ...varForm, valor: e.target.value })}
-                      onKeyDown={(e) => e.key === "Enter" && submitVar()}
-                      placeholder="0,00"
-                      inputMode="decimal"
-                    />
-                  </div>
-                  <div className="stx-form-actions">
-                    <button type="button" className="stx-btn-primary" onClick={submitVar} disabled={salvandoVar}>
-                      {salvandoVar ? "Salvando…" : editingVarId ? "Salvar alterações" : "Adicionar"}
-                    </button>
-                    <button type="button" className="stx-btn-secondary" onClick={resetVarForm} disabled={salvandoVar}>Cancelar</button>
-                  </div>
-                </div>
-              )}
+                    </div>
+                  )}
 
-              {custosHook.loading ? (
-                <div className="stx-empty">Carregando…</div>
-              ) : filteredVariable.length === 0 ? (
-                <div className="stx-empty">Nenhum custo pontual em {monthLabel(currentMonth)}.</div>
-              ) : (
-                filteredVariable.map((entry) => (
-                  <div className="stx-entry" key={entry.id}>
-                    <div>
-                      <p className="stx-entry-desc">{entry.descricao}</p>
-                      <p className="stx-entry-meta">{entry.categoria}</p>
+                  {custosHook.loading ? (
+                    <p className="pxf-vazio" data-f7-vazio="">Carregando…</p>
+                  ) : custosHook.fixedCosts.length === 0 ? (
+                    <p className="pxf-vazio" data-f7-vazio="">Nenhum custo fixo cadastrado ainda.</p>
+                  ) : (
+                    <ul className="pxf-itens">
+                      {custosHook.fixedCosts.map((f) => (
+                        <li className={`pxf-item ${!f.ativo ? "pxf-item--pausado" : ""}`} key={f.id} data-f7-item="">
+                          <div className="pxf-item__texto">
+                            <p className="pxf-item__desc">
+                              <span data-f7-desc="">{f.descricao}</span>
+                              {!f.ativo && <span className="px-badge px-badge--neutral pxf-badge" data-f7-pausado="">pausado</span>}
+                            </p>
+                            <p className="pxf-item__meta" data-f7-cat="">{f.categoria}</p>
+                          </div>
+                          <span className="pxf-item__valor" data-f7-v=""><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(f.valor))} /></span>
+                          <div className="pxf-item__acoes">
+                            <IconButton
+                              label={f.ativo ? "Pausar (não conta mais nos totais)" : "Retomar"}
+                              icon={f.ativo ? <Pause size={16} /> : <Play size={16} />}
+                              onClick={() => toggleFixedAtivo(f.id)}
+                              data-f7-acao=""
+                            />
+                            <IconButton label="Editar" icon={<Pencil size={16} />} onClick={() => editFixed(f)} data-f7-acao="" />
+                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => deleteFixed(f.id)} data-f7-acao="" />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Secao>
+
+                <Secao
+                  titulo={`Custos pontuais de ${monthLabel(currentMonth)}`}
+                  descricao="Valem só para o mês selecionado."
+                  campo="pontuais"
+                  id="pxf-custos-pontuais"
+                  acao={!showVarForm ? <Button variant="secondary" size="sm" onClick={() => setShowVarForm(true)} data-f7-novo="">+ Novo custo pontual</Button> : undefined}
+                >
+                  {showVarForm && (
+                    <div className="pxf-form" data-f7-form="">
+                      <Input
+                        className="pxf-form__cheio"
+                        label="Descrição"
+                        value={varForm.descricao}
+                        onChange={(e) => setVarForm({ ...varForm, descricao: e.target.value })}
+                        onKeyDown={(e) => e.key === "Enter" && submitVar()}
+                        placeholder="Ex: Conserto da fresadora"
+                        autoFocus
+                      />
+                      <div className="pxf-form__campo">
+                        <Select
+                          label="Categoria"
+                          value={varForm.categoria}
+                          onChange={(e) => {
+                            if (e.target.value === "__nova__") setNovaCategoriaVar(true);
+                            else setVarForm({ ...varForm, categoria: e.target.value });
+                          }}
+                        >
+                          {cadastrosBase.categorias.map((c) => <option key={c} value={c}>{c}</option>)}
+                          <option value="__nova__">+ Criar nova categoria…</option>
+                        </Select>
+                        {novaCategoriaVar && (
+                          <div className="pxf-nova-cat">
+                            <Input
+                              label="Nome da categoria"
+                              hideLabel
+                              value={textoNovaCategoriaVar}
+                              onChange={(e) => setTextoNovaCategoriaVar(e.target.value)}
+                              onKeyDown={(e) => e.key === "Enter" && confirmNovaCategoriaVar()}
+                              placeholder="Nome da categoria"
+                              autoFocus
+                            />
+                            <IconButton label="Adicionar categoria" icon={<Check size={16} />} onClick={confirmNovaCategoriaVar} />
+                            <IconButton label="Cancelar" icon={<X size={16} />} onClick={() => { setNovaCategoriaVar(false); setTextoNovaCategoriaVar(""); }} />
+                          </div>
+                        )}
+                      </div>
+                      <Input
+                        label="Valor (R$)"
+                        value={varForm.valor}
+                        onChange={(e) => setVarForm({ ...varForm, valor: e.target.value })}
+                        onKeyDown={(e) => e.key === "Enter" && submitVar()}
+                        placeholder="0,00"
+                        inputMode="decimal"
+                      />
+                      <div className="pxf-form__acoes">
+                        <Button variant="primary" onClick={submitVar} disabled={salvandoVar}>
+                          {salvandoVar ? "Salvando…" : editingVarId ? "Salvar alterações" : "Adicionar"}
+                        </Button>
+                        <Button variant="secondary" onClick={resetVarForm} disabled={salvandoVar}>Cancelar</Button>
+                      </div>
                     </div>
-                    <div className="stx-entry-right">
-                      <span className="stx-entry-value">{formatBRL(entry.valor)}</span>
-                      <button className="stx-icon-btn" title="Editar" onClick={() => editVar(entry)}>✎</button>
-                      <button className="stx-icon-btn danger" title="Excluir" onClick={() => deleteVar(entry.id)}>✕</button>
-                    </div>
-                  </div>
-                ))
-              )}
+                  )}
+
+                  {custosHook.loading ? (
+                    <p className="pxf-vazio" data-f7-vazio="">Carregando…</p>
+                  ) : filteredVariable.length === 0 ? (
+                    <p className="pxf-vazio" data-f7-vazio="">Nenhum custo pontual em {monthLabel(currentMonth)}.</p>
+                  ) : (
+                    <ul className="pxf-itens">
+                      {filteredVariable.map((entry) => (
+                        <li className="pxf-item" key={entry.id} data-f7-item="">
+                          <div className="pxf-item__texto">
+                            <p className="pxf-item__desc"><span data-f7-desc="">{entry.descricao}</span></p>
+                            <p className="pxf-item__meta" data-f7-cat="">{entry.categoria}</p>
+                          </div>
+                          <span className="pxf-item__valor" data-f7-v=""><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(entry.valor))} /></span>
+                          <div className="pxf-item__acoes">
+                            <IconButton label="Editar" icon={<Pencil size={16} />} onClick={() => editVar(entry)} data-f7-acao="" />
+                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => deleteVar(entry.id)} data-f7-acao="" />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Secao>
+              </div>
+
+              <Secao titulo="Por categoria" campo="categorias" id="pxf-custos-categorias" className="pxf-coluna-lateral">
+                {porCategoria.length === 0 ? (
+                  <p className="pxf-vazio" data-f7-vazio="">Sem dados neste mês.</p>
+                ) : (
+                  <ul className="pxf-categorias">
+                    {porCategoria.map(([cat, val]) => (
+                      <li className="pxf-categoria" key={cat} data-f7-item="">
+                        <div className="pxf-categoria__topo">
+                          <span className="pxf-categoria__nome" data-f7-l="">{cat}</span>
+                          <span className="pxf-categoria__valor" data-f7-v=""><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(val))} /></span>
+                        </div>
+                        {verPainelFinanceiro && (
+                          <div className="pxf-categoria__trilho" aria-hidden="true">
+                            <div className="pxf-categoria__barra" data-f7-barra="" style={{ width: `${(val / maxCategoria) * 100}%` }} />
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Secao>
             </div>
           </div>
-
-          <div className="stx-section">
-            <p className="stx-panel-title">Por categoria</p>
-            {porCategoria.length === 0 ? (
-              <div className="stx-empty">Sem dados neste mês.</div>
-            ) : (
-              porCategoria.map(([cat, val]) => (
-                <div className="stx-cat-row" key={cat}>
-                  <div className="stx-cat-top">
-                    <span className="stx-cat-name">{cat}</span>
-                    <span className="stx-cat-value">{formatBRL(val)}</span>
-                  </div>
-                  <div className="stx-cat-bar-bg">
-                    <div className="stx-cat-bar-fill" style={{ width: `${(val / maxCategoria) * 100}%` }} />
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+        </PrecisionRoot>
       )}
 
       {abaAtiva === "funcionarios" && (
@@ -1636,299 +1626,302 @@ export default function SittechApp() {
 
 
       {abaAtiva === "faturamento" && (
-        <div className="stx-grid">
-          <div>
-            <div className="stx-section">
-              <p className="stx-panel-title">Faturamento por data — {monthLabel(currentMonth)}</p>
-              <p className="stx-panel-sub">Lance cada recebimento/nota do mês; a soma vira o faturamento bruto.</p>
+        // Precision UI (Fase 7, Frente C): Faturamento mensal. Mesmos handlers (idempotência, trava de duplo envio,
+        // "cada tecla grava" do snapshot — D5 preservado), textos, ordem e cores por margem.
+        <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
+          <div className="pxf-page" data-f7-tela="faturamento">
+            <PageHeader
+              title="Faturamento mensal"
+              extra={<NavegacaoMes rotulo={monthLabel(currentMonth)} onAnterior={() => setCurrentMonth(shiftMonth(currentMonth, -1))} onProximo={() => setCurrentMonth(shiftMonth(currentMonth, 1))} />}
+              actions={
+                <Leitura
+                  campo="cabecalho"
+                  size="lg"
+                  className="pxf-total"
+                  label="Lucro líquido do mês"
+                  valor={oculto(verPainelFinanceiro, formatBRL(lucroLiquidoMes))}
+                  tom={verPainelFinanceiro ? tomDaCor(corPorMargemPct(lucroLiquidoPctMes)) : "neutral"}
+                  sub={`${oculto(verPainelFinanceiro, `${lucroLiquidoPctMes.toFixed(1)}%`)} · bruto ${oculto(verPainelFinanceiro, formatBRL(faturamentoBruto))}`}
+                />
+              }
+            />
+            {!verPainelFinanceiro && <div className="pxf-aviso"><AvisoPrecoOculto style={{ margin: 0 }} /></div>}
 
-              {!showReceitaForm && (
-                <button className="stx-add-btn" onClick={() => setShowReceitaForm(true)}>+ Novo lançamento</button>
-              )}
-
-              {showReceitaForm && (
-                <div className="stx-form">
-                  <div>
-                    <label className="stx-label">Data</label>
-                    <DatePicker
-                      className="stx-input"
-                      value={receitaForm.data}
-                      onChange={(v) => setReceitaForm({ ...receitaForm, data: v })}
-                      autoFocus
-                    />
-                  </div>
-                  <div>
-                    <label className="stx-label">Valor (R$)</label>
-                    <input
-                      className="stx-input"
-                      value={receitaForm.valor}
-                      onChange={(e) => setReceitaForm({ ...receitaForm, valor: e.target.value })}
-                      onKeyDown={(e) => e.key === "Enter" && submitReceita()}
-                      placeholder="0,00"
-                      inputMode="decimal"
-                    />
-                  </div>
-                  <div className="stx-form-full">
-                    <label className="stx-label">Descrição (opcional)</label>
-                    <input
-                      className="stx-input"
-                      value={receitaForm.descricao}
-                      onChange={(e) => setReceitaForm({ ...receitaForm, descricao: e.target.value })}
-                      onKeyDown={(e) => e.key === "Enter" && submitReceita()}
-                      placeholder="Ex: NF 1234 - Cliente X"
-                    />
-                  </div>
-                  <div className="stx-form-actions">
-                    <button type="button" className="stx-btn-primary" onClick={submitReceita} disabled={salvandoReceita}>
-                      {salvandoReceita ? "Salvando…" : editingReceitaId ? "Salvar alterações" : "Adicionar"}
-                    </button>
-                    <button type="button" className="stx-btn-secondary" onClick={resetReceitaForm} disabled={salvandoReceita}>Cancelar</button>
-                  </div>
-                </div>
-              )}
-
-              {faturamentosHook.loading ? (
-                <div className="stx-empty">Carregando…</div>
-              ) : receitasDoMes.length === 0 ? (
-                <div className="stx-empty">Nenhum lançamento em {monthLabel(currentMonth)}.</div>
-              ) : (
-                receitasDoMes.map((r) => (
-                  <div className="stx-entry" key={r.id}>
-                    <div>
-                      <p className="stx-entry-desc">{r.descricao || "Faturamento"}</p>
-                      <p className="stx-entry-meta">{formatDataBR(r.data)}</p>
+            <div className="pxf-colunas">
+              <div className="pxf-coluna">
+                <Secao
+                  titulo={`Faturamento por data — ${monthLabel(currentMonth)}`}
+                  descricao="Lance cada recebimento/nota do mês; a soma vira o faturamento bruto."
+                  campo="lancamentos"
+                  id="pxf-fat-lancamentos"
+                  acao={!showReceitaForm ? <Button variant="secondary" size="sm" onClick={() => setShowReceitaForm(true)} data-f7-novo="">+ Novo lançamento</Button> : undefined}
+                >
+                  {showReceitaForm && (
+                    <div className="pxf-form" data-f7-form="">
+                      <div className="px-field">
+                        <label className="px-field__label" htmlFor="pxf-receita-data">Data</label>
+                        <DatePicker
+                          id="pxf-receita-data"
+                          className="px-input"
+                          value={receitaForm.data}
+                          onChange={(v) => setReceitaForm({ ...receitaForm, data: v })}
+                          autoFocus
+                        />
+                      </div>
+                      <Input
+                        label="Valor (R$)"
+                        value={receitaForm.valor}
+                        onChange={(e) => setReceitaForm({ ...receitaForm, valor: e.target.value })}
+                        onKeyDown={(e) => e.key === "Enter" && submitReceita()}
+                        placeholder="0,00"
+                        inputMode="decimal"
+                      />
+                      <Input
+                        className="pxf-form__cheio"
+                        label="Descrição (opcional)"
+                        value={receitaForm.descricao}
+                        onChange={(e) => setReceitaForm({ ...receitaForm, descricao: e.target.value })}
+                        onKeyDown={(e) => e.key === "Enter" && submitReceita()}
+                        placeholder="Ex: NF 1234 - Cliente X"
+                      />
+                      <div className="pxf-form__acoes">
+                        <Button variant="primary" onClick={submitReceita} disabled={salvandoReceita}>
+                          {salvandoReceita ? "Salvando…" : editingReceitaId ? "Salvar alterações" : "Adicionar"}
+                        </Button>
+                        <Button variant="secondary" onClick={resetReceitaForm} disabled={salvandoReceita}>Cancelar</Button>
+                      </div>
                     </div>
-                    <div className="stx-entry-right">
-                      <span className="stx-entry-value">{formatBRL(r.valor)}</span>
-                      <button className="stx-icon-btn" title="Editar" onClick={() => editReceita(r)}>✎</button>
-                      <button className="stx-icon-btn danger" title="Excluir" onClick={() => deleteReceita(r.id)}>✕</button>
+                  )}
+
+                  {faturamentosHook.loading ? (
+                    <p className="pxf-vazio" data-f7-vazio="">Carregando…</p>
+                  ) : receitasDoMes.length === 0 ? (
+                    <p className="pxf-vazio" data-f7-vazio="">Nenhum lançamento em {monthLabel(currentMonth)}.</p>
+                  ) : (
+                    <ul className="pxf-itens">
+                      {receitasDoMes.map((r) => (
+                        <li className="pxf-item" key={r.id} data-f7-item="">
+                          <div className="pxf-item__texto">
+                            <p className="pxf-item__desc"><span data-f7-desc="">{r.descricao || "Faturamento"}</span></p>
+                            <p className="pxf-item__meta" data-f7-cat="">{formatDataBR(r.data)}</p>
+                          </div>
+                          <span className="pxf-item__valor" data-f7-v=""><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(r.valor))} /></span>
+                          <div className="pxf-item__acoes">
+                            <IconButton label="Editar" icon={<Pencil size={16} />} onClick={() => editReceita(r)} data-f7-acao="" />
+                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => deleteReceita(r.id)} data-f7-acao="" />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="pxf-soma" data-f7-bruto="">Faturamento bruto do mês: <b><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(faturamentoBruto))} /></b></p>
+                </Secao>
+
+                <Secao
+                  titulo="Custos do mês"
+                  descricao="Meses antigos (antes do sistema): preencha na mão, já que os custos eram diferentes de hoje. Mês atual: pode puxar os dados já cadastrados no app."
+                  campo="custos"
+                  id="pxf-fat-custos"
+                >
+                  <div>
+                    <Button variant="secondary" size="sm" onClick={preencherComDadosAtuais} data-f7-preencher="">↺ Preencher com dados atuais do sistema</Button>
+                  </div>
+                  <div className="pxf-form pxf-form--uma">
+                    <div data-f7-campo="">
+                      <Input
+                        label="Número de funcionários"
+                        value={fatAtual.numFuncionarios}
+                        onChange={(e) => updateFatCampos({ numFuncionarios: e.target.value })}
+                        placeholder="Ex: 12"
+                        inputMode="numeric"
+                      />
+                    </div>
+                    <div data-f7-campo="">
+                      <Input
+                        label="Custo funcionários total (R$)"
+                        value={fatAtual.custoFuncionariosTotal}
+                        onChange={(e) => updateFatCampos({ custoFuncionariosTotal: e.target.value })}
+                        placeholder="0,00"
+                        inputMode="decimal"
+                      />
+                    </div>
+                    <div data-f7-campo="">
+                      <Input
+                        label="Custo fixo total (R$)"
+                        value={fatAtual.custoFixoTotal}
+                        onChange={(e) => updateFatCampos({ custoFixoTotal: e.target.value })}
+                        placeholder="0,00"
+                        inputMode="decimal"
+                      />
                     </div>
                   </div>
-                ))
-              )}
-              <p className="stx-custos-total" style={{ marginTop: 10 }}>Faturamento bruto do mês: <b>{formatBRL(faturamentoBruto)}</b></p>
-            </div>
+                </Secao>
+              </div>
 
-            <div className="stx-section">
-              <p className="stx-panel-title">Custos do mês</p>
-              <p className="stx-panel-sub">
-                Meses antigos (antes do sistema): preencha na mão, já que os custos eram diferentes de hoje. Mês atual: pode puxar os dados já cadastrados no app.
-              </p>
-              <button type="button" className="stx-add-btn blueprint" onClick={preencherComDadosAtuais}>↺ Preencher com dados atuais do sistema</button>
-              <div className="stx-form" style={{ gridTemplateColumns: "1fr" }}>
-                <div>
-                  <label className="stx-label">Número de funcionários</label>
-                  <input
-                    className="stx-input"
-                    value={fatAtual.numFuncionarios}
-                    onChange={(e) => updateFatCampos({ numFuncionarios: e.target.value })}
-                    placeholder="Ex: 12"
-                    inputMode="numeric"
-                  />
-                </div>
-                <div>
-                  <label className="stx-label">Custo funcionários total (R$)</label>
-                  <input
-                    className="stx-input"
-                    value={fatAtual.custoFuncionariosTotal}
-                    onChange={(e) => updateFatCampos({ custoFuncionariosTotal: e.target.value })}
-                    placeholder="0,00"
-                    inputMode="decimal"
-                  />
-                </div>
-                <div>
-                  <label className="stx-label">Custo fixo total (R$)</label>
-                  <input
-                    className="stx-input"
-                    value={fatAtual.custoFixoTotal}
-                    onChange={(e) => updateFatCampos({ custoFixoTotal: e.target.value })}
-                    placeholder="0,00"
-                    inputMode="decimal"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div className="stx-section">
-              <p className="stx-panel-title">Resultado de {monthLabel(currentMonth)}</p>
-              <div className="stx-rateio-line">
-                <span className="l">Faturamento bruto</span>
-                <span className="v">{formatBRL(faturamentoBruto)}</span>
-              </div>
-              <div className="stx-rateio-line">
-                <span className="l">Imposto (9%)</span>
-                <span className="v">− {formatBRL(impostoMes)}</span>
-              </div>
-              <div className="stx-rateio-line">
-                <span className="l">Custo total (func. + fixo)</span>
-                <span className="v">− {formatBRL(custoTotalMes)}</span>
-              </div>
-              <div className="stx-destaque-box" style={{ marginTop: 12 }}>
-                <p className="stx-destaque-label">Lucro líquido</p>
-                <p className="stx-destaque-value" style={{ color: corPorMargemPct(lucroLiquidoPctMes) }}>{formatBRL(lucroLiquidoMes)}</p>
-                <p className="stx-destaque-sub" style={{ color: corPorMargemPct(lucroLiquidoPctMes) }}>{lucroLiquidoPctMes.toFixed(1)}% do faturamento bruto</p>
+              <div className="pxf-coluna">
+                <Secao titulo={`Resultado de ${monthLabel(currentMonth)}`} campo="resultado" id="pxf-fat-resultado">
+                  <div className="pxf-linhas">
+                    <LinhaValor label="Faturamento bruto" valor={oculto(verPainelFinanceiro, formatBRL(faturamentoBruto))} />
+                    <LinhaValor label="Imposto (9%)" valor={`− ${oculto(verPainelFinanceiro, formatBRL(impostoMes))}`} />
+                    <LinhaValor label="Custo total (func. + fixo)" valor={`− ${oculto(verPainelFinanceiro, formatBRL(custoTotalMes))}`} />
+                  </div>
+                  <div className="pxf-destaque">
+                    <Leitura
+                      campo="lucro"
+                      size="lg"
+                      label="Lucro líquido"
+                      valor={oculto(verPainelFinanceiro, formatBRL(lucroLiquidoMes))}
+                      tom={verPainelFinanceiro ? tomDaCor(corPorMargemPct(lucroLiquidoPctMes)) : "neutral"}
+                      tomSub={verPainelFinanceiro ? tomDaCor(corPorMargemPct(lucroLiquidoPctMes)) : "neutral"}
+                      sub={`${oculto(verPainelFinanceiro, `${lucroLiquidoPctMes.toFixed(1)}%`)} do faturamento bruto`}
+                    />
+                  </div>
+                </Secao>
               </div>
             </div>
 
-            <div className="stx-section">
-              <p className="stx-panel-title">Histórico mensal</p>
+            <Secao titulo="Histórico mensal" campo="historico" id="pxf-fat-historico">
               {historicoFaturamento.length === 0 ? (
-                <div className="stx-empty">Nenhum mês lançado ainda.</div>
+                <p className="pxf-vazio" data-f7-vazio="">Nenhum mês lançado ainda.</p>
               ) : (
-                <div className="stx-hist-table">
-                  <div className="stx-hist-row stx-hist-head">
-                    <span>Mês</span><span>Bruto</span><span>Custo total</span><span>Lucro</span><span>%</span>
-                  </div>
-                  {historicoFaturamento.map((h) => (
-                    <div className="stx-hist-row" key={h.mes} onClick={() => setCurrentMonth(h.mes)}>
-                      <span>{monthLabel(h.mes)}</span>
-                      <span>{formatBRL(h.bruto)}</span>
-                      <span>{formatBRL(h.custoTotal)}</span>
-                      <span style={{ color: corPorMargemPct(h.pct) }}>{formatBRL(h.lucro)}</span>
-                      <span style={{ color: corPorMargemPct(h.pct) }}>{h.pct.toFixed(1)}%</span>
-                    </div>
-                  ))}
+                <div className="pxf-tabela-rolagem">
+                  <table className="pxf-tabela">
+                    <caption className="px-sr-only">Histórico mensal — clique num mês para abri-lo</caption>
+                    <thead>
+                      <tr><th scope="col">Mês</th><th scope="col">Bruto</th><th scope="col">Custo total</th><th scope="col">Lucro</th><th scope="col">%</th></tr>
+                    </thead>
+                    <tbody>
+                      {historicoFaturamento.map((h) => (
+                        <tr key={h.mes} onClick={() => setCurrentMonth(h.mes)} aria-current={h.mes === currentMonth ? "true" : undefined}>
+                          <th scope="row"><button type="button" className="pxf-tabela__mes">{monthLabel(h.mes)}</button></th>
+                          <td><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.bruto))} /></td>
+                          <td><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.custoTotal))} /></td>
+                          <td><span className={verPainelFinanceiro ? `pxf-tom-${tomDaCor(corPorMargemPct(h.pct))}` : undefined} data-tom={verPainelFinanceiro ? rotuloDoTom(tomDaCor(corPorMargemPct(h.pct))) : undefined}><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.lucro))} /></span></td>
+                          <td><span className={verPainelFinanceiro ? `pxf-tom-${tomDaCor(corPorMargemPct(h.pct))}` : undefined} data-tom={verPainelFinanceiro ? rotuloDoTom(tomDaCor(corPorMargemPct(h.pct))) : undefined}>{oculto(verPainelFinanceiro, `${h.pct.toFixed(1)}%`)}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
-            </div>
+            </Secao>
           </div>
-        </div>
+        </PrecisionRoot>
       )}
 
       {abaAtiva === "bi" && (
-        <div>
-          <div className="stx-bi-filtro" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 18 }}>
-            <div className="stx-bi-filtro-modos">
-              <button className={`stx-tab ${biFiltroModo === "todos" ? "active" : ""}`} onClick={() => setBiFiltroModo("todos")}>Todo o período</button>
-              <button className={`stx-tab ${biFiltroModo === "mes" ? "active" : ""}`} onClick={() => setBiFiltroModo("mes")}>Um mês específico</button>
-              <button className={`stx-tab ${biFiltroModo === "intervalo" ? "active" : ""}`} onClick={() => setBiFiltroModo("intervalo")}>Intervalo de meses</button>
-            </div>
-            {biFiltroModo === "mes" && (
-              <div className="stx-bi-filtro-campos">
-                <div>
-                  <label className="stx-label">Mês</label>
-                  <MonthPicker className="stx-input" value={biMes} onChange={setBiMes} />
-                </div>
-              </div>
-            )}
-            {biFiltroModo === "intervalo" && (
-              <div className="stx-bi-filtro-campos">
-                <div>
-                  <label className="stx-label">De</label>
-                  <MonthPicker className="stx-input" value={biMesInicio} onChange={setBiMesInicio} />
-                </div>
-                <div>
-                  <label className="stx-label">Até</label>
-                  <MonthPicker className="stx-input" value={biMesFim} onChange={setBiMesFim} />
-                </div>
-              </div>
-            )}
-          </div>
+        // Precision UI (Fase 7, Frente C): Análise de faturamento. Mesmos filtros, cartões, gráficos (as mesmas funções
+        // de desenho, cores do tema e alternância Barra/Linha/Área), textos e regras. Sem exportação (C37).
+        <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
+          <div className="pxf-page" data-f7-tela="bi">
+            <PageHeader
+              title="Análise de faturamento"
+              actions={
+                <Leitura
+                  campo="cabecalho"
+                  size="lg"
+                  className="pxf-total"
+                  label="Faturamento acumulado"
+                  valor={oculto(verPainelFinanceiro, formatBRL(totalBrutoAcumulado))}
+                  sub={`lucro acumulado ${oculto(verPainelFinanceiro, formatBRL(totalLucroAcumulado))}`}
+                />
+              }
+            />
+            {!verPainelFinanceiro && <div className="pxf-aviso"><AvisoPrecoOculto style={{ margin: 0 }} /></div>}
 
-          <div className="stx-bi-stats">
-            <div className="stx-destaque-box">
-              <p className="stx-destaque-label">Faturamento acumulado</p>
-              <p className="stx-destaque-value">{formatBRL(totalBrutoAcumulado)}</p>
-              <p className="stx-destaque-sub">{dadosBI.length} mês(es) lançado(s)</p>
-            </div>
-            <div className="stx-destaque-box">
-              <p className="stx-destaque-label">Lucro acumulado</p>
-              <p className="stx-destaque-value" style={totalLucroAcumulado < 0 ? { color: "var(--danger)" } : undefined}>{formatBRL(totalLucroAcumulado)}</p>
-              <p className="stx-destaque-sub">margem média {margemMediaBI.toFixed(1)}%</p>
-            </div>
-            <div className="stx-destaque-box">
-              <p className="stx-destaque-label">Melhor mês</p>
-              <p className="stx-destaque-value">{melhorMesBI ? formatBRL(melhorMesBI.lucro) : "—"}</p>
-              <p className="stx-destaque-sub">{melhorMesBI ? melhorMesBI.mesLabel : "sem dados"}</p>
-            </div>
-            <div className="stx-destaque-box">
-              <p className="stx-destaque-label">Pior mês</p>
-              <p className="stx-destaque-value" style={piorMesBI && piorMesBI.lucro < 0 ? { color: "var(--danger)" } : undefined}>{piorMesBI ? formatBRL(piorMesBI.lucro) : "—"}</p>
-              <p className="stx-destaque-sub">{piorMesBI ? piorMesBI.mesLabel : "sem dados"}</p>
-            </div>
-          </div>
-
-          {dadosBI.length === 0 ? (
-            <div className="stx-section"><div className="stx-empty">{dadosBITodos.length === 0 ? 'Lance alguns meses na aba "Faturamento mensal" pra ver os gráficos aqui.' : "Nenhum mês lançado dentro do período selecionado."}</div></div>
-          ) : (
-            <>
-              <div className="stx-section">
-                <div className="stx-chart-header">
-                  <p className="stx-panel-title" style={{ marginBottom: 0 }}>Faturamento bruto x Custo total</p>
-                  <ChartTypeToggle value={tipoGraficoBrutoCusto} onChange={setTipoGraficoBrutoCusto} />
-                </div>
-                <ResponsiveContainer width="100%" height={260}>
-                  {renderTimeSeriesChart({
-                    tipo: tipoGraficoBrutoCusto,
-                    data: dadosBI,
-                    series: [
-                      { key: "bruto", name: "Faturamento bruto", color: cores.accent },
-                      { key: "custoTotal", name: "Custo total", color: cores.blueprint },
-                    ],
-                    yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
-                    unit: "currency",
-                  })}
-                </ResponsiveContainer>
+            <section className="px-plate pxf-filtro" aria-label="Período da análise">
+              <div className="pxf-segmentos" role="group" aria-label="Período" data-f7="modos">
+                <button type="button" className="pxf-segmento" aria-pressed={biFiltroModo === "todos"} onClick={() => setBiFiltroModo("todos")}>Todo o período</button>
+                <button type="button" className="pxf-segmento" aria-pressed={biFiltroModo === "mes"} onClick={() => setBiFiltroModo("mes")}>Um mês específico</button>
+                <button type="button" className="pxf-segmento" aria-pressed={biFiltroModo === "intervalo"} onClick={() => setBiFiltroModo("intervalo")}>Intervalo de meses</button>
               </div>
-
-              <div className="stx-section">
-                <div className="stx-chart-header">
-                  <p className="stx-panel-title" style={{ marginBottom: 0 }}>Lucro líquido por mês</p>
-                  <ChartTypeToggle value={tipoGraficoLucro} onChange={setTipoGraficoLucro} />
-                </div>
-                <ResponsiveContainer width="100%" height={240}>
-                  {renderLucroChart(tipoGraficoLucro)}
-                </ResponsiveContainer>
-                <p className="stx-legenda-cores">
-                  <span><i style={{ background: cores.danger }} />prejuízo</span>
-                  <span><i style={{ background: cores.warning }} />abaixo de 20% de margem</span>
-                  <span><i style={{ background: cores.accent }} />margem saudável (≥20%)</span>
-                </p>
-              </div>
-
-              <div className="stx-section">
-                <div className="stx-chart-header">
-                  <p className="stx-panel-title" style={{ marginBottom: 0 }}>Margem de lucro (%)</p>
-                  <ChartTypeToggle value={tipoGraficoMargem} onChange={setTipoGraficoMargem} />
-                </div>
-                <ResponsiveContainer width="100%" height={220}>
-                  {renderMargemChart(tipoGraficoMargem)}
-                </ResponsiveContainer>
-                <p className="stx-legenda-cores">
-                  <span><i style={{ background: cores.danger }} />prejuízo</span>
-                  <span><i style={{ background: cores.warning }} />abaixo de 20%</span>
-                  <span><i style={{ background: cores.accent }} />20% ou mais</span>
-                </p>
-              </div>
-
-              <div className="stx-section">
-                <div className="stx-chart-header">
-                  <p className="stx-panel-title" style={{ marginBottom: 0 }}>Composição do custo (funcionários x fixo)</p>
-                  <ChartTypeToggle value={tipoGraficoComposicao} onChange={setTipoGraficoComposicao} />
-                </div>
-                <ResponsiveContainer width="100%" height={240}>
-                  {renderTimeSeriesChart({
-                    tipo: tipoGraficoComposicao,
-                    data: dadosBI,
-                    series: [
-                      { key: "custoFunc", name: "Custo funcionários", color: cores.blueprint },
-                      { key: "custoFixo", name: "Custo fixo", color: tema === "dark" ? "#7C8B93" : "#5C6B73" },
-                    ],
-                    yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
-                    unit: "currency",
-                    stacked: true,
-                  })}
-                </ResponsiveContainer>
-              </div>
-
-              <div className="stx-grid">
-                <div className="stx-section">
-                  <div className="stx-chart-header">
-                    <p className="stx-panel-title" style={{ marginBottom: 0 }}>Número de funcionários</p>
-                    <ChartTypeToggle value={tipoGraficoFuncionarios} onChange={setTipoGraficoFuncionarios} />
+              <div className="pxf-filtro__campos" data-f7="campos">
+                {biFiltroModo === "mes" && (
+                  <div className="px-field" data-f7-campo="">
+                    <label className="px-field__label">Mês</label>
+                    <MonthPicker className="px-input" value={biMes} onChange={setBiMes} />
                   </div>
+                )}
+                {biFiltroModo === "intervalo" && (
+                  <>
+                    <div className="px-field" data-f7-campo="">
+                      <label className="px-field__label">De</label>
+                      <MonthPicker className="px-input" value={biMesInicio} onChange={setBiMesInicio} />
+                    </div>
+                    <div className="px-field" data-f7-campo="">
+                      <label className="px-field__label">Até</label>
+                      <MonthPicker className="px-input" value={biMesFim} onChange={setBiMesFim} />
+                    </div>
+                  </>
+                )}
+              </div>
+            </section>
+
+            <section className="px-plate pxf-cartoes" aria-label="Resumo do período" data-f7="cards">
+              <Leitura stat label="Faturamento acumulado" valor={oculto(verPainelFinanceiro, formatBRL(totalBrutoAcumulado))} sub={`${dadosBI.length} mês(es) lançado(s)`} />
+              <Leitura stat label="Lucro acumulado" valor={oculto(verPainelFinanceiro, formatBRL(totalLucroAcumulado))} tom={verPainelFinanceiro && totalLucroAcumulado < 0 ? "critical" : "neutral"} sub={`margem média ${oculto(verPainelFinanceiro, `${margemMediaBI.toFixed(1)}%`)}`} />
+              <Leitura stat label="Melhor mês" valor={oculto(verPainelFinanceiro, melhorMesBI ? formatBRL(melhorMesBI.lucro) : "—")} sub={melhorMesBI ? melhorMesBI.mesLabel : "sem dados"} />
+              <Leitura stat label="Pior mês" valor={oculto(verPainelFinanceiro, piorMesBI ? formatBRL(piorMesBI.lucro) : "—")} tom={verPainelFinanceiro && piorMesBI && piorMesBI.lucro < 0 ? "critical" : "neutral"} sub={piorMesBI ? piorMesBI.mesLabel : "sem dados"} />
+            </section>
+
+            {dadosBI.length === 0 ? (
+              <section className="px-plate pxf-secao"><p className="pxf-vazio" data-f7="vazio">{dadosBITodos.length === 0 ? 'Lance alguns meses na aba "Faturamento mensal" pra ver os gráficos aqui.' : "Nenhum mês lançado dentro do período selecionado."}</p></section>
+            ) : (
+              <div className="pxf-graficos">
+                <Secao grafico titulo="Faturamento bruto x Custo total" id="pxf-bi-bruto" className="pxf-grafico pxf-grafico--largo" acao={<ChartTypeToggle value={tipoGraficoBrutoCusto} onChange={setTipoGraficoBrutoCusto} />}>
+                  <ResponsiveContainer width="100%" height={260}>
+                    {renderTimeSeriesChart({
+                      tipo: tipoGraficoBrutoCusto,
+                      data: dadosBI,
+                      series: [
+                        { key: "bruto", name: "Faturamento bruto", color: cores.accent },
+                        { key: "custoTotal", name: "Custo total", color: cores.blueprint },
+                      ],
+                      yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
+                      unit: "currency",
+                    })}
+                  </ResponsiveContainer>
+                </Secao>
+
+                <Secao grafico titulo="Lucro líquido por mês" id="pxf-bi-lucro" className="pxf-grafico" acao={<ChartTypeToggle value={tipoGraficoLucro} onChange={setTipoGraficoLucro} />}>
+                  <ResponsiveContainer width="100%" height={240}>
+                    {renderLucroChart(tipoGraficoLucro)}
+                  </ResponsiveContainer>
+                  <p className="pxf-legenda" data-f7-legenda="">
+                    <span><i style={{ background: cores.danger }} />prejuízo</span>
+                    <span><i style={{ background: cores.warning }} />abaixo de 20% de margem</span>
+                    <span><i style={{ background: cores.accent }} />margem saudável (≥20%)</span>
+                  </p>
+                </Secao>
+
+                <Secao grafico titulo="Margem de lucro (%)" id="pxf-bi-margem" className="pxf-grafico" acao={<ChartTypeToggle value={tipoGraficoMargem} onChange={setTipoGraficoMargem} />}>
+                  <ResponsiveContainer width="100%" height={220}>
+                    {renderMargemChart(tipoGraficoMargem)}
+                  </ResponsiveContainer>
+                  <p className="pxf-legenda" data-f7-legenda="">
+                    <span><i style={{ background: cores.danger }} />prejuízo</span>
+                    <span><i style={{ background: cores.warning }} />abaixo de 20%</span>
+                    <span><i style={{ background: cores.accent }} />20% ou mais</span>
+                  </p>
+                </Secao>
+
+                <Secao grafico titulo="Composição do custo (funcionários x fixo)" id="pxf-bi-composicao" className="pxf-grafico pxf-grafico--largo" acao={<ChartTypeToggle value={tipoGraficoComposicao} onChange={setTipoGraficoComposicao} />}>
+                  <ResponsiveContainer width="100%" height={240}>
+                    {renderTimeSeriesChart({
+                      tipo: tipoGraficoComposicao,
+                      data: dadosBI,
+                      series: [
+                        { key: "custoFunc", name: "Custo funcionários", color: cores.blueprint },
+                        { key: "custoFixo", name: "Custo fixo", color: tema === "dark" ? "#7C8B93" : "#5C6B73" },
+                      ],
+                      yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
+                      unit: "currency",
+                      stacked: true,
+                    })}
+                  </ResponsiveContainer>
+                </Secao>
+
+                <Secao grafico titulo="Número de funcionários" id="pxf-bi-funcionarios" className="pxf-grafico" acao={<ChartTypeToggle value={tipoGraficoFuncionarios} onChange={setTipoGraficoFuncionarios} />}>
                   <ResponsiveContainer width="100%" height={220}>
                     {renderTimeSeriesChart({
                       tipo: tipoGraficoFuncionarios,
@@ -1938,12 +1931,9 @@ export default function SittechApp() {
                       unit: "number",
                     })}
                   </ResponsiveContainer>
-                </div>
-                <div className="stx-section">
-                  <div className="stx-chart-header">
-                    <p className="stx-panel-title" style={{ marginBottom: 0 }}>Custo médio por funcionário</p>
-                    <ChartTypeToggle value={tipoGraficoCustoMedio} onChange={setTipoGraficoCustoMedio} />
-                  </div>
+                </Secao>
+
+                <Secao grafico titulo="Custo médio por funcionário" id="pxf-bi-custo-medio" className="pxf-grafico" acao={<ChartTypeToggle value={tipoGraficoCustoMedio} onChange={setTipoGraficoCustoMedio} />}>
                   <ResponsiveContainer width="100%" height={220}>
                     {renderTimeSeriesChart({
                       tipo: tipoGraficoCustoMedio,
@@ -1953,26 +1943,24 @@ export default function SittechApp() {
                       unit: "currency",
                     })}
                   </ResponsiveContainer>
-                </div>
-              </div>
+                </Secao>
 
-              {pieCategoriasBI.length > 0 && (
-                <div className="stx-section">
-                  <p className="stx-panel-title" style={{ marginBottom: 4 }}>Custos do mês atual por categoria</p>
-                  <p className="stx-panel-sub">Referente a {monthLabel(currentMonth)} (fixos ativos + pontuais).</p>
-                  <ResponsiveContainer width="100%" height={280}>
-                    <PieChart>
-                      <Pie data={pieCategoriasBI} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={95} label={(entry) => entry.name}>
-                        {pieCategoriasBI.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
-                      </Pie>
-                      <Tooltip content={<BITooltip unit="currency" />} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              )}
-            </>
-          )}
-        </div>
+                {pieCategoriasBI.length > 0 && verPainelFinanceiro && (
+                  <Secao titulo="Custos do mês atual por categoria" descricao={`Referente a ${monthLabel(currentMonth)} (fixos ativos + pontuais).`} campo="pizza" id="pxf-bi-pizza" className="pxf-grafico pxf-grafico--largo">
+                    <ResponsiveContainer width="100%" height={280}>
+                      <PieChart>
+                        <Pie data={pieCategoriasBI} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={95} label={(entry) => entry.name}>
+                          {pieCategoriasBI.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
+                        </Pie>
+                        <Tooltip content={<BITooltip unit="currency" />} />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </Secao>
+                )}
+              </div>
+            )}
+          </div>
+        </PrecisionRoot>
       )}
 
       {abaAtiva === "importar" && (

@@ -16,6 +16,17 @@ export function tomDaCor(cor: string | undefined | null): Tone {
 
 const ROTULO_TOM: Record<Tone, string | undefined> = { neutral: undefined, positive: "positivo", warning: "atencao", critical: "critico" };
 
+/** Rótulo do tom para o atributo data-tom (marcador de teste/acessibilidade; sem efeito visual). */
+export function rotuloDoTom(tom: Tone): string | undefined {
+  return ROTULO_TOM[tom];
+}
+
+/** V15: sem a permissão Financeiro o valor é OCULTADO ("—", acompanhado do aviso na tela) — nunca "R$ 0,00".
+ *  Recebe o texto já formatado por quem chama; não calcula nada. */
+export function oculto(ver: boolean, texto: string): string {
+  return ver ? texto : "—";
+}
+
 /** "R$" em largura normal (mesma decisão do FinancialMetric de 02/12); o texto continua o mesmo. */
 export function Dinheiro({ texto }: { texto: ReactNode }) {
   if (typeof texto !== "string") return <>{texto}</>;
@@ -72,11 +83,11 @@ export function LinhaValor({ label, valor, icone, destaque, tom = "neutral" }: {
 }
 
 /** Placa com cabeçalho de seção. `campo` marca a seção para os testes. */
-export function Secao({ titulo, descricao, acao, campo, children, className, id }: { titulo: ReactNode; descricao?: ReactNode; acao?: ReactNode; campo?: string; children?: ReactNode; className?: string; id?: string }) {
+export function Secao({ titulo, descricao, acao, campo, children, className, id, grafico }: { titulo: ReactNode; descricao?: ReactNode; acao?: ReactNode; campo?: string; children?: ReactNode; className?: string; id?: string; grafico?: boolean }) {
   const idTitulo = id ? `${id}-titulo` : undefined;
   return (
     <Plate className={["pxf-secao", className].filter(Boolean).join(" ")} aria-labelledby={idTitulo}>
-      <div data-f7={campo} className="pxf-secao__corpo">
+      <div data-f7={campo} data-f7-grafico={grafico ? "" : undefined} className="pxf-secao__corpo">
         <SectionHeader
           id={idTitulo}
           title={<span data-f7-titulo="">{titulo}</span>}

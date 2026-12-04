@@ -85,7 +85,7 @@ export async function extrairCustos(page: Page) {
       mes: T(novo("mes", raiz)), aviso: T(q(raiz, '[data-testid="aviso-preco-oculto"]')),
       total: { label: tot.label, valor: tot.valor, split: tot.sub },
       fixos: lista("fixos"), pontuais: lista("pontuais"),
-      categorias: { titulo: T(q(cat, "[data-f7-titulo]")), vazio: T(q(cat, "[data-f7-vazio]")), itens: qa(cat, "[data-f7-item]").map((r) => [T(q(r, "[data-f7-l]")), T(q(r, "[data-f7-v]")), Math.round(parseFloat(q(r, "[data-f7-barra]").style.width) * 10) / 10]) },
+      categorias: { titulo: T(q(cat, "[data-f7-titulo]")), vazio: T(q(cat, "[data-f7-vazio]")), itens: qa(cat, "[data-f7-item]").map((r) => [T(q(r, "[data-f7-l]")), T(q(r, "[data-f7-v]")), q(r, "[data-f7-barra]") ? Math.round(parseFloat(q(r, "[data-f7-barra]").style.width) * 10) / 10 : null]) },
     };
   })()`);
 }

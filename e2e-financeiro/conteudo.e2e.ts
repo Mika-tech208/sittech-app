@@ -9,6 +9,33 @@ import { extrairBI, extrairCustoHora, extrairCustos, extrairFaturamento, extrair
 /** A15 (decisão do usuário): o cabeçalho do Início passa de "Visão geral" para "Início" — única diferença de texto aprovada. */
 const A15 = (r: any) => ({ ...r, titulo: r.titulo === "Visão geral" ? "Início" : r.titulo });
 
+/** EIXO (diferença aprovada, documentada): o recharts escolhe QUAIS rótulos do eixo X cabem conforme a largura do gráfico
+ *  (que mudou com o layout em placas). Os dados são os mesmos (mesmas funções de desenho e mesmo dadosBI — AST igual).
+ *  Verificação: cada rótulo novo é um mês real do histórico (referência faturamento-admin), em ordem cronológica, e o
+ *  ÚLTIMO rótulo (sempre preservado pelo recharts) é igual ao de antes. O resto do gráfico (título, tipo, opções, legendas) segue exato. */
+const ABREV: Record<string, string> = { Janeiro: "Jan", Fevereiro: "Fev", Março: "Mar", Abril: "Abr", Maio: "Mai", Junho: "Jun", Julho: "Jul", Agosto: "Ago", Setembro: "Set", Outubro: "Out", Novembro: "Nov", Dezembro: "Dez" };
+function mesesDoHistorico(): string[] {
+  const h = JSON.parse(fs.readFileSync(refJson("faturamento-admin"), "utf8")).historico.linhas as string[][];
+  return h.map((l) => { const [m, , a] = l[0].split(" "); return `${ABREV[m]}/${a.slice(2)}`; });
+}
+const EIXO = (valor: any) => (ref: any) => {
+  if (!ref?.graficos || !valor?.graficos) return ref;
+  const todos = mesesDoHistorico();
+  return { ...ref, graficos: ref.graficos.map((g: any, i: number) => {
+    const novo = valor.graficos[i]?.meses as string[] | undefined;
+    if (!novo || g.meses.length === 0) return g;
+    // a lista traz os rótulos dos dois eixos: os do eixo Y (valores) não dependem da largura e seguem EXATOS
+    const ehMes = (m: string) => /^[A-Z][a-zç]{2}\/\d{2}$/.test(m);
+    expect(novo.filter((m) => !ehMes(m)), `eixo Y ${g.titulo}`).toEqual(g.meses.filter((m: string) => !ehMes(m)));
+    const mNovo = novo.filter(ehMes), mRef = (g.meses as string[]).filter(ehMes);
+    const pos = mNovo.map((m) => todos.indexOf(m));
+    expect(pos.every((p) => p >= 0), `eixo ${g.titulo}: só meses reais (${mNovo.join(",")})`).toBe(true);
+    expect(pos.every((p, k) => k === 0 || p > pos[k - 1]), `eixo ${g.titulo}: ordem cronológica`).toBe(true);
+    expect(mNovo[mNovo.length - 1], `eixo ${g.titulo}: último mês`).toBe(mRef[mRef.length - 1]);
+    return { ...g, meses: novo };
+  }) };
+};
+
 const COM_FIN: PerfilId[] = ["admin", "financeiro"];
 const SEM_FIN: PerfilId[] = ["semfin", "custohora", "operador"];
 
@@ -118,26 +145,26 @@ test.describe("Análise de faturamento", () => {
       const { page, fechar } = await paginaDe(browser, perfil);
       const rede = gravarRede(page);
       await abrir(page, "/?aba=bi");
-      const ok = COM_FIN.includes(perfil) ? (n: string, v: unknown) => conferirRef(n, v) : (n: string, v: unknown) => conferirSemFin(page, n, v);
+      const ok = COM_FIN.includes(perfil) ? (n: string, v: unknown) => conferirRef(n, v, EIXO(v)) : (n: string, v: unknown) => conferirSemFin(page, n, v);
       await ok(`bi-${perfil}`, await extrairBI(page));
       conferirRef(`rede-bi-${perfil}`, rede());
       if (perfil === "admin") {
         await alternarModoPrivado(page);
-        conferirRef("bi-admin-privado", await extrairBI(page));
+        { const v = await extrairBI(page); conferirRef("bi-admin-privado", v, EIXO(v)); }
         await alternarModoPrivado(page);
         await page.getByRole("button", { name: "Um mês específico" }).click();
         await page.waitForTimeout(400);
-        conferirRef("bi-admin-mes", await extrairBI(page));
+        { const v = await extrairBI(page); conferirRef("bi-admin-mes", v, EIXO(v)); }
         await page.getByRole("button", { name: "Intervalo de meses" }).click();
         await page.waitForTimeout(400);
-        conferirRef("bi-admin-intervalo", await extrairBI(page));
+        { const v = await extrairBI(page); conferirRef("bi-admin-intervalo", v, EIXO(v)); }
         await page.getByRole("button", { name: "Todo o período" }).click();
         await page.waitForTimeout(400);
         for (const [i, tipo] of [[0, "Linha"], [1, "Área"], [2, "Barra"]] as const) {
           await page.locator(".stx-chart-type-toggle").nth(i).getByRole("button", { name: tipo }).click();
         }
         await page.waitForTimeout(500);
-        conferirRef("bi-admin-tipos", await extrairBI(page));
+        { const v = await extrairBI(page); conferirRef("bi-admin-tipos", v, EIXO(v)); }
       }
       await fechar();
     });

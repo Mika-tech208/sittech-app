@@ -11,7 +11,7 @@
   min-height: calc(100vh - 90px);
 }
 @media (max-width: 767px) {
-  [data-ui="precision"].pxf-root { margin: -18px -20px -40px; padding: 6px 20px 40px; }
+  [data-ui="precision"].pxf-root { margin: -22px -20px -40px; padding: 6px 20px 40px; }
 }
 [data-ui="precision"] .pxf-page { display: grid; gap: 14px; min-width: 0; }
 [data-ui="precision"] .pxf-page > .px-ph { padding-bottom: 6px; }
@@ -112,3 +112,154 @@
 /* Nota informativa (texto idêntico ao de antes; glifo por CSS, fora do texto lido). */
 [data-ui="precision"] .pxf-nota { margin: 0; padding: 10px 14px; border-radius: var(--px-radius-md); background: var(--px-plate-2); color: var(--px-ink-2); font-size: var(--px-fs-sm); line-height: var(--px-lh-body); }
 [data-ui="precision"] .pxf-nota::before { content: "●"; font-size: 9px; margin-right: 8px; color: var(--px-ink-3); vertical-align: 2px; }
+
+/* ================= Frente C — Custos mensais, Faturamento mensal, Análise de faturamento, Custo por hora ================= */
+[data-ui="precision"] .pxf-mes { margin-left: 4px; }
+[data-ui="precision"] .pxf-total { text-align: right; justify-items: end; }
+[data-ui="precision"] .pxf-total .px-metric__value { font-size: 30px; }
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxf-total { text-align: left; justify-items: start; }
+  [data-ui="precision"] .pxf-total .px-metric__value { font-size: 26px; }
+}
+[data-ui="precision"] .pxf-erro { margin: 0; color: var(--px-red); font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); }
+
+/* Duas colunas: conteúdo principal + coluna lateral (categorias / resultado / custo por operação). */
+[data-ui="precision"] .pxf-colunas { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1100px) {
+  [data-ui="precision"] .pxf-colunas { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+[data-ui="precision"] .pxf-coluna { display: grid; gap: 14px; min-width: 0; align-content: start; }
+
+/* Formulários (mesmos campos e botões de antes). */
+[data-ui="precision"] .pxf-form {
+  display: grid; gap: 12px 14px; grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px; border-radius: var(--px-radius-md); background: var(--px-plate-2);
+}
+[data-ui="precision"] .pxf-form--uma { grid-template-columns: minmax(0, 1fr); background: transparent; padding: 0; }
+[data-ui="precision"] .pxf-form__cheio, [data-ui="precision"] .pxf-form__acoes { grid-column: 1 / -1; }
+[data-ui="precision"] .pxf-form__campo { display: grid; gap: 8px; min-width: 0; }
+[data-ui="precision"] .pxf-form__acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+[data-ui="precision"] .pxf-form .px-input, [data-ui="precision"] .pxf-form .px-select { background: var(--px-plate); }
+[data-ui="precision"] .pxf-nova-cat { display: flex; gap: 6px; align-items: center; }
+[data-ui="precision"] .pxf-nova-cat > .px-field { flex: 1; min-width: 0; }
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxf-form { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Listas de lançamentos (custos fixos/pontuais, receitas). */
+[data-ui="precision"] .pxf-itens { list-style: none; margin: 0; padding: 0; display: grid; }
+[data-ui="precision"] .pxf-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 14px;
+  padding: 10px 0; border-bottom: 1px solid var(--px-rule);
+}
+[data-ui="precision"] .pxf-item:last-child { border-bottom: 0; }
+[data-ui="precision"] .pxf-item__texto { min-width: 0; }
+[data-ui="precision"] .pxf-item__desc { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: var(--px-fw-semibold); color: var(--px-ink); overflow-wrap: anywhere; }
+[data-ui="precision"] .pxf-item__meta { margin: 2px 0 0; font-size: var(--px-fs-sm); color: var(--px-ink-3); }
+[data-ui="precision"] .pxf-item__valor { font-variant-numeric: tabular-nums; font-weight: var(--px-fw-semibold); white-space: nowrap; color: var(--px-ink); }
+[data-ui="precision"] .pxf-item__acoes { display: flex; gap: 2px; }
+[data-ui="precision"] .pxf-item--pausado .pxf-item__desc > span:first-child,
+[data-ui="precision"] .pxf-item--pausado .pxf-item__valor { color: var(--px-ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+[data-ui="precision"] .pxf-badge { text-transform: lowercase; }
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxf-item { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-ui="precision"] .pxf-item__acoes { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+/* Por categoria: barra grafite (proporção da maior categoria, mesma conta de antes). */
+[data-ui="precision"] .pxf-categorias { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+[data-ui="precision"] .pxf-categoria { display: grid; gap: 6px; }
+[data-ui="precision"] .pxf-categoria__topo { display: flex; justify-content: space-between; gap: 12px; font-size: var(--px-fs-body); }
+[data-ui="precision"] .pxf-categoria__nome { color: var(--px-ink-2); min-width: 0; overflow-wrap: anywhere; }
+[data-ui="precision"] .pxf-categoria__valor { font-variant-numeric: tabular-nums; font-weight: var(--px-fw-semibold); white-space: nowrap; }
+[data-ui="precision"] .pxf-categoria__trilho { height: 6px; border-radius: 3px; background: var(--px-plate-2); overflow: hidden; }
+[data-ui="precision"] .pxf-categoria__barra { height: 100%; background: var(--px-ink-2); border-radius: 3px; }
+
+/* Faturamento: soma, destaque do lucro e histórico em tabela. */
+[data-ui="precision"] .pxf-soma { margin: 0; padding-top: 10px; border-top: 1px solid var(--px-rule); font-size: var(--px-fs-body); color: var(--px-ink-2); }
+[data-ui="precision"] .pxf-soma b { color: var(--px-ink); font-variant-numeric: tabular-nums; }
+[data-ui="precision"] .pxf-destaque { padding: 14px 16px; border-radius: var(--px-radius-md); background: var(--px-plate-2); }
+[data-ui="precision"] .pxf-tabela-rolagem { overflow-x: auto; }
+[data-ui="precision"] .pxf-tabela { width: 100%; border-collapse: collapse; font-size: var(--px-fs-sm); font-variant-numeric: tabular-nums; }
+[data-ui="precision"] .pxf-tabela th, [data-ui="precision"] .pxf-tabela td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--px-rule); white-space: nowrap; }
+[data-ui="precision"] .pxf-tabela thead th { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); }
+[data-ui="precision"] .pxf-tabela th:first-child { text-align: left; padding-left: 0; }
+[data-ui="precision"] .pxf-tabela tbody tr { cursor: pointer; }
+[data-ui="precision"] .pxf-tabela tbody tr:hover { background: var(--px-plate-2); }
+[data-ui="precision"] .pxf-tabela tbody tr[aria-current="true"] { box-shadow: inset 3px 0 0 var(--px-green); }
+[data-ui="precision"] .pxf-tabela__mes { border: 0; background: none; padding: 0 0 0 8px; font: inherit; font-weight: var(--px-fw-semibold); color: var(--px-ink); cursor: pointer; text-align: left; }
+[data-ui="precision"] .pxf-tabela__mes:focus-visible { outline: 2px solid var(--px-green); outline-offset: 2px; }
+
+/* Análise de faturamento: filtro segmentado, cartões e grade de gráficos. */
+[data-ui="precision"] .pxf-filtro { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; }
+[data-ui="precision"] .pxf-segmentos { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: var(--px-radius-md); background: var(--px-plate-2); }
+[data-ui="precision"] .pxf-segmento {
+  border: 0; background: transparent; color: var(--px-ink-2); font: inherit; font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold);
+  padding: 7px 14px; border-radius: var(--px-radius-sm); cursor: pointer; min-height: 34px;
+}
+[data-ui="precision"] .pxf-segmento:hover { color: var(--px-ink); }
+[data-ui="precision"] .pxf-segmento[aria-pressed="true"] { background: var(--px-plate); color: var(--px-ink); box-shadow: inset 0 -2px 0 var(--px-green); }
+[data-ui="precision"] .pxf-segmento:focus-visible { outline: 2px solid var(--px-green); outline-offset: 1px; }
+[data-ui="precision"] .pxf-filtro__campos { display: flex; flex-wrap: wrap; gap: 12px; }
+[data-ui="precision"] .pxf-filtro__campos .px-field { min-width: 160px; }
+[data-ui="precision"] .pxf-cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 0; }
+[data-ui="precision"] .pxf-cartoes > * { padding: 0 20px; border-left: 1px solid var(--px-rule); }
+[data-ui="precision"] .pxf-cartoes > :first-child { border-left: 0; padding-left: 4px; }
+@media (max-width: 1023px) {
+  [data-ui="precision"] .pxf-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"] .pxf-cartoes > :nth-child(3) { border-left: 0; padding-left: 4px; }
+}
+@media (max-width: 479px) {
+  [data-ui="precision"] .pxf-cartoes { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="precision"] .pxf-cartoes > * { border-left: 0; padding-left: 4px; }
+}
+[data-ui="precision"] .pxf-graficos { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) {
+  [data-ui="precision"] .pxf-graficos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"] .pxf-grafico--largo { grid-column: 1 / -1; }
+}
+[data-ui="precision"] .pxf-legenda { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--px-fs-xs); color: var(--px-ink-2); }
+[data-ui="precision"] .pxf-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+/* Alternância Barra/Linha/Área (componente existente, só reestilizado no escopo). */
+[data-ui="precision"] .stx-chart-type-toggle { background: var(--px-plate-2); border: 0; border-radius: var(--px-radius-sm); padding: 2px; }
+[data-ui="precision"] .stx-chart-type-toggle button { font-family: inherit; color: var(--px-ink-2); border-radius: var(--px-radius-xs, 4px); min-height: 28px; }
+[data-ui="precision"] .stx-chart-type-toggle button.active { background: var(--px-plate); color: var(--px-ink); box-shadow: inset 0 -2px 0 var(--px-green); }
+
+/* Custo por hora. */
+[data-ui="precision"] .pxf-periodos { display: grid; }
+[data-ui="precision"] .pxf-periodo {
+  display: grid; grid-template-columns: minmax(70px, 1fr) minmax(0, 120px) auto minmax(0, 120px) minmax(56px, auto);
+  align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--px-rule);
+}
+[data-ui="precision"] .pxf-periodo:last-child { border-bottom: 0; }
+[data-ui="precision"] .pxf-periodo__nome { font-weight: var(--px-fw-semibold); color: var(--px-ink); }
+[data-ui="precision"] .pxf-periodo__ate { color: var(--px-ink-3); font-size: var(--px-fs-sm); }
+[data-ui="precision"] .pxf-periodo__duracao { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--px-fw-semibold); }
+[data-ui="precision"] .pxf-periodo__hora { min-width: 0; }
+@media (max-width: 479px) {
+  [data-ui="precision"] .pxf-periodo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  [data-ui="precision"] .pxf-periodo__nome { grid-column: 1 / -1; }
+  [data-ui="precision"] .pxf-periodo__ate { display: none; }
+}
+[data-ui="precision"] .pxf-dias { max-width: 200px; }
+[data-ui="precision"] .pxf-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; }
+[data-ui="precision"] .pxf-dupla > * { padding: 0 20px; border-left: 1px solid var(--px-rule); }
+[data-ui="precision"] .pxf-dupla > :first-child { border-left: 0; padding-left: 0; }
+@media (max-width: 479px) {
+  [data-ui="precision"] .pxf-dupla { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="precision"] .pxf-dupla > * { border-left: 0; padding-left: 0; }
+}
+[data-ui="precision"] .pxf-grupos { display: grid; gap: 18px; }
+[data-ui="precision"] .pxf-grupo { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--px-rule); }
+[data-ui="precision"] .pxf-grupo:first-child { border-top: 0; padding-top: 0; }
+[data-ui="precision"] .pxf-grupo__titulo { margin: 0; font-size: var(--px-fs-body); font-weight: var(--px-fw-bold); color: var(--px-ink); }
+[data-ui="precision"] .pxf-grupo__resumo { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--px-radius-md); background: var(--px-plate-2); }
+[data-ui="precision"] .pxf-grupo__resumo > div { display: flex; justify-content: space-between; gap: 12px; font-size: var(--px-fs-sm); flex-wrap: wrap; }
+[data-ui="precision"] .pxf-grupo__resumo span { color: var(--px-ink-2); }
+[data-ui="precision"] .pxf-grupo__resumo strong { font-variant-numeric: tabular-nums; font-weight: var(--px-fw-semibold); color: var(--px-ink); }
+[data-ui="precision"] .pxf-grupo__total strong { font-weight: var(--px-fw-bold); }
+[data-ui="precision"] .pxf-grupo__funcs { list-style: none; margin: 0; padding: 0; display: grid; }
+[data-ui="precision"] .pxf-grupo__func { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: var(--px-fs-sm); border-bottom: 1px dashed var(--px-rule); }
+[data-ui="precision"] .pxf-grupo__func:last-child { border-bottom: 0; }
+[data-ui="precision"] .pxf-grupo__func > :last-child { font-variant-numeric: tabular-nums; font-weight: var(--px-fw-semibold); white-space: nowrap; }
+[data-ui="precision"] .pxf-grupo__func--inativo { color: var(--px-ink-3); }

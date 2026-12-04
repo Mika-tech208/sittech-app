@@ -29,6 +29,11 @@ import {
 } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
 import type { Funcionario } from "@/types/domain";
+// Precision UI (Fase 7, Frente C): só apresentação (JSX) — mesmos hooks, cálculos e gravações; ver docs/precision-ui/fase7/frente-c-financeiro.md.
+import { PageHeader, PrecisionRoot, Input } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import { Leitura, LinhaValor, Secao } from "@/features/financeiro-ui/componentes";
+import "@/features/financeiro-ui/financeiro.css";
 
 export default function CustoHoraPage() {
   const router = useRouter();
@@ -201,126 +206,106 @@ export default function CustoHoraPage() {
             abaAtiva="horaEmpresa"
             onAbrirMenu={shell.abrirGaveta}
           />
-          <div className="stx-prod-header">
-            <div>
-              <p className="stx-prod-count">derivado dos períodos de trabalho e do custo total do mês</p>
-              <h1 className="stx-prod-h1">Custo por hora</h1>
-            </div>
-          </div>
+          {/* Precision UI (Fase 7, Frente C): Custo por hora. Mesmos campos (grava a cada mudança, como antes), cálculos e textos. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
+            <div className="pxf-page" data-f7-tela="custo-hora">
+              <PageHeader
+                title={<span data-f7="titulo">Custo por hora</span>}
+                subtitle={<span data-f7="subtitulo">derivado dos períodos de trabalho e do custo total do mês</span>}
+              />
 
-          <div className="stx-grid" style={{ marginTop: 28 }}>
-            <div>
-              <div className="stx-section">
-                <p className="stx-panel-title">Períodos de trabalho</p>
-                <p className="stx-panel-sub">Horário real de cada período (3 no turno da manhã, 3 no da tarde). É a partir daqui que o sistema calcula as horas produtivas.</p>
-                {cadastrosBase.periodos.map((p) => (
-                  <div className="stx-periodo-row" key={p.id}>
-                    <span className="stx-periodo-nome">{p.nome}</span>
-                    <input
-                      type="time"
-                      className="stx-input"
-                      value={p.inicio}
-                      onChange={(e) => cadastrosBase.atualizarPeriodo(p.id, "inicio", e.target.value)}
-                    />
-                    <span className="stx-periodo-ate">até</span>
-                    <input
-                      type="time"
-                      className="stx-input"
-                      value={p.fim}
-                      onChange={(e) => cadastrosBase.atualizarPeriodo(p.id, "fim", e.target.value)}
-                    />
-                    <span className="stx-periodo-duracao">
-                      {duracaoPeriodoHorasCalc(p.inicio, p.fim) > 0 ? `${duracaoPeriodoHorasCalc(p.inicio, p.fim).toFixed(2)}h` : "—"}
-                    </span>
-                  </div>
-                ))}
-                <div style={{ marginTop: 14 }}>
-                  <label className="stx-label">Dias úteis no mês</label>
-                  <input
-                    className="stx-input"
-                    style={{ maxWidth: 140 }}
-                    value={cadastrosBase.diasUteis}
-                    onChange={(e) => cadastrosBase.atualizarConfiguracoesEmpresa({ diasUteis: e.target.value })}
-                    placeholder="22"
-                    inputMode="decimal"
-                  />
-                </div>
-                {cadastrosBase.erro && <p className="stx-save-error">{cadastrosBase.erro}</p>}
-                {funcionariosHook.erro && <p className="stx-save-error">{funcionariosHook.erro}</p>}
-                {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
-                {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
-                <div className="stx-rateio-line" style={{ marginTop: 10 }}>
-                  <span className="l">Horas produtivas por dia (soma dos períodos)</span>
-                  <span className="v">{horasPorDiaCalc.toFixed(2)}h</span>
-                </div>
-                <div className="stx-rateio-line">
-                  <span className="l">Duração média de um período</span>
-                  <span className="v">{duracaoMediaPeriodo.toFixed(2)}h</span>
-                </div>
-                <div className="stx-rateio-line">
-                  <span className="l">Horas produtivas por funcionário/mês</span>
-                  <span className="v">{horasProdutivasFuncionario.toFixed(1)}h</span>
-                </div>
-                <div className="stx-rateio-line">
-                  <span className="l">Funcionários ativos</span>
-                  <span className="v">{funcionariosAtivos.length}</span>
-                </div>
-                <div className="stx-rateio-line stx-rateio-highlight">
-                  <span className="l">Total horas produtivas da empresa/mês</span>
-                  <span className="v">{totalHorasProdutivasEmpresa.toFixed(1)}h</span>
-                </div>
-              </div>
-
-              <div className="stx-section">
-                <p className="stx-panel-title">Indicadores principais</p>
-                <div className="stx-destaque-grid">
-                  <div className="stx-destaque-box">
-                    <p className="stx-destaque-label">Custo médio / funcionário</p>
-                    <p className="stx-destaque-value">{formatBRL(custoMedioFuncionarioMensal)}</p>
-                    <p className="stx-destaque-sub">por mês, entre os {funcionariosAtivos.length} ativos</p>
-                  </div>
-                  <div className="stx-destaque-box">
-                    <p className="stx-destaque-label">Custo/hora empresa</p>
-                    <p className="stx-destaque-value">{formatBRL(custoHoraEmpresa)}</p>
-                    <p className="stx-destaque-sub">mão de obra + fixos ÷ horas produtivas</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="stx-section">
-              <p className="stx-panel-title">Custo por operação</p>
-              {resumoPorOperacao.length === 0 ? (
-                <div className="stx-empty">Sem funcionários cadastrados.</div>
-              ) : (
-                resumoPorOperacao.map((r) => (
-                  <div className="stx-op-group" key={r.operacao}>
-                    <p className="stx-op-group-title">{r.operacao} · {r.ativosGrupo.length} ativo{r.ativosGrupo.length !== 1 ? "s" : ""}</p>
-                    <div className="stx-op-summary">
-                      <div className="stx-op-summary-item">
-                        <span className="stx-op-summary-label">Custo médio / funcionário</span>
-                        <span className="stx-op-summary-value">{formatBRL(r.mediaMensal)}/mês · {formatBRL(r.mediaHora)}/h</span>
-                      </div>
-                      <div className="stx-op-summary-item">
-                        <span className="stx-op-summary-label">Total do grupo</span>
-                        <span className="stx-op-summary-value highlight">{formatBRL(r.totalMensalGrupo)}/mês · {formatBRL(r.totalHoraGrupo)}/h</span>
-                      </div>
-                      <div className="stx-op-summary-item">
-                        <span className="stx-op-summary-label">Horas produtivas do grupo</span>
-                        <span className="stx-op-summary-value">{r.totalHorasGrupo}h/mês</span>
-                      </div>
+              <div className="pxf-colunas">
+                <div className="pxf-coluna">
+                  <Secao
+                    titulo="Períodos de trabalho"
+                    descricao="Horário real de cada período (3 no turno da manhã, 3 no da tarde). É a partir daqui que o sistema calcula as horas produtivas."
+                    campo="periodos"
+                    id="pxf-ch-periodos"
+                  >
+                    <div className="pxf-periodos">
+                      {cadastrosBase.periodos.map((p) => (
+                        <div className="pxf-periodo" key={p.id} data-f7-periodo="">
+                          <span className="pxf-periodo__nome" data-f7-l="" id={`pxf-periodo-${p.id}`}>{p.nome}</span>
+                          <input
+                            type="time"
+                            className="px-input pxf-periodo__hora"
+                            aria-label={`${p.nome} — início`}
+                            value={p.inicio}
+                            onChange={(e) => cadastrosBase.atualizarPeriodo(p.id, "inicio", e.target.value)}
+                          />
+                          <span className="pxf-periodo__ate" data-f7-ate="">até</span>
+                          <input
+                            type="time"
+                            className="px-input pxf-periodo__hora"
+                            aria-label={`${p.nome} — fim`}
+                            value={p.fim}
+                            onChange={(e) => cadastrosBase.atualizarPeriodo(p.id, "fim", e.target.value)}
+                          />
+                          <span className="pxf-periodo__duracao" data-f7-v="">
+                            {duracaoPeriodoHorasCalc(p.inicio, p.fim) > 0 ? `${duracaoPeriodoHorasCalc(p.inicio, p.fim).toFixed(2)}h` : "—"}
+                          </span>
+                        </div>
+                      ))}
                     </div>
-                    {r.funcionarios.map((f) => (
-                      <div className={`stx-op-func-line ${!f.ativo ? "paused" : ""}`} key={f.id}>
-                        <span className="n">{f.nome}{!f.ativo ? " (inativo)" : ""}</span>
-                        <span className="v">{formatBRL(custoHoraSittech(f))}/h</span>
-                      </div>
-                    ))}
-                  </div>
-                ))
-              )}
+                    <div className="pxf-dias" data-f7="dias-uteis">
+                      <Input
+                        label="Dias úteis no mês"
+                        value={cadastrosBase.diasUteis}
+                        onChange={(e) => cadastrosBase.atualizarConfiguracoesEmpresa({ diasUteis: e.target.value })}
+                        placeholder="22"
+                        inputMode="decimal"
+                      />
+                    </div>
+                    {cadastrosBase.erro && <p className="pxf-erro">{cadastrosBase.erro}</p>}
+                    {funcionariosHook.erro && <p className="pxf-erro">{funcionariosHook.erro}</p>}
+                    {previsoesHook.erro && <p className="pxf-erro">{previsoesHook.erro}</p>}
+                    {custosHook.erro && <p className="pxf-erro">{custosHook.erro}</p>}
+                    <div className="pxf-linhas" data-f7="horas">
+                      <LinhaValor label="Horas produtivas por dia (soma dos períodos)" valor={`${horasPorDiaCalc.toFixed(2)}h`} />
+                      <LinhaValor label="Duração média de um período" valor={`${duracaoMediaPeriodo.toFixed(2)}h`} />
+                      <LinhaValor label="Horas produtivas por funcionário/mês" valor={`${horasProdutivasFuncionario.toFixed(1)}h`} />
+                      <LinhaValor label="Funcionários ativos" valor={funcionariosAtivos.length} />
+                      <LinhaValor label="Total horas produtivas da empresa/mês" valor={`${totalHorasProdutivasEmpresa.toFixed(1)}h`} destaque />
+                    </div>
+                  </Secao>
+
+                  <Secao titulo="Indicadores principais" campo="indicadores" id="pxf-ch-indicadores">
+                    <div className="pxf-dupla">
+                      <Leitura stat size="lg" label="Custo médio / funcionário" valor={formatBRL(custoMedioFuncionarioMensal)} sub={`por mês, entre os ${funcionariosAtivos.length} ativos`} />
+                      <Leitura stat size="lg" label="Custo/hora empresa" valor={formatBRL(custoHoraEmpresa)} sub="mão de obra + fixos ÷ horas produtivas" />
+                    </div>
+                  </Secao>
+                </div>
+
+                <Secao titulo="Custo por operação" campo="operacoes" id="pxf-ch-operacoes" className="pxf-coluna-lateral">
+                  {resumoPorOperacao.length === 0 ? (
+                    <p className="pxf-vazio" data-f7-vazio="">Sem funcionários cadastrados.</p>
+                  ) : (
+                    <div className="pxf-grupos">
+                      {resumoPorOperacao.map((r) => (
+                        <div className="pxf-grupo" key={r.operacao} data-f7-grupo="">
+                          <h3 className="pxf-grupo__titulo" data-f7-grupo-titulo="">{r.operacao} · {r.ativosGrupo.length} ativo{r.ativosGrupo.length !== 1 ? "s" : ""}</h3>
+                          <div className="pxf-grupo__resumo">
+                            <div data-f7-resumo=""><span data-f7-l="">Custo médio / funcionário</span><strong data-f7-v="">{formatBRL(r.mediaMensal)}/mês · {formatBRL(r.mediaHora)}/h</strong></div>
+                            <div data-f7-resumo="" className="pxf-grupo__total"><span data-f7-l="">Total do grupo</span><strong data-f7-v="">{formatBRL(r.totalMensalGrupo)}/mês · {formatBRL(r.totalHoraGrupo)}/h</strong></div>
+                            <div data-f7-resumo=""><span data-f7-l="">Horas produtivas do grupo</span><strong data-f7-v="">{r.totalHorasGrupo}h/mês</strong></div>
+                          </div>
+                          <ul className="pxf-grupo__funcs">
+                            {r.funcionarios.map((f) => (
+                              <li className={`pxf-grupo__func ${!f.ativo ? "pxf-grupo__func--inativo" : ""}`} key={f.id} data-f7-func="" data-inativo={!f.ativo ? "" : undefined}>
+                                <span data-f7-l="">{f.nome}{!f.ativo ? " (inativo)" : ""}</span>
+                                <span data-f7-v="">{formatBRL(custoHoraSittech(f))}/h</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </Secao>
+              </div>
             </div>
-          </div>
+          </PrecisionRoot>
         </div>
       </div>
 

@@ -130,9 +130,19 @@ export async function paginaDe(browser: import("@playwright/test").Browser, perf
 /** Normalização para os perfis SEM Financeiro nas telas da Frente C: valores em R$ (inclusive "R$ 0,00") e "—" viram "<$>";
  *  o aviso de valor oculto sai da comparação. É a ÚNICA diferença aprovada (V15: nunca "R$ 0,00" no lugar de valor oculto). */
 export function semValores<T>(x: T): T {
-  return JSON.parse(JSON.stringify(x, (k, v) => {
+  const o: any = JSON.parse(JSON.stringify(x, (k, v) => {
     if (k === "aviso") return undefined;
-    if (typeof v === "string") return v.replace(/−?\s?-?R\$\s?[\d.,•]+/g, "<$>").replace(/(^|\s)—(?=\s|$)/g, "$1<$>");
+    // o tom (cor por margem) é do valor ocultado: some junto com ele
+    if (k === "tom" || k === "tomSub") return undefined;
+    if (typeof v === "string") return v.replace(/−?\s?-?R\$\s?[\d.,•]+/g, "<$>").replace(/-?\d+(?:\.\d+)?%/g, "<$>").replace(/(^|\s)—(?=\s|$)/g, "$1<$>")
+      // espaço/sinal "−" antes do valor: o regex de R$ já o consome no texto antigo; aqui fica igual nos dois lados
+      .replace(/\s*−?\s*<\$>/g, "<$>");
     return v;
   }));
+  // barras proporcionais por categoria (revelam o tamanho relativo dos custos) e cor do histórico: ocultas sem Financeiro
+  if (o?.categorias?.itens) o.categorias.itens = o.categorias.itens.map((i: any[]) => i.slice(0, 2));
+  if (o?.historico?.linhas) o.historico.linhas = o.historico.linhas.map((l: any[]) => l.slice(0, 5));
+  // a pizza de custos por categoria do BI não é desenhada sem Financeiro
+  if (o && "pizza" in o && "graficos" in o) o.pizza = null;
+  return o;
 }
