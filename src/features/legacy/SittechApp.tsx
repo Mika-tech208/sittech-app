@@ -38,6 +38,8 @@ import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import AcessoNegado from "@/components/shell/AcessoNegado";
+import { abaLegadaProtegida, podeAbrirAbaLegada } from "@/features/legacy/abasLegadas";
 import { podeVerPainelFinanceiro } from "@/lib/permissoes";
 import { formatBRL, toNumber, monthLabelShort, setModoPrivadoAtivo, corPorMargemPct } from "@/lib/format";
 import { uid } from "@/lib/id";
@@ -193,6 +195,8 @@ export default function SittechApp() {
   // Segurança 03/12: nesta tela o preço (de produtos e dos itens da previsão) só alimenta o painel financeiro
   // do Início (previsto/realizado em R$, meta semanal) e o backup (admin). Sem Financeiro, nem é pedido ao banco.
   const verPainelFinanceiro = podeVerPainelFinanceiro(usuarioLogado);
+  // PV1 (Fase 9): a aba legada aberta pela URL (`/?aba=…`) ou pelo menu só mostra conteúdo a quem tem a MESMA chave do menu.
+  const abaPermitida = podeAbrirAbaLegada(usuarioLogado, abaAtiva);
   const produtosHook = useProdutos(autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading, { lerPreco: verPainelFinanceiro });
   const previsoesHook = usePrevisoes(
     autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading,
@@ -1088,7 +1092,7 @@ export default function SittechApp() {
               Bem-vindo de volta, <span>{usuarioLogado?.nome || loginUsuario}</span>.
             </p>
           )}
-          {(abaAtiva === "custos" || abaAtiva === "faturamento") && (
+          {(abaAtiva === "custos" || abaAtiva === "faturamento") && abaPermitida && (
             <div className="stx-month-nav" style={{ marginTop: 12 }}>
               <button className="stx-nav-btn" onClick={() => setCurrentMonth(shiftMonth(currentMonth, -1))}>‹</button>
               <span className="stx-month-label">{monthLabel(currentMonth)}</span>
@@ -1096,7 +1100,7 @@ export default function SittechApp() {
             </div>
           )}
         </div>
-        <div className="stx-header-right" style={{ display: ["custos", "funcionarios", "faturamento", "bi", "previsao"].includes(abaAtiva) ? undefined : "none" }}>
+        <div className="stx-header-right" style={{ display: ["custos", "funcionarios", "faturamento", "bi", "previsao"].includes(abaAtiva) && abaPermitida ? undefined : "none" }}>
           <div className="stx-total-box">
           {abaAtiva === "custos" && (
             <>
@@ -1291,7 +1295,7 @@ export default function SittechApp() {
         </div>
       )}
 
-      {abaAtiva === "custos" && (
+      {abaAtiva === "custos" && abaPermitida && (
         <div className="stx-grid">
           <div>
             <div className="stx-section">
@@ -1505,7 +1509,7 @@ export default function SittechApp() {
         </div>
       )}
 
-      {abaAtiva === "funcionarios" && (
+      {abaAtiva === "funcionarios" && abaPermitida && (
         <div className="stx-section">
             <p className="stx-panel-title">Funcionários</p>
             <p className="stx-panel-sub">Cadastre o salário base e todos os custos extras do funcionário. O custo por hora é calculado na aba "Custo por hora".</p>
@@ -1654,7 +1658,7 @@ export default function SittechApp() {
       )}
 
 
-      {abaAtiva === "faturamento" && (
+      {abaAtiva === "faturamento" && abaPermitida && (
         <div className="stx-grid">
           <div>
             <div className="stx-section">
@@ -1816,7 +1820,7 @@ export default function SittechApp() {
         </div>
       )}
 
-      {abaAtiva === "bi" && (
+      {abaAtiva === "bi" && abaPermitida && (
         <div>
           <div className="stx-bi-filtro" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 18 }}>
             <div className="stx-bi-filtro-modos">
@@ -1994,7 +1998,7 @@ export default function SittechApp() {
         </div>
       )}
 
-      {abaAtiva === "importar" && (
+      {abaAtiva === "importar" && abaPermitida && (
         <div className="stx-grid" style={{ gridTemplateColumns: "1fr" }}>
           <div className="stx-section">
             <p className="stx-panel-title">Backup completo (somente leitura)</p>
@@ -2172,6 +2176,8 @@ export default function SittechApp() {
           />
         </div>
       )}
+
+      {abaLegadaProtegida(abaAtiva) && abaAtiva !== "usuarios" && !abaPermitida && <AcessoNegado />}
 
       {abaAtiva === "usuarios" && usuarioLogado?.papel !== "admin" && (
         <div className="stx-section">
