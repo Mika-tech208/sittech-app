@@ -1,0 +1,4 @@
+# sessões de teste, resultados e relatórios locais (podem conter tokens e dados anonimizados) — nunca versionar
+.auth/
+resultados/
+referencia/
