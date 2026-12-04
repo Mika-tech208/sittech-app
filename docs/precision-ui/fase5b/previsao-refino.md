@@ -252,7 +252,6 @@ Detalhes das verificações:
 
 ### Riscos e pendências
 
-- Na largura 1140–1199 px do contêiner a tabela fica compacta; acima disso, em tabela.
 - No modo compacto, os cabeçalhos "Produto" e "Atingibilidade" ficam ocultos (o leitor de tela ainda lê as células).
 - "Valor" e "Atingibilidade" na simulação seguem os gravados (por decisão: a viabilidade simulada vem do motor e não foi duplicada). O aviso na seção diz isso.
 - Não foi conferido com login real nem em PROD.
