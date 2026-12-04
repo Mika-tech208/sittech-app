@@ -113,6 +113,21 @@ export function podeVerPrecoVenda(
   return PERMISSOES_PRECO_VENDA.some((p) => (usuario.permissoes || []).includes(p));
 }
 
+// Segurança 04/12 (auditoria pós-V15): custo de produção, margem e lucro/hora só para admin ou quem tem
+// Financeiro E Custo por hora. O custo vem dos salários (RLS: só custo_hora) e dos custos fixos (custo_hora ou
+// financeiro): sem as duas permissões o custo sai incompleto (0) e a tela mostraria "R$ 0,00" de custo e margem de
+// 100%. Sem Financeiro, a regra do usuário é não mostrar rentabilidade. Só apresentação: nenhum cálculo muda.
+// Fica AQUI (e não em @/lib/permissoes) e não depende de temPermissao(): testes de página simulam @/lib/permissoes
+// só com temPermissao (ex.: capacidade/__tests__/paginaRotasAlternativas.test.tsx), e a regra não pode sumir do mock.
+export function podeVerCustoEMargem(
+  usuario: { papel: "admin" | "usuario"; permissoes?: string[] } | null | undefined
+): boolean {
+  if (!usuario) return false;
+  if (usuario.papel === "admin") return true;
+  const p = usuario.permissoes || [];
+  return p.includes("financeiro") && p.includes("custo_hora");
+}
+
 /** Aviso discreto mostrado no lugar dos valores ocultos. */
 export const AVISO_PRECO_OCULTO = "Valores financeiros ocultos para o seu perfil";
 // 04/12: perfil que vê o preço mas não o custo (sem Financeiro + Custo por hora): custo, margem e lucro/hora ocultos.

@@ -3,8 +3,8 @@
 // recomendação por "maior lucro/hora". Só apresentação: os cálculos não mudam.
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { podeVerCustoEMargem, podeVerPainelFinanceiro } from "@/lib/permissoes";
-import { podeVerPrecoVenda } from "@/lib/precoVenda";
+import { podeVerPainelFinanceiro } from "@/lib/permissoes";
+import { podeVerCustoEMargem, podeVerPrecoVenda } from "@/lib/precoVenda";
 import RotasDoProduto from "@/features/produto-canonico/components/RotasDoProduto";
 import { gerarHtmlProgramacaoSemana } from "@/features/previsao/pdf";
 import { prioridadeNeutra } from "@/features/capacidade/calculations";
