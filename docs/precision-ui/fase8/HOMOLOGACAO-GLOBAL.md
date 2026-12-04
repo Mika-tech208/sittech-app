@@ -107,5 +107,5 @@
 
 ## 4. Evidências
 
-- **37 imagens numeradas (01–37)** em `C:devSittech-Fase8CONSOLIDADO`, com `LEIA-ME.txt` de legendas. ZIP: `C:devSittech-Fase8-evidencias.zip` (37 PNG + LEIA-ME), sem scripts e sem arquivos de ambiente.
+- **37 imagens numeradas (01–37)** em `C:\dev\Sittech-Fase8\CONSOLIDADO\`, com `LEIA-ME.txt` de legendas. ZIP: `C:\dev\Sittech-Fase8-evidencias.zip` (37 PNG + LEIA-ME), sem scripts e sem arquivos de ambiente.
 - Saídas brutas (matriz, responsivo, teclado, logs) ficaram no scratchpad da sessão. Não fazem parte do repositório.
