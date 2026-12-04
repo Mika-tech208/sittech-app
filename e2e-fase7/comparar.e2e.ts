@@ -29,8 +29,20 @@ const norm = (x: unknown) => JSON.parse(JSON.stringify(x)
   .replace(/(assinatura[\\"]*:[\\"]*)[0-9a-f]{32}/g, "$1<assinatura>")
   .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, (u) => (semente.has(u) ? u : "<novo>")));
 
+// 5. chamadas: RPCs só de LEITURA (…_listar, …_resumo, …_simular, …_buscar, …_obter) são disparadas em paralelo e chegam em
+//    ordem variável; elas são comparadas como multiconjunto. A SEQUÊNCIA de todas as demais chamadas (as que gravam) é comparada
+//    na ordem exata, e o multiconjunto completo também.
+const LEITURA = /\/rpc\/[a-z_]*_(listar|resumo|simular|buscar|obter)$/;
+type Chamada = { u?: string };
+function chamadas(x: unknown): unknown {
+  if (!x || typeof x !== "object" || !Array.isArray((x as { chamadas?: unknown }).chamadas)) return x;
+  const c = (x as { chamadas: Chamada[] }).chamadas;
+  const txt = (y: unknown) => JSON.stringify(y);
+  return { ...(x as object), chamadas: { todas: c.map(txt).sort(), ordemDasGravacoes: c.filter((y) => !LEITURA.test(y.u ?? "")).map(txt) } };
+}
+
 for (const nome of nomes) {
   test(`idêntico: ${nome}`, () => {
-    expect(norm(lerRetrato(nome, B))).toEqual(norm(lerRetrato(nome, A)));
+    expect(chamadas(norm(lerRetrato(nome, B)))).toEqual(chamadas(norm(lerRetrato(nome, A))));
   });
 }
