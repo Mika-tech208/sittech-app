@@ -41,9 +41,11 @@
   padding: 8px 32px 48px;
   min-height: calc(100vh - 90px);
 }
-@media (max-width: 1023px) { [data-ui="precision"].pxcad { margin: -18px -20px -40px; padding: 6px 20px 40px; } }
-/* gaveta (≤767): o invólucro do shell já tem respiro próprio; o fundo do conteúdo segue o da página para não desenhar uma faixa */
-@media (max-width: 767px) { [data-ui="precision"].pxcad:not(.pxcad-camada) { background: transparent; } }
+/* o invólucro do shell (.stx-content-wrapper) só muda o respiro para 18px 20px 40px na gaveta, ≤767 px */
+@media (max-width: 767px) {
+  /* na gaveta a .stx-root ganha 14px de respiro com o fundo antigo: o conteúdo usa fundo transparente para não desenhar faixa */
+  [data-ui="precision"].pxcad { margin: -18px -20px -40px; padding: 6px 20px 40px; background: transparent; }
+}
 /* camada dos modais (fora do conteúdo): sem margem nem fundo próprio */
 [data-ui="precision"].pxcad.pxcad-camada { margin: 0; padding: 0; min-height: 0; background: transparent; }
 
