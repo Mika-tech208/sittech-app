@@ -30,6 +30,7 @@ export interface GradeEscalaProps {
 
 // Precision UI (Fase 6) — SÓ apresentação: a decisão de cada célula (estado do período, liberação, clicável, textos) é a mesma
 // de antes; mudou a marcação (tabela com cabeçalho e 1ª coluna fixos, célula clicável = <button>) e as classes `pxesc-grade*`.
+// `stx-esc-cell` fica só como marcador de compatibilidade (testes existentes selecionam a célula por ele; sem estilo: ESTILOS_ESCALA não é mais injetado).
 // Marcas apenas visuais (rótulo do estado na coluna) levam `data-decorativo` e aria-hidden: o texto de cada célula não mudou.
 const ROTULO_ESTADO: Record<EstadoCelula, string> = { passado: "concluído", atual: "em andamento", futuro: "futuro" };
 
@@ -73,7 +74,7 @@ export default function GradeEscala({ dia, alocacoes, funcionarios, nomes, agora
                 if (!a) {
                   return (
                     <td key={p.id} className={`${cls} pxesc-cel--ausente`}>
-                      <div className="pxesc-cel__conteudo" data-testid="esc-celula" data-clicavel="false" data-titulo=""><span className="pxesc-cel__aus">— ausente / fora da equipe</span></div>
+                      <div className="stx-esc-cell pxesc-cel__conteudo" data-testid="esc-celula" data-clicavel="false" data-titulo=""><span className="pxesc-cel__aus">— ausente / fora da equipe</span></div>
                     </td>
                   );
                 }
@@ -99,12 +100,12 @@ export default function GradeEscala({ dia, alocacoes, funcionarios, nomes, agora
                 return (
                   <td key={p.id} className={`${cls}${a.maquinaId ? "" : " pxesc-cel--sem-posto"}`}>
                     {clicavel ? (
-                      <button type="button" className="pxesc-cel__conteudo pxesc-cel__btn" data-testid="esc-celula" data-clicavel="true" data-titulo={titulo} title={titulo}
+                      <button type="button" className="stx-esc-cell pxesc-cel__conteudo pxesc-cel__btn" data-testid="esc-celula" data-clicavel="true" data-titulo={titulo} title={titulo}
                         onClick={() => onEditar(p.id, fid)}>
                         {conteudo}
                       </button>
                     ) : (
-                      <div className="pxesc-cel__conteudo" data-testid="esc-celula" data-clicavel="false" data-titulo={titulo} title={titulo}>{conteudo}</div>
+                      <div className="stx-esc-cell pxesc-cel__conteudo" data-testid="esc-celula" data-clicavel="false" data-titulo={titulo} title={titulo}>{conteudo}</div>
                     )}
                   </td>
                 );
