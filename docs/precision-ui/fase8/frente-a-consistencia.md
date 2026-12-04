@@ -54,5 +54,12 @@
   - **A base `release/precision-ui-rc1` (`5e6656e`) não compila:** `SittechApp.tsx` importa `PrecisionRoot` e `archivo` duas vezes (linhas 66-67 e 79-80, sobra do merge da Fase 7). O `@ts-nocheck` esconde isso do `tsc`.
   - Para validar esta branch, as duas linhas duplicadas foram retiradas **só durante a build** e o arquivo foi restaurado logo depois (`git diff` vazio). Também foram usadas variáveis Supabase fictícias só no processo (`127.0.0.1:1`).
   - Resultado: compilou e gerou 43/43 páginas. **Pendência da RC1:** tirar o import duplicado em `SittechApp.tsx`. Isso é da frente [IFA]/integração, não desta frente.
+- **Atualização depois do merge de `release/precision-ui-rc1` (`2d735c2`, com o `601ad04`, que corrige os imports duplicados, e a Frente B):**
+  - O conflito em `analise.css` foi resolvido mantendo os dois blocos, primeiro o da Frente B e depois o da Frente A.
+  - Testes repetidos sem nenhum ajuste temporário, com as mesmas variáveis Supabase fictícias só no processo:
+    - `tsc`: 0 erros.
+    - vitest: 14 falhas preexistentes / 2.560 passam.
+    - golden: 74/74.
+    - `next build --webpack`: ok, 43/43 páginas.
 - Arquivos protegidos: o único MISTO tocado foi `CardsSinais.tsx` (1 linha, só a classe CSS, na zona de apresentação). Os outros `.tsx` tocados constam como "apresentação pura" em `motores-protegidos.md`, e os demais são `.css`. Nenhum `lib/`, hook, `calculations`, `format.ts`, API ou SQL foi alterado.
 - **Não validado:** visual no navegador ou no tablet (fica para a homologação integrada). Os e2e não foram rodados (sem servidor). Os e2e de consistência (`e2e-producao/interacao.e2e.ts`) comparam classes `stx-capacidade-reais-*`/`stx-btn-secondary`, que em Funcionários passaram para `px-metric`/`px-btn`. Pode ser preciso ajustar a amostra desse e2e.
