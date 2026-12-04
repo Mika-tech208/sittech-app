@@ -12,6 +12,7 @@ const editarOperadorA = async (p: Page) => {
   await p.waitForTimeout(900);
   await p.locator(".stx-permissoes-grupos").scrollIntoViewIfNeeded();
   await p.locator(".stx-form-grid").evaluate((e) => e.scrollIntoView({ block: "start" }));
+  await p.mouse.move(1, 1); // tira o ponteiro de cima das caixas (sem realce de hover na foto)
 };
 const CENAS: Cena[] = [
   { nome: "01-maquinas-1920-claro", rota: "/maquinas", pronto: ".stx-entry", w: 1920, h: 1080, tema: "light", acao: async (p) => { await p.locator(".stx-entry").nth(1).click(); } },
