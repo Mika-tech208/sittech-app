@@ -118,3 +118,6 @@ Branch `feat/precision-ui-produtos` (Produtos e navegação refinada). Relatóri
 - sec/v15-ajustes 2bd0796 (E1/E2: custo/margem só admin ou Financeiro+Custo/hora); sec/r2-custos-historico 7c83c9c (R2 em supabase/pendentes; afeta os 2 operadores). Auditoria: seguranca/AUDITORIA-PERFIS-POS-V15.md. SQL do turno: v15/runbook/04-turno-validacao.sql (prod-leitura exige -ExecutionPolicy Bypass).
 - fix/previsao-analisar-cobertura 6ac0e77 (ocorre em PROD, semana 23/11); fix/previsao-historico-semanal 17d1c3d.
 - Onda 2: ref-produtos (3101), ref-previsao (3102), ref-capacidade (3103), branches feat/precision-ui-*-refino a partir de 988cc99. Depois: Fase 6.
+
+## Checkpoint 03/12 21:30 (ondas 1-3 concluídas em DEV)
+Relatório: fase6/RELATORIO-FASE-5B-6.md (branches, GO/NO-GO, decisões). Próximo: acompanhamento V15 em 04/12 09:00/13:30/16:30 com v15/runbook/04-turno-validacao.sql (prod-leitura com -ExecutionPolicy Bypass) + logs Supabase; depois apresentar resultados e pedir autorização da V15-4. Nada do redesign publicado.
