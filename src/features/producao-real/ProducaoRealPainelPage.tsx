@@ -58,6 +58,7 @@ import { usePrevisoes } from "@/hooks/usePrevisoes";
 import { useCustos } from "@/hooks/useCustos";
 import { PrecisionRoot } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
+import { contarParadasAgora, estaParadaAgora } from "@/features/producao-real/condicaoParada";
 import "./apontamento.css";
 
 const LABEL_ESTADO: Record<EstadoPeriodoMaquina, string> = {
@@ -464,7 +465,7 @@ export default function ProducaoRealPainelPage() {
                 {/* um segmento por máquina, na ordem da grade (só leitura de maquinasView; o texto ao lado é a leitura oficial) */}
                 <span className="pxap-segmentos" role="progressbar" aria-label="Máquinas fechadas no período" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pctFechadas)} aria-valuetext={`${totalFechadas} de ${totalMaquinas}`} data-pxap-extra>
                   {maquinasView.map((m) => (
-                    <span key={m.id} className="pxap-seg" data-estado={m.estadoPeriodo} data-parada={m.estadoMaquina === "parada" ? "true" : undefined} />
+                    <span key={m.id} className="pxap-seg" data-estado={m.estadoPeriodo} data-parada={estaParadaAgora(m) ? "true" : undefined} />
                   ))}
                 </span>
                 <span className="stx-ap-progress-text"><b>{totalFechadas}</b> de {totalMaquinas} máquinas fechadas</span>
@@ -537,14 +538,20 @@ export default function ProducaoRealPainelPage() {
           ) : (
             <>
               <div className="stx-ap-legend-row">
-                <span className="stx-ap-legend-label">Pendentes primeiro</span>
+                {/* a grade segue a ordem alfabética das máquinas (ordenarMaquinasPorNome); o rótulo antigo "Pendentes primeiro" não correspondia à ordem */}
+                <span className="stx-ap-legend-label">Máquinas do período</span>
                 <span style={{ flex: 1 }} />
-                <div className="stx-ap-legend-counts">
+                <div className="stx-ap-legend-counts" role="group" aria-label="Situação do apontamento">
+                  <span className="pxap-legend-grupo" aria-hidden="true" data-pxap-extra>Situação do apontamento</span>
                   <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot pxap-dot-pendente" />{contagemEstados.pendentes} pendentes</span>
                   <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot pxap-dot-apontado" />{contagemEstados.apontadas} apontadas</span>
                   <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot pxap-dot-sem-producao" />{contagemEstados.semProducao} sem produção</span>
-                  {/* contagem só de apresentação: as paradas já estão nos cartões (estadoMaquina) */}
-                  <span className="stx-ap-legend-item pxap-legend-parada" data-pxap-extra><span className="stx-ap-legend-dot pxap-dot-parada" />{maquinasView.filter((m) => m.estadoMaquina === "parada").length} paradas agora</span>
+                </div>
+                {/* CONDIÇÃO da máquina (só apresentação): mesma função e mesma lista que marcam o cartão "PARADA AGORA" */}
+                <div className="pxap-legend-condicao" role="group" aria-label="Condição da máquina" data-pxap-extra>
+                  <span className="pxap-legend-grupo" aria-hidden="true">Condição</span>
+                  <span className="stx-ap-legend-item pxap-legend-parada" data-paradas-agora={contarParadasAgora(maquinasView)}><span className="stx-ap-legend-dot pxap-dot-parada" />{contarParadasAgora(maquinasView)} paradas agora</span>
+                  <span className="pxap-legend-nota">pode coexistir com qualquer situação</span>
                 </div>
               </div>
 
@@ -552,7 +559,7 @@ export default function ProducaoRealPainelPage() {
 
               <div className="stx-ap-grid">
                 {maquinasView.map((m) => {
-                  const parada = m.estadoMaquina === "parada";
+                  const parada = estaParadaAgora(m);
                   const fechada = !parada && m.estadoPeriodo !== "pendente";
                   return (
                     <div
@@ -573,10 +580,11 @@ export default function ProducaoRealPainelPage() {
                               className="stx-ap-tile-pill parada-agora"
                               onClick={(e) => { e.stopPropagation(); setMaquinaEncerrandoId(m.id); }}
                             >
-                              Parada agora
+                              <span className="pxap-cond-rotulo" aria-hidden="true" data-pxap-extra>Condição</span>
+                              <span className="pxap-cond-valor">Parada agora</span>
                             </button>
                           ) : (
-                            <span className="stx-ap-tile-pill parada-agora" style={{ cursor: "default" }}>Parada agora</span>
+                            <span className="stx-ap-tile-pill parada-agora" style={{ cursor: "default" }}><span className="pxap-cond-rotulo" aria-hidden="true" data-pxap-extra>Condição</span><span className="pxap-cond-valor">Parada agora</span></span>
                           )
                         ) : m.estadoPeriodo === "pendente" ? (
                           <span className="stx-ap-tile-pill pendente">{LABEL_ESTADO.pendente}</span>
@@ -585,9 +593,22 @@ export default function ProducaoRealPainelPage() {
                             {LABEL_ESTADO[m.estadoPeriodo]}
                           </span>
                         )}
-                        {/* parada: a faixa vermelha ocupa o lugar do estado — o estado do período continua visível abaixo do nome */}
-                        {parada && <span className="pxap-estado-sob-parada" data-estado={m.estadoPeriodo} data-pxap-extra>{LABEL_ESTADO[m.estadoPeriodo]}</span>}
+                        {/* parada: a faixa vermelha (CONDIÇÃO) ocupa o lugar do estado — a SITUAÇÃO do apontamento continua visível abaixo do nome */}
+                        {parada && (
+                          <span className="pxap-estado-sob-parada" data-estado={m.estadoPeriodo} data-pxap-extra>
+                            <span className="pxap-situacao-rotulo">Situação<span className="px-sr-only"> do apontamento</span>: </span>
+                            <span className="pxap-situacao-valor">{LABEL_ESTADO[m.estadoPeriodo]}</span>
+                          </span>
+                        )}
                       </div>
+                      {/* parada + apontada / sem produção: o que já foi lançado continua visível (mesmo dado do rodapé sem parada) */}
+                      {parada && m.estadoPeriodo !== "pendente" && (
+                        <p className="pxap-tile-situacao-extra" data-pxap-extra>
+                          {m.estadoPeriodo === "apontado"
+                            ? `${m.produtoNome || "Produto"} · ${m.quantidadeProduzida} un.${(m.lancamentos ?? 1) > 1 ? ` · ${m.lancamentos} lançamentos` : ""}`
+                            : (m.motivoSemProducao ? LABEL_MOTIVO_SEM_PRODUCAO[m.motivoSemProducao] || m.motivoSemProducao : "")}
+                        </p>
+                      )}
                       <p className="stx-ap-tile-footer">
                         {parada && m.ocorrenciaAberta
                           ? `${m.ocorrenciaAberta.motivoNome} · ${formatarTempoDecorrido(m.ocorrenciaAberta.abertaEm)}`

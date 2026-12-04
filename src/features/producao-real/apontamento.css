@@ -57,7 +57,10 @@
 [data-ui="precision"] .pxap-seg[data-estado="apontado"] { background: var(--px-green); }
 [data-ui="precision"] .pxap-seg[data-estado="sem_producao"] { background: #8A8A84; }
 [data-ui="precision"] .pxap-seg[data-estado="pendente"] { background: transparent; box-shadow: inset 0 0 0 1.5px #F2A93B; }
-[data-ui="precision"] .pxap-seg[data-parada="true"] { background: #E5534B; box-shadow: none; }
+/* parada é CONDIÇÃO (coexiste com a situação): o segmento mantém a cor da situação e ganha um traço vermelho embaixo */
+[data-ui="precision"] .pxap-seg[data-parada="true"] { position: relative; }
+[data-ui="precision"] .pxap-seg[data-parada="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 1px; background: #E5534B; }
+[data-ui="precision"] .pxap-segmentos { margin-bottom: 6px; }
 [data-ui="precision"] .pxap-console .stx-ap-progress-text { font-size: var(--px-fs-body); color: var(--px-console-ink-2); white-space: normal; }
 [data-ui="precision"] .pxap-console .stx-ap-progress-text b { color: var(--px-console-ink); font-weight: var(--px-fw-bold); font-size: 17px; }
 
@@ -103,6 +106,18 @@
 [data-ui="precision"] .stx-ap-legend-dot.pxap-dot-sem-producao { background: var(--px-ink-3); }
 [data-ui="precision"] .stx-ap-legend-dot.pxap-dot-parada { background: var(--px-red); }
 [data-ui="precision"] .pxap-legend-parada { color: var(--px-red); font-weight: var(--px-fw-semibold); }
+/* dois eixos na legenda: SITUAÇÃO do apontamento (pendente/apontada/sem produção) × CONDIÇÃO da máquina (parada agora) */
+[data-ui="precision"] .stx-ap-legend-row:has(.pxap-legend-condicao) > span[style] { display: none; }
+[data-ui="precision"] .stx-ap-legend-row:has(.pxap-legend-condicao) > .stx-ap-legend-label { flex-basis: 100%; }
+[data-ui="precision"] .stx-ap-legend-counts, [data-ui="precision"] .pxap-legend-condicao { align-items: center; flex-basis: 100%; }
+[data-ui="precision"] .pxap-legend-condicao { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: var(--px-fs-sm); color: var(--px-ink-2); }
+[data-ui="precision"] .stx-ap-legend-counts .pxap-legend-grupo, [data-ui="precision"] .pxap-legend-condicao .pxap-legend-grupo { min-width: 13.5em; }
+@media (max-width: 599px) { [data-ui="precision"] .pxap-legend-grupo { min-width: 0 !important; flex-basis: 100%; } }
+[data-ui="precision"] .pxap-legend-grupo {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--px-ink-3);
+}
+[data-ui="precision"] .pxap-legend-nota { color: var(--px-ink-3); }
+
 
 /* ======================= grade de máquinas ======================= */
 [data-ui="precision"] .stx-ap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); gap: 12px; }
@@ -145,13 +160,24 @@
 [data-ui="precision"] .stx-ap-tile-estado-inline.apontado::before { content: "✓ "; }
 [data-ui="precision"] .stx-ap-tile-estado-inline.sem-producao { color: var(--px-ink-3); }
 [data-ui="precision"] .stx-ap-tile-estado-inline.sem-producao::before { content: "— "; }
-[data-ui="precision"] .pxap-estado-sob-parada { display: block; }
-[data-ui="precision"] .pxap-estado-sob-parada[data-estado="pendente"] { color: var(--px-amber); }
-[data-ui="precision"] .pxap-estado-sob-parada[data-estado="pendente"]::before { content: "◐ "; }
-[data-ui="precision"] .pxap-estado-sob-parada[data-estado="apontado"] { color: var(--px-green-ink); }
-[data-ui="precision"] .pxap-estado-sob-parada[data-estado="apontado"]::before { content: "✓ "; }
-[data-ui="precision"] .pxap-estado-sob-parada[data-estado="sem_producao"] { color: var(--px-ink-3); }
-[data-ui="precision"] .pxap-estado-sob-parada[data-estado="sem_producao"]::before { content: "— "; }
+/* cartão parado: a SITUAÇÃO do apontamento fica explícita abaixo do nome ("Situação: ✓ APONTADO") */
+[data-ui="precision"] .pxap-estado-sob-parada { display: block; flex-basis: 100%; order: 2; white-space: normal; }
+[data-ui="precision"] .pxap-situacao-rotulo { color: var(--px-ink-3); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"] .pxap-estado-sob-parada[data-estado="pendente"] .pxap-situacao-valor { color: var(--px-amber); }
+[data-ui="precision"] .pxap-estado-sob-parada[data-estado="pendente"] .pxap-situacao-valor::before { content: "◐ "; }
+[data-ui="precision"] .pxap-estado-sob-parada[data-estado="apontado"] .pxap-situacao-valor { color: var(--px-green-ink); }
+[data-ui="precision"] .pxap-estado-sob-parada[data-estado="apontado"] .pxap-situacao-valor::before { content: "✓ "; }
+[data-ui="precision"] .pxap-estado-sob-parada[data-estado="sem_producao"] .pxap-situacao-valor { color: var(--px-ink-2); }
+[data-ui="precision"] .pxap-estado-sob-parada[data-estado="sem_producao"] .pxap-situacao-valor::before { content: "— "; }
+[data-ui="precision"] .pxap-tile-situacao-extra { margin: 0; font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.35; overflow-wrap: anywhere; }
+/* faixa da parada: rótulo pequeno "CONDIÇÃO" antes do texto (decorativo; o nome acessível do botão continua "Parada agora") */
+[data-ui="precision"] .stx-ap-tile-pill.parada-agora:has(.pxap-cond-rotulo) {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "glifo rotulo seta" "glifo valor seta"; column-gap: 8px; align-content: center; text-align: left;
+}
+[data-ui="precision"] .stx-ap-tile-pill.parada-agora:has(.pxap-cond-rotulo)::before { grid-area: glifo; align-self: center; }
+[data-ui="precision"] .stx-ap-tile-pill.parada-agora:has(.pxap-cond-rotulo)::after { grid-area: seta; align-self: center; }
+[data-ui="precision"] .pxap-cond-rotulo { grid-area: rotulo; font-size: 10.5px; line-height: 1.2; letter-spacing: 0.08em; font-weight: var(--px-fw-semibold); }
+[data-ui="precision"] .pxap-cond-valor { grid-area: valor; line-height: 1.2; overflow-wrap: anywhere; }
 
 /* "Parada agora": faixa vermelha no topo do cartão; com permissão de ocorrência é o botão de encerrar (56 px) */
 [data-ui="precision"] .stx-ap-tile-pill.parada-agora {
