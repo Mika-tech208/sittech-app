@@ -73,7 +73,8 @@ test("sobrecarga: acima de 100% é sobrecarga (régua, selo, aviso) e o valor re
     await expect(op.getByTestId("cap-excesso")).toHaveText("+67% acima da capacidade · 23,2 h a mais");
     await expect(page.getByTestId("cap-marca-100")).toBeVisible(); // escala 0 · 100% · 125% sobre as réguas
     await expect(page.getByTestId("cap-legenda-teto")).toHaveCount(1); // 167% passa do teto visual (125%)
-    await expect(etq.getByTestId("cap-excesso")).toHaveText("+0% acima da capacidade · 0,0 h a mais");
+    // 04/12: excesso menor que 0,05 h (aqui -2^-49 h) não aparece mais como "0,0 h" sem explicar (critério do motor intacto)
+    await expect(etq.getByTestId("cap-excesso")).toHaveText("No limite: menos de 1 s acima da capacidade. Arredondado, aparece como 100%.");
   }
 });
 
@@ -225,4 +226,41 @@ test("déficit × fora da alocação: a tela explica a sobreposição (refino)",
   await expect(page.getByTestId("cap-numeros-nota")).toContainText("um produto com fluxo e nenhuma peça alocada conta em “Com déficit” e em “Fora da alocação”");
   await expect(page.getByTestId("cap-numero").filter({ hasText: "Com déficit" })).toContainText("faltou peça (parte ou tudo)");
   await expect(page.getByTestId("cap-numero").filter({ hasText: "Fora da alocação" })).toContainText("nenhuma peça alocada");
+});
+
+test("100% com sobrecarga (Etiquetar 21/12): o selo do motor continua, mas a tela explica — nunca '100%' + Sobrecarga + '0,0 h' sem explicar (refino 04/12)", async ({ browser }) => {
+  test.skip(!REFINO, "elemento novo do refino");
+  for (const [w, h, tema] of [[1920, 1080, "light"], [1366, 900, "dark"], [768, 1024, "light"], [390, 844, "light"]] as const) {
+    const { ctx, page } = await novaPagina(browser, "admin", { w, h, tema });
+    await abrirCapacidade(page);
+    await avancarSemanas(page, 3);
+    const etq = page.getByTestId("cap-operacao").filter({ has: page.getByTestId("operacao").getByText("Etiquetar", { exact: true }) });
+    await expect(etq).toHaveAttribute("data-sobrecarga", "true"); // critério do motor (restante < 0) intacto
+    await expect(etq.getByTestId("uso")).toHaveText(/34,9 h de 34,9 h · 100%/);
+    await expect(etq.locator(".px-badge", { hasText: "Sobrecarga" })).toBeVisible();
+    const exp = etq.getByTestId("cap-excesso");
+    await expect(exp).toBeVisible();
+    await expect(exp).toHaveText("No limite: menos de 1 s acima da capacidade. Arredondado, aparece como 100%.");
+    await expect(exp).toHaveAttribute("data-no-limite", "true");
+    // o aviso do topo marca a operação como "no limite"; a sobrecarga real (167%) continua com o excesso em horas
+    await expect(page.locator(".pxcap-alerta-sobrecarga")).toContainText("Etiquetar (no limite), Rosquear + Parafusar");
+    const rp = page.getByTestId("cap-operacao").filter({ has: page.getByTestId("operacao").getByText("Rosquear + Parafusar", { exact: true }) });
+    await expect(rp.getByTestId("cap-excesso")).toHaveText("+67% acima da capacidade · 23,2 h a mais");
+    // em nenhum lugar da página: "0,0 h a mais"
+    expect(await page.getByTestId("capacidade-pagina").innerText()).not.toMatch(/0,0 h a mais/);
+    // a sobreposição "Com déficit" × "Fora da alocação" continua indicada
+    await expect(page.getByTestId("cap-numeros-nota")).toContainText("Podem se sobrepor");
+    // explicação legível (contraste AA) e sem rolagem lateral
+    const contraste = await exp.evaluate((el) => {
+      const rgb = (c: string) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+      const lum = (c: number[]) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      let fundo: Element | null = el; let bg = "rgba(0, 0, 0, 0)";
+      while (fundo && (bg === "rgba(0, 0, 0, 0)" || bg === "transparent")) { bg = getComputedStyle(fundo).backgroundColor; fundo = fundo.parentElement; }
+      const a = lum(rgb(getComputedStyle(el).color)), b = lum(rgb(bg));
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    expect(contraste, `contraste em ${w} ${tema}`).toBeGreaterThanOrEqual(4.5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `sem rolagem lateral em ${w}`).toBe(true);
+    await ctx.close();
+  }
 });
