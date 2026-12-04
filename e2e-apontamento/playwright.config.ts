@@ -39,5 +39,7 @@ export default defineConfig({
     // toque (hasTouch), alvos ≥ 56/64 px, teclado, estados vazio/carregando/erro, duplo toque
     { name: "toque", testMatch: /toque\.e2e\.ts$/, use: desktop },
     { name: "capturas", testMatch: /capturas\.e2e\.ts$/, use: desktop },
+    // refino: "N paradas agora" = ocorrências abertas das máquinas da grade (mesma fonte do cartão PARADA AGORA)
+    { name: "paradas", testMatch: /paradas\.e2e\.ts$/, use: desktop },
   ],
 });
