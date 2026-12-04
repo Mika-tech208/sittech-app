@@ -128,6 +128,20 @@ export function podeVerCustoEMargem(
   return p.includes("financeiro") && p.includes("custo_hora");
 }
 
+// Fase 9 (B2/O1): custo de PESSOAL (salários + custos por funcionário) só chega a quem a RLS de `funcionarios` /
+// `funcionario_custos` libera: admin, Funcionários ou Custo por hora. Sem isso a lista chega VAZIA e a tela somaria 0
+// (custo de funcionários "R$ 0,00", ponto de equilíbrio e meta subestimados, "já cobre o ponto de equilíbrio" falso).
+// Ausência de permissão não é zero: quem não pode ver recebe "—". Mesma regra da RLS; nenhuma permissão muda.
+export function podeVerCustoPessoal(
+  usuario: { papel: "admin" | "usuario"; permissoes?: string[] } | null | undefined
+): boolean {
+  if (!usuario) return false;
+  if (usuario.papel === "admin") return true;
+  const p = usuario.permissoes || [];
+  return p.includes("funcionarios") || p.includes("custo_hora");
+}
+export const AVISO_CUSTO_PESSOAL_OCULTO = "Custo de funcionários oculto para o seu perfil: ponto de equilíbrio, meta pela margem e custo/hora da empresa não são calculados";
+
 /** Aviso discreto mostrado no lugar dos valores ocultos. */
 export const AVISO_PRECO_OCULTO = "Valores financeiros ocultos para o seu perfil";
 // 04/12: perfil que vê o preço mas não o custo (sem Financeiro + Custo por hora): custo, margem e lucro/hora ocultos.

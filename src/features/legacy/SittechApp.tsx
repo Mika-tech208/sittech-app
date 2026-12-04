@@ -38,6 +38,7 @@ import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { AVISO_CUSTO_PESSOAL_OCULTO, podeVerCustoPessoal } from "@/lib/precoVenda";
 import { podeVerPainelFinanceiro } from "@/lib/permissoes";
 import { formatBRL, toNumber, monthLabelShort, setModoPrivadoAtivo, corPorMargemPct } from "@/lib/format";
 import { uid } from "@/lib/id";
@@ -193,6 +194,9 @@ export default function SittechApp() {
   // Segurança 03/12: nesta tela o preço (de produtos e dos itens da previsão) só alimenta o painel financeiro
   // do Início (previsto/realizado em R$, meta semanal) e o backup (admin). Sem Financeiro, nem é pedido ao banco.
   const verPainelFinanceiro = podeVerPainelFinanceiro(usuarioLogado);
+  // Fase 9 (B2/O1): sem Funcionários/Custo por hora a lista de funcionários chega vazia (RLS) => contagem, custo de pessoal
+  // e tudo o que depende dele (ponto de equilíbrio, meta pela margem, custo/hora da empresa) ficam "—", nunca 0.
+  const verCustoPessoal = podeVerCustoPessoal(usuarioLogado);
   const produtosHook = useProdutos(autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading, { lerPreco: verPainelFinanceiro });
   const previsoesHook = usePrevisoes(
     autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading,
@@ -643,6 +647,7 @@ export default function SittechApp() {
     await faturamentosHook.atualizarCamposMes(currentMonth, campos);
   }
   async function preencherComDadosAtuais() {
+    if (!verCustoPessoal) return; // nunca grava 0 por falta de permissão (B2/O1)
     await updateFatCampos({
       numFuncionarios: String(funcionariosAtivos.length),
       custoFuncionariosTotal: String(Math.round(totalCustoFuncionariosAtivos * 100) / 100),
@@ -1150,7 +1155,7 @@ export default function SittechApp() {
             <p className="stx-panel-title">Outros indicadores</p>
             <div className="stx-rateio-line">
               <span className="l"><Users size={14} className="stx-indicador-icon" />Funcionários ativos</span>
-              <span className="v">{funcionariosAtivos.length}</span>
+              <span className="v">{verCustoPessoal ? funcionariosAtivos.length : "—"}</span>
             </div>
             <div className="stx-rateio-line">
               <span className="l"><Package size={14} className="stx-indicador-icon" />Produtos cadastrados</span>
@@ -1198,9 +1203,9 @@ export default function SittechApp() {
             </div>
             <div>
               <p className="stx-home-stat-label">Ponto de equilíbrio / mês</p>
-              <p className="stx-home-stat-value">{formatBRL(faturamentoBreakevenMensal)}</p>
-              <p className="stx-home-stat-sub" style={{ color: dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "var(--accent)" : "var(--text-3)" }}>
-                {dadosMesAtual
+              <p className="stx-home-stat-value">{verCustoPessoal ? formatBRL(faturamentoBreakevenMensal) : "—"}</p>
+              <p className="stx-home-stat-sub" style={{ color: verCustoPessoal && dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "var(--accent)" : "var(--text-3)" }}>
+                {!verCustoPessoal ? "custo de funcionários oculto" : dadosMesAtual
                   ? (dadosMesAtual.bruto >= faturamentoBreakevenMensal
                       ? "atingido"
                       : `faltavam ${formatBRL(faturamentoBreakevenMensal - dadosMesAtual.bruto)}`)
@@ -1209,12 +1214,14 @@ export default function SittechApp() {
             </div>
             <div>
               <p className="stx-home-stat-label">Meta semanal</p>
-              <p className="stx-home-stat-value">{metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}</p>
+              <p className="stx-home-stat-value">{metaSemanalUsaPrevisto || (!metaInvalida && verCustoPessoal) ? formatBRL(metaSemanalFinal) : "—"}</p>
               <p className="stx-home-stat-sub">
                 {metaSemanalUsaPrevisto ? "da previsão já lançada essa semana" : `pela margem de ${margemDesejada}%`}
               </p>
             </div>
           </div>
+
+          {!verCustoPessoal && <AvisoPrecoOculto texto={AVISO_CUSTO_PESSOAL_OCULTO} />}
 
           {!dadosMesAtual && (
             <p className="stx-home-empty-nota">Ainda não tem faturamento lançado pra {monthLabel(mesAtualReal)}. Lance na aba &quot;Faturamento mensal&quot; pra essa visão ficar completa.</p>
@@ -1254,29 +1261,29 @@ export default function SittechApp() {
               </div>
               <div className="stx-rateio-line stx-rateio-highlight">
                 <span className="l"><Scale size={14} className="stx-indicador-icon" />Ponto de equilíbrio</span>
-                <span className="v">{formatBRL(faturamentoBreakevenSemanal)}</span>
+                <span className="v">{verCustoPessoal ? formatBRL(faturamentoBreakevenSemanal) : "—"}</span>
               </div>
-              <p className={`stx-alerta-caixa ${realizadoSemanaHoje >= faturamentoBreakevenSemanal ? "ok" : "alerta"}`}>
+              {verCustoPessoal && <p className={`stx-alerta-caixa ${realizadoSemanaHoje >= faturamentoBreakevenSemanal ? "ok" : "alerta"}`}>
                 <TrendingUp size={14} />
                 {realizadoSemanaHoje >= faturamentoBreakevenSemanal
                   ? "Essa semana já cobre o ponto de equilíbrio."
                   : `Faltam ${formatBRL(faturamentoBreakevenSemanal - realizadoSemanaHoje)} pra cobrir o ponto de equilíbrio dessa semana.`}
-              </p>
+              </p>}
             </div>
 
             <div className="stx-section">
               <p className="stx-panel-title">Outros indicadores</p>
               <div className="stx-rateio-line">
                 <span className="l"><Users size={14} className="stx-indicador-icon" />Funcionários ativos</span>
-                <span className="v">{funcionariosAtivos.length}</span>
+                <span className="v">{verCustoPessoal ? funcionariosAtivos.length : "—"}</span>
               </div>
               <div className="stx-rateio-line">
                 <span className="l"><DollarSign size={14} className="stx-indicador-icon" />Custo total funcionários</span>
-                <span className="v">{formatBRL(totalCustoFuncionariosAtivos)}</span>
+                <span className="v">{verCustoPessoal ? formatBRL(totalCustoFuncionariosAtivos) : "—"}</span>
               </div>
               <div className="stx-rateio-line">
                 <span className="l"><Clock size={14} className="stx-indicador-icon" />Custo/hora empresa</span>
-                <span className="v">{formatBRL(custoHoraEmpresa)}</span>
+                <span className="v">{verCustoPessoal ? formatBRL(custoHoraEmpresa) : "—"}</span>
               </div>
               <div className="stx-rateio-line">
                 <span className="l"><Package size={14} className="stx-indicador-icon" />Produtos cadastrados</span>
@@ -1733,7 +1740,10 @@ export default function SittechApp() {
               <p className="stx-panel-sub">
                 Meses antigos (antes do sistema): preencha na mão, já que os custos eram diferentes de hoje. Mês atual: pode puxar os dados já cadastrados no app.
               </p>
-              <button type="button" className="stx-add-btn blueprint" onClick={preencherComDadosAtuais}>↺ Preencher com dados atuais do sistema</button>
+              {/* Fase 9 (B2/O1): sem ver o custo de pessoal o botão gravaria 0 funcionários e R$ 0 de custo no mês => desabilitado com explicação */}
+              <button type="button" className="stx-add-btn blueprint" onClick={preencherComDadosAtuais} disabled={!verCustoPessoal}
+                title={verCustoPessoal ? undefined : "Indisponível para o seu perfil: o custo de funcionários não é visível e o mês ficaria com 0."}>↺ Preencher com dados atuais do sistema</button>
+              {!verCustoPessoal && <AvisoPrecoOculto texto="Preencher com dados atuais exige ver o custo de funcionários (permissão Funcionários ou Custo por hora); os campos abaixo continuam editáveis à mão" />}
               <div className="stx-form" style={{ gridTemplateColumns: "1fr" }}>
                 <div>
                   <label className="stx-label">Número de funcionários</label>

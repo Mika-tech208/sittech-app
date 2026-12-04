@@ -8,6 +8,7 @@ import {
   Database, UserCog, AlertTriangle, UserX, X, CalendarRange, Tv, FileText,
 } from "lucide-react";
 import { temPermissao, temAlgumaPermissaoProducaoReal } from "@/lib/permissoes";
+import { podeVerCustoPessoal } from "@/lib/precoVenda";
 import { LOGO_DARK, LOGO_LIGHT } from "@/lib/logos";
 
 export interface GruposAbertos {
@@ -316,7 +317,8 @@ export default function Sidebar({
           <div className="stx-sidebar-meta-card" onClick={onMetaClick}>
             <p className="stx-sidebar-meta-titulo">Meta semanal</p>
             <div className="stx-sidebar-meta-linha">
-              <span className="stx-sidebar-meta-valor">{metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}</span>
+              {/* Fase 9 (B2): meta pela margem usa o custo de pessoal; sem ele (RLS) seria subestimada => "—" */}
+              <span className="stx-sidebar-meta-valor">{metaSemanalUsaPrevisto || (!metaInvalida && podeVerCustoPessoal(usuarioLogado)) ? formatBRL(metaSemanalFinal) : "—"}</span>
             </div>
             <p className="stx-sidebar-meta-sub">da previsão já lançada</p>
             <div className="stx-sidebar-meta-barra"><span /></div>
