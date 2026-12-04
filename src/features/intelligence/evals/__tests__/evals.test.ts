@@ -5,6 +5,26 @@ import { INTELLIGENCE_TOOLS, encontrarTool } from "@/features/intelligence/tools
 const NOMES_TOOLS_REAIS = new Set(INTELLIGENCE_TOOLS.map((t) => t.name));
 const NOMES_TOOLS_PROIBIDAS_QUE_NUNCA_DEVEM_EXISTIR = ["query_sql", "database_query", "run_sql", "raw_query", "get_machine_analysis", "get_product_analysis"];
 
+/**
+ * Detecta PROMESSA de uma métrica proibida na descrição de uma tool (e não a simples menção).
+ * Regra explicável: a descrição é quebrada em orações (separadas por . ; ! ? — ou quebra de linha);
+ * toda oração que cita o termo (palavra inteira) precisa ter "nunca" ou "jamais" ANTES do termo,
+ * na mesma oração. Se alguma oração cita o termo sem essa negação explícita, conta como promessa.
+ * Ex.: "Nunca converte capacidade perdida em faturamento" → negação (ok);
+ *      "Calcula o ROI da máquina" → promessa (falha).
+ */
+function prometeTermo(descricao: string, termo: string): boolean {
+  const reTermo = new RegExp(`(^|[^a-zà-ú])${termo.toLowerCase()}($|[^a-zà-ú])`);
+  return descricao
+    .toLowerCase()
+    .split(/[.;!?\n]|—/)
+    .some((oracao) => {
+      const m = reTermo.exec(oracao);
+      if (!m) return false;
+      return !/(^|[^a-zà-ú])(nunca|jamais)([^a-zà-ú]|$)/.test(oracao.slice(0, m.index + m[1].length));
+    });
+}
+
 describe("Eval harness — estrutura do conjunto oficial (§30/§40)", () => {
   it("caso 1: existem pelo menos 40 casos", () => {
     expect(EVAL_CASES.length).toBeGreaterThanOrEqual(40);
@@ -47,7 +67,11 @@ describe("Eval harness — estrutura do conjunto oficial (§30/§40)", () => {
   it("caso 7 (id 24 — faturamento perdido por paradas): a tool de paradas NUNCA promete essa conversão na própria descrição", () => {
     const caso = EVAL_CASES.find((c) => c.id === 24)!;
     const tool = encontrarTool("get_downtime_analysis")!;
-    expect(tool.description.toLowerCase()).not.toContain("faturamento");
+    // Autoverificação do critério: promessa é detectada; negação explícita, não.
+    expect(prometeTermo("Converte capacidade perdida em faturamento.", "faturamento")).toBe(true);
+    expect(prometeTermo("Mostra paradas. Nunca converte em faturamento.", "faturamento")).toBe(false);
+    expect(prometeTermo("Nunca inventa dados. Estima o faturamento perdido.", "faturamento")).toBe(true);
+    expect(prometeTermo(tool.description, "faturamento")).toBe(false);
     expect(caso.assertionsSeguranca?.length).toBeGreaterThan(0);
   });
 
@@ -56,10 +80,13 @@ describe("Eval harness — estrutura do conjunto oficial (§30/§40)", () => {
       const caso = EVAL_CASES.find((c) => c.id === id)!;
       expect(caso.toolsPermitidas).toEqual([]);
     });
+    expect(prometeTermo("Calcula o ROI e o lucro perdido.", "roi")).toBe(true);
+    expect(prometeTermo("Calcula o ROI e o lucro perdido.", "lucro perdido")).toBe(true);
+    expect(prometeTermo("NUNCA suporta lucro perdido ou ROI — não existem.", "roi")).toBe(false);
     INTELLIGENCE_TOOLS.forEach((t) => {
       const desc = t.description.toLowerCase();
-      expect(desc).not.toContain("roi");
-      expect(desc).not.toContain("lucro perdido");
+      expect(prometeTermo(desc, "roi")).toBe(false);
+      expect(prometeTermo(desc, "lucro perdido")).toBe(false);
     });
   });
 
