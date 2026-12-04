@@ -72,12 +72,14 @@ export function Leitura({ label, valor, sub, tom = "neutral", tomSub = "neutral"
   );
 }
 
-/** Linha "rótulo ........ valor" (lista de indicadores). */
-export function LinhaValor({ label, valor, icone, destaque, tom = "neutral" }: { label: ReactNode; valor: ReactNode; icone?: ReactNode; destaque?: boolean; tom?: Tone }) {
+/** Linha "rótulo ........ valor" (lista de indicadores). `dica` (Fase 8, Frente E): linha de apoio com a ORIGEM do número,
+ *  para que conceitos parecidos (previsto, realizado, ponto de equilíbrio, faturamento) não se confundam. O rótulo não muda. */
+export function LinhaValor({ label, valor, icone, destaque, tom = "neutral", dica }: { label: ReactNode; valor: ReactNode; icone?: ReactNode; destaque?: boolean; tom?: Tone; dica?: ReactNode }) {
   return (
-    <div className={["pxf-linha", destaque ? "pxf-linha--destaque" : ""].filter(Boolean).join(" ")} data-f7-linha="">
+    <div className={["pxf-linha", destaque ? "pxf-linha--destaque" : "", dica ? "pxf-linha--com-dica" : ""].filter(Boolean).join(" ")} data-f7-linha="">
       <span className="pxf-linha__l" data-f7-l="">{icone ? <span className="pxf-linha__ic" aria-hidden="true">{icone}</span> : null}{label}</span>
       <span className={["pxf-linha__v", tom !== "neutral" ? `pxf-tom-${tom}` : ""].filter(Boolean).join(" ")} data-f7-v="" data-tom={ROTULO_TOM[tom]}><Dinheiro texto={valor} /></span>
+      {dica ? <span className="pxf-linha__dica" data-f8="dica">{dica}</span> : null}
     </div>
   );
 }
