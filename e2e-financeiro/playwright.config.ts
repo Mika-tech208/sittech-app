@@ -32,5 +32,7 @@ export default defineConfig({
     { name: "conteudo", testMatch: /conteudo\.e2e\.ts$/, use: desktop },
     { name: "gravacoes", testMatch: /gravacoes\.e2e\.ts$/, use: desktop },
     { name: "capturas", testMatch: /capturas\.e2e\.ts$/, use: desktop },
+    // Fase 8, Frente E: payloads, larguras × temas, teclado, console e capturas antes/depois (fase8-e.e2e.ts).
+    { name: "fase8", testMatch: /fase8-e\.e2e\.ts$/, use: desktop },
   ],
 });

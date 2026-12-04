@@ -28,11 +28,11 @@ import {
 } from "lucide-react";
 import {
   LineChart, Line, BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  ResponsiveContainer, Cell, PieChart, Pie, ReferenceLine, ReferenceArea,
+  ResponsiveContainer, Cell, ReferenceLine, ReferenceArea, LabelList,
 } from "recharts";
 
 import {
-  CATEGORIAS, OPERACOES, PIE_COLORS, TITULOS_ABA, THEMES,
+  CATEGORIAS, OPERACOES, TITULOS_ABA, THEMES,
 } from "@/lib/constants";
 import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from "@/lib/date";
 import DatePicker from "@/components/shared/DatePicker";
@@ -74,10 +74,12 @@ import {
 } from "@/features/custo-hora/calculations";
 // Precision UI (Fase 7, Frentes A e C): só apresentação do Início e das abas Custos mensais, Faturamento mensal e
 // Análise de faturamento. Mesmos hooks, cálculos, handlers e textos; ver docs/precision-ui/fase7/frente-*.md.
-import { Button, IconButton, Input, PageHeader, PrecisionRoot, Select } from "@/components/precision";
+import { Badge, Button, IconButton, Input, PageHeader, PrecisionRoot, Select } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
 import { Dinheiro, Leitura, LinhaValor, NavegacaoMes, Secao, oculto, rotuloDoTom, tomDaCor } from "@/features/financeiro-ui/componentes";
 import { Check, Pause, Pencil, Play, Trash2, X } from "lucide-react";
+// Fase 8 (Frente E): configuração VISUAL dos gráficos financeiros (paleta validada, eixos, legenda). Nada de cálculo.
+import { corEstadoGrafico, eixoProps, legendaProps, paletaGrafico } from "@/features/financeiro-ui/graficos";
 import "@/features/financeiro-ui/financeiro.css";
 
 const emptyForm = { descricao: "", categoria: CATEGORIAS[0], valor: "" };
@@ -90,7 +92,11 @@ function BITooltip({ active, payload, label, unit }) {
     <div className="stx-chart-tooltip">
       <p className="stx-chart-tooltip-label">{label}</p>
       {payload.map((p, i) => (
-        <p key={i} className="stx-chart-tooltip-item" style={{ color: p.color || p.fill }}>{p.name}: {fmt(p.value)}</p>
+        // Fase 8 (E): texto na tinta do sistema (a cor da série vira só um marcador ao lado — contraste AA em qualquer série).
+        <p key={i} className="stx-chart-tooltip-item">
+          <i className="pxf-tt-cor" aria-hidden="true" style={{ background: p.color || p.fill || (p.payload && p.payload.fill) }} />
+          {p.name}: {fmt(p.value)}
+        </p>
       ))}
     </div>
   );
@@ -738,18 +744,19 @@ export default function SittechApp() {
   const [tipoGraficoCustoMedio, setTipoGraficoCustoMedio] = useState("line");
 
   function renderTimeSeriesChart({ tipo, data, series, yTickFormatter, unit, stacked }) {
-    const grid = <CartesianGrid strokeDasharray="3 3" stroke={cores.border} vertical={false} />;
-    const xAxis = <XAxis dataKey="mesLabel" tick={{ fill: cores.textMuted, fontSize: 11 }} axisLine={{ stroke: cores.border }} tickLine={false} />;
-    const yAxis = <YAxis tick={{ fill: cores.textMuted, fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={yTickFormatter} allowDecimals={unit === "number" ? false : undefined} />;
-    const tooltip = <Tooltip content={<BITooltip unit={unit} />} cursor={tipo === "bar" ? { fill: tema === "dark" ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)" } : undefined} />;
-    const legend = series.length > 1 ? <Legend wrapperStyle={{ fontSize: 11, color: cores.textMuted }} /> : null;
+    const grid = <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />;
+    const xAxis = <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />;
+    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={yTickFormatter} allowDecimals={unit === "number" ? false : undefined} />;
+    const tooltip = <Tooltip content={<BITooltip unit={unit} />} cursor={tipo === "bar" ? { fill: paletaGrafico(tema).cursor } : { stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />;
+    const legend = series.length > 1 ? <Legend {...legendaProps(tema)} /> : null;
 
     if (tipo === "line") {
       return (
         <LineChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           {grid}{xAxis}{yAxis}{tooltip}{legend}
+          {data.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
           {series.map((s) => (
-            <Line key={s.key} type="monotone" dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={3} dot={{ r: 5, fill: s.color, stroke: cores.bg, strokeWidth: 2 }} activeDot={{ r: 7 }} />
+            <Line key={s.key} type="monotone" dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2} dot={{ r: 4, fill: s.color, stroke: paletaGrafico(tema).superficie, strokeWidth: 2 }} activeDot={{ r: 6, stroke: paletaGrafico(tema).superficie, strokeWidth: 2 }} />
           ))}
         </LineChart>
       );
@@ -758,8 +765,9 @@ export default function SittechApp() {
       return (
         <AreaChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           {grid}{xAxis}{yAxis}{tooltip}{legend}
+          {data.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
           {series.map((s) => (
-            <Area key={s.key} type="monotone" dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2.5} fill={s.color} fillOpacity={0.45} stackId={stacked ? "a" : undefined} />
+            <Area key={s.key} type="monotone" dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2} fill={s.color} fillOpacity={stacked ? 0.55 : 0.18} stackId={stacked ? "a" : undefined} />
           ))}
         </AreaChart>
       );
@@ -767,24 +775,26 @@ export default function SittechApp() {
     return (
       <BarChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
         {grid}{xAxis}{yAxis}{tooltip}{legend}
+        {data.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
         {series.map((s) => (
-          <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} radius={[4, 4, 0, 0]} stackId={stacked ? "a" : undefined} />
+          <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} radius={stacked ? 0 : [4, 4, 0, 0]} maxBarSize={44} stroke={stacked ? paletaGrafico(tema).superficie : undefined} strokeWidth={stacked ? 2 : 0} stackId={stacked ? "a" : undefined} />
         ))}
       </BarChart>
     );
   }
 
   function renderLucroChart(tipo) {
-    const grid = <CartesianGrid strokeDasharray="3 3" stroke={cores.border} vertical={false} />;
-    const xAxis = <XAxis dataKey="mesLabel" tick={{ fill: cores.textMuted, fontSize: 11 }} axisLine={{ stroke: cores.border }} tickLine={false} />;
-    const yAxis = <YAxis tick={{ fill: cores.textMuted, fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />;
-    const tooltip = <Tooltip content={<BITooltip unit="currency" />} cursor={tipo === "bar" ? { fill: tema === "dark" ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)" } : undefined} />;
-    const ref = <ReferenceLine y={0} stroke={cores.border} strokeWidth={2} />;
+    const grid = <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />;
+    const xAxis = <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />;
+    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />;
+    const tooltip = <Tooltip content={<BITooltip unit="currency" />} cursor={tipo === "bar" ? { fill: paletaGrafico(tema).cursor } : { stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />;
+    const ref = <ReferenceLine y={0} stroke={paletaGrafico(tema).linhaZero} strokeWidth={1.5} />;
     if (tipo === "line") {
       return (
         <LineChart data={dadosBI} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           {grid}{xAxis}{yAxis}{tooltip}{ref}
-          <Line type="monotone" dataKey="lucro" name="Lucro líquido" stroke={cores.accent} strokeWidth={3} dot={dotPorMargem} activeDot={{ r: 8 }} />
+          {dadosBI.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
+          <Line type="monotone" dataKey="lucro" name="Lucro líquido" stroke={paletaGrafico(tema).lucro} strokeWidth={2} dot={dotPorMargem} activeDot={{ r: 6 }} />
         </LineChart>
       );
     }
@@ -792,39 +802,42 @@ export default function SittechApp() {
       return (
         <AreaChart data={dadosBI} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           {grid}{xAxis}{yAxis}{tooltip}{ref}
-          <Area type="monotone" dataKey="lucro" name="Lucro líquido" stroke={cores.accent} strokeWidth={3} fill={cores.accent} fillOpacity={0.35} dot={dotPorMargem} />
+          {dadosBI.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
+          <Area type="monotone" dataKey="lucro" name="Lucro líquido" stroke={paletaGrafico(tema).lucro} strokeWidth={2} fill={paletaGrafico(tema).lucro} fillOpacity={0.18} dot={dotPorMargem} />
         </AreaChart>
       );
     }
     return (
       <BarChart data={dadosBI} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
         {grid}{xAxis}{yAxis}{tooltip}{ref}
-        <Bar dataKey="lucro" name="Lucro líquido" radius={[4, 4, 0, 0]}>
-          {dadosBI.map((d, i) => <Cell key={i} fill={d.margem < 0 ? cores.danger : d.margem < 20 ? cores.warning : cores.accent} />)}
+        {dadosBI.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
+        <Bar dataKey="lucro" name="Lucro líquido" radius={[4, 4, 0, 0]} maxBarSize={44}>
+          {dadosBI.map((d, i) => <Cell key={i} fill={corEstadoGrafico(tema, d.margem < 0 ? cores.danger : d.margem < 20 ? cores.warning : cores.accent, cores)} />)}
         </Bar>
       </BarChart>
     );
   }
 
   function renderMargemChart(tipo) {
-    const grid = <CartesianGrid strokeDasharray="3 3" stroke={cores.border} vertical={false} />;
-    const xAxis = <XAxis dataKey="mesLabel" tick={{ fill: cores.textMuted, fontSize: 11 }} axisLine={{ stroke: cores.border }} tickLine={false} />;
-    const yAxis = <YAxis tick={{ fill: cores.textMuted, fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v}%`} />;
-    const tooltip = <Tooltip content={<BITooltip unit="percent" />} cursor={tipo === "bar" ? { fill: tema === "dark" ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)" } : undefined} />;
+    const grid = <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />;
+    const xAxis = <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />;
+    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${v}%`} />;
+    const tooltip = <Tooltip content={<BITooltip unit="percent" />} cursor={tipo === "bar" ? { fill: paletaGrafico(tema).cursor } : { stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />;
     const faixas = (
       <>
-        <ReferenceArea y1={-1000} y2={0} fill={cores.danger} fillOpacity={0.18} ifOverflow="hidden" />
-        <ReferenceArea y1={0} y2={20} fill={cores.warning} fillOpacity={0.18} ifOverflow="hidden" />
-        <ReferenceArea y1={20} y2={1000} fill={cores.accent} fillOpacity={0.14} ifOverflow="hidden" />
-        <ReferenceLine y={20} stroke={cores.warning} strokeWidth={2} strokeDasharray="5 3" />
-        <ReferenceLine y={0} stroke={cores.border} strokeWidth={2} />
+        <ReferenceArea y1={-1000} y2={0} fill={paletaGrafico(tema).critico} fillOpacity={0.08} ifOverflow="hidden" />
+        <ReferenceArea y1={0} y2={20} fill={paletaGrafico(tema).atencao} fillOpacity={0.12} ifOverflow="hidden" />
+        <ReferenceArea y1={20} y2={1000} fill={paletaGrafico(tema).saudavel} fillOpacity={0.08} ifOverflow="hidden" />
+        <ReferenceLine y={20} stroke={paletaGrafico(tema).atencao} strokeWidth={1.5} strokeDasharray="5 3" />
+        <ReferenceLine y={0} stroke={paletaGrafico(tema).linhaZero} strokeWidth={1.5} />
+        {dadosBI.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
       </>
     );
     if (tipo === "line") {
       return (
         <LineChart data={dadosBI} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           {grid}{faixas}{xAxis}{yAxis}{tooltip}
-          <Line type="monotone" dataKey="margem" name="Margem de lucro" stroke={cores.accent} strokeWidth={3} dot={dotPorMargem} activeDot={{ r: 8 }} />
+          <Line type="monotone" dataKey="margem" name="Margem de lucro" stroke={paletaGrafico(tema).lucro} strokeWidth={2} dot={dotPorMargem} activeDot={{ r: 6 }} />
         </LineChart>
       );
     }
@@ -832,15 +845,15 @@ export default function SittechApp() {
       return (
         <AreaChart data={dadosBI} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
           {grid}{faixas}{xAxis}{yAxis}{tooltip}
-          <Area type="monotone" dataKey="margem" name="Margem de lucro" stroke={cores.accent} strokeWidth={3} fill={cores.accent} fillOpacity={0.3} dot={dotPorMargem} />
+          <Area type="monotone" dataKey="margem" name="Margem de lucro" stroke={paletaGrafico(tema).lucro} strokeWidth={2} fill={paletaGrafico(tema).lucro} fillOpacity={0.18} dot={dotPorMargem} />
         </AreaChart>
       );
     }
     return (
       <BarChart data={dadosBI} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
         {grid}{faixas}{xAxis}{yAxis}{tooltip}
-        <Bar dataKey="margem" name="Margem de lucro" radius={[4, 4, 0, 0]}>
-          {dadosBI.map((d, i) => <Cell key={i} fill={corHexPorMargem(d.margem)} />)}
+        <Bar dataKey="margem" name="Margem de lucro" radius={[4, 4, 0, 0]} maxBarSize={44}>
+          {dadosBI.map((d, i) => <Cell key={i} fill={corEstadoGrafico(tema, corHexPorMargem(d.margem), cores)} />)}
         </Bar>
       </BarChart>
     );
@@ -858,8 +871,7 @@ export default function SittechApp() {
     const cor = corHexPorMargem(payload.margem);
     return (
       <g key={`dot-${payload.mes}`}>
-        <circle cx={cx} cy={cy} r={9} fill={cor} opacity={0.25} />
-        <circle cx={cx} cy={cy} r={6} fill={cor} stroke={cores.bg} strokeWidth={2} />
+        <circle cx={cx} cy={cy} r={4.5} fill={corEstadoGrafico(tema, cor, cores)} stroke={paletaGrafico(tema).superficie} strokeWidth={2} />
       </g>
     );
   }
@@ -1157,6 +1169,17 @@ export default function SittechApp() {
             {verPainelFinanceiro && (
               <>
                 <section className="px-plate pxf-resumo" aria-label="Resultado do mês">
+                  {/* Fase 8 (E): o resultado é SEMPRE do mês corrente, que ainda está em andamento. Só deixa isso explícito —
+                      mesma metodologia de antes (comparação com o mês anterior inteiro), sem projeção. */}
+                  <div className="pxf-resumo__periodo" data-f8="periodo">
+                    <span className="pxf-resumo__mes">{monthLabel(mesAtualReal)}</span>
+                    <Badge tone="warning" icon={<Clock size={13} />}>Mês em andamento</Badge>
+                    <span className="pxf-resumo__parcial">
+                      Valores parciais, lançados até {formatDataBR(toISODate(new Date()))}
+                      {crescimentoFaturamento !== null || crescimentoLucro !== null ? <> · as variações comparam com {monthLabel(mesAnteriorReal)} inteiro</> : null}
+                      {" "}· custos do mês entram completos
+                    </span>
+                  </div>
                   <div className="pxf-resumo__principal">
                     <Leitura
                       campo="lucro"
@@ -1210,26 +1233,32 @@ export default function SittechApp() {
                     {tendenciaUltimosMeses.length === 0 ? (
                       <p className="pxf-vazio" data-f7-vazio="">Sem histórico suficiente ainda.</p>
                     ) : (
+                      <>
                       <ResponsiveContainer width="100%" height={260}>
-                        <AreaChart data={tendenciaUltimosMeses} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke={cores.border} vertical={false} />
-                          <XAxis dataKey="mesLabel" tick={{ fill: cores.textMuted, fontSize: 11 }} axisLine={{ stroke: cores.border }} tickLine={false} />
-                          <YAxis tick={{ fill: cores.textMuted, fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                          <Tooltip content={<BITooltip unit="currency" />} />
-                          <Legend wrapperStyle={{ fontSize: 11, color: cores.textMuted }} />
-                          <ReferenceLine y={0} stroke={cores.border} />
-                          <Area type="monotone" dataKey="bruto" name="Faturamento bruto" stroke={cores.blueprint} strokeWidth={2} fill={cores.blueprint} fillOpacity={0} />
-                          <Area type="monotone" dataKey="lucro" name="Lucro líquido" stroke={cores.accent} strokeWidth={2.5} fill={cores.accent} fillOpacity={0} dot={dotPorMargem} />
+                        <AreaChart data={tendenciaUltimosMeses} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />
+                          <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />
+                          <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                          <Tooltip content={<BITooltip unit="currency" />} cursor={{ stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />
+                          <Legend {...legendaProps(tema)} />
+                          <ReferenceLine y={0} stroke={paletaGrafico(tema).linhaZero} />
+                          {tendenciaUltimosMeses.some((d) => d.mes === mesAtualReal) ? <ReferenceLine x={monthLabelShort(mesAtualReal)} stroke={paletaGrafico(tema).linhaZero} strokeDasharray="4 3" label={{ value: "parcial", position: "insideTopRight", fill: paletaGrafico(tema).eixo, fontSize: 11 }} /> : null}
+                          <Area type="monotone" dataKey="bruto" name="Faturamento bruto" stroke={paletaGrafico(tema).serie1} strokeWidth={2} fill={paletaGrafico(tema).serie1} fillOpacity={0} />
+                          <Area type="monotone" dataKey="lucro" name="Lucro líquido" stroke={paletaGrafico(tema).lucro} strokeWidth={2} fill={paletaGrafico(tema).lucro} fillOpacity={0} dot={dotPorMargem} />
                         </AreaChart>
                       </ResponsiveContainer>
+                      {tendenciaUltimosMeses.some((d) => d.mes === mesAtualReal) ? (
+                        <p className="pxf-grafico__nota" data-f8="nota-parcial">{monthLabelShort(mesAtualReal)} está em andamento: o ponto mostra o parcial lançado até agora, não o resultado do mês.</p>
+                      ) : null}
+                      </>
                     )}
                   </Secao>
 
                   <Secao titulo="Semana atual" descricao={<span data-f7-periodo="">{weekLabel(semanaHojeISO)}</span>} campo="semana" id="pxf-inicio-semana">
                     <div className="pxf-linhas">
-                      <LinhaValor icone={<ClipboardList size={14} />} label="Previsto" valor={formatBRL(previstoSemanaHoje)} />
-                      <LinhaValor icone={<TrendingUp size={14} />} label="Realizado" valor={formatBRL(realizadoSemanaHoje)} />
-                      <LinhaValor icone={<Scale size={14} />} label="Ponto de equilíbrio" valor={formatBRL(faturamentoBreakevenSemanal)} destaque />
+                      <LinhaValor icone={<ClipboardList size={14} />} label="Previsto" valor={formatBRL(previstoSemanaHoje)} dica="Previsão semanal lançada (quantidade × preço de venda)" />
+                      <LinhaValor icone={<TrendingUp size={14} />} label="Realizado" valor={formatBRL(realizadoSemanaHoje)} dica="Realizado lançado na Previsão (quantidade × preço) — não é faturamento" />
+                      <LinhaValor icone={<Scale size={14} />} label="Ponto de equilíbrio" valor={formatBRL(faturamentoBreakevenSemanal)} destaque dica="Custos atuais + imposto, por semana — mínimo sem prejuízo" />
                     </div>
                     <p
                       data-f7="alerta"
@@ -1243,7 +1272,7 @@ export default function SittechApp() {
                   </Secao>
                 </div>
 
-                <Secao titulo="Outros indicadores" campo="outros" id="pxf-inicio-outros">
+                <Secao titulo="Outros indicadores" descricao="Cadastro atual (não depende do faturamento lançado)" campo="outros" id="pxf-inicio-outros">
                   <div className="pxf-indicadores">
                     <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={funcionariosAtivos.length} />
                     <LinhaValor icone={<DollarSign size={14} />} label="Custo total funcionários" valor={formatBRL(totalCustoFuncionariosAtivos)} />
@@ -1771,7 +1800,7 @@ export default function SittechApp() {
               </div>
 
               <div className="pxf-coluna">
-                <Secao titulo={`Resultado de ${monthLabel(currentMonth)}`} campo="resultado" id="pxf-fat-resultado">
+                <Secao titulo={`Resultado de ${monthLabel(currentMonth)}`} campo="resultado" id="pxf-fat-resultado" acao={currentMonth === mesAtualReal ? <Badge tone="warning" icon={<Clock size={13} />}>Mês em andamento</Badge> : undefined}>
                   <div className="pxf-linhas">
                     <LinhaValor label="Faturamento bruto" valor={oculto(verPainelFinanceiro, formatBRL(faturamentoBruto))} />
                     <LinhaValor label="Imposto (9%)" valor={`− ${oculto(verPainelFinanceiro, formatBRL(impostoMes))}`} />
@@ -1805,7 +1834,7 @@ export default function SittechApp() {
                     <tbody>
                       {historicoFaturamento.map((h) => (
                         <tr key={h.mes} onClick={() => setCurrentMonth(h.mes)} aria-current={h.mes === currentMonth ? "true" : undefined}>
-                          <th scope="row"><button type="button" className="pxf-tabela__mes">{monthLabel(h.mes)}</button></th>
+                          <th scope="row"><button type="button" className="pxf-tabela__mes" data-parcial={h.mes === mesAtualReal ? "" : undefined} title={h.mes === mesAtualReal ? "Mês em andamento: valores parciais" : undefined}>{monthLabel(h.mes)}</button></th>
                           <td><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.bruto))} /></td>
                           <td><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.custoTotal))} /></td>
                           <td><span className={verPainelFinanceiro ? `pxf-tom-${tomDaCor(corPorMargemPct(h.pct))}` : undefined} data-tom={verPainelFinanceiro ? rotuloDoTom(tomDaCor(corPorMargemPct(h.pct))) : undefined}><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.lucro))} /></span></td>
@@ -1831,8 +1860,8 @@ export default function SittechApp() {
               actions={
                 <Leitura
                   campo="cabecalho"
-                  size="lg"
-                  className="pxf-total"
+                  size="sm"
+                  className="pxf-total pxf-total--discreto"
                   label="Faturamento acumulado"
                   valor={oculto(verPainelFinanceiro, formatBRL(totalBrutoAcumulado))}
                   sub={`lucro acumulado ${oculto(verPainelFinanceiro, formatBRL(totalLucroAcumulado))}`}
@@ -1850,19 +1879,19 @@ export default function SittechApp() {
               <div className="pxf-filtro__campos" data-f7="campos">
                 {biFiltroModo === "mes" && (
                   <div className="px-field" data-f7-campo="">
-                    <label className="px-field__label">Mês</label>
-                    <MonthPicker className="px-input" value={biMes} onChange={setBiMes} />
+                    <label className="px-field__label" htmlFor="pxf-bi-mes">Mês</label>
+                    <MonthPicker id="pxf-bi-mes" className="px-input" value={biMes} onChange={setBiMes} />
                   </div>
                 )}
                 {biFiltroModo === "intervalo" && (
                   <>
                     <div className="px-field" data-f7-campo="">
-                      <label className="px-field__label">De</label>
-                      <MonthPicker className="px-input" value={biMesInicio} onChange={setBiMesInicio} />
+                      <label className="px-field__label" htmlFor="pxf-bi-de">De</label>
+                      <MonthPicker id="pxf-bi-de" className="px-input" value={biMesInicio} onChange={setBiMesInicio} />
                     </div>
                     <div className="px-field" data-f7-campo="">
-                      <label className="px-field__label">Até</label>
-                      <MonthPicker className="px-input" value={biMesFim} onChange={setBiMesFim} />
+                      <label className="px-field__label" htmlFor="pxf-bi-ate">Até</label>
+                      <MonthPicker id="pxf-bi-ate" className="px-input" value={biMesFim} onChange={setBiMesFim} />
                     </div>
                   </>
                 )}
@@ -1880,14 +1909,17 @@ export default function SittechApp() {
               <section className="px-plate pxf-secao"><p className="pxf-vazio" data-f7="vazio">{dadosBITodos.length === 0 ? 'Lance alguns meses na aba "Faturamento mensal" pra ver os gráficos aqui.' : "Nenhum mês lançado dentro do período selecionado."}</p></section>
             ) : (
               <div className="pxf-graficos">
+                {dadosBI.some((d) => d.mes === mesAtualReal) ? (
+                  <p className="pxf-nota pxf-grafico--largo" data-f8="nota-parcial">{monthLabelShort(mesAtualReal)} está em andamento: nos gráficos e nos cartões acima ele entra com o faturamento lançado até {formatDataBR(toISODate(new Date()))} e os custos do mês inteiros (marcado como &quot;parcial&quot;).</p>
+                ) : null}
                 <Secao grafico titulo="Faturamento bruto x Custo total" id="pxf-bi-bruto" className="pxf-grafico pxf-grafico--largo" acao={<ChartTypeToggle value={tipoGraficoBrutoCusto} onChange={setTipoGraficoBrutoCusto} />}>
                   <ResponsiveContainer width="100%" height={260}>
                     {renderTimeSeriesChart({
                       tipo: tipoGraficoBrutoCusto,
                       data: dadosBI,
                       series: [
-                        { key: "bruto", name: "Faturamento bruto", color: cores.accent },
-                        { key: "custoTotal", name: "Custo total", color: cores.blueprint },
+                        { key: "bruto", name: "Faturamento bruto", color: paletaGrafico(tema).serie1 },
+                        { key: "custoTotal", name: "Custo total", color: paletaGrafico(tema).serie2 },
                       ],
                       yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
                       unit: "currency",
@@ -1900,9 +1932,9 @@ export default function SittechApp() {
                     {renderLucroChart(tipoGraficoLucro)}
                   </ResponsiveContainer>
                   <p className="pxf-legenda" data-f7-legenda="">
-                    <span><i style={{ background: cores.danger }} />prejuízo</span>
-                    <span><i style={{ background: cores.warning }} />abaixo de 20% de margem</span>
-                    <span><i style={{ background: cores.accent }} />margem saudável (≥20%)</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.danger, cores) }} />prejuízo</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.warning, cores) }} />abaixo de 20% de margem</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.accent, cores) }} />margem saudável (≥20%)</span>
                   </p>
                 </Secao>
 
@@ -1911,9 +1943,9 @@ export default function SittechApp() {
                     {renderMargemChart(tipoGraficoMargem)}
                   </ResponsiveContainer>
                   <p className="pxf-legenda" data-f7-legenda="">
-                    <span><i style={{ background: cores.danger }} />prejuízo</span>
-                    <span><i style={{ background: cores.warning }} />abaixo de 20%</span>
-                    <span><i style={{ background: cores.accent }} />20% ou mais</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.danger, cores) }} />prejuízo</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.warning, cores) }} />abaixo de 20%</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.accent, cores) }} />20% ou mais</span>
                   </p>
                 </Secao>
 
@@ -1923,8 +1955,8 @@ export default function SittechApp() {
                       tipo: tipoGraficoComposicao,
                       data: dadosBI,
                       series: [
-                        { key: "custoFunc", name: "Custo funcionários", color: cores.blueprint },
-                        { key: "custoFixo", name: "Custo fixo", color: tema === "dark" ? "#7C8B93" : "#5C6B73" },
+                        { key: "custoFunc", name: "Custo funcionários", color: paletaGrafico(tema).serie1 },
+                        { key: "custoFixo", name: "Custo fixo", color: paletaGrafico(tema).serie2 },
                       ],
                       yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
                       unit: "currency",
@@ -1938,7 +1970,7 @@ export default function SittechApp() {
                     {renderTimeSeriesChart({
                       tipo: tipoGraficoFuncionarios,
                       data: dadosBI,
-                      series: [{ key: "numFunc", name: "Funcionários", color: cores.blueprint }],
+                      series: [{ key: "numFunc", name: "Funcionários", color: paletaGrafico(tema).serie1 }],
                       yTickFormatter: undefined,
                       unit: "number",
                     })}
@@ -1950,7 +1982,7 @@ export default function SittechApp() {
                     {renderTimeSeriesChart({
                       tipo: tipoGraficoCustoMedio,
                       data: dadosBI,
-                      series: [{ key: "custoMedioFunc", name: "Custo médio/func.", color: cores.accent }],
+                      series: [{ key: "custoMedioFunc", name: "Custo médio/func.", color: paletaGrafico(tema).serie1 }],
                       yTickFormatter: (v) => `${(v / 1000).toFixed(1)}k`,
                       unit: "currency",
                     })}
@@ -1959,14 +1991,21 @@ export default function SittechApp() {
 
                 {pieCategoriasBI.length > 0 && verPainelFinanceiro && (
                   <Secao titulo="Custos do mês atual por categoria" descricao={`Referente a ${monthLabel(currentMonth)} (fixos ativos + pontuais).`} campo="pizza" id="pxf-bi-pizza" className="pxf-grafico pxf-grafico--largo">
-                    <ResponsiveContainer width="100%" height={280}>
-                      <PieChart>
-                        <Pie data={pieCategoriasBI} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={95} label={(entry) => entry.name}>
-                          {pieCategoriasBI.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
-                        </Pie>
-                        <Tooltip content={<BITooltip unit="currency" />} />
-                      </PieChart>
-                    </ResponsiveContainer>
+                    {/* Fase 8 (E): barras horizontais ordenadas no lugar da pizza — mesmos dados (pieCategoriasBI, na mesma ordem),
+                        mesmo tooltip; o nome de cada categoria fica sempre visível no eixo e o valor ao fim da barra. */}
+                    <div className="pxf-categorias-grafico" data-f8="categorias-barras">
+                      <ResponsiveContainer width="100%" height={pieCategoriasBI.length * 34 + 16}>
+                        <BarChart data={pieCategoriasBI} layout="vertical" margin={{ top: 4, right: 96, left: 0, bottom: 4 }} barCategoryGap={6}>
+                          <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} horizontal={false} />
+                          <XAxis type="number" hide domain={[0, "dataMax"]} />
+                          <YAxis type="category" dataKey="name" interval={0} width={128} {...eixoProps(tema)} tick={{ fill: paletaGrafico(tema).tinta2, fontSize: 12 }} axisLine={false} />
+                          <Tooltip content={<BITooltip unit="currency" />} cursor={{ fill: paletaGrafico(tema).cursor }} />
+                          <Bar dataKey="value" name="Custo no mês" fill={paletaGrafico(tema).serie1} radius={[0, 4, 4, 0]} maxBarSize={22} isAnimationActive={false}>
+                            <LabelList dataKey="value" position="right" formatter={(v) => formatBRL(v)} fill={paletaGrafico(tema).tinta} fontSize={12} />
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
                   </Secao>
                 )}
               </div>

@@ -3,6 +3,7 @@
 // e a cor semântica já decidida pela regra existente (corPorMargemPct etc.). Nada aqui calcula, busca dado ou decide
 // permissão. Os atributos data-f7* são marcadores de teste (e2e-financeiro/extrair.ts), sem efeito visual.
 import type { ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Plate, SectionHeader, type Tone } from "@/components/precision";
 
 /** Cor CSS que a regra existente devolve (ex.: corPorMargemPct → "var(--danger)") → tom do design system. */
@@ -72,12 +73,14 @@ export function Leitura({ label, valor, sub, tom = "neutral", tomSub = "neutral"
   );
 }
 
-/** Linha "rótulo ........ valor" (lista de indicadores). */
-export function LinhaValor({ label, valor, icone, destaque, tom = "neutral" }: { label: ReactNode; valor: ReactNode; icone?: ReactNode; destaque?: boolean; tom?: Tone }) {
+/** Linha "rótulo ........ valor" (lista de indicadores). `dica` (Fase 8, Frente E): linha de apoio com a ORIGEM do número,
+ *  para que conceitos parecidos (previsto, realizado, ponto de equilíbrio, faturamento) não se confundam. O rótulo não muda. */
+export function LinhaValor({ label, valor, icone, destaque, tom = "neutral", dica }: { label: ReactNode; valor: ReactNode; icone?: ReactNode; destaque?: boolean; tom?: Tone; dica?: ReactNode }) {
   return (
-    <div className={["pxf-linha", destaque ? "pxf-linha--destaque" : ""].filter(Boolean).join(" ")} data-f7-linha="">
+    <div className={["pxf-linha", destaque ? "pxf-linha--destaque" : "", dica ? "pxf-linha--com-dica" : ""].filter(Boolean).join(" ")} data-f7-linha="">
       <span className="pxf-linha__l" data-f7-l="">{icone ? <span className="pxf-linha__ic" aria-hidden="true">{icone}</span> : null}{label}</span>
       <span className={["pxf-linha__v", tom !== "neutral" ? `pxf-tom-${tom}` : ""].filter(Boolean).join(" ")} data-f7-v="" data-tom={ROTULO_TOM[tom]}><Dinheiro texto={valor} /></span>
+      {dica ? <span className="pxf-linha__dica" data-f8="dica">{dica}</span> : null}
     </div>
   );
 }
@@ -104,9 +107,9 @@ export function Secao({ titulo, descricao, acao, campo, children, className, id,
 export function NavegacaoMes({ rotulo, onAnterior, onProximo }: { rotulo: ReactNode; onAnterior: () => void; onProximo: () => void }) {
   return (
     <div className="px-week pxf-mes" role="group" aria-label="Mês">
-      <button type="button" className="px-week__btn" aria-label="Mês anterior" title="Mês anterior" onClick={onAnterior}>‹</button>
+      <button type="button" className="px-week__btn" aria-label="Mês anterior" title="Mês anterior" onClick={onAnterior}><ChevronLeft size={16} aria-hidden="true" /></button>
       <span className="px-week__label" aria-live="polite" data-f7="mes">{rotulo}</span>
-      <button type="button" className="px-week__btn" aria-label="Próximo mês" title="Próximo mês" onClick={onProximo}>›</button>
+      <button type="button" className="px-week__btn" aria-label="Próximo mês" title="Próximo mês" onClick={onProximo}><ChevronRight size={16} aria-hidden="true" /></button>
     </div>
   );
 }

@@ -263,3 +263,52 @@
 [data-ui="precision"] .pxf-grupo__func:last-child { border-bottom: 0; }
 [data-ui="precision"] .pxf-grupo__func > :last-child { font-variant-numeric: tabular-nums; font-weight: var(--px-fw-semibold); white-space: nowrap; }
 [data-ui="precision"] .pxf-grupo__func--inativo { color: var(--px-ink-3); }
+
+/* ================= Fase 8, Frente E — visualização financeira (só apresentação) ================= */
+/* Início: faixa do período — o mês do painel está SEMPRE em andamento (valores parciais, sem projeção). */
+[data-ui="precision"] .pxf-resumo__periodo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0 24px; min-width: 0;
+  grid-column: 1 / -1;
+}
+[data-ui="precision"] .pxf-resumo__mes { font-size: var(--px-fs-h3); font-weight: var(--px-fw-bold); color: var(--px-ink); }
+[data-ui="precision"] .pxf-resumo__parcial { font-size: var(--px-fs-sm); color: var(--px-ink-2); }
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxf-resumo__periodo { padding: 0 16px; }
+}
+
+/* Linha de apoio com a ORIGEM do número (Previsto/Realizado/Ponto de equilíbrio): o rótulo continua o mesmo. */
+[data-ui="precision"] .pxf-linha--com-dica { flex-wrap: wrap; row-gap: 2px; }
+[data-ui="precision"] .pxf-linha__dica { flex-basis: 100%; font-size: var(--px-fs-xs); line-height: 1.35; color: var(--px-ink-3); padding-left: 22px; }
+
+/* Gráficos: nota de mês parcial, tooltip com tinta do sistema e marcador de cor, legenda sem cor de série no texto. */
+[data-ui="precision"] .pxf-grafico__nota { margin: 0; font-size: var(--px-fs-xs); color: var(--px-ink-3); }
+[data-ui="precision"] .stx-chart-tooltip {
+  background: var(--px-plate); border: 1px solid var(--px-rule-2); border-radius: var(--px-radius-md);
+  padding: 8px 10px; box-shadow: var(--px-elevation-toast); color: var(--px-ink); font-family: var(--px-font);
+}
+[data-ui="precision"] .stx-chart-tooltip-label { margin: 0 0 4px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); }
+[data-ui="precision"] .stx-chart-tooltip-item { margin: 0; font-size: var(--px-fs-sm); color: var(--px-ink); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; }
+[data-ui="precision"] .pxf-tt-cor { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+[data-ui="precision"] .pxf-grafico .recharts-legend-wrapper { font-family: inherit; }
+[data-ui="precision"] .pxf-grafico .recharts-default-legend { text-align: left !important; }
+[data-ui="precision"] .pxf-grafico .recharts-legend-item { margin-right: 16px !important; }
+[data-ui="precision"] .pxf-grafico .recharts-reference-line-label,
+[data-ui="precision"] .pxf-grafico .recharts-label { font-family: inherit; }
+[data-ui="precision"] .pxf-grafico .recharts-surface:focus { outline: none; }
+[data-ui="precision"] .pxf-grafico .recharts-wrapper:focus-visible,
+[data-ui="precision"] .pxf-grafico .recharts-surface:focus-visible { outline: 2px solid var(--px-focus); outline-offset: 2px; }
+/* legenda de estados (Lucro/Margem): mesma tinta e mesmo espaçamento das legendas do recharts */
+[data-ui="precision"] .pxf-legenda { font-size: var(--px-fs-xs); color: var(--px-ink-2); }
+
+/* Análise: o total do cabeçalho repete os 2 primeiros cartões → leitura discreta (mesmo conteúdo, menos peso). */
+[data-ui="precision"] .pxf-total--discreto .px-metric__value { font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"] .pxf-total--discreto .px-metric__label,
+[data-ui="precision"] .pxf-total--discreto .px-metric__sub { color: var(--px-ink-3); }
+[data-ui="precision"] .pxf-graficos > .pxf-nota { margin: 0; }
+[data-ui="precision"] .pxf-categorias-grafico { min-width: 0; }
+
+/* Faturamento: mês em andamento marcado no histórico (texto fora do conteúdo lido pelos testes; title + nome acessível). */
+[data-ui="precision"] .pxf-tabela__mes[data-parcial]::after {
+  content: "em andamento"; margin-left: 8px; padding: 1px 6px; border-radius: var(--px-radius-xs);
+  font-size: 11px; font-weight: var(--px-fw-semibold); background: var(--px-amber-wash); color: var(--px-amber);
+}
