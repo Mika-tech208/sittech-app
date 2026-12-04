@@ -2,6 +2,8 @@
 // Normalizações (todas de valores gerados pelo SERVIDOR/BANCO no instante da gravação, nunca de texto da interface):
 //  1. data/hora do relógio real (ex.: "04/12/2026, 11:53:59" no Registro de atividade) → "<data-hora real>";
 //  2. carimbos ISO com fração de segundo dentro de JSON gravado (ex.: snapshot do log de unificação) → "<instante>";
+//  2b. no relatório gerado na hora: "dd/mm/aaaa [às] hh:mm[:ss]" de hoje, hash_sha256/pdf_sha256, pdf_bytes e os bytes do PDF
+//      (todos dependem do instante de geração; o conteúdo do relatório continua comparado campo a campo);
 //  3. "assinatura" do plano de unificação (hash que inclui esses carimbos) → "<assinatura>";
 //  4. uuids que NÃO existem no banco-semente (registros criados pelo próprio fluxo) → "<novo>". Uuids da semente continuam comparados.
 // E2E_COMPARAR_A / E2E_COMPARAR_B escolhem as pastas (padrão antes × depois). E2E_SEMENTE: semente usada (vazia na Frente D).
@@ -26,6 +28,12 @@ test.beforeAll(async () => {
 const norm = (x: unknown) => JSON.parse(JSON.stringify(x)
   .split(hoje + ", ").join("<hoje>, ").replace(/<hoje>, \d\d:\d\d(:\d\d)?/g, "<data-hora real>")
   .replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+[-+]\d\d:\d\d/g, "<instante>")
+  .replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+Z/g, "<instante>")
+  // relatório gerado na hora (Frente E): carimbo em texto, hashes e bytes do PDF dependem do instante de geração
+  .replace(new RegExp(hoje + "( às)? \\d\\d:\\d\\d(:\\d\\d)?", "g"), "<data-hora real>")
+  .replace(/((?:hash_sha256|pdf_sha256)[\\"]*:[\\"]*)[0-9a-f]{64}/g, "$1<sha256>")
+  .replace(/(pdf_bytes[\\"]*:)\d+/g, "$1<bytes>")
+  .replace(/(\\*"pdf\\*"\s*:\s*\\*")\\*x[0-9a-f]+/g, "$1<pdf>")
   .replace(/(assinatura[\\"]*:[\\"]*)[0-9a-f]{32}/g, "$1<assinatura>")
   .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, (u) => (semente.has(u) ? u : "<novo>")));
 
