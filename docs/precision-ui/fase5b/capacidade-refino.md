@@ -61,7 +61,7 @@ A régua do design system (`CapacityMeter`, `overflow="overload"`) tem **teto vi
 
 **200%+ com dados reais:** a alocação gulosa só deixa sobra negativa quando um produto tem 2+ etapas na mesma máquina, e ela só consome enquanto a sobra é positiva. Na prática, o motor fica **abaixo de 200%**: 167% em 21/12 e 187% na semana de captura 28/12 (3 etapas na mesma máquina). Por isso a evidência de 200%, 250% e 400% usa uma **fixture do componente real** (`reguaSobrecarga.test.tsx` gera o HTML com o código do refino e o CSS real; a captura indica que é fixture).
 
-**Registro (#34, não corrigido):** Etiquetar aparece com sobrecarga a "34,9 h de 34,9 h · 100%". A sobra é negativa ínfima por float, consequência do arredondamento #34 do motor; o mesmo acontece na main e na integração. Agora a tela escreve "+0% acima da capacidade · 0,0 h a mais", que deixa claro que o excesso é desprezível. A régua mostra 100% sem hachura, e o aria-label não diz "acima de 100%" porque o % calculado é exatamente 100. A correção (tolerância no motor) fica para uma tarefa separada, com autorização.
+**Registro (#34):** Etiquetar aparecia com sobrecarga a "34,9 h de 34,9 h · 100%" e "+0% acima da capacidade · 0,0 h a mais". A causa exata e a mudança de 04/12 (explicação na tela, critério do motor intacto) estão no §9.
 
 ## 4. Formatação: mesmos números, diferenças uma a uma
 
@@ -123,7 +123,7 @@ As 4 melhores:
 
 ## 7. Riscos e pendências
 
-1. **#34:** "34,9 h de 34,9 h · 100%" com selo de Sobrecarga e "+0% · 0,0 h a mais". É do motor; a tela só ficou explícita. A correção (epsilon) precisa de tarefa e autorização.
+1. **#34:** "34,9 h de 34,9 h · 100%" com o selo de Sobrecarga. Desde 04/12 a tela explica: "No limite: menos de 1 s acima da capacidade. Arredondado, aparece como 100%." A causa está no §9. A tolerância no motor continua proposta, sem implementar (§9.4).
 2. **Teto visual de 125%** vem do DS (`HEADROOM_POINTS`). Se o DS mudar, `TETO_REGUA_PCT` em `apresentacao.ts` precisa acompanhar (é geometria, não regra).
 3. **Referências de texto** de outras suítes (Fase 0 `telas-leitura`, integração `e2e-capacidade` antigo) vão divergir pela pontuação pt-BR. Para publicar, é preciso regravá-las com aprovação humana.
 4. **Comentário inexato** sobre "Fora da alocação" na página (seção 2): correção sugerida, não feita (arquivo misto).
@@ -140,3 +140,127 @@ Para repetir:
 2. Suba o PostgREST 54332 e o gateway: `GW_PORTA=54322 PGRST_PORTA=54332 PGRST_HOST=<ip-wsl> node e2e/ambiente/gateway.mjs`.
 3. Rode `next dev -p 3103` com o `.env` local apontando para 54322.
 4. Rode o Playwright com `-c e2e-capacidade/playwright.config.ts`, nos projetos `login`, `refino` (`E2E_REFINO=1`) e `capturas-refino` (`E2E_PREFIXO=depois`), com `E2E_BASE`, `E2E_GATEWAY` e `E2E_PASTA_REF=e2e-capacidade/referencia/integracao-988cc99` e `--update-snapshots=none`.
+
+## 9. "100% com Sobrecarga e 0,0 h a mais" (04/12/2026)
+
+Pedido aprovado pelo usuário. Só DEV isolado; sem push, merge ou deploy.
+
+| Item | Valor |
+|---|---|
+| Branch | `feat/precision-ui-capacidade-refino` (worktree `.worktrees/ref-capacidade`), sobre `775d104` |
+| Commits | `1056cf5` (tela: `apresentacao.ts`, `CapacidadePorOperacao.tsx`, `capacidade.css` e 2 testes unitários) · `eeed609` (e2e: `depois-refino.e2e.ts`) |
+| Capturas | `C:\dev\Sittech-Fase7\capacidade\` (3) |
+
+### 9.1 Investigação: os números exatos
+
+**Fonte 1: a tela.** Valores brutos lidos do React em `next dev`, sem alterar código. A sonda está em `C:\dev\Sittech-Fase7\_ambiente\sonda-capacidade.cjs` e lê as props de `CapacidadePorOperacao`. Semana 21/12, banco `sittech_e2e_capref`:
+
+| Operação | `total` (h) | `usado` (h) | `restante` (h) | `usado/total×100` |
+|---|---|---|---|---|
+| Etiquetar | 34.866666666666667 | 34.866666666666667 | **−1.7763568394002505e-15** | 100.00000000000000 |
+| Rosquear + Parafusar (sobrecarga real) | 34.866666666666667 | 58.111111111111114 | −23.244444444444447 | 166.66666666666669 |
+
+- `restante` = **−2⁻⁴⁹ h** (≈ −6,4 × 10⁻¹² s).
+- Em ponto flutuante, `usado === total` e o percentual é **exatamente 100**.
+- Mesmo assim, `restante < 0`.
+
+**Fonte 2: o motor real.** A cadeia foi reproduzida com o motor real (`calcularAlocacaoSemanal`, `tempoPorPecaEtapa`, `pecasInteiras` e `periodos.ts`), num teste temporário apagado depois. A cópia está em `_ambiente\sonda-motor-etiquetar.test.ts.txt`.
+
+| Passo | Valor |
+|---|---|
+| Durações dos períodos (h) | 1.6000000000000001 · 1.6000000000000001 · 1.5166666666666666 · 1.3333333333333333 × 3 |
+| Horas por dia | 8.7166666666666668 |
+| Horas por máquina na semana (4 dias) | 34.866666666666667 (só a Etiquetadora 15; a 16 está indisponível) |
+| `t` (h por peça, meta 2.000 por período) | 0.00072638888888888894 |
+| Capacidade em peças | 34.866…/t = **48000.000000000000** |
+| Etiqueta A (40.000 pç) consome | 29.055555555555557 h, e sobram **5.8111111111111100** h |
+| Etiqueta B: sobra/t | **7999.9999999999982** peças |
+| `Math.floor` puro (antes do #34) | 7.999 peças, e sobrariam +0,000726 h |
+| `pecasInteiras` (#34, tolerância 1e-9) | **8.000** peças |
+| 8.000 × t | **5.8111111111111118** h, 1 ulp acima da sobra 5.8111111111111100 |
+| Sobra final | 5.8111111111111100 − 5.8111111111111118 = **−1.7763568394002505e-15** h |
+| Resultado do motor | A 40.000 · B 8.000 (déficit 12.000) · C 0, igual à tela |
+
+### 9.2 Causa exata
+
+1. **Na matemática exata não há sobrecarga.** A capacidade é de 48.000 peças e a alocação é de 40.000 + 8.000 = 48.000 peças: uso de exatamente 100%, com excesso zero.
+2. **Ruído de ponto flutuante.** Ao subtrair o consumo da Etiqueta A, a sobra fica um pouco abaixo do valor exato. Dividida por `t`, a sobra dá 7999,9999999999982 peças.
+3. **O arredondamento do #34 funciona como previsto.** `pecasInteiras` reconhece essa diferença de 1,8 × 10⁻¹² peça como erro de representação e devolve 8.000. É a decisão de 02/12, que evita perder 1 peça.
+4. **O consumo passa a sobra em 1 ulp.** O consumo 8.000 × `t` é recalculado sem a mesma tolerância. Ele passa a sobra em 2⁻⁴⁹ h, e `restante` fica negativo.
+5. **O critério de sobrecarga não tem tolerância.** O critério é `restante < 0` (`emSobrecarga`, a mesma condição da tela antiga). O resíduo é negativo, então a operação é marcada como sobrecarga.
+6. **O arredondamento de apresentação esconde o resíduo.** `toFixed(1)` mostra "0,0 h" e `toFixed(0)` mostra "100%". A régua mostra 100% sem hachura, porque o percentual é exatamente 100. O aria-label não diz "acima de 100%".
+
+Conclusão: o excesso real é **só ruído de ponto flutuante**, mais de 10 ordens de grandeza abaixo de qualquer unidade exibível (1 s = 2,8 × 10⁻⁴ h).
+
+### 9.3 O que mudou na tela (só apresentação; critério do motor intacto)
+
+Não mudaram:
+- `emSobrecarga` (`restante < 0`);
+- `calculations.ts` e `pecasInteiras`;
+- `CapacidadeSemanalPage.tsx` (protegido);
+- o selo "Sobrecarga" e o `data-sobrecarga`.
+
+| Situação | Antes | Agora |
+|---|---|---|
+| Excesso ≥ 0,05 h (sobrecarga real) | "+67% acima da capacidade · 23,2 h a mais" | igual |
+| Excesso < 0,05 h (o que "0,0 h" não mostra) | "+0% acima da capacidade · 0,0 h a mais" | "**No limite: menos de 1 s acima da capacidade. Arredondado, aparece como 100%.**" |
+| Aviso do topo | "Etiquetar, Rosquear + Parafusar precisam de mais horas…" | "Etiquetar **(no limite)**, Rosquear + Parafusar precisam de mais horas…" |
+
+- **Precisão adaptável do excesso pequeno** (`horasExcessoFinas`): "0,04 h" (de 18 s a 0,05 h), "12 s" (de 1 s a 18 s) ou "menos de 1 s".
+- **Cor da explicação:** tinta secundária (`ink-2`, contraste AA medido no e2e nos dois temas), não vermelho, porque não há horas a recuperar.
+- **Resultado:** a tela não mostra mais "100%" + "Sobrecarga" + "0,0 h" sem explicar.
+- A indicação da sobreposição "Com déficit" × "Fora da alocação" continua (§2, testada).
+
+### 9.4 Proposta, não implementada: tolerância no motor (tarefa separada)
+
+- **Opção A, no critério:** `emSobrecarga = restante < −ε`, com ε da ordem de 1e-9 h, o mesmo espírito do `TOLERANCIA_PECAS`.
+- **Opção B, na origem:** limitar o consumo à sobra quando a diferença for menor que ε. Na prática: `capacidadeRestante = max(0, restante)` se `restante > −ε`.
+
+A opção B corrige também o `usado` (que já sai igual ao `total` neste caso) e o `horasParcial`.
+
+As duas opções mudam o critério ou o motor, que são protegidos. Por isso precisam de:
+- autorização;
+- testes golden;
+- revisão da regra "acima de 100% é sobrecarga".
+
+Com qualquer uma delas, a linha "No limite" simplesmente deixa de aparecer nesse caso.
+
+### 9.5 Testes (resultados reais, 04/12)
+
+**Ambiente:**
+- Banco `sittech_e2e_capref`, recriado antes da suíte.
+- PostgREST 54334.
+- Gateway 54324.
+- Next 3102 com `next build` + `next start`.
+
+| Verificação | Resultado |
+|---|---|
+| `e2e-capacidade` completo (`depois-refino.e2e.ts`, `E2E_REFINO=1`, referência `integracao-988cc99`) | **19/19** no build de produção. São os 18 anteriores com a expectativa do Etiquetar atualizada, mais 1 novo |
+| ↳ mesmo conteúdo | 4 perfis × 4 semanas, modo privado e aria das réguas idênticos à integração |
+| ↳ teclado e toque | Interruptores por Tab/Espaço/Enter e toque a 390 px gravam e persistem |
+| ↳ novo: "100% no limite" | Testado em 1920 claro, 1366 escuro, 768 e 390:<br>• selo e `data-sobrecarga` mantidos;<br>• explicação visível com contraste ≥ 4,5:1;<br>• aviso "(no limite)";<br>• Rosquear + Parafusar continua "+67% · 23,2 h";<br>• "0,0 h a mais" não aparece em lugar nenhum;<br>• nota déficit × fora presente;<br>• sem rolagem lateral |
+| vitest `apresentacaoPtBR.test.ts` + `reguaSobrecarga.test.tsx` | Expectativa do caso ínfimo trocada para os valores brutos reais (−2⁻⁴⁹ h, "menos de 1 s"). Novos casos: limiares de precisão, critério `restante < 0` intacto e aviso "(no limite)" |
+| vitest pertinente (`capacidade` com `paginaRotasAlternativas.test.tsx` 2/2, `produtos`, `produto-canonico`, `components/precision`) | **30 arquivos, 438 ok + 1 pulado** (o `runIf` da fixture HTML, como antes) |
+| `tsc --noEmit` | 0 erros |
+| eslint (`src/features/capacidade`, `e2e-capacidade`) | 0 erros; 1 aviso pré-existente (exhaustive-deps de `prioridadeAlocacao`) |
+| `next build` (`.next` limpo) | ok, 43 páginas, `/capacidade` estática |
+| Hashes protegidos (769, `775d104` × trabalho) | **769 iguais, 0 diferentes** |
+
+Nenhuma referência foi regravada. Os golden de motores não foram rodados de novo, porque não houve mudança em `src/lib`, `calculations.ts` nem `CapacidadeSemanalPage.tsx` (diff vazio contra `775d104`).
+
+### 9.6 Capturas (`C:\dev\Sittech-Fase7\capacidade\`)
+
+1. `01-capacidade-100pct-no-limite-1920-claro.png`: aviso "(no limite)" e a linha explicativa do Etiquetar ao lado da sobrecarga real.
+2. `02-capacidade-100pct-no-limite-1366-escuro.png`
+3. `03-capacidade-100pct-no-limite-smartphone-390-claro.png`
+
+**Ambiente:**
+- Scripts em `C:\dev\Sittech-Fase7\_ambiente\`: `banco-capref.sh`, `pgrst.sh`, `pw-capacidade.ps1`, `olhar-capacidade.cjs` e as sondas.
+- Processos (Next 3102, gateway 54324 e PostgREST 54334) desligados.
+- O `.env.development.local` criado no worktree para o teste foi apagado.
+
+### 9.7 Riscos
+
+1. **O selo "Sobrecarga" continua** no caso "no limite", porque o critério do motor não mudou. A explicação torna a leitura correta, mas a correção definitiva é a tolerância do §9.4.
+2. **Limiar 0,05 h:** é de apresentação, igual ao que `toFixed(1)` arredonda para "0,0". Uma sobrecarga real menor que 3 min também aparece como "No limite: … acima da capacidade". O texto continua dizendo que passou da capacidade.
+3. **Escala da régua a 1366 (preexistente, do refino de 03/12):** os rótulos "100%" e "125%" ficam muito próximos. Não foi alterado nesta rodada.

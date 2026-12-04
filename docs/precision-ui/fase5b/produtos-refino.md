@@ -30,7 +30,7 @@ O que mudou, item por item do pedido:
 | **Cadastro × edição** | Mesma placa, mesmos campos e seções. O cabeçalho das metas do formulário agora se alinha aos campos: antes estava 12 px deslocado e alinhado à esquerda; agora acompanha o recuo das etapas e fica à direita, como os números digitados.<br>O cadastro sem etapas mostra uma orientação curta: "Nenhuma etapa ainda. Use “+ Adicionar etapa”…". |
 | **Tablet 768** | As 6 metas ficam em **2 grupos de 3** (M1–M3 em cima, T1–T3 embaixo), com rótulo em cada valor. Nada fica oculto. Há um separador pontilhado entre etapas.<br>Esse formato também vale de 1024 a 1279 px. Ali a lista tem a mesma largura útil do tablet e, antes, as metas também colidiam. |
 | **Smartphone 390** | Tudo em coluna: etapa (nome e máquinas, depois metas 2×3 rotuladas), economia como lista rótulo/valor e ações com rótulo. Sem rolagem lateral (testado). |
-| **Roteiros extensos** | **Não implementado**, porque esconderia etapas que hoje ficam sempre visíveis. A proposta, com protótipo local e capturas, está em `C:\dev\Sittech-Fase5b\produtos\proposta-roteiro-compacto\PROPOSTA-roteiro-compacto.md`. |
+| **Roteiros extensos** | Na 1ª rodada (03/12) ficou só como proposta. **Implementado em 04/12, depois da aprovação do usuário:** ver §8. A proposta original está em `produtos-roteiro-compacto/PROPOSTA-roteiro-compacto.md`. |
 | **Barra de lucro/hora** | Não adicionada. |
 | **Regra da V15 / `verMargem`** | Intacta. Sem Financeiro, custo, margem e lucro/hora aparecem como "—" com o aviso. Nunca aparece R$ 0,00 nem margem 100% (testado no perfil só Produtos). `ProdutosPage.tsx` não foi tocado, e a linha `PONTO DE ENCAIXE` de `verMargem` continua idêntica para a `sec/v15-ajustes`. |
 
@@ -162,8 +162,84 @@ Todos os processos iniciados (Next, gateway e PostgREST) foram desligados. O ban
    - **O que foi feito:** **só na tela Produtos**, o `body` usa `overflow-x: clip; overflow-y: visible` (`body:has(.pxpr-root)` em `produtos.css`). O recorte horizontal é o mesmo, e o cabeçalho fixo funciona.
    - **Efeito colateral visível:** em Produtos, o **menu lateral também fica fixo** ao rolar. Esse é o comportamento previsto pelo CSS dele, mas difere das outras telas.
    - **Recomendação:** corrigir no `globals.css`, em tarefa separada (trocar `hidden` por `clip` no `body`). Fica então igual em todas as telas, e a regra local pode ser removida.
-2. **1366 e muitas máquinas:** as metas legíveis (64 px) tiraram ~110 px da coluna de máquinas. Listas longas quebram em 1 linha a mais (capturas `45` e `08`). A proposta do roteiro compacto também ajudaria aqui.
+2. **1366 e muitas máquinas:** as metas legíveis (64 px) tiraram ~110 px da coluna de máquinas. Listas longas quebram em 1 linha a mais (capturas `45` e `08`). Desde 04/12 o roteiro recolhível (§8) reduz esse efeito nos produtos com mais de 4 etapas.
 3. **Foco do visualizador de foto em `next dev`** (StrictMode): §3. Em produção funciona. Uma correção robusta seria focar "Fechar foto" num efeito em vez de `autoFocus`. Como o arquivo é protegido e compartilhado com a Previsão, fica para decisão.
 4. **Linhas de 1 etapa mais altas no ≥ 1800:** as ações rotuladas sob o nome acrescentam ~25 px nesses produtos. Em compensação, os produtos com muitas máquinas ficaram mais baixos.
 5. **Edição mostra o valor com ponto** ("0.07"). É o estado do formulário que vem do `editProduto` (`ProdutosPage`, protegido). Não foi alterado.
 6. **Excluir continua sem confirmação**, como hoje. Continua recomendada uma decisão separada (Fase 4, §7).
+
+## 8. Roteiros extensos recolhíveis (04/12/2026)
+
+Pedido aprovado pelo usuário a partir da proposta de 03/12 (`produtos-roteiro-compacto/PROPOSTA-roteiro-compacto.md`). Só DEV isolado; sem push, merge ou deploy.
+
+| Item | Valor |
+|---|---|
+| Branch | `feat/precision-ui-produtos-refino` (worktree `.worktrees/ref-produtos`), sobre `f5a378e` |
+| Commits | `57f57c3` (tela: `LinhaProduto.tsx`, `produtos.css` e o teste `roteiroCompacto.test.tsx`) · `80c413a` (e2e: `roteiro.e2e.ts` e o projeto `roteiro` no `playwright.config.ts`) |
+| Capturas | `C:\dev\Sittech-Fase7\produtos\` (3) |
+
+### 8.1 Como ficou
+
+- **Regra:** roteiro com **mais de 4 etapas** abre mostrando as **3 primeiras**. Embaixo aparece o botão "Mostrar mais N etapas", que já diz quais são e quantas máquinas usam. Exemplo: "Mostrar mais 5 etapas" seguido de "Rosquear + Parafusar, Etiquetar, Embalar, Solda e Torno CNC · 5 máquinas" (nome acessível: "Mostrar mais 5 etapas: Rosquear + …"). Aberto, o botão vira "Mostrar menos".
+- **Nada some de vez:**
+  - As etapas recolhidas continuam no HTML, com os mesmos textos, máquinas e metas M1–T3.
+  - O resumo para leitor de tela (`fluxo-texto`) continua com o roteiro inteiro.
+  - Um clique, toque, Enter ou Espaço mostra tudo na própria lista, sem abrir o formulário de edição.
+- **Ctrl+F:** onde o navegador suporta `hidden="until-found"` (Chrome, Edge e Firefox recentes), a busca do navegador acha a etapa recolhida e abre o roteiro (evento `beforematch`). Nos demais navegadores, a etapa fica oculta normalmente e o botão é o caminho. Isso resolve o principal risco citado na proposta.
+- **Acessibilidade:** é um `<button>` nativo, com `aria-expanded` e `aria-controls` apontando para a lista. O foco fica no botão depois de abrir ou fechar e o contorno de foco é o do design system. Com ponteiro de toque (`pointer: coarse`), o alvo tem no mínimo 44 × 44 px. Com mouse, tem 32 px de altura, no mesmo padrão dos botões de ação da linha.
+- **Produto único:** cada rota compacta de forma independente. As etapas "comuns às rotas" contam como etapas normais.
+- **Memória:** a escolha não fica salva. Ao recarregar, o roteiro volta fechado.
+- **Visual:** texto em `ink`/`ink-2` com chevron de 18 px alinhado à coluna dos números das etapas. Sem verde: não é ação principal.
+- **Ganho medido** (produto de 8 etapas, teste `roteiro.e2e.ts`): no 1920 a linha passa de 356 px (aberta) para 216 px (fechada); no 1366, de 412 px para 272 px.
+
+### 8.2 O que não mudou
+
+- Ordem dos produtos e textos.
+- Metas M1–T3.
+- Nomes e referências completos: no DOM, no `title` e por inteiro quando a linha recebe foco.
+- Economia do produto.
+- V15/`verMargem`: `ProdutosPage.tsx` não foi tocado.
+- Hooks, cálculos e handlers.
+
+### 8.3 Testes (resultados reais, 04/12)
+
+**Ambiente:**
+- Banco `sittech_e2e_prodref`, recriado antes das suítes.
+- PostgREST 54334.
+- Gateway 54324 (`gateway.mjs` do fase0).
+- Next 3102: primeiro `next dev`, depois `next build` + `next start`.
+
+| Verificação | Resultado |
+|---|---|
+| `e2e-produtos`: `produtos.e2e.ts` (mesmo conteúdo da régua da integração, perfis, privado, gravação) | **10/10** (build de produção) |
+| `refino.e2e.ts` | **9/9** (build de produção). Em `next dev`, 8/9: a mesma falha já conhecida do foco da foto no StrictMode (§3) |
+| `roteiro.e2e.ts` (novo, 6 testes) | **6/6** em `next dev` e no build de produção |
+| ↳ conteúdo | Lista idêntica à régua da integração (admin, privado e só Produtos) com os roteiros **fechados e abertos**. Abertos: as 8 etapas e as 48 metas visíveis, sem abrir o formulário |
+| ↳ estado fechado | 3 etapas visíveis. O botão diz quais etapas e quantas máquinas. `aria-controls` = id da lista. `hidden="until-found"` nas 5 recolhidas. Só o produto com mais de 4 etapas ganha botão |
+| ↳ mouse | 1920 claro e 1366 escuro: abre, fecha e não cria rolagem lateral |
+| ↳ teclado | Tab chega ao botão com contorno de foco visível. Enter abre e Espaço fecha, com o foco no botão |
+| ↳ toque | 390 e 768: alvo ≥ 44 × 44 px; tocar abre e fecha; sem rolagem lateral |
+| ↳ Ctrl+F | O `beforematch` numa etapa recolhida abre o roteiro |
+| vitest `roteiroCompacto.test.tsx` (novo) | **8/8**. Cobre até 4 etapas sem botão, o texto do botão, nada sair do DOM, mouse, botão nativo e foco, `beforematch`, rotas independentes e o resumo singular/plural |
+| vitest pertinente (`produtos`, `produto-canonico`, `capacidade` com `paginaRotasAlternativas.test.tsx`, `components/precision`) | **29 arquivos, 415/415** |
+| `tsc --noEmit` | 0 erros |
+| `eslint src/features/produtos e2e-produtos` | 0 erros, 0 avisos |
+| `next build` | ok, 43 páginas, `/produtos` estático |
+| Hashes protegidos (769 = manifesto + adendo, `f5a378e` × trabalho) | **769 iguais, 0 diferentes** |
+
+Nenhuma referência foi regravada. O extrator `extrairDepois` lê `textContent` e por isso enxerga as etapas recolhidas. Por isso o teste de conteúdo também confere o que fica **visível** depois de abrir.
+
+### 8.4 Capturas (`C:\dev\Sittech-Fase7\produtos\`)
+
+1. `01-roteiro-fechado-1920-claro.png`: as 3 primeiras etapas e o botão "Mostrar mais 5 etapas".
+2. `02-roteiro-aberto-teclado-1920-claro.png`: roteiro aberto pelo teclado; foco visível em "Mostrar menos".
+3. `03-roteiro-fechado-smartphone-390-claro.png`: smartphone 390.
+
+**Scripts e ambiente:** `C:\dev\Sittech-Fase7\_ambiente\`. São `banco-prodref.sh`, `pgrst.sh <banco> [parar]`, `pw-produtos.ps1` e `capturas-produtos.cjs`. Todos os processos (Next 3102, gateway 54324 e PostgREST 54334) foram desligados. O `.env.development.local` do worktree voltou às portas de antes (3101/54323).
+
+### 8.5 Riscos
+
+1. **Ctrl+F no Safari:** ali `hidden="until-found"` ainda não é suportado. A busca não acha a etapa recolhida, e o botão continua sendo o caminho.
+2. **Um clique a mais** para quem confere o roteiro inteiro (risco já aceito na proposta). O botão diz quais etapas estão recolhidas, e o leitor de tela recebe o fluxo completo.
+3. **Alvo de 32 px com mouse:** o alvo de 44 px vale para ponteiro de toque (`pointer: coarse`), mesmo critério das ações da linha. Um notebook com tela de toque e mouse como ponteiro principal recebe 32 px.
+4. **Dados de teste:** só 1 produto da base sintética tem mais de 4 etapas, e nenhuma rota tem. A compactação por rota foi provada no vitest, não no e2e.
