@@ -49,7 +49,7 @@ const somar = (d: string, n: number) => { const x = new Date(`${d}T12:00:00Z`); 
     } else chk("plano da semana gerado (informativo)", true, "ainda não gerado");
   }
   if (e.modo_semana === "PLANEJAMENTO") {
-    let nao = 0, outros = new Set<string>();
+    let nao = 0; const outros = new Set<string>();
     for (let d = 0; d < 5; d++) for (const p of ["m1", "m2", "m3", "t1", "t2", "t3"]) { const r = await admin.rpc("escala_periodo_liberacao", { p_data: somar(SEMANA, d), p_periodo: p }); const j: any = r.data; if (j?.liberado === false) nao++; outros.add(String(j?.motivo)); }
     chk("PLANO FUTURO: 30 períodos NÃO LIBERADOS (PLANO_FUTURO_AGUARDANDO_CUTOVER)", nao === 30 && outros.size === 1 && outros.has("PLANO_FUTURO_AGUARDANDO_CUTOVER"), `${nao}/30 · ${[...outros].join(",")}`);
   }
