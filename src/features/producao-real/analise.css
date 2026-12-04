@@ -234,7 +234,7 @@
 [data-ui="precision"].pxan-validacao .stx-queue-item:has(> div > div > .stx-performance-badge.atingido) { box-shadow: inset 3px 0 0 var(--px-green); padding-left: 12px; }
 [data-ui="precision"].pxan-validacao .stx-ind-tabs + div > div > .stx-queue-item { padding-left: 12px; padding-right: 4px; }
 
-/* =====================================================================================================================
+/* ==============================================================================================================
  * Fase 8 / Frente B — Resumo geral da Produtividade (ResumoCards). Só arrumação: 4 blocos lado a lado no desktop.
  * Grade por LARGURA DO CONTEINER (não da janela): a barra lateral aberta/recolhida muda o espaço útil.
  *   < 640 px  : 1 coluna — Acabada, Eficiência, Perdas, Processada.
@@ -350,3 +350,16 @@
 @media (max-width: 599px) {
   [data-ui="precision"].pxan-produtividade .stx-pr-filtros-grid > div:has(.stx-datepicker) { grid-column: 1 / -1; }
 }
+=======
+/* ---------- Funcionários (produção) — Fase 8 / Frente A (só apresentação) ---------- */
+/* FP9: glifo de estado nos selos (a cor nunca é a única pista), com os mesmos glifos de Desvios */
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge.critico::before { content: "▲"; font-size: 9px; }
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge.atencao::before { content: "◆"; font-size: 9px; }
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge:is(.atingido, .informativo, .indisponivel)::before { content: "●"; font-size: 8px; }
+/* FP10: espaço acima das leituras do resumo (o antigo marginTop: 12) */
+[data-ui="precision"].pxan-funcionarios .pxan-func-resumo { margin-top: 12px; }
+/* FP7: o nome na lista é um botão (teclado); visual de texto da célula, foco visível do design system */
+[data-ui="precision"].pxan-funcionarios .pxan-linha-btn {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere;
+}
+[data-ui="precision"].pxan-funcionarios .pxan-linha-btn:focus-visible { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: var(--px-focus-offset); }

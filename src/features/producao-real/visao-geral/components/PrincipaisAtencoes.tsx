@@ -39,7 +39,7 @@ export default function PrincipaisAtencoes({ incidentes }: { incidentes: Attenti
     <Plate aria-label="Principais atenções">
       <SectionHeader
         title="Principais atenções"
-        action={<Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real/desvios")}>Ver desvios →</Button>}
+        action={<Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real/desvios")}>Ver desvios <span aria-hidden="true">→</span></Button>}
       />
 
       {incidentes.length === 0 ? (

@@ -54,7 +54,7 @@ export default function SaudeFabricaCards({ health, drillDown }: { health: Facto
         </Metric>
         {!health.temDados && <p className="pxvg-kpi__note">Sem dados no período.</p>}
         <Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push(`/producao-real/indicadores?${qs(drillDown)}`)}>
-          Ver produtividade →
+          Ver produtividade <span aria-hidden="true">→</span>
         </Button>
       </div>
       <div className="pxvg-kpi">
