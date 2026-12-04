@@ -208,3 +208,14 @@
   [data-ui="precision"].pxan-root .stx-capacidade-reais-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [data-ui="precision"].pxan-root .stx-capacidade-reais-valor { font-size: var(--px-fs-h2); }
 }
+
+/* ---------- Desvios: marcador lateral e glifo por severidade (texto do selo continua o mesmo; glifo fora do texto) ---------- */
+[data-ui="precision"].pxan-desvios .stx-section > div > .stx-queue-item { padding-left: 14px; padding-right: 8px; }
+[data-ui="precision"].pxan-desvios .stx-queue-item:has(> div > div > .stx-performance-badge.critico) { box-shadow: inset 3px 0 0 var(--px-red); }
+[data-ui="precision"].pxan-desvios .stx-queue-item:has(> div > div > .stx-performance-badge.atencao) { box-shadow: inset 3px 0 0 var(--px-amber); }
+[data-ui="precision"].pxan-desvios .stx-queue-item:has(> div > div > .stx-performance-badge.informativo) { box-shadow: inset 3px 0 0 var(--px-rule-2); }
+[data-ui="precision"].pxan-desvios .stx-performance-badge.critico::before { content: "▲"; font-size: 9px; }
+[data-ui="precision"].pxan-desvios .stx-performance-badge.atencao::before { content: "◆"; font-size: 9px; }
+[data-ui="precision"].pxan-desvios .stx-performance-badge:is(.informativo, .indisponivel)::before { content: "●"; font-size: 8px; }
+/* detalhe aberto (evidências): bloco recuado em faixa clara, sem 2º marcador */
+[data-ui="precision"].pxan-desvios .stx-queue-item .stx-queue-item { box-shadow: none; padding: 10px 0 4px; }

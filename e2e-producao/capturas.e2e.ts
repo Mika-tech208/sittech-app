@@ -7,7 +7,7 @@ import { test, novaPagina, abrir, clicar, PASTA_IMAGENS, type PerfilId } from ".
 const CAPTURAS: { arq: string; perfil: PerfilId; rota: string; w: number; h: number; tema: "light" | "dark"; passos?: (p: Page) => Promise<void>; inteira?: boolean }[] = [
   { arq: "01-produtividade-resumo-1920-claro.png", perfil: "admin", rota: "/producao-real/indicadores", w: 1920, h: 1080, tema: "light" },
   { arq: "02-produtividade-economia-sem-preco-1366-escuro.png", perfil: "historico", rota: "/producao-real/indicadores", w: 1366, h: 900, tema: "dark", passos: async (p) => { await clicar(p, "Economia"); } },
-  { arq: "03-desvios-evidencias-1366-claro.png", perfil: "admin", rota: "/producao-real/desvios", w: 1366, h: 900, tema: "light", passos: async (p) => { await clicar(p, "Ver evidências", 0); } },
+  { arq: "03-desvios-evidencias-1366-claro.png", perfil: "admin", rota: "/producao-real/desvios", w: 1366, h: 900, tema: "light", inteira: false, passos: async (p) => { await clicar(p, "Ver evidências", 0); } },
   { arq: "04-paradas-detalhado-1920-escuro.png", perfil: "admin", rota: "/producao-real/paradas?dataInicial=2026-09-01&dataFinal=2026-12-01", w: 1920, h: 1080, tema: "dark", passos: async (p) => { await clicar(p, "Detalhado"); } },
   { arq: "05-paradas-pareto-tablet-768-claro.png", perfil: "admin", rota: "/producao-real/paradas?dataInicial=2026-09-01&dataFinal=2026-12-01", w: 768, h: 1024, tema: "light", passos: async (p) => { await clicar(p, "Pareto"); } },
   { arq: "06-validacao-detalhe-1366-escuro.png", perfil: "admin", rota: "/producao-real/validacao-previsao", w: 1366, h: 900, tema: "dark", passos: async (p) => { await clicar(p, "Ver detalhe", 0); } },
@@ -23,7 +23,7 @@ for (const c of CAPTURAS) {
     await page.waitForTimeout(600);
     const pasta = process.env.E2E_PREFIXO === "antes" ? path.join(PASTA_IMAGENS, "antes") : PASTA_IMAGENS;
     fs.mkdirSync(pasta, { recursive: true });
-    await page.screenshot({ path: path.join(pasta, c.arq), fullPage: true });
+    await page.screenshot({ path: path.join(pasta, c.arq), fullPage: c.inteira !== false });
     await ctx.close();
   });
 }

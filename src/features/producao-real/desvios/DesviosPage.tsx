@@ -43,6 +43,9 @@ import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
+import { PrecisionRoot, PageHeader } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/producao-real/analise.css";
 
 const DOMINIOS: { key: DominioDesvio | ""; label: string }[] = [
   { key: "", label: "Todos" }, { key: "produtividade", label: "Produtividade" }, { key: "paradas", label: "Paradas" },
@@ -208,9 +211,9 @@ export default function DesviosPage() {
             abaAtiva="prDesvios"
             onAbrirMenu={shell.abrirGaveta}
           />
-          <div className="stx-header">
-            <div><h1 className="stx-title">Desvios</h1></div>
-          </div>
+          {/* Precision UI (Fase 7 / Frente B): só o conteúdo da tela fica no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxan-root pxan-desvios">
+          <PageHeader title="Desvios" />
 
           <div className="stx-pr-filtros-painel">
             <div className="stx-pr-filtros-grid">
@@ -259,6 +262,7 @@ export default function DesviosPage() {
               </div>
             </>
           )}
+          </PrecisionRoot>
         </div>
       </div>
 
