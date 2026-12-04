@@ -27,7 +27,7 @@ exec|autz_exigir(text,text[])|authenticated|true
 exec|autz_tem(text[])|anon|false
 exec|autz_tem(text[])|authenticated|true
 exec|calcular_custo_hora_operacao_vigente(uuid)|anon|false
-exec|calcular_custo_hora_operacao_vigente(uuid)|authenticated|true
+exec|calcular_custo_hora_operacao_vigente(uuid)|authenticated|false
 exec|calcular_custo_hora_operacao_vigente__nucleo(uuid)|anon|false
 exec|calcular_custo_hora_operacao_vigente__nucleo(uuid)|authenticated|false
 exec|calcular_intersecao_parada_ocorrencia()|anon|false
