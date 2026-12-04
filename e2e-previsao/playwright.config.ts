@@ -35,5 +35,8 @@ export default defineConfig({
     { name: "capturas", testMatch: /capturas\.e2e\.ts$/, use: desktop },
     // refino de ergonomia (Fase 5b): faixa única, atalho Novo item, status espelhado, perfis, nomes longos/valores extremos.
     { name: "refino", testMatch: /refino\.e2e\.ts$/, use: desktop },
+    // tabela integrada (04/12): régua por produto gravada uma vez no código de base (635c457) e testes próprios da tabela.
+    { name: "antes-tabela", testMatch: /antes-tabela\.e2e\.ts$/, use: desktop },
+    { name: "tabela", testMatch: /tabela\.e2e\.ts$/, testIgnore: /antes-tabela/, use: desktop },
   ],
 });

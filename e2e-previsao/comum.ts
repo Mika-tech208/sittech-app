@@ -165,6 +165,59 @@ export async function extrairConteudo(page: Page): Promise<Conteudo> {
   }, BLOCOS as unknown as string[]);
 }
 
+/**
+ * Tabela integrada (04/12): conteúdo POR PRODUTO, no mesmo formato para a tela de base (lista "Itens previstos" + tabela de andamento
+ * separadas) e para a tabela integrada (uma linha por produto). Chave = nome exibido na linha (normalização SÓ do teste; a tela casa
+ * por id). Base: tokens da entrada da lista + tokens da linha de andamento SEM o nome repetido. Integrada: tokens da linha.
+ * `fora` = linhas de "Produzido fora da previsão" (continuam separadas). Cada lista de tokens é comparada como multiconjunto (ordenada):
+ * a ordem das colunas muda de propósito (Previsto · Valor · Possível · Atingibilidade · Apontado · Falta · % · Ações).
+ */
+export type LinhasPorProduto = { linhas: Record<string, string[]>; fora: Record<string, string[]>; ordem: string[] };
+export async function extrairLinhasPorProduto(page: Page): Promise<LinhasPorProduto> {
+  return page.evaluate(() => {
+    const tokens = (raiz: Element): string[] => {
+      const out: string[] = [];
+      const andar = (n: Node) => {
+        if (n.nodeType === Node.TEXT_NODE) { const t = (n.textContent || "").replace(/\s+/g, " ").trim(); if (t) out.push(t); return; }
+        if (!(n instanceof Element)) return;
+        const tag = n.tagName.toLowerCase();
+        if (tag === "style" || tag === "script" || tag === "svg") return;
+        if (n.hasAttribute("data-pv-novo")) return;
+        n.childNodes.forEach(andar);
+      };
+      andar(raiz);
+      return out;
+    };
+    const linhas: Record<string, string[]> = {};
+    const fora: Record<string, string[]> = {};
+    const ordem: string[] = [];
+    const add = (alvo: Record<string, string[]>, nome: string, t: string[]) => { alvo[nome] = [...(alvo[nome] || []), ...t]; };
+    const integradas = [...document.querySelectorAll("[data-pv-linha]")];
+    if (integradas.length) {
+      for (const l of integradas) {
+        const t = tokens(l);
+        const nome = (l.querySelector("[data-pv-nome]")?.textContent || t[0] || "").trim();
+        add(linhas, nome, t); ordem.push(nome);
+      }
+      for (const r of document.querySelectorAll(".pxpv-ti__fora .stx-prev-table-row")) { const t = tokens(r); add(fora, t[0], t); }
+    } else {
+      const painel = [...document.querySelectorAll(".stx-panel")].find((p) => (p.querySelector(".stx-panel-title")?.textContent || "").trim() === "Itens previstos");
+      for (const e of painel ? [...painel.querySelectorAll(".stx-entry")] : []) { const t = tokens(e); add(linhas, t[0], t); ordem.push(t[0]); }
+      const secoes = [...document.querySelectorAll(".stx-prev-section")].filter((s) => s.querySelector(":scope > .stx-prev-table-head"));
+      for (const s of secoes) {
+        for (const r of s.querySelectorAll(".stx-prev-table-row:not(.total)")) {
+          const t = tokens(r);
+          if ((r as HTMLElement).style.gridTemplateColumns) add(fora, t[0], t); // "Produzido fora da previsão" (grade própria, 2 colunas)
+          else add(linhas, t[0], t.slice(1)); // o nome já veio da entrada da lista
+        }
+      }
+    }
+    for (const k of Object.keys(linhas)) linhas[k].sort();
+    for (const k of Object.keys(fora)) fora[k].sort();
+    return { linhas, fora, ordem };
+  });
+}
+
 /** Abre os detalhes que só existem quando expandidos (Status da programação). Recolhíveis já ficam no DOM. */
 export async function expandirStatus(page: Page) {
   const b = page.locator(".stx-prev-status button.stx-status-header", { hasText: "Expandir" });
@@ -271,8 +324,16 @@ export const ORDEM_FASE5: Bloco[] = ["erros", "cabecalho", "simulacao", "painel"
  * E2E_ORDEM=fase5 volta à régua anterior (para rodar a suíte contra o código da integração 988cc99).
  */
 export const ORDEM_REFINO: Bloco[] = ["erros", "cabecalho", "painel", "simulacao", "unificar", "itens", "andamento", "realizado", "cobertura", "wip", "dias", "meta", "status", "resultado", "historico"];
-export const ORDEM_NOVA: Bloco[] = process.env.E2E_ORDEM === "fase5" ? ORDEM_FASE5 : ORDEM_REFINO;
-export const ordemEsperada = (antiga: Bloco[]) => [...antiga].sort((a, b) => ORDEM_NOVA.indexOf(a) - ORDEM_NOVA.indexOf(b));
+/**
+ * Tabela integrada (04/12): a lista "Itens previstos" e a tabela de andamento viraram UMA tabela (uma linha por produto) dentro do
+ * painel "Itens previstos" — o bloco "andamento" deixa de existir e o seu conteúdo passa a ser conferido dentro de "itens"
+ * (por produto e como multiconjunto; ver previsao.e2e.ts). Demais blocos: mesma ordem do refino.
+ * E2E_ORDEM=refino volta à régua do refino (para rodar a suíte contra o código de base 635c457).
+ */
+export const ORDEM_TABELA: Bloco[] = ORDEM_REFINO.filter((b) => b !== "andamento");
+export const MODO_TABELA = !process.env.E2E_ORDEM || process.env.E2E_ORDEM === "tabela";
+export const ORDEM_NOVA: Bloco[] = process.env.E2E_ORDEM === "fase5" ? ORDEM_FASE5 : process.env.E2E_ORDEM === "refino" ? ORDEM_REFINO : ORDEM_TABELA;
+export const ordemEsperada = (antiga: Bloco[]) => antiga.filter((b) => ORDEM_NOVA.includes(b)).sort((a, b) => ORDEM_NOVA.indexOf(a) - ORDEM_NOVA.indexOf(b));
 
 /** Volta o banco isolado aos dados sintéticos (idempotente) e regrava as fotos sintéticas no gateway (ids de produto mudam). */
 export function restaurarDados() {
