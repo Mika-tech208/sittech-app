@@ -151,3 +151,45 @@
 [data-ui="precision"].pxop .stx-rel-tabela th:last-child { background: var(--px-plate-2); }
 [data-ui="precision"].pxop .stx-rel-tabela tbody tr:hover > td:last-child { background: var(--px-plate-2); }
 [data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes { flex-direction: column; align-items: stretch; }
+
+/* ======================= Fase 8 / Frente D — Relatórios: linhas compactas, cabeçalhos inteiros, colunas alinhadas ======================= */
+/* Mesma marcação (ListaArquivo.tsx e estilos.ts sem mudança). A largura útil da seção decide o formato:
+   ≥ 1000 px → tabela que cabe na largura (sem rolagem: nenhuma coluna fica escondida atrás das Ações);
+   < 1000 px → os cartões que já existiam (antes só abaixo de 760 px de janela). */
+[data-ui="precision"].pxop .stx-rel-secao { container-type: inline-size; container-name: pxop-rel; }
+[data-ui="precision"].pxop .stx-rel-filtros input { min-width: 280px; }
+[data-ui="precision"].pxop .stx-rel-tabela { min-width: 0; table-layout: auto; }
+[data-ui="precision"].pxop .stx-rel-tabela th { white-space: normal; line-height: 1.25; vertical-align: bottom; padding: 8px 6px; }
+[data-ui="precision"].pxop .stx-rel-tabela td { vertical-align: middle; padding: 8px 6px; line-height: 1.35; }
+[data-ui="precision"].pxop .stx-rel-tabela th:first-child, [data-ui="precision"].pxop .stx-rel-tabela td:first-child { padding-left: 12px; }
+[data-ui="precision"].pxop .stx-rel-tabela th:last-child, [data-ui="precision"].pxop .stx-rel-tabela td:last-child { padding-right: 12px; padding-left: 10px; }
+[data-ui="precision"].pxop .stx-rel-tabela td:first-child { white-space: normal; }
+/* Ações: na tabela, uma faixa compacta (desktop); continua fixa à direita se a tabela precisar rolar */
+[data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px; width: 158px; }
+[data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes button, [data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes a,
+[data-ui="precision"].pxop .stx-rel-versao .stx-rel-acoes button, [data-ui="precision"].pxop .stx-rel-versao .stx-rel-acoes a {
+  min-height: var(--px-control-sm); padding: 0 10px; font-size: var(--px-fs-xs);
+}
+[data-ui="precision"].pxop .stx-rel-acoes button:focus-visible, [data-ui="precision"].pxop .stx-rel-acoes a:focus-visible,
+[data-ui="precision"].pxop .stx-rel-paginacao .stx-esc-btn:focus-visible { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: 2px; }
+[data-ui="precision"].pxop .stx-rel-versoes > td { padding: 4px 12px 8px; }
+[data-ui="precision"].pxop .stx-rel-versao { padding: 4px 0; }
+@container pxop-rel (min-width: 1500px) {
+  [data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes { flex-wrap: nowrap; width: auto; }
+}
+@container pxop-rel (max-width: 999.98px) {
+  [data-ui="precision"].pxop .stx-rel-scroll { display: none; }
+  [data-ui="precision"].pxop .stx-rel-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  [data-ui="precision"].pxop .stx-rel-card .stx-rel-acoes { flex-direction: row; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  [data-ui="precision"].pxop .stx-rel-filtros input { min-width: 0; }
+}
+/* tablet/toque: alvos de 56 px nas ações, paginação e filtros */
+@media (pointer: coarse) {
+  [data-ui="precision"].pxop .stx-rel-acoes button, [data-ui="precision"].pxop .stx-rel-acoes a,
+  [data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes button, [data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes a,
+  [data-ui="precision"].pxop .stx-rel-versao .stx-rel-acoes button, [data-ui="precision"].pxop .stx-rel-versao .stx-rel-acoes a,
+  [data-ui="precision"].pxop .stx-rel-paginacao .stx-esc-btn,
+  [data-ui="precision"].pxop .stx-rel-filtros select, [data-ui="precision"].pxop .stx-rel-filtros input {
+    min-height: var(--px-control-lg); min-width: var(--px-control-lg); font-size: var(--px-fs-sm); padding: 0 14px;
+  }
+}
