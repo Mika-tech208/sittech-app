@@ -4,6 +4,7 @@ import type { ParadaComContexto } from "@/features/producao-real/paradas/calcula
 import type { Produto, Maquina, PeriodoComDuracao, Previsao } from "@/types/domain";
 import type { OcorrenciaAbertaComMaquina } from "@/hooks/useOcorrenciasAbertas";
 import { gerarVisaoGeralProducaoReal, recortarUltimos14Dias, JANELA_HISTORICA_VALIDACAO_DIAS } from "@/features/producao-real/visao-geral";
+import { gerarValidacaoPrevisao } from "@/features/producao-real/validacao-previsao";
 import { formatarTempoDecorrido, minutosDecorridos } from "@/lib/tempoDecorrido";
 
 // ---------------------------------------------------------------------
@@ -164,12 +165,22 @@ describe("Faixa 2 — Situação da semana (§6/§7)", () => {
       itensRealizados: [], maquinasIndisponiveis: [],
     };
     const produtoB: Produto = { ...PRODUTO, id: "prod-2", nome: "Produto 2" };
-    const resultado = gerarVisaoGeralProducaoReal([], [], previsaoDoisProdutos, [PRODUTO, produtoB], MAQUINAS, PERIODOS, 5, [], AGORA);
+    // Regra oficial (validacao-previsao/index.ts): sem amostra de 14 dias não há capacidade provável,
+    // logo projecaoFinal/deficitProjetado = null e não existe "maior déficit". Por isso o caso precisa de
+    // histórico suficiente (5 períodos/100 min por contexto) para os dois produtos, fora da semana atual.
+    const historico = ["prod-1", "prod-2"].flatMap((produtoId) =>
+      ["2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28"].map((data) =>
+        apontamento({ produtoId, produtoNome: produtoId === "prod-1" ? "Produto 1" : "Produto 2", data, duracaoPeriodoHorasVigente: 1, quantidadeProduzida: 100, quantidadeRefugo: 0, metaPeriodoVigente: 100 })));
+    const resultado = gerarVisaoGeralProducaoReal(historico, [], previsaoDoisProdutos, [PRODUTO, produtoB], MAQUINAS, PERIODOS, 5, [], AGORA);
     expect(resultado.forecast.maiorDeficit).not.toBeNull();
     // déficit do produto 1 (100000) é maior que o do produto 2 (50000) -> maiorDeficit aponta pro produto 1, nunca pra soma (150000).
     expect(resultado.forecast.maiorDeficit!.produtoId).toBe("prod-1");
     expect(resultado.forecast.maiorDeficit!.deficitProjetado).toBeLessThan(100000 + 50000);
-    expect(resultado.forecast.maiorDeficit!.deficitProjetado).toBeCloseTo(100000, -2);
+    // déficit = previsto − (acabado observado + capacidade provável) DO PRODUTO 1 (0 acabado na semana).
+    const itemP1 = gerarValidacaoPrevisao(previsaoDoisProdutos, [PRODUTO, produtoB], MAQUINAS, PERIODOS, 5, historico, [], AGORA).itens.find((i) => i.produtoId === "prod-1")!;
+    expect(itemP1.capacidadeProvavelRestante).not.toBeNull();
+    expect(resultado.forecast.maiorDeficit!.deficitProjetado).toBe(100000 - itemP1.capacidadeProvavelRestante!);
+    expect(resultado.forecast.maiorDeficit!.deficitProjetado).toBeGreaterThan(50000); // maior que o produto 2 inteiro: é do produto 1
   });
 });
 
