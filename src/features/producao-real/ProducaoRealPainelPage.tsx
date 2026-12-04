@@ -56,6 +56,9 @@ import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/se
 import { ordenarMaquinasPorNome } from "@/features/maquinas/calculations";
 import { usePrevisoes } from "@/hooks/usePrevisoes";
 import { useCustos } from "@/hooks/useCustos";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "./apontamento.css";
 
 const LABEL_ESTADO: Record<EstadoPeriodoMaquina, string> = {
   pendente: "PENDENTE",
@@ -428,65 +431,68 @@ export default function ProducaoRealPainelPage() {
             abaAtiva="producaoRealPainel"
             onAbrirMenu={shell.abrirGaveta}
           />
-          {(painel.modoRetroativo || (podeRegularizar && !planoFuturoPeriodo)) && (
-            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          {/* Precision UI (Fase 6): só o conteúdo do Apontamento entra no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxap">
+          <div className="pxap-page">
+          <section className="pxap-console" aria-label="Período">
+            <div className="stx-ap-header-top">
+              <span className="stx-ap-header-label">{painel.modoRetroativo ? "Outro período" : "Período atual"}</span>
               {painel.modoRetroativo && <span className="stx-ap-retroativo-badge">Período anterior</span>}
-              {podeRegularizar && !planoFuturoPeriodo && (
-                <button type="button" className="stx-ap-btn-primary" onClick={() => setRegularizacaoAberta(true)}>REGULARIZAR APONTAMENTOS ANTERIORES</button>
+              {!painel.modoRetroativo ? (
+                <button type="button" className="stx-ap-outro-periodo-pill" onClick={() => setSeletorPeriodoAberto(true)}>
+                  Outro período
+                </button>
+              ) : (
+                <button type="button" className="stx-ap-outro-periodo-pill" onClick={() => setPeriodoSelecionado(null)}>
+                  Voltar para período atual
+                </button>
               )}
             </div>
-          )}
 
-          <div className="stx-ap-toprow">
-            <div style={{ minWidth: 0 }}>
-              <div className="stx-ap-header-top">
-                <span className="stx-ap-header-label">{painel.modoRetroativo ? "Outro período" : "Período atual"}</span>
-                {!painel.modoRetroativo ? (
-                  <button type="button" className="stx-ap-outro-periodo-pill" onClick={() => setSeletorPeriodoAberto(true)}>
-                    Outro período
-                  </button>
-                ) : (
-                  <button type="button" className="stx-ap-outro-periodo-pill" onClick={() => setPeriodoSelecionado(null)}>
-                    Voltar para período atual
+            {painel.periodoAtual && (
+              <div className="stx-ap-period-row">
+                <h1 className="stx-ap-period-h1">{painel.periodoAtual.nome}</h1>
+                <span className="stx-ap-period-datetime">
+                  {painel.modoRetroativo && `${painel.periodoAtual.data.split("-").reverse().join("/")} · `}
+                  {painel.periodoAtual.inicio} às {painel.periodoAtual.fim}
+                </span>
+              </div>
+            )}
+
+            {totalMaquinas > 0 && (
+              <div className="stx-ap-progress-row">
+                {/* um segmento por máquina, na ordem da grade (só leitura de maquinasView; o texto ao lado é a leitura oficial) */}
+                <span className="pxap-segmentos" role="progressbar" aria-label="Máquinas fechadas no período" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pctFechadas)} aria-valuetext={`${totalFechadas} de ${totalMaquinas}`} data-pxap-extra>
+                  {maquinasView.map((m) => (
+                    <span key={m.id} className="pxap-seg" data-estado={m.estadoPeriodo} data-parada={m.estadoMaquina === "parada" ? "true" : undefined} />
+                  ))}
+                </span>
+                <span className="stx-ap-progress-text"><b>{totalFechadas}</b> de {totalMaquinas} máquinas fechadas</span>
+              </div>
+            )}
+
+            {((podeOcorrencia && !planoFuturoPeriodo) || (podeRegularizar && !planoFuturoPeriodo)) && (
+              <div className="pxap-acoes">
+                {podeOcorrencia && !planoFuturoPeriodo && (
+                  <button type="button" className="stx-ap-btn-ocorrencia" onClick={() => setAbrirOcorrenciaAberto(true)}>
+                    <AlertTriangle size={20} />
+                    Informar máquina parada
                   </button>
                 )}
+                {podeRegularizar && !planoFuturoPeriodo && (
+                  <button type="button" className="stx-ap-btn-primary" onClick={() => setRegularizacaoAberta(true)}>REGULARIZAR APONTAMENTOS ANTERIORES</button>
+                )}
               </div>
-
-              {painel.periodoAtual && (
-                <div className="stx-ap-period-row">
-                  <h1 className="stx-ap-period-h1">{painel.periodoAtual.nome}</h1>
-                  <span className="stx-ap-period-datetime">
-                    {painel.modoRetroativo && `${painel.periodoAtual.data.split("-").reverse().join("/")} · `}
-                    {painel.periodoAtual.inicio} às {painel.periodoAtual.fim}
-                  </span>
-                </div>
-              )}
-
-              {totalMaquinas > 0 && (
-                <div className="stx-ap-progress-row">
-                  <span className="stx-ap-progress-track">
-                    <span className="stx-ap-progress-fill" style={{ width: `${pctFechadas}%` }} />
-                  </span>
-                  <span className="stx-ap-progress-text"><b>{totalFechadas}</b> de {totalMaquinas} máquinas fechadas</span>
-                </div>
-              )}
-            </div>
-
-            {podeOcorrencia && !planoFuturoPeriodo && (
-              <button type="button" className="stx-ap-btn-ocorrencia" onClick={() => setAbrirOcorrenciaAberto(true)}>
-                <AlertTriangle size={18} />
-                Informar máquina parada
-              </button>
             )}
-          </div>
+          </section>
 
-          {podeFechar && modoFechamento === "ativo" && <div style={{ marginTop: 12 }}><SeloFechamento /></div>}
+          {podeFechar && modoFechamento === "ativo" && <div><SeloFechamento /></div>}
 
           {mostrarFechamento && periodoDoFechamento && (
             estadoFechamento === "CONFIRMADO" ? (
               <div className="stx-ap-completo-banner">✓ {periodoDoFechamento.nome} fechado fisicamente — próximo período CONFIRMADO</div>
             ) : (
-              <button type="button" className="stx-ap-btn-primary" style={{ width: "100%", marginTop: 16, minHeight: 64 }} onClick={() => setFechamentoAberto(true)}>
+              <button type="button" className="stx-ap-btn-primary" style={{ width: "100%", minHeight: 64 }} onClick={() => setFechamentoAberto(true)}>
                 {estadoFechamento === "ERRO_RECALCULO" ? "Estoque salvo — gerar a programação de novo" : "FECHAR PERÍODO E GERAR PRÓXIMA PROGRAMAÇÃO"}
               </button>
             )
@@ -496,7 +502,7 @@ export default function ProducaoRealPainelPage() {
             <div className="stx-ap-completo-banner">{textoApontamentosCompletos(modoFechamento, estadoFechamento)}</div>
           )}
 
-          {painel.erro && <p className="stx-save-error" style={{ marginTop: 16 }}>{painel.erro}</p>}
+          {painel.erro && <p className="stx-save-error" role="alert">{painel.erro}</p>}
 
           {planoFuturoPeriodo ? (
             <BloqueioPlanoFuturo />
@@ -524,7 +530,9 @@ export default function ProducaoRealPainelPage() {
           ) : totalMaquinas === 0 ? (
             <>
               <div className="stx-empty">Nenhum posto programado neste período.</div>
-              <button type="button" className="stx-ap-btn-secondary" style={{ marginTop: 12 }} onClick={() => setAdicionando(true)}>+ ADICIONAR APONTAMENTO</button>
+              <div className="pxap-adicionar">
+                <button type="button" className="stx-ap-btn-secondary" onClick={() => setAdicionando(true)}>+ ADICIONAR APONTAMENTO</button>
+              </div>
             </>
           ) : (
             <>
@@ -532,13 +540,15 @@ export default function ProducaoRealPainelPage() {
                 <span className="stx-ap-legend-label">Pendentes primeiro</span>
                 <span style={{ flex: 1 }} />
                 <div className="stx-ap-legend-counts">
-                  <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot" style={{ background: "var(--warning)" }} />{contagemEstados.pendentes} pendentes</span>
-                  <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot" style={{ background: "var(--accent)" }} />{contagemEstados.apontadas} apontadas</span>
-                  <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot" style={{ background: "var(--text-3)" }} />{contagemEstados.semProducao} sem produção</span>
+                  <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot pxap-dot-pendente" />{contagemEstados.pendentes} pendentes</span>
+                  <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot pxap-dot-apontado" />{contagemEstados.apontadas} apontadas</span>
+                  <span className="stx-ap-legend-item"><span className="stx-ap-legend-dot pxap-dot-sem-producao" />{contagemEstados.semProducao} sem produção</span>
+                  {/* contagem só de apresentação: as paradas já estão nos cartões (estadoMaquina) */}
+                  <span className="stx-ap-legend-item pxap-legend-parada" data-pxap-extra><span className="stx-ap-legend-dot pxap-dot-parada" />{maquinasView.filter((m) => m.estadoMaquina === "parada").length} paradas agora</span>
                 </div>
               </div>
 
-              {erroResumo && <div className="stx-empty" style={{ marginBottom: 12 }}>{erroResumo}</div>}
+              {erroResumo && <div className="stx-empty" role="alert">{erroResumo}</div>}
 
               <div className="stx-ap-grid">
                 {maquinasView.map((m) => {
@@ -550,6 +560,7 @@ export default function ProducaoRealPainelPage() {
                       role="button"
                       tabIndex={0}
                       className={`stx-ap-tile ${parada ? "parada" : ""} ${fechada ? "fechada" : ""}`}
+                      data-estado={m.estadoPeriodo}
                       onClick={() => abrirEscolha(m)}
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirEscolha(m); } }}
                     >
@@ -574,12 +585,20 @@ export default function ProducaoRealPainelPage() {
                             {LABEL_ESTADO[m.estadoPeriodo]}
                           </span>
                         )}
+                        {/* parada: a faixa vermelha ocupa o lugar do estado — o estado do período continua visível abaixo do nome */}
+                        {parada && <span className="pxap-estado-sob-parada" data-estado={m.estadoPeriodo} data-pxap-extra>{LABEL_ESTADO[m.estadoPeriodo]}</span>}
                       </div>
                       <p className="stx-ap-tile-footer">
                         {parada && m.ocorrenciaAberta
                           ? `${m.ocorrenciaAberta.motivoNome} · ${formatarTempoDecorrido(m.ocorrenciaAberta.abertaEm)}`
                           : m.estadoPeriodo === "apontado"
-                          ? `${m.produtoNome || "Produto"} · ${m.quantidadeProduzida} un.${(m.lancamentos ?? 1) > 1 ? ` · ${m.lancamentos} lançamentos` : ""}`
+                          ? (
+                            // mesmo texto de antes ("Produto · N un. · K lançamentos"), só dividido em partes para a quantidade ficar em destaque
+                            <>
+                              <span className="pxap-tile-produto">{m.produtoNome || "Produto"}</span><span className="pxap-sep"> · </span>
+                              <span className="pxap-tile-qtd">{m.quantidadeProduzida}</span><span className="pxap-tile-un"> un.{(m.lancamentos ?? 1) > 1 ? ` · ${m.lancamentos} lançamentos` : ""}</span>
+                            </>
+                          )
                           : m.estadoPeriodo === "sem_producao"
                           ? (m.motivoSemProducao ? LABEL_MOTIVO_SEM_PRODUCAO[m.motivoSemProducao] || m.motivoSemProducao : "")
                           : ""}
@@ -589,34 +608,18 @@ export default function ProducaoRealPainelPage() {
                 })}
               </div>
               {(estadoGrade === "programada" || modoManualGrade) && (
-                <div style={{ marginTop: 14 }}>
+                <div className="pxap-adicionar">
                   <button type="button" className={modoManualGrade ? "stx-ap-btn-primary" : "stx-ap-btn-secondary"} onClick={() => (fluxoUnicoDeApontamento ? setFechamentoAberto(true) : setAdicionando(true))}>+ ADICIONAR APONTAMENTO</button>
-                  {!modoManualGrade && <span className="stx-ap-legend-label" style={{ marginLeft: 10 }}>só para máquina que trabalhou fora da programação</span>}
+                  {!modoManualGrade && <span className="stx-ap-legend-label">só para máquina que trabalhou fora da programação</span>}
                 </div>
               )}
             </>
           )}
+          </div>
+          </PrecisionRoot>
         </div>
       </div>
 
-      {adicionando && (
-        <div className="stx-modal-backdrop" role="dialog" aria-modal="true" aria-label="Adicionar apontamento fora da escala" onClick={() => setAdicionando(false)}>
-          <div className="stx-ap-modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ marginTop: 0 }}>{modoManualGrade ? "Adicionar apontamento" : "Apontamento fora da escala"}</h2>
-            <p className="stx-ap-legend-label">{modoManualGrade ? "Escolha a máquina que trabalhou neste período (se ela teve outro produto ou outro operador, escolha-a de novo):" : "Escolha a máquina que trabalhou sem estar programada neste período:"}</p>
-            <div style={{ display: "grid", gap: 8, maxHeight: "50vh", overflowY: "auto", marginTop: 8 }}>
-              {candidatasAdicionar.length === 0 && <p className="stx-empty">{modoManualGrade ? "Nenhuma máquina ativa." : "Todas as máquinas ativas já estão na lista."}</p>}
-              {candidatasAdicionar.map((m) => (
-                <button key={m.id} type="button" className="stx-ap-btn-secondary" style={{ minHeight: 52, textAlign: "left" }}
-                  onClick={() => { setExtras((x) => ({ chave: chaveGrade ?? "", ids: new Set([...(x && x.chave === chaveGrade ? x.ids : []), m.id]) })); setAdicionando(false); setMaquinaEmEdicaoId(m.id); setFluxoAtual("escolha"); }}>
-                  {m.nome}{modoManualGrade && m.estadoPeriodo === "apontado" ? ` — já lançada (${m.lancamentos ?? 1}): adicionar outro produto/operador` : ""}{modoManualGrade && m.estadoPeriodo === "sem_producao" ? " — marcada sem produção" : ""}
-                </button>
-              ))}
-            </div>
-            <button type="button" className="stx-ap-btn-secondary" style={{ marginTop: 12 }} onClick={() => setAdicionando(false)}>Cancelar</button>
-          </div>
-        </div>
-      )}
       <AccountModal
         usuarioLogado={auth.usuarioLogado}
         aberta={auth.minhaContaAberta}
@@ -630,6 +633,27 @@ export default function ProducaoRealPainelPage() {
         minhaContaMsg={auth.minhaContaMsg}
         onSalvar={auth.alterarMinhaSenha}
       />
+
+      {/* Precision UI (Fase 6): camada dos modais do Apontamento (mesmo tema do app) */}
+      <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxap pxap-camada">
+      {adicionando && (
+        <div className="stx-modal-backdrop" role="dialog" aria-modal="true" aria-label="Adicionar apontamento fora da escala" onClick={() => setAdicionando(false)}>
+          <div className="stx-ap-modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>{modoManualGrade ? "Adicionar apontamento" : "Apontamento fora da escala"}</h2>
+            <p className="stx-ap-legend-label">{modoManualGrade ? "Escolha a máquina que trabalhou neste período (se ela teve outro produto ou outro operador, escolha-a de novo):" : "Escolha a máquina que trabalhou sem estar programada neste período:"}</p>
+            <div className="pxap-lista-maquinas" style={{ display: "grid", gap: 8, maxHeight: "50vh", overflowY: "auto", marginTop: 8 }}>
+              {candidatasAdicionar.length === 0 && <p className="stx-empty">{modoManualGrade ? "Nenhuma máquina ativa." : "Todas as máquinas ativas já estão na lista."}</p>}
+              {candidatasAdicionar.map((m) => (
+                <button key={m.id} type="button" className="stx-ap-btn-secondary" style={{ minHeight: 56, textAlign: "left" }}
+                  onClick={() => { setExtras((x) => ({ chave: chaveGrade ?? "", ids: new Set([...(x && x.chave === chaveGrade ? x.ids : []), m.id]) })); setAdicionando(false); setMaquinaEmEdicaoId(m.id); setFluxoAtual("escolha"); }}>
+                  {m.nome}{modoManualGrade && m.estadoPeriodo === "apontado" ? ` — já lançada (${m.lancamentos ?? 1}): adicionar outro produto/operador` : ""}{modoManualGrade && m.estadoPeriodo === "sem_producao" ? " — marcada sem produção" : ""}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="stx-ap-btn-secondary" style={{ marginTop: 12 }} onClick={() => setAdicionando(false)}>Cancelar</button>
+          </div>
+        </div>
+      )}
 
       {maquinaEmEdicao && painel.periodoAtual && fluxoAtual === "escolha" && (
         <EscolhaFluxoModal
@@ -690,9 +714,9 @@ export default function ProducaoRealPainelPage() {
           <div className="stx-ap-modal-card" onClick={(e) => e.stopPropagation()}>
             <h2 style={{ marginTop: 0 }}>{linhasEscolha[0].maquinaNome || "Máquina"} — {linhasEscolha.length} lançamentos neste período</h2>
             <p className="stx-ap-legend-label">Escolha qual lançamento abrir:</p>
-            <div style={{ display: "grid", gap: 8, maxHeight: "50vh", overflowY: "auto", marginTop: 8 }}>
+            <div className="pxap-lista-maquinas" style={{ display: "grid", gap: 8, maxHeight: "50vh", overflowY: "auto", marginTop: 8 }}>
               {linhasEscolha.map((l) => (
-                <button key={l.id} type="button" className="stx-ap-btn-secondary" style={{ minHeight: 52, textAlign: "left" }} onClick={() => { setLinhasEscolha(null); setApontamentoResumo(l); }}>
+                <button key={l.id} type="button" className="stx-ap-btn-secondary" style={{ minHeight: 56, textAlign: "left" }} onClick={() => { setLinhasEscolha(null); setApontamentoResumo(l); }}>
                   {(l.produtoNome || "Produto")} · {l.funcionarioNome || "operador"} · {l.quantidadeProduzida} un.
                 </button>
               ))}
@@ -753,6 +777,7 @@ export default function ProducaoRealPainelPage() {
           onEncerrada={(maquinaId) => painel.marcarOcorrenciaEncerrada(maquinaId)}
         />
       )}
+      </PrecisionRoot>
     </div>
   );
 }
