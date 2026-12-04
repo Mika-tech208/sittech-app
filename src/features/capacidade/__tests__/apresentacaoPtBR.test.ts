@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { AlocacaoItemResultado, UsoPorOperacao } from "@/features/capacidade/types";
 import {
-  alocadoTexto, alocadoTextoBR, excessoOperacao, fixoBR, horasBR, numeroBR, repontuar, situacaoAlocacao, situacaoAlocacaoBR,
+  alocadoTexto, alocadoTextoBR, emSobrecarga, excessoOperacao, fixoBR, horasExcessoFinas, horasBR, numeroBR, repontuar, situacaoAlocacao, situacaoAlocacaoBR,
   textoDetalheOperacao, textoDetalheOperacaoBR, textoUsoOperacao, textoUsoOperacaoBR,
 } from "../apresentacao";
 
@@ -82,7 +82,7 @@ describe("textos da tela em pt-BR × textos antigos", () => {
 describe("excesso escrito da sobrecarga (régua com teto de 125%)", () => {
   it("167%: +67% e as horas acima da capacidade (= -restante)", () => {
     const e = excessoOperacao(u({ total: 34.87, usado: 58.13, restante: -23.26 }))!;
-    expect(e).toEqual({ pontos: "+67%", horas: "23,3 h", alemDoTeto: true });
+    expect(e).toEqual({ pontos: "+67%", horas: "23,3 h", alemDoTeto: true, noLimite: false });
   });
   it("115%: dentro do teto da régua", () => {
     expect(excessoOperacao(u({ total: 87.2, usado: 100.2, restante: -13 }))!.alemDoTeto).toBe(false);
@@ -97,7 +97,22 @@ describe("excesso escrito da sobrecarga (régua com teto de 125%)", () => {
     expect(excessoOperacao(u({}))).toBeNull();
     expect(excessoOperacao(u({ total: 0, usado: 0, restante: -0.001 }))).toBeNull();
   });
-  it("sobra negativa ínfima (#34, motor): +0% e 0,0 h, escrito como está", () => {
-    expect(excessoOperacao(u({ total: 34.87, usado: 34.87 + 1e-12, restante: -1e-12 }))).toEqual({ pontos: "+0%", horas: "0,0 h", alemDoTeto: false });
+  it("sobra negativa ínfima (#34, motor; Etiquetar 21/12 = -2^-49 h): no limite, 'menos de 1 s', nunca '0,0 h'", () => {
+    const total = 34.866666666666667; // valores BRUTOS lidos da tela (docs fase5b/capacidade-refino.md §3.1)
+    const e = excessoOperacao(u({ total, usado: total, restante: -(2 ** -49) }))!;
+    expect(e).toEqual({ pontos: "+0%", horas: "menos de 1 s", alemDoTeto: false, noLimite: true });
+    expect(e.horas).not.toContain("0,0 h");
+  });
+  it("excesso pequeno escrito com a precisão necessária; a partir de 0,05 h volta ao formato de sempre (1 casa)", () => {
+    const h = (x: number) => excessoOperacao(u({ total: 34.9, usado: 34.9 + x, restante: -x }))!;
+    expect([h(0.0003).horas, h(0.004).horas, h(0.005).horas, h(0.04).horas, h(0.0499).horas]).toEqual(["1 s", "14 s", "0,01 h", "0,04 h", "0,05 h"]);
+    expect([0.0003, 0.004, 0.04, 0.0499].every((x) => h(x).noLimite)).toBe(true);
+    expect(h(0.05)).toMatchObject({ horas: "0,1 h", noLimite: false });
+    expect(h(1.24)).toMatchObject({ horas: "1,2 h", noLimite: false });
+    expect(horasExcessoFinas(1e-15)).toBe("menos de 1 s");
+  });
+  it("critério de sobrecarga intacto: continua sendo restante < 0 (o do motor), mesmo no limite", () => {
+    expect(emSobrecarga(u({ total: 10, usado: 10, restante: -(2 ** -49) }))).toBe(true);
+    expect(emSobrecarga(u({ total: 10, usado: 10, restante: 0 }))).toBe(false);
   });
 });

@@ -104,6 +104,8 @@
 [data-ui="precision"] .pxcap-op__regua .px-meter__scale { display: none; }
 [data-ui="precision"] .pxcap-op__regua .px-meter__more { font-size: 16px; margin-left: 4px; }
 [data-ui="precision"] .pxcap-op__exc { grid-column: 3 / -1; grid-row: 2; margin: 0; text-align: right; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-red); font-variant-numeric: tabular-nums; line-height: 1.4; }
+/* excesso desprezível (< 0,05 h): explicação em tinta secundária, não em vermelho; o selo "Sobrecarga" (critério do motor) continua */
+[data-ui="precision"] .pxcap-op__exc[data-no-limite] { color: var(--px-ink-2); font-weight: var(--px-fw-medium); }
 [data-ui="precision"] .pxcap-ops__legenda { margin: 4px 0 0; font-size: var(--px-fs-xs); color: var(--px-ink-3); line-height: 1.4; }
 [data-ui="precision"] .pxcap-ops__legenda b { color: var(--px-red); font-size: 14px; margin-right: 4px; }
 [data-ui="precision"] .pxcap-op__nome { font-weight: var(--px-fw-medium); color: var(--px-ink); overflow-wrap: anywhere; }

@@ -132,14 +132,34 @@ export function textoDetalheOperacaoBR(u: UsoPorOperacao): string {
 }
 
 /**
- * Excesso da operação em sobrecarga, ESCRITO (a régua tem teto visual de 125%). Só para `emSobrecarga(u)`.
+ * Excesso da operação em sobrecarga, ESCRITO (a régua tem teto visual de 125%). Só para `emSobrecarga(u)` (critério do motor,
+ * `restante < 0`, NÃO alterado).
  * - `pontos`: o % inteiro já exibido menos 100 (167% -> "+67%"), para o texto bater com o número ao lado;
- * - `horas`: horas acima da capacidade = -restante (o mesmo dado que o motor devolve; usado - total).
+ * - `horas`: horas acima da capacidade = -restante (o mesmo dado que o motor devolve; usado - total);
+ * - `noLimite` (04/12): o excesso é menor do que "0,0 h" consegue mostrar (< 0,05 h). Antes a tela escrevia "+0% · 0,0 h a mais"
+ *   ao lado de "100%" e do selo, sem explicar. Agora `horas` ganha a precisão necessária ("0,04 h", "12 s" ou "menos de 1 s") e a
+ *   linha diz que a operação está no limite. Caso real: Etiquetar 21/12 sobra -1,78e-15 h (= -2^-49 h, ~6e-12 s): resíduo de
+ *   ponto flutuante do arredondamento de peças inteiras (#34). Ver docs/precision-ui/fase5b/capacidade-refino.md §3.1.
  * `alemDoTeto`: o valor passa do que a régua desenha (125%) — a ponta "›" indica o corte.
  */
 export const TETO_REGUA_PCT = 125; // geometria do CapacityMeter (100 + HEADROOM_POINTS); não é regra de negócio
-export function excessoOperacao(u: UsoPorOperacao): { pontos: string; horas: string; alemDoTeto: boolean } | null {
+/** Menor excesso que "x,x h" mostra sem virar "0,0 h" (toFixed(1) arredonda 0,05 para 0,1). Só apresentação. */
+export const EXCESSO_VISIVEL_H = 0.05;
+/** Excesso pequeno escrito com a precisão necessária: "0,04 h" (≥ 18 s), "12 s" (≥ 1 s) ou "menos de 1 s". */
+export function horasExcessoFinas(h: number): string {
+  if (h >= 0.005) return horasBR(h, 2);
+  const s = h * 3600;
+  return s >= 1 ? `${Math.round(s)} s` : "menos de 1 s";
+}
+export function excessoOperacao(u: UsoPorOperacao): { pontos: string; horas: string; alemDoTeto: boolean; noLimite: boolean } | null {
   if (!emSobrecarga(u) || !(u.total > 0)) return null;
   const pctInteiro = Number(((u.usado / u.total) * 100).toFixed(0));
-  return { pontos: `+${Math.max(0, pctInteiro - 100)}%`, horas: horasBR(-u.restante), alemDoTeto: (u.usado / u.total) * 100 > TETO_REGUA_PCT };
+  const excesso = -u.restante;
+  const noLimite = excesso < EXCESSO_VISIVEL_H;
+  return {
+    pontos: `+${Math.max(0, pctInteiro - 100)}%`,
+    horas: noLimite ? horasExcessoFinas(excesso) : horasBR(excesso),
+    alemDoTeto: (u.usado / u.total) * 100 > TETO_REGUA_PCT,
+    noLimite,
+  };
 }

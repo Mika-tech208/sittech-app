@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import CapacidadePorOperacao from "@/features/capacidade/components/CapacidadePorOperacao";
+import CapacidadePorOperacao, { AvisoSobrecarga } from "@/features/capacidade/components/CapacidadePorOperacao";
 import type { UsoPorOperacao } from "@/features/capacidade/types";
 
 const op = (operacao: string, total: number, usado: number): UsoPorOperacao => ({
@@ -42,6 +42,17 @@ describe("régua de sobrecarga: valor real e excesso sempre escritos", () => {
   it("sem sobrecarga: nada de excesso nem selo", () => {
     expect(linhas[0]).not.toContain("cap-excesso");
     expect(linhas[0]).not.toContain("Sobrecarga</");
+  });
+  it("no limite (Etiquetar 21/12, sobra -2^-49 h): selo continua, mas a linha explica — nunca '100%' + Sobrecarga + '0,0 h' sem explicar", () => {
+    const total = 34.866666666666667;
+    const h = renderToStaticMarkup(<CapacidadePorOperacao usoPorOperacao={[{ ...op("Etiquetar", total, total), restante: -(2 ** -49) }]} />);
+    expect(h).toContain("<b>100%</b>");
+    expect(h).toContain("Sobrecarga</");
+    expect(h).toContain("No limite: menos de 1 s acima da capacidade. Arredondado, aparece como 100%.");
+    expect(h).not.toContain("0,0 h a mais");
+    // aviso do topo: mesmas operações (mesmo critério), com "(no limite)" na que tem excesso desprezível
+    const aviso = renderToStaticMarkup(<AvisoSobrecarga usoPorOperacao={[{ ...op("Etiquetar", total, total), restante: -(2 ** -49) }, op("Rosquear + Parafusar", 34.9, 58.1)]} />);
+    expect(aviso).toContain("<b>Etiquetar (no limite), Rosquear + Parafusar</b>");
   });
   it.runIf(!!process.env.E2E_FIXTURE_HTML)("grava o HTML do componente para captura", () => {
     fs.writeFileSync(process.env.E2E_FIXTURE_HTML!, html);
