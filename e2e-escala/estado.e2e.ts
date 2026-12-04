@@ -1,11 +1,16 @@
 // ESTADO da tela (conteúdo), igual ANTES (988cc99) e DEPOIS (redesign): mesmos dados, dia, semana e perfil.
 // Antes (E2E_PREFIXO=antes): grava referencia/estado-*.json. Depois: compara com a referência — nenhuma referência é regravada.
-import { test, expect, novaPagina, abrirEscala, estadoCompleto, extrair, salvarJson, lerJson, PREFIXO, psql, psqlArquivo, type EstadoEscala } from "./comum";
+import path from "node:path";
+import { test, expect, novaPagina, abrirEscala, estadoCompleto, extrair, salvarJson, lerJson, PREFIXO, PASTA_REF, psql, psqlArquivo, type EstadoEscala } from "./comum";
+
+// Refino (Fase 7): E2E_GRAVAR_REF=1 grava o retrato da tela NOVA numa pasta de referência À PARTE (E2E_PASTA_REF ≠ referencia/),
+// para comparar tip × refino. A referência original (antes, 988cc99) nunca é regravada por este caminho.
+const GRAVAR_REF_A_PARTE = !!process.env.E2E_GRAVAR_REF && path.resolve(PASTA_REF) !== path.resolve(__dirname, "referencia");
 
 test.describe.configure({ mode: "serial" });
 
 function registrar(nome: string, estado: unknown) {
-  if (PREFIXO === "antes") salvarJson(nome, estado);
+  if (PREFIXO === "antes" || GRAVAR_REF_A_PARTE) salvarJson(nome, estado);
   else expect(estado, `conteúdo idêntico à referência ${nome}`).toEqual(lerJson(nome));
 }
 

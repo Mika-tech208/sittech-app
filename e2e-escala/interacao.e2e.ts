@@ -61,8 +61,9 @@ test.describe("cenário legado (grade clicável)", () => {
     await ctx.close();
   });
 
-  test("toque (tablet 768×1024): tocar a célula abre a troca; alvos ≥ 44 px; Cancelar fecha", async ({ browser }) => {
-    const { ctx, page } = await novaPagina(browser, "admin", { w: 768, h: 1024, toque: true });
+  // refino (Fase 7): também no tablet deitado (1024×768)
+  for (const [tw, th] of [[768, 1024], [1024, 768]] as const) test(`toque (tablet ${tw}×${th}): tocar a célula abre a troca; alvos ≥ 44 px; Cancelar fecha`, async ({ browser }) => {
+    const { ctx, page } = await novaPagina(browser, "admin", { w: tw, h: th, toque: true });
     await abrirEscala(page);
     await avancarSemanas(page, 1);
     const alturas = await page.locator('[data-testid="esc-dia"], [data-testid="esc-acao"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
@@ -97,7 +98,7 @@ test.describe("cenário legado (grade clicável)", () => {
   });
 });
 
-for (const [w, h] of [[1920, 1080], [1366, 768], [768, 1024]] as const) {
+for (const [w, h] of [[1920, 1080], [1366, 768], [1024, 768], [768, 1024]] as const) {
   test(`${w}×${h}: sem estouro horizontal da página; cabeçalho e 1ª coluna fixos ao rolar a grade (50 pessoas)`, async ({ browser }) => {
     const { ctx, page } = await novaPagina(browser, "admin", { w, h });
     await abrirEscala(page);
@@ -113,23 +114,26 @@ for (const [w, h] of [[1920, 1080], [1366, 768], [768, 1024]] as const) {
       const g = el.getBoundingClientRect();
       const th = el.querySelector("thead th")!.getBoundingClientRect();
       const linhas = [...el.querySelectorAll('tbody [data-testid="esc-funcionario"]')].map((x) => x.getBoundingClientRect()).filter((r) => r.bottom > g.top + 60 && r.top < g.bottom);
-      return { rolouV: el.scrollTop > 0, rolouH: el.scrollLeft, topoCab: Math.round(th.top - g.top), esqCab: Math.round(th.left - g.left), esqNome: Math.round(linhas[0].left - g.left) };
+      const quina = document.elementFromPoint(g.left + 8, g.top + 8)?.closest("th"); // refino: o canto "Funcionário" fica POR CIMA dos outros cabeçalhos
+      return { rolouV: el.scrollTop > 0, rolouH: el.scrollLeft, topoCab: Math.round(th.top - g.top), esqCab: Math.round(th.left - g.left), esqNome: Math.round(linhas[0].left - g.left), cantoVisivel: quina === el.querySelector("thead th") };
     });
     expect(m.rolouV).toBe(true);
     expect(m.topoCab).toBeLessThanOrEqual(1);
-    if (m.rolouH > 0) { expect(m.esqCab).toBeLessThanOrEqual(1); expect(m.esqNome).toBeLessThanOrEqual(1); }
+    if (m.rolouH > 0) { expect(m.esqCab).toBeLessThanOrEqual(1); expect(m.esqNome).toBeLessThanOrEqual(1); expect(m.cantoVisivel, "canto Funcionário visível").toBe(true); }
     await ctx.close();
   });
 }
 
-test("nomes longos (1366): nome cortado em 2 linhas com o nome completo no title; posto longo quebra sem estourar a célula", async ({ browser }) => {
+// Refino (Fase 7): o nome completo aparece sem corte (quebra em linhas; o title continua). Antes: corte em 2 linhas + title.
+test("nomes longos (1366): nome completo visível (quebra sem corte) e no title; posto longo quebra sem estourar a célula", async ({ browser }) => {
   const { ctx, page } = await novaPagina(browser, "admin", { w: 1366, h: 768 });
   await abrirEscala(page);
   await escolherDia(page, "qua., 02/12");
   const nome = page.locator('[data-testid="esc-funcionario"]').filter({ hasText: "Pessoa Sintética 03" });
   await expect(nome).toHaveAttribute("title", "Pessoa Sintética 03 Maria Aparecida dos Santos Albuquerque Ferreira");
-  const linhasNome = await nome.locator("span").evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
-  expect(linhasNome).toBeLessThanOrEqual(2);
+  const vis = await nome.locator("span").evaluate((el) => ({ cortado: el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1, texto: (el as HTMLElement).innerText.replace(/\s+/g, " ").trim() }));
+  expect(vis.cortado).toBe(false);
+  expect(vis.texto).toBe("Pessoa Sintética 03 Maria Aparecida dos Santos Albuquerque Ferreira");
   const estouros = await page.locator('[data-testid="esc-celula"]').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
   expect(estouros).toBe(0);
   await ctx.close();
@@ -142,9 +146,22 @@ for (const tema of ["light", "dark"] as const) {
     const r = await page.evaluate(() => {
       const rgb = (s: string) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
       const lum = (c: number[]) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-      const fundo = (el: Element | null): number[] => { while (el) { const c = getComputedStyle(el).backgroundColor; if (c && !/rgba\(.*,\s*0\)$/.test(c) && c !== "transparent") return rgb(c); el = el.parentElement; } return [255, 255, 255]; };
+      // refino (Fase 7): fundo semitransparente (rgba, ex.: verde-lavado do escuro) é composto sobre o fundo de baixo, em vez de lido como opaco
+      const fundo = (el: Element | null): number[] => {
+        const camadas: { c: number[]; a: number }[] = [];
+        while (el) {
+          const s = getComputedStyle(el).backgroundColor;
+          const n = (s.match(/[\d.]+/g) || []).map(Number);
+          const a = /^rgba/.test(s) ? n[3] : s === "transparent" ? 0 : 1;
+          if (a > 0) { camadas.push({ c: n.slice(0, 3), a }); if (a >= 1) break; }
+          el = el.parentElement;
+        }
+        let base = camadas.length && camadas[camadas.length - 1].a >= 1 ? camadas.pop()!.c : [255, 255, 255];
+        for (const k of camadas.reverse()) base = base.map((v, i) => k.c[i] * k.a + v * (1 - k.a));
+        return base;
+      };
       const cr = (el: Element) => { const a = lum(rgb(getComputedStyle(el).color)), b = lum(fundo(el)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
-      const alvos = ['[data-testid="esc-funcionario"]', ".pxesc-cel__maq", ".pxesc-cel__det", '[data-testid="esc-periodo"]', '[data-testid="esc-status"]', '[data-testid="esc-recurso-nome"]'];
+      const alvos = ['[data-testid="esc-funcionario"]', ".pxesc-cel__maq", ".pxesc-cel__det", '[data-testid="esc-periodo"]', '[data-testid="esc-status"]', '[data-testid="esc-recurso-nome"]', ".pxesc-cel__op", ".pxesc-dist__pc", ".pxesc-grade__nl-selo", ".pxesc-grade__estado--passado", ".pxesc-grade__estado--atual", ".pxesc-grade__estado--futuro", ".pxesc-cel--passado .pxesc-cel__op", ".pxesc-cel--atual .pxesc-cel__op", ".pxesc-cel--futuro .pxesc-cel__op"];
       return Object.fromEntries(alvos.map((s) => [s, Math.round(cr(document.querySelector(s)!) * 100) / 100]));
     });
     for (const [sel, c] of Object.entries(r)) expect(c, sel).toBeGreaterThanOrEqual(4.5);
