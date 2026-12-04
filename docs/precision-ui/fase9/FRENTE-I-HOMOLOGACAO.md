@@ -37,6 +37,7 @@ Criar um ambiente isolado de homologação da `release/precision-ui-rc1`, com da
 | 5 | Branch e Vercel | `homolog/precision-ui` = `release/precision-ui-rc1` (c44e6da). Push só desse branch. Na Vercel, 3 variáveis **Preview restritas ao branch `homolog/precision-ui`**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Config) e `SUPABASE_SERVICE_ROLE_KEY` (Secret). Os valores foram passados por stdin, sem eco. O 1º build (`dpl_HWCGH6MhK5ENGQA526MXPgjTYw5J`) começou antes das variáveis e falhou igual ao diagnóstico. O redeploy `dpl_A2P461Rbi8pG3HErNHJ3iRKoWpJw` ficou **Ready** em 1 min. |
 | 6 | Proteção | O projeto já tem Vercel Authentication (`ssoProtection = all_except_custom_domains`). Previews e o alias do branch exigem login na Vercel. **Nenhuma configuração do projeto foi alterada.** |
 | 7 | Validação no Preview | §4. |
+| 8 | **Valores financeiros sintéticos** (ajuste pedido depois) | Novo backup: `C:\dev\backups-dev\dev-antes-sinteticos-20261204-2005\`. Script `10-homologacao-valores-sinteticos.sql`, numa transação única. Detalhes no §7a. |
 
 Não configuramos OPENAI, VAPID/push, CRON_SECRET nem RELATORIO_BASE_URL. Sem elas, o app falha fechado: a Intelligence não responde, o push não envia e as rotas de cron respondem 503. Nenhuma outra variável foi necessária para o build.
 
@@ -109,7 +110,55 @@ Conforme a instrução, paramos aqui. O que dá para testar no tablet com essas 
   - 6 `exec` + 3 `fn` de `produto_etapa_final`, `rls_auto_enable` e `escala_causas_indisponibilidade_semana`: funções do DEV (migrations 20261105160000/20261106110000, que só o DEV tem, e `rls_auto_enable` da plataforma). O app da rc1 não as chama.
   - Nenhuma diferença a menos em relação a PROD: tudo o que PROD tem, o DEV tem igual. A impressão final está em `C:\dev\backups-dev\dev-impressao-seguranca-apos-alinhamento.txt`.
 - Dados pessoais, comparados por hash com `sittech_isolado` (sem expor valores): nomes 64/0 coincidências; primeiros nomes 6/0; e-mails 12/0; salários 53/0; custos de funcionário 187/0; custos fixos 14/0. Varredura em **todas** as colunas de texto/json da base carregada procurando os 31 nomes reais: **0 linhas**.
-- Faturamentos, preços de venda e os custos já gravados dentro dos apontamentos vêm da cópia anonimizada (valores da empresa, não pessoais). Eles **não** foram trocados: veja o risco R1.
+- Valores financeiros da empresa: depois desta entrega, todos foram trocados por sintéticos (§7a).
+
+## 7a. Valores financeiros sintéticos
+
+**Regra aplicada:** uma única transação, com dois fatores aleatórios gerados dentro do próprio SQL (`random()`):
+- um fator para **receita e preço** e outro para **custo**, ambos entre 0,6 e 1,4;
+- os dois fatores são diferentes entre si (pelo menos 0,1) e ficam pelo menos 0,1 longe de 1;
+- não foram gravados nem exibidos em lugar nenhum.
+
+Assim, nem os valores nem as margens reais podem ser reconstruídos. Em todo o texto, "fator de preço" é o de receita e preço, e "fator de custo" é o de custo.
+
+**Fator de preço (o mesmo em todos os lugares):**
+- `produtos.valor_unitario`;
+- `previsao_itens.valor_unitario`;
+- `apontamentos_producao.valor_unitario_produto_vigente` (preço congelado);
+- `receitas.valor`;
+- no jsonb: `valor_unitario_produto_vigente`, `valorUnitario` (entradas da Escala em `escala_plano_versoes` e `escala_sombra_decisoes`), `objetivoValor` (diagnóstico do planejador) e `valor_produzido`.
+
+**Fator de custo (o mesmo em todos os lugares):**
+- `apontamentos_producao.custo_hora_operacao_vigente`. O custo operacional do período e o custo unitário de referência são colunas **geradas**, proporcionais ao custo/hora, então acompanharam o fator sozinhos;
+- `faturamentos.custo_fixo_total` e `custo_funcionarios_total`;
+- `fixed_costs.valor`, `funcionario_custos.valor` e `funcionarios.salario_base`;
+- no jsonb, as mesmas chaves de custo em:
+  - histórico de apontamentos;
+  - regularização;
+  - `registro_versoes`;
+  - log de exclusão de funcionário (inclui `valor` dos custos e `custo_operacional`).
+
+**Textos livres:**
+- 10 mensagens do planejador com valores ("ganho da nova busca (x → y)" e "R$ …") passaram a dizer "valor omitido";
+- `intelligence_audit_log.resposta_final` virou "[anonimizado]".
+
+**Ficaram como estavam, porque não são dinheiro:** quantidades, metas, `potencial`, `ganhoProdutoFinal` e `somaGanhos` (peças), `escala_parametros` (flags) e os relatórios PDF da Escala (sem valores monetários).
+
+**Prova por hash (sem expor valores):** `11-homologacao-prova-hash-monetaria.sql` gera `md5(tabela|id|item|chave|valor)` para cada valor monetário diferente de zero. O mesmo script roda no DEV e na `sittech_isolado`, e os conjuntos são comparados. Resultado em `12-homologacao-prova-hash-resultado.txt`:
+
+| Grupo | Valores conferidos | Coincidem com o real |
+|---|---|---|
+| Colunas (preço, custo, receita, faturamento, salário) | 14.144 | **0** |
+| jsonb (histórico, regularização, versões, Escala, exclusões) | 8.464 | **0** |
+| Valores abaixo de R$ 0,05 (conferidos à parte) | 5.051 | **0** |
+| **Total** | **27.659** | **0** |
+
+**Depois da troca:**
+- 0 respostas da IA e 0 mensagens do planejador com valor restante;
+- flags idênticas ao DEV original (21 chaves);
+- Preview com o admin de teste: Início, Produtos, Previsão semanal, Custo por hora, Custos mensais, Faturamento mensal e Análise de faturamento abriram sem mensagem de erro e com 0 erros no console. Na Previsão aparece o aviso já esperado, "indicador temporariamente indisponível para produto com rotas alternativas". As requisições foram só ao DEV (31) e ao próprio Preview; **0 a PROD**.
+
+**Limitação conhecida:** os hashes de entrada já gravados nos registros históricos da Escala (`hash_entrada` em `escala_plano_versoes`, `escala_sombra_decisoes` e `escala_fluxo_diagnosticos`) deixam de bater com o conteúdo alterado. São registros de auditoria antigos, e no modo manual o motor não os usa.
 - Variáveis da Vercel: só 3 novas, restritas ao branch `homolog/precision-ui`. Nenhuma variável de Production ou das outras previews foi alterada.
 - Cron do DEV: 34 jobs, todos `active = false` (continua desligado). Os workflows do GitHub só rodam por agendamento a partir da branch padrão, então o push do branch de homologação não os dispara.
 
@@ -131,7 +180,7 @@ Seguir as regras da skill `sittech-marca` (cor de alerta existente, sem mudar o 
 
 ## 10. Riscos
 
-- **R1:** faturamentos, preços e custos gravados nos apontamentos são valores reais da empresa (não pessoais), vindos da cópia anonimizada. O acesso é restrito ao time da Vercel e às contas de teste. Se for preciso, dá para trocar por valores sintéticos num próximo passo.
+- **R1 (resolvido em §7a):** preços, receitas e custos foram trocados por valores sintéticos. Prova por hash: 0 de 27.659 valores coincidem com o real.
 - **R2:** o DEV fica alterado (dados e contas). O backup completo permite voltar (§11).
 - **R3:** a URL do alias é estável. Quando o agente principal mover o branch para a rc2, o mesmo link passa a mostrar a rc2, depois de um novo deploy automático.
 - **R4:** a lentidão de `apontamentos_producao` com contagem exata (§4) deve ser olhada com calma, fora desta frente.
@@ -143,7 +192,7 @@ Seguir as regras da skill `sittech-marca` (cor de alerta existente, sem mudar o 
    (repetir para `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`).
 2. **GitHub:** apagar o branch remoto: `git push origin --delete homolog/precision-ui`. Os deployments de Preview ficam inacessíveis sem login e podem ser removidos com `npx vercel rm <url> --scope sittech`.
 3. **Contas de teste:** desativar (banir) as 11 contas `@homologacao.sittech.test` pela Admin API do DEV (`ban_duration`). Se o DEV for restaurado (passo 4), as linhas de `public.usuarios` voltam ao estado anterior.
-4. **Restaurar o DEV (opcional):** com `pg_restore --clean --if-exists -n public` de `dev-antes-homologacao-20261204-1944\public.dump`, e depois `auth-dados.dump` só se for preciso. Atenção: o `public.dump` é anterior às 6 migrations e ao alinhamento. Restaurar volta o esquema ao estado antigo; para manter o esquema novo, restaure só os dados (`--data-only`, depois de truncar).
+4. **Restaurar o DEV (opcional).** Há dois backups: `dev-antes-sinteticos-20261204-2005` (já com os dados anonimizados, mas antes dos valores sintéticos) e `dev-antes-homologacao-20261204-1944` (o DEV original). Para voltar ao original, use `pg_restore --clean --if-exists -n public` de `dev-antes-homologacao-20261204-1944\public.dump`, e depois `auth-dados.dump` só se for preciso. Atenção: o `public.dump` é anterior às 6 migrations e ao alinhamento. Restaurar volta o esquema ao estado antigo; para manter o esquema novo, restaure só os dados (`--data-only`, depois de truncar).
 5. **Contas antigas do DEV:** reativar as 2 contas banidas (ids 822631ca…, a27f42df…) com `ban_duration = "none"`, se forem necessárias.
 6. **Apagar:** `C:\dev\Sittech-Homologacao\ACESSO-HOMOLOGACAO.txt` e o banco local `sittech_f9_hom_dados`.
 
