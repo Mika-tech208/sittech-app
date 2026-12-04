@@ -141,3 +141,68 @@ Processos encerrados ao final: Next 3103, gateway 54322 e PostgREST 54332. O `.e
 - `depois\50-retroativo-0112-m1.png`
 - `depois\31-modal-apontamento-preenchido.png`
 - `depois\09-smartphone-390-claro.png`
+
+## 10. Refino aprovado (04/12/2026)
+
+**Commits:** `b45a725` (redesign) · `2de3b3a` (harness). Base: tip `1f22323`. Só DEV isolado; sem push, merge ou deploy; nenhuma flag alterada.
+
+### O que mudou
+
+| Pedido | Como ficou |
+|---|---|
+| Legenda incorreta | "Pendentes primeiro" → **"Máquinas do período"**. A ordem continua alfabética (`ordenarMaquinasPorNome`), sem mudança. Isso resolve a divergência §6.1. |
+| Situação × condição | A legenda tem duas linhas. **SITUAÇÃO DO APONTAMENTO:** pendentes, apontadas, sem produção. **CONDIÇÃO:** "N paradas agora — pode coexistir com qualquer situação". |
+| Cartão | O cartão parado mostra os dois eixos. Na faixa vermelha, "CONDIÇÃO / PARADA AGORA ›", com o nome acessível do botão ainda "Parada agora". Abaixo do nome, "Situação: ✓ APONTADO", "◐ PENDENTE" ou "— SEM PRODUÇÃO". Se já houve lançamento, o que foi lançado continua visível (produto · quantidade, ou o motivo do sem produção). O rodapé com motivo · tempo da parada não mudou. |
+| Barra do console | O segmento da máquina parada mantém a cor da situação e ganha um traço vermelho embaixo. Antes, o vermelho apagava a situação. |
+| Preservado | Tamanhos 56/64 px, formulários, modais, handlers e prevenção de duplicados. |
+
+**Arquivos:**
+
+- `ProducaoRealPainelPage.tsx` (misto, apresentação): SHA-256 `d6d4b58b…` → `fbbb77d0…646d`.
+- `apontamento.css`: `42f06d49…e34c`.
+- `condicaoParada.ts` (novo).
+- `__tests__/condicaoParada.test.ts` (novo).
+
+Todo elemento novo leva `data-pxap-extra` (fora do retrato comparado) ou `aria-hidden`.
+
+### A contagem "N paradas agora"
+
+- **Mesma fonte, por construção.** O cartão "PARADA AGORA" e a contagem usam a mesma função (`estaParadaAgora` / `contarParadasAgora`, em `condicaoParada.ts`) sobre a mesma lista da grade (`maquinasView`). Essa lista vem de `ocorrencias_maquina` com `encerrada_em is null`, a consulta que já existia no hook. Não há consulta nem regra nova.
+- **Uma ocorrência aberta por máquina.** O índice único `idx_ocorrencias_maquina_aberta_unica` garante isso, então "máquinas paradas" = "ocorrências abertas" dessas máquinas.
+- **Prova e2e (`e2e-apontamento/paradas.e2e.ts`, 1/1).** Com a semente, a legenda mostra 3, os cartões parados são 3 e o banco tem 3 abertas. O teste então abre, só no banco local, paradas numa máquina APONTADA (Montagem 19), numa SEM PRODUÇÃO (Montagem 20) e numa INATIVA, fora da grade (Embalagem 21). Resultado: legenda = 5 = cartões = ocorrências abertas das máquinas da grade (o banco tem 6 no total; a inativa não conta), e as situações cobertas são pendente, apontada e sem produção. Cada cartão parado mostra "Situação do apontamento: …" coerente com o seu estado. Em "Outro período" (01/12 M1) as mesmas máquinas aparecem paradas, porque a ocorrência é da máquina, não do período.
+- **vitest (`condicaoParada.test.ts`): 3/3.**
+
+### Validação (resultados reais, 04/12)
+
+Ambiente: Next 3103, gateway 54322, PostgREST 54332, banco `sittech_e2e_apont`.
+
+| Verificação | Resultado |
+|---|---|
+| Retratos do tip gravados hoje (`retratos/tip/`): estado 10/10, gravações 9/9 | ok |
+| Refino: estado 10/10, gravações 9/9 | ok |
+| **tip × refino** (`E2E_COMPARAR_A=tip E2E_COMPARAR_B=refino`) | **40/40 idênticos**. Normaliza-se só o rótulo da legenda ("Pendentes primeiro" → "Máquinas do período"); contagens, cartões, ordem, modais e banco são exigidos iguais. |
+| Fluxo 12 (duplo toque no sem produção, período atual) | De dia o relógio real do servidor cai dentro de um período, então a RPC é aceita: houve **1 chamada aceita e 1 linha** gravada nos dois lados. O comparador passou a tratar esse caso (à noite vale a regra anterior). |
+| original (03/12, noite) × refino | 34/40. As 6 diferenças são de fluxos que dependem do relógio real do servidor (ex.: a abertura de ocorrência foi aceita de dia e recusada à noite). O tip × original dá o mesmo padrão; nada vem do refino. |
+| Toque e teclado (`toque.e2e.ts`) | **5/5**. 768×1024, 1024×768 e 390, com 0 alvos abaixo de 56/64 px. Teclado: Tab, Enter e Espaço, com foco visível. Estados vazio, carregando e erro. |
+| Suíte antiga (`fluxos-apontamento` + `fluxos-reabrir-periodo`) | **9 ok + 3 pulados**, igual à linha de base, sem mudar expectativas |
+| vitest `src/features/producao-real` + `src/components/precision` | 437/445. As 8 falhas são as preexistentes conhecidas: desvios 1, funcionarios 2, validacaoPrevisao 4, visaoGeral 1. |
+| `tsc --noEmit` | 0 erros |
+| eslint | Os mesmos 5 erros preexistentes (`preserve-manual-memoization`) e 0 novos |
+| `next build` (`.next` limpo) | ok; 43 páginas; `/producao-real` e `/producao-real/apontamentos` estáticas |
+| Hashes protegidos (769) | 768 iguais ao tip; muda só `ProducaoRealPainelPage.tsx` (misto). `git diff 1f22323 -- src/lib src/hooks src/app supabase` sai vazio. |
+
+### Riscos
+
+- A ocorrência aberta é da máquina, não do período. Por isso "N paradas agora" mostra a mesma contagem em qualquer período consultado (é o comportamento do cartão desde antes).
+- Os cartões parados ficaram um pouco mais altos, com a linha "Situação" e o lançamento visível.
+- O rótulo "CONDIÇÃO" da faixa é decorativo (`aria-hidden`). O leitor de tela continua ouvindo "Parada agora" e, no cartão, "Situação do apontamento: …".
+
+### Evidências: `C:\dev\Sittech-Fase7\apontamento\`
+
+- `01-tablet-1024x768-claro.png`
+- `02-tablet-768x1024-escuro.png`
+- `03-grade-completa-situacao-x-condicao.png`
+
+As 3 capturas usam o banco com as paradas extras do teste: há parada em máquina apontada, em sem produção e em pendente.
+
+Processos encerrados: Next 3103, gateway 54322 e PostgREST 54332. O `.env.development.local` foi removido. O banco `sittech_e2e_apont` ficou mantido.

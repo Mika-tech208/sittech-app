@@ -123,3 +123,58 @@ Na pasta do worktree `feat-escala`:
    - `dropdb -h /tmp -p 55432 -U postgres sittech_e2e_escala` (dados 100% sintéticos sobre a cópia anonimizada).
 
 Todos os processos iniciados nesta fase foram encerrados: Next 3101, gateway 54323 e PostgREST 54333. O `.env.development.local` do worktree foi removido. O banco `sittech_e2e_escala` foi mantido para reprodução.
+
+## 9. Refino aprovado (04/12/2026)
+
+**Commits:** `decc223` (redesign) · `a9d4a6d` (harness). Base: tip `e0f0886`. Só DEV isolado; sem push, merge ou deploy; nenhuma flag alterada.
+
+### O que mudou (só `GradeEscala.tsx` e `escala.css`)
+
+| Pedido | Como ficou |
+|---|---|
+| Hachuras mais sutis | O "não liberado" virou uma linha de 1 px a cada 12 px, em âmbar a 16% (claro) ou 20% (escuro). Antes eram faixas de 2 px a cada 11 px. |
+| Aviso "Plano futuro" repetido | O texto longo fica só no topo (`PlanoFuturoSelo`, intocado). No cabeçalho de cada período aparece o selo curto **"◆ Plano futuro"**, com o texto completo no `title`. O texto completo "PLANO FUTURO — AINDA NÃO LIBERADO PARA PRODUÇÃO" continua no elemento `data-testid="nao-liberado"`, só oculto visualmente: o leitor de tela lê, e os testes e o `textContent` não mudam. "ESTIMADO — NÃO LIBERADO" (fechamento ativo) continua visível por inteiro, como antes. |
+| Contraste entre estados | **Concluído:** fundo cinza (`#EDEDE9` no claro, `#111110` no escuro, derivados), texto secundário e selo "✓ concluído". **Em andamento:** verde-lavado, filetes verdes laterais e selo cheio verde com texto preto. **Futuro:** fundo da placa e selo "○ futuro". O cabeçalho acompanha a coluna. |
+| Nomes completos | Sem o corte em 2 linhas: o nome quebra em quantas linhas precisar e o `title` continua. |
+| Colunas e cabeçalhos fixos | O cabeçalho e a 1ª coluna ganharam separação (filete e sombra curta). O canto "Funcionário" agora fica por cima dos outros cabeçalhos ao rolar nos dois sentidos. Antes ficava por baixo, porque a regra de `thead th` era mais específica (achado neste refino). |
+| Rolagem interna no tablet | Em ≤ 1023 px, a grade tem altura de `100dvh − 140px` (mínimo 420 px), rola por dentro (`touch-action: pan-x pan-y`, `overscroll-behavior: contain`) e a coluna de nomes passa de 150 para 168 px. |
+| Células com vários produtos | Um produto por linha, com as peças alinhadas à direita em números tabulares, e a operação na linha de baixo. Os separadores " + " e " · " continuam no DOM, ocultos, e o `textContent` da célula é idêntico. |
+
+Regras de estado, liberação, clique, títulos e textos iguais ao tip. Distinção preservada entre plano futuro, em andamento (congelado), concluído, liberado e estimado.
+
+### Validação (resultados reais, 04/12)
+
+Ambiente: Next 3103, gateway 54322, PostgREST 54332 (as portas do harness passaram a ser variáveis), banco `sittech_e2e_escala` recriado a cada rodada.
+
+| Verificação | Resultado |
+|---|---|
+| Estado da tela **tip × refino** (referência do tip gravada hoje em `e2e-escala/referencia-tip/`; a original não foi regravada) | **7/7 idênticos** |
+| Estado **original (988cc99) × refino** | 6/7 idênticos. A diferença é só o selo "AGUARDANDO FECHAMENTO · após T3" × "após M2", que vem do relógio real do servidor: a referência original foi gravada à noite. O tip mostra a mesma diferença, e a referência do tip é igual à original nos outros 6 arquivos. |
+| Gravações **tip × refino** (`comparar-gravacoes.mjs tip refino`) | **11/11 blocos IGUAIS** (alocações 2.727, dias, eventos, indisponíveis, relatórios, fechamentos, gerar, troca, recursos, PDF, fechamento): "gravações e respostas IDÊNTICAS". `acoes` 6/6. Contra a gravação original, `eventos` e `relatorios` diferem por relógio; o tip × original dá as mesmas 2 diferenças. |
+| Interação (`interacao.e2e.ts`) | **12/12**. Toque em 768×1024 e 1024×768, teclado, fixos em 1920, 1366, 1024×768 e 768×1024 com 50 pessoas (canto visível), nome completo sem corte, contraste ≥ 4,5:1 no claro e no escuro (inclui operação, peças, selos e estados). |
+| Suíte antiga (`fluxos-escala` + `fluxos-reabrir-periodo`, cópia em `e2e-escala/.suite-antiga`, banco limpo, `--update-snapshots=none`) | **8/8**, sem mudar expectativas |
+| vitest pertinente (escala, precision, escala-relatorio, produto-canonico, `planoFuturoOperacional`) | 81 arquivos, **1.238/1.238** |
+| `tsc --noEmit` | 0 erros |
+| eslint de `GradeEscala.tsx` | 0 problemas |
+| `next build` (`.next` limpo) | ok; `/escala-producao` e `/escala-producao/tv` estáticas |
+| Hashes protegidos (769) | 768 iguais ao tip; muda só `GradeEscala.tsx` (misto, apresentação): SHA-256 `612e731f…0e1c94`. `escala.css` (não protegido): `eb5afd1b…d59fd8`. `git diff e0f0886 -- src/lib src/hooks src/app supabase src/features/escala/fechamento src/features/escala-relatorio src/features/produto-canonico` sai vazio. |
+
+### Mudanças de expectativa no harness (justificadas)
+
+- O teste "nomes longos" exigia o corte em ≤ 2 linhas. Agora exige o nome completo visível, sem corte, e o `title`, que era o pedido do refino.
+- O cálculo de contraste compõe os fundos semitransparentes (`rgba`) sobre a camada de baixo. Antes ele os lia como opacos, e o verde-lavado do escuro dava um falso 2,3:1.
+- Testes novos: canto "Funcionário" visível; 1024×768 nos testes de fixos e de toque.
+
+### Riscos
+
+- O texto completo do plano futuro no cabeçalho fica só no `title` (mouse) e no leitor de tela. Num tablet, sem mouse, quem explica é o aviso do topo, que continua igual.
+- As linhas ficaram um pouco mais altas, porque a operação ganhou linha própria: cabem menos pessoas por tela. O cabeçalho continua fixo.
+- As células de vários produtos dependem da classe `pxesc-dist`. Se o texto da distribuição mudar no componente, o layout precisa acompanhar.
+
+### Evidências: `C:\dev\Sittech-Fase7\escala\`
+
+- `01-1366-claro-plano-futuro.png`
+- `02-tablet-1024x768-rolagem-interna-50.png`: grade rolada por dentro, com o canto e o cabeçalho fixos.
+- `03-tablet-768x1024-escuro-liberado-x-estimado.png`
+
+Processos encerrados: Next 3103, gateway 54322 e PostgREST 54332. O `.env.development.local` foi removido. O banco `sittech_e2e_escala` ficou mantido para reprodução.
