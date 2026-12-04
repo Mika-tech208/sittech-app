@@ -38,7 +38,6 @@ import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
-import { podeVerPainelFinanceiro } from "@/lib/permissoes";
 import { formatBRL, toNumber, monthLabelShort, setModoPrivadoAtivo, corPorMargemPct } from "@/lib/format";
 import { uid } from "@/lib/id";
 import { serializeBackup } from "@/services/backup-service";
@@ -72,6 +71,12 @@ import {
   calcularCustoHoraEOperacoes, calcularCustoHoraIndividual, calcularCustoHoraSittech,
   calcularMetaFaturamento,
 } from "@/features/custo-hora/calculations";
+// Precision UI (Fase 7, Frentes A e C): só apresentação do Início e das abas Custos mensais, Faturamento mensal e
+// Análise de faturamento. Mesmos hooks, cálculos, handlers e textos; ver docs/precision-ui/fase7/frente-*.md.
+import { PageHeader, PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import { Leitura, LinhaValor, Secao, tomDaCor } from "@/features/financeiro-ui/componentes";
+import "@/features/financeiro-ui/financeiro.css";
 
 const emptyForm = { descricao: "", categoria: CATEGORIAS[0], valor: "" };
 const emptyFuncForm = { nome: "", operacao: OPERACOES[0], salarioBase: "" };
@@ -192,7 +197,7 @@ export default function SittechApp() {
   const maquinasHook = useMaquinas(autenticado && !cadastrosBase.loading && !funcionariosHook.loading);
   // Segurança 03/12: nesta tela o preço (de produtos e dos itens da previsão) só alimenta o painel financeiro
   // do Início (previsto/realizado em R$, meta semanal) e o backup (admin). Sem Financeiro, nem é pedido ao banco.
-  const verPainelFinanceiro = podeVerPainelFinanceiro(usuarioLogado);
+  const verPainelFinanceiro = temPermissao(usuarioLogado, "financeiro"); // = podeVerPainelFinanceiro (mesma regra: admin ou "financeiro"); chamada direta, como na Capacidade (988cc99)
   const produtosHook = useProdutos(autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading, { lerPreco: verPainelFinanceiro });
   const previsoesHook = usePrevisoes(
     autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading,
@@ -1078,16 +1083,13 @@ export default function SittechApp() {
       {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
       {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
       {faturamentosHook.erro && <p className="stx-save-error">{faturamentosHook.erro}</p>}
+      {/* Precision UI (Fase 7): o Início tem cabeçalho próprio (título "Início", saudação) dentro do escopo do design system. */}
+      {abaAtiva !== "inicio" && (
       <div className="stx-header">
         <div>
-            <h1 className={`stx-title ${abaAtiva === "inicio" ? "stx-title-grande" : ""}`}>
+            <h1 className="stx-title">
               {TITULOS_ABA[abaAtiva] || abaAtiva}
             </h1>
-          {abaAtiva === "inicio" && (
-            <p className="stx-saudacao">
-              Bem-vindo de volta, <span>{usuarioLogado?.nome || loginUsuario}</span>.
-            </p>
-          )}
           {(abaAtiva === "custos" || abaAtiva === "faturamento") && (
             <div className="stx-month-nav" style={{ marginTop: 12 }}>
               <button className="stx-nav-btn" onClick={() => setCurrentMonth(shiftMonth(currentMonth, -1))}>‹</button>
@@ -1136,159 +1138,138 @@ export default function SittechApp() {
         </div>
       </div>
       </div>
+      )}
 
         <div className="stx-content">
 
-      {abaAtiva === "inicio" && !verPainelFinanceiro && (
-        // Segurança 03/12: o painel financeiro do Início (lucro, faturamento, meta semanal, previsto/realizado
-        // em R$, ponto de equilíbrio, custos) é de Financeiro (ou admin) — mesma regra do card do Sidebar.
-        // Os demais perfis continuam entrando no Início (rotas inalteradas), mas sem "R$ 0,00" nem conclusões
-        // como "já cobre o ponto de equilíbrio": só o aviso e as contagens.
-        <div>
-          <AvisoPrecoOculto style={{ margin: 0 }} />
-          <div className="stx-section" style={{ marginTop: 24 }}>
-            <p className="stx-panel-title">Outros indicadores</p>
-            <div className="stx-rateio-line">
-              <span className="l"><Users size={14} className="stx-indicador-icon" />Funcionários ativos</span>
-              <span className="v">{funcionariosAtivos.length}</span>
-            </div>
-            <div className="stx-rateio-line">
-              <span className="l"><Package size={14} className="stx-indicador-icon" />Produtos cadastrados</span>
-              <span className="v">{produtosHook.produtos.filter((p) => p.ativo).length}</span>
-            </div>
-          </div>
-        </div>
-      )}
+      {abaAtiva === "inicio" && (
+        // Precision UI (Fase 7, Frente A): Início executivo — financeiro do mês e da semana. Distinto da Visão geral
+        // industrial (Produção real): sem console grafite e sem indicadores de chão de fábrica. Mesmos valores e textos.
+        <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
+          <div className="pxf-page pxf-inicio" data-f7-tela="inicio">
+            <PageHeader
+              title={<span data-f7="titulo">Início</span>}
+              subtitle={<span data-f7="saudacao" className="pxf-saudacao">Bem-vindo de volta, <span>{usuarioLogado?.nome || loginUsuario}</span>.</span>}
+            />
 
-      {abaAtiva === "inicio" && verPainelFinanceiro && (
-        <div>
-          <div className="stx-home-hero-row">
-            <div>
-              <p className="stx-home-hero-label">Lucro líquido do mês</p>
-              <p className="stx-home-hero-value" style={dadosMesAtual ? { color: corPorMargemPct(dadosMesAtual.margem) } : undefined}>
-                {dadosMesAtual ? formatBRL(dadosMesAtual.lucro) : "—"}
-              </p>
-              <p className="stx-home-hero-sub">
-                {dadosMesAtual
-                  ? `margem de ${dadosMesAtual.margem.toFixed(1)}%${crescimentoLucro !== null ? ` · ${crescimentoLucro >= 0 ? "▲" : "▼"} ${Math.abs(crescimentoLucro).toFixed(1)}% vs mês passado` : ""}`
-                  : "sem dados lançados"}
-              </p>
-            </div>
-            <div className="stx-home-hero-secondary">
-              <p className="stx-home-hero-label">Faturamento bruto</p>
-              <p className="stx-home-sec-value">{dadosMesAtual ? formatBRL(dadosMesAtual.bruto) : "—"}</p>
-              <p className="stx-home-hero-sub-small">
-                {crescimentoFaturamento === null
-                  ? "receita lançada no mês"
-                  : `${crescimentoFaturamento >= 0 ? "▲" : "▼"} ${Math.abs(crescimentoFaturamento).toFixed(1)}% vs mês passado`}
-              </p>
-            </div>
-          </div>
+            {!verPainelFinanceiro && (
+              // Segurança 03/12: o painel financeiro do Início (lucro, faturamento, meta semanal, previsto/realizado
+              // em R$, ponto de equilíbrio, custos) é de Financeiro (ou admin) — mesma regra do card do Sidebar.
+              // Os demais perfis continuam entrando no Início (rotas inalteradas), mas sem "R$ 0,00" nem conclusões
+              // como "já cobre o ponto de equilíbrio": só o aviso e as contagens.
+              <>
+                <div className="pxf-aviso"><AvisoPrecoOculto style={{ margin: 0 }} /></div>
+                <Secao titulo="Outros indicadores" campo="outros" id="pxf-inicio-outros">
+                  <div className="pxf-indicadores">
+                    <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={funcionariosAtivos.length} />
+                    <LinhaValor icone={<Package size={14} />} label="Produtos cadastrados" valor={produtosHook.produtos.filter((p) => p.ativo).length} />
+                  </div>
+                </Secao>
+              </>
+            )}
 
-          <div className="stx-home-stats-grid">
-            <div>
-              <p className="stx-home-stat-label">Imposto (9%)</p>
-              <p className="stx-home-stat-value">{dadosMesAtual ? formatBRL(dadosMesAtual.imposto) : "—"}</p>
-              <p className="stx-home-stat-sub">sobre o bruto</p>
-            </div>
-            <div>
-              <p className="stx-home-stat-label">Custo total</p>
-              <p className="stx-home-stat-value">{dadosMesAtual ? formatBRL(dadosMesAtual.custoTotal) : "—"}</p>
-              <p className="stx-home-stat-sub">fixos e pessoal</p>
-            </div>
-            <div>
-              <p className="stx-home-stat-label">Ponto de equilíbrio / mês</p>
-              <p className="stx-home-stat-value">{formatBRL(faturamentoBreakevenMensal)}</p>
-              <p className="stx-home-stat-sub" style={{ color: dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "var(--accent)" : "var(--text-3)" }}>
-                {dadosMesAtual
-                  ? (dadosMesAtual.bruto >= faturamentoBreakevenMensal
-                      ? "atingido"
-                      : `faltavam ${formatBRL(faturamentoBreakevenMensal - dadosMesAtual.bruto)}`)
-                  : "cobre fixo + funcionários + imposto"}
-              </p>
-            </div>
-            <div>
-              <p className="stx-home-stat-label">Meta semanal</p>
-              <p className="stx-home-stat-value">{metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}</p>
-              <p className="stx-home-stat-sub">
-                {metaSemanalUsaPrevisto ? "da previsão já lançada essa semana" : `pela margem de ${margemDesejada}%`}
-              </p>
-            </div>
-          </div>
+            {verPainelFinanceiro && (
+              <>
+                <section className="px-plate pxf-resumo" aria-label="Resultado do mês">
+                  <div className="pxf-resumo__principal">
+                    <Leitura
+                      campo="lucro"
+                      size="hero"
+                      label="Lucro líquido do mês"
+                      valor={dadosMesAtual ? formatBRL(dadosMesAtual.lucro) : "—"}
+                      tom={dadosMesAtual ? tomDaCor(corPorMargemPct(dadosMesAtual.margem)) : "neutral"}
+                      sub={dadosMesAtual
+                        ? `margem de ${dadosMesAtual.margem.toFixed(1)}%${crescimentoLucro !== null ? ` · ${crescimentoLucro >= 0 ? "▲" : "▼"} ${Math.abs(crescimentoLucro).toFixed(1)}% vs mês passado` : ""}`
+                        : "sem dados lançados"}
+                    />
+                    <Leitura
+                      campo="bruto"
+                      size="lg"
+                      label="Faturamento bruto"
+                      valor={dadosMesAtual ? formatBRL(dadosMesAtual.bruto) : "—"}
+                      sub={crescimentoFaturamento === null
+                        ? "receita lançada no mês"
+                        : `${crescimentoFaturamento >= 0 ? "▲" : "▼"} ${Math.abs(crescimentoFaturamento).toFixed(1)}% vs mês passado`}
+                    />
+                  </div>
+                  <div className="pxf-resumo__stats" data-f7="stats" role="group" aria-label="Imposto, custos, ponto de equilíbrio e meta semanal">
+                    <Leitura stat label="Imposto (9%)" valor={dadosMesAtual ? formatBRL(dadosMesAtual.imposto) : "—"} sub="sobre o bruto" />
+                    <Leitura stat label="Custo total" valor={dadosMesAtual ? formatBRL(dadosMesAtual.custoTotal) : "—"} sub="fixos e pessoal" />
+                    <Leitura
+                      stat
+                      label="Ponto de equilíbrio / mês"
+                      valor={formatBRL(faturamentoBreakevenMensal)}
+                      tomSub={dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "positive" : "neutral"}
+                      sub={dadosMesAtual
+                        ? (dadosMesAtual.bruto >= faturamentoBreakevenMensal
+                            ? "atingido"
+                            : `faltavam ${formatBRL(faturamentoBreakevenMensal - dadosMesAtual.bruto)}`)
+                        : "cobre fixo + funcionários + imposto"}
+                    />
+                    <Leitura
+                      stat
+                      label="Meta semanal"
+                      valor={metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}
+                      sub={metaSemanalUsaPrevisto ? "da previsão já lançada essa semana" : `pela margem de ${margemDesejada}%`}
+                    />
+                  </div>
+                </section>
 
-          {!dadosMesAtual && (
-            <p className="stx-home-empty-nota">Ainda não tem faturamento lançado pra {monthLabel(mesAtualReal)}. Lance na aba &quot;Faturamento mensal&quot; pra essa visão ficar completa.</p>
-          )}
+                {!dadosMesAtual && (
+                  <p className="pxf-nota" data-f7="nota">Ainda não tem faturamento lançado pra {monthLabel(mesAtualReal)}. Lance na aba &quot;Faturamento mensal&quot; pra essa visão ficar completa.</p>
+                )}
 
-          <div className="stx-section" style={{ marginTop: 48 }}>
-            <p className="stx-panel-title">Tendência dos últimos meses</p>
-            {tendenciaUltimosMeses.length === 0 ? (
-              <div className="stx-empty">Sem histórico suficiente ainda.</div>
-            ) : (
-              <ResponsiveContainer width="100%" height={220}>
-                <AreaChart data={tendenciaUltimosMeses} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={cores.border} vertical={false} />
-                  <XAxis dataKey="mesLabel" tick={{ fill: cores.textMuted, fontSize: 11 }} axisLine={{ stroke: cores.border }} tickLine={false} />
-                  <YAxis tick={{ fill: cores.textMuted, fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                  <Tooltip content={<BITooltip unit="currency" />} />
-                  <Legend wrapperStyle={{ fontSize: 11, color: cores.textMuted }} />
-                  <ReferenceLine y={0} stroke={cores.border} />
-                  <Area type="monotone" dataKey="bruto" name="Faturamento bruto" stroke={cores.blueprint} strokeWidth={2} fill={cores.blueprint} fillOpacity={0} />
-                  <Area type="monotone" dataKey="lucro" name="Lucro líquido" stroke={cores.accent} strokeWidth={2.5} fill={cores.accent} fillOpacity={0} dot={dotPorMargem} />
-                </AreaChart>
-              </ResponsiveContainer>
+                <div className="pxf-inicio__meio">
+                  <Secao titulo="Tendência dos últimos meses" campo="tendencia" id="pxf-inicio-tendencia" className="pxf-grafico">
+                    {tendenciaUltimosMeses.length === 0 ? (
+                      <p className="pxf-vazio" data-f7-vazio="">Sem histórico suficiente ainda.</p>
+                    ) : (
+                      <ResponsiveContainer width="100%" height={260}>
+                        <AreaChart data={tendenciaUltimosMeses} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke={cores.border} vertical={false} />
+                          <XAxis dataKey="mesLabel" tick={{ fill: cores.textMuted, fontSize: 11 }} axisLine={{ stroke: cores.border }} tickLine={false} />
+                          <YAxis tick={{ fill: cores.textMuted, fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                          <Tooltip content={<BITooltip unit="currency" />} />
+                          <Legend wrapperStyle={{ fontSize: 11, color: cores.textMuted }} />
+                          <ReferenceLine y={0} stroke={cores.border} />
+                          <Area type="monotone" dataKey="bruto" name="Faturamento bruto" stroke={cores.blueprint} strokeWidth={2} fill={cores.blueprint} fillOpacity={0} />
+                          <Area type="monotone" dataKey="lucro" name="Lucro líquido" stroke={cores.accent} strokeWidth={2.5} fill={cores.accent} fillOpacity={0} dot={dotPorMargem} />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    )}
+                  </Secao>
+
+                  <Secao titulo="Semana atual" descricao={<span data-f7-periodo="">{weekLabel(semanaHojeISO)}</span>} campo="semana" id="pxf-inicio-semana">
+                    <div className="pxf-linhas">
+                      <LinhaValor icone={<ClipboardList size={14} />} label="Previsto" valor={formatBRL(previstoSemanaHoje)} />
+                      <LinhaValor icone={<TrendingUp size={14} />} label="Realizado" valor={formatBRL(realizadoSemanaHoje)} />
+                      <LinhaValor icone={<Scale size={14} />} label="Ponto de equilíbrio" valor={formatBRL(faturamentoBreakevenSemanal)} destaque />
+                    </div>
+                    <p
+                      data-f7="alerta"
+                      data-ok={realizadoSemanaHoje >= faturamentoBreakevenSemanal ? "1" : "0"}
+                      className={`pxf-alerta ${realizadoSemanaHoje >= faturamentoBreakevenSemanal ? "pxf-alerta--ok" : "pxf-alerta--atencao"}`}
+                    >
+                      {realizadoSemanaHoje >= faturamentoBreakevenSemanal
+                        ? "Essa semana já cobre o ponto de equilíbrio."
+                        : `Faltam ${formatBRL(faturamentoBreakevenSemanal - realizadoSemanaHoje)} pra cobrir o ponto de equilíbrio dessa semana.`}
+                    </p>
+                  </Secao>
+                </div>
+
+                <Secao titulo="Outros indicadores" campo="outros" id="pxf-inicio-outros">
+                  <div className="pxf-indicadores">
+                    <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={funcionariosAtivos.length} />
+                    <LinhaValor icone={<DollarSign size={14} />} label="Custo total funcionários" valor={formatBRL(totalCustoFuncionariosAtivos)} />
+                    <LinhaValor icone={<Clock size={14} />} label="Custo/hora empresa" valor={formatBRL(custoHoraEmpresa)} />
+                    <LinhaValor icone={<Package size={14} />} label="Produtos cadastrados" valor={produtosHook.produtos.filter((p) => p.ativo).length} />
+                    <LinhaValor icone={<Layers size={14} />} label="Custos fixos ativos" valor={formatBRL(totalFixo)} />
+                  </div>
+                </Secao>
+              </>
             )}
           </div>
-
-          <div className="stx-home-grid-2">
-            <div className="stx-section">
-              <p className="stx-panel-title">Semana atual</p>
-              <p className="stx-panel-sub">{weekLabel(semanaHojeISO)}</p>
-              <div className="stx-rateio-line">
-                <span className="l"><ClipboardList size={14} className="stx-indicador-icon" />Previsto</span>
-                <span className="v">{formatBRL(previstoSemanaHoje)}</span>
-              </div>
-              <div className="stx-rateio-line">
-                <span className="l"><TrendingUp size={14} className="stx-indicador-icon" />Realizado</span>
-                <span className="v">{formatBRL(realizadoSemanaHoje)}</span>
-              </div>
-              <div className="stx-rateio-line stx-rateio-highlight">
-                <span className="l"><Scale size={14} className="stx-indicador-icon" />Ponto de equilíbrio</span>
-                <span className="v">{formatBRL(faturamentoBreakevenSemanal)}</span>
-              </div>
-              <p className={`stx-alerta-caixa ${realizadoSemanaHoje >= faturamentoBreakevenSemanal ? "ok" : "alerta"}`}>
-                <TrendingUp size={14} />
-                {realizadoSemanaHoje >= faturamentoBreakevenSemanal
-                  ? "Essa semana já cobre o ponto de equilíbrio."
-                  : `Faltam ${formatBRL(faturamentoBreakevenSemanal - realizadoSemanaHoje)} pra cobrir o ponto de equilíbrio dessa semana.`}
-              </p>
-            </div>
-
-            <div className="stx-section">
-              <p className="stx-panel-title">Outros indicadores</p>
-              <div className="stx-rateio-line">
-                <span className="l"><Users size={14} className="stx-indicador-icon" />Funcionários ativos</span>
-                <span className="v">{funcionariosAtivos.length}</span>
-              </div>
-              <div className="stx-rateio-line">
-                <span className="l"><DollarSign size={14} className="stx-indicador-icon" />Custo total funcionários</span>
-                <span className="v">{formatBRL(totalCustoFuncionariosAtivos)}</span>
-              </div>
-              <div className="stx-rateio-line">
-                <span className="l"><Clock size={14} className="stx-indicador-icon" />Custo/hora empresa</span>
-                <span className="v">{formatBRL(custoHoraEmpresa)}</span>
-              </div>
-              <div className="stx-rateio-line">
-                <span className="l"><Package size={14} className="stx-indicador-icon" />Produtos cadastrados</span>
-                <span className="v">{produtosHook.produtos.filter((p) => p.ativo).length}</span>
-              </div>
-              <div className="stx-rateio-line">
-                <span className="l"><Layers size={14} className="stx-indicador-icon" />Custos fixos ativos</span>
-                <span className="v">{formatBRL(totalFixo)}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        </PrecisionRoot>
       )}
 
       {abaAtiva === "custos" && (

@@ -1,0 +1,114 @@
+/*
+ * Fase 7 (Frentes A e C) — Início executivo e telas financeiras sobre o Sittech Precision UI.
+ * SÓ apresentação: tudo escopado em [data-ui="precision"] + prefixo `pxf-` (nada vaza para o resto do app).
+ * Marca: grafite/neutros na estrutura, verde #30B09B só como acento (CTA, item ativo, confirmação), texto sobre verde preto.
+ */
+
+/* A placa de fundo (canvas) ocupa a área de conteúdo inteira abaixo da barra superior global (mesmo recurso da Visão geral). */
+[data-ui="precision"].pxf-root {
+  margin: -22px -32px -48px;
+  padding: 8px 32px 48px;
+  min-height: calc(100vh - 90px);
+}
+@media (max-width: 767px) {
+  [data-ui="precision"].pxf-root { margin: -18px -20px -40px; padding: 6px 20px 40px; }
+}
+[data-ui="precision"] .pxf-page { display: grid; gap: 14px; min-width: 0; }
+[data-ui="precision"] .pxf-page > .px-ph { padding-bottom: 6px; }
+[data-ui="precision"] .pxf-saudacao { font-size: var(--px-fs-body); color: var(--px-ink-2); }
+[data-ui="precision"] .pxf-saudacao > span { color: var(--px-ink); font-weight: var(--px-fw-semibold); }
+
+/* ---------- tons de texto (vêm da regra existente: corPorMargemPct etc.) ---------- */
+[data-ui="precision"] .pxf-tom-positive { color: var(--px-green-ink); }
+[data-ui="precision"] .pxf-tom-warning { color: var(--px-amber); }
+[data-ui="precision"] .pxf-tom-critical { color: var(--px-red); }
+
+/* ---------- placas e seções ---------- */
+[data-ui="precision"] .pxf-secao { min-width: 0; }
+[data-ui="precision"] .pxf-secao__corpo { display: grid; gap: 12px; min-width: 0; }
+[data-ui="precision"] .pxf-secao .px-sh { margin-bottom: 0; }
+[data-ui="precision"] .pxf-vazio { margin: 0; padding: 18px 0; color: var(--px-ink-3); font-size: var(--px-fs-sm); }
+[data-ui="precision"] .pxf-aviso { background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 14px 18px; }
+[data-ui="precision"] .pxf-aviso [data-testid="aviso-preco-oculto"] { color: var(--px-ink-2) !important; font-size: var(--px-fs-sm) !important; }
+
+/* ---------- linhas rótulo · valor ---------- */
+[data-ui="precision"] .pxf-linhas { display: grid; }
+[data-ui="precision"] .pxf-linha {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid var(--px-rule); font-size: var(--px-fs-body); min-width: 0;
+}
+[data-ui="precision"] .pxf-linha:last-child { border-bottom: 0; }
+[data-ui="precision"] .pxf-linha__l { color: var(--px-ink-2); display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+[data-ui="precision"] .pxf-linha__ic { color: var(--px-ink-3); display: inline-flex; }
+[data-ui="precision"] .pxf-linha__v { font-variant-numeric: tabular-nums; font-weight: var(--px-fw-semibold); white-space: nowrap; color: var(--px-ink); }
+[data-ui="precision"] .pxf-linha--destaque .pxf-linha__l { color: var(--px-ink); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"] .pxf-linha--destaque .pxf-linha__v { font-weight: var(--px-fw-bold); }
+
+/* ---------- alerta da semana (glifo por CSS: a cor nunca é a única pista; texto idêntico ao de antes) ---------- */
+[data-ui="precision"] .pxf-alerta { margin: 0; padding: 10px 12px; border-radius: var(--px-radius-md); font-size: var(--px-fs-sm); line-height: var(--px-lh-body); }
+[data-ui="precision"] .pxf-alerta::before { font-size: 11px; margin-right: 8px; }
+[data-ui="precision"] .pxf-alerta--ok { background: var(--px-green-wash); color: var(--px-green-ink); }
+[data-ui="precision"] .pxf-alerta--ok::before { content: "✓"; }
+[data-ui="precision"] .pxf-alerta--atencao { background: var(--px-amber-wash); color: var(--px-amber); }
+[data-ui="precision"] .pxf-alerta--atencao::before { content: "◆"; }
+
+/* ================= Frente A — Início executivo ================= */
+/* Resultado do mês: placa clara com filete grafite no topo (a Visão geral industrial usa console grafite; aqui não). */
+[data-ui="precision"] .pxf-resumo {
+  display: grid; gap: 18px 0; padding: 20px 0 18px; border-top: 3px solid var(--px-ink);
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-ui="precision"] .pxf-resumo__principal { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 40px; padding: 0 24px; min-width: 0; }
+[data-ui="precision"] .pxf-resumo__principal > .px-metric { min-width: 0; }
+[data-ui="precision"] .pxf-resumo .px-metric__value { overflow-wrap: anywhere; }
+[data-ui="precision"] .pxf-resumo__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 0; border-top: 1px solid var(--px-rule); padding-top: 16px; }
+[data-ui="precision"] .pxf-resumo__stats > * { padding: 0 24px; border-left: 1px solid var(--px-rule); min-width: 0; }
+[data-ui="precision"] .pxf-resumo__stats > :first-child { border-left: 0; }
+[data-ui="precision"] .pxf-resumo__stats .px-metric__value { font-size: var(--px-fs-metric-sm, 24px); }
+@media (min-width: 1500px) {
+  [data-ui="precision"] .pxf-resumo { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.6fr); align-items: end; }
+  [data-ui="precision"] .pxf-resumo__stats { border-top: 0; padding-top: 0; border-left: 1px solid var(--px-rule); }
+  [data-ui="precision"] .pxf-resumo__stats > :first-child { border-left: 0; }
+}
+@media (max-width: 1023px) {
+  [data-ui="precision"] .pxf-resumo__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  [data-ui="precision"] .pxf-resumo__stats > :nth-child(3) { border-left: 0; }
+}
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxf-resumo { padding: 16px 0 14px; }
+  [data-ui="precision"] .pxf-resumo__principal { padding: 0 16px; flex-direction: column; align-items: stretch; }
+  [data-ui="precision"] .pxf-resumo__stats > * { padding: 0 16px; }
+  [data-ui="precision"] .pxf-resumo .px-metric--hero .px-metric__value { font-size: 38px; }
+  [data-ui="precision"] .pxf-resumo .px-metric--lg .px-metric__value { font-size: 28px; }
+  [data-ui="precision"] .pxf-resumo__stats .px-metric__value { font-size: 19px; }
+}
+
+[data-ui="precision"] .pxf-inicio__meio { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1200px) {
+  [data-ui="precision"] .pxf-inicio__meio { grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr); align-items: start; }
+}
+[data-ui="precision"] .pxf-grafico .recharts-wrapper,
+[data-ui="precision"] .pxf-grafico .recharts-legend-item-text { font-family: inherit; }
+
+/* Outros indicadores: faixa de leituras no desktop; lista no celular. */
+[data-ui="precision"] .pxf-indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 0; }
+[data-ui="precision"] .pxf-indicadores .pxf-linha {
+  flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px;
+  border-bottom: 0; border-left: 1px solid var(--px-rule); padding: 2px 18px;
+}
+[data-ui="precision"] .pxf-indicadores .pxf-linha:first-child { border-left: 0; padding-left: 0; }
+[data-ui="precision"] .pxf-indicadores .pxf-linha__l { font-size: var(--px-fs-label); color: var(--px-ink-3); }
+[data-ui="precision"] .pxf-indicadores .pxf-linha__v { font-size: 20px; font-stretch: var(--px-stretch-wide, 110%); }
+@media (max-width: 767px) {
+  [data-ui="precision"] .pxf-indicadores { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  [data-ui="precision"] .pxf-indicadores .pxf-linha {
+    flex-direction: row; justify-content: space-between; align-items: baseline;
+    border-left: 0; padding: 9px 0; border-bottom: 1px solid var(--px-rule);
+  }
+  [data-ui="precision"] .pxf-indicadores .pxf-linha:last-child { border-bottom: 0; }
+  [data-ui="precision"] .pxf-indicadores .pxf-linha__v { font-size: var(--px-fs-body); }
+}
+
+/* Nota informativa (texto idêntico ao de antes; glifo por CSS, fora do texto lido). */
+[data-ui="precision"] .pxf-nota { margin: 0; padding: 10px 14px; border-radius: var(--px-radius-md); background: var(--px-plate-2); color: var(--px-ink-2); font-size: var(--px-fs-sm); line-height: var(--px-lh-body); }
+[data-ui="precision"] .pxf-nota::before { content: "●"; font-size: 9px; margin-right: 8px; color: var(--px-ink-3); vertical-align: 2px; }
