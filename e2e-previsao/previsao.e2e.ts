@@ -6,7 +6,7 @@ import path from "node:path";
 import type { Page, Request } from "@playwright/test";
 import {
   test, expect, abrirPrevisao, irParaSemana, extrairConteudo, estadoDe, PASTA_REF, SEMANAS, rest, semRuidoHistorico,
-  normalizarApresentacao, ordemEsperada, restaurarDados, esperarEstavel, type Conteudo,
+  normalizarApresentacao, ordemEsperada, restaurarDados, esperarEstavel, extrairLinhasPorProduto, MODO_TABELA, type Conteudo, type LinhasPorProduto,
 } from "./comum";
 import { CENARIOS, entrarSimulacao } from "./cenarios";
 
@@ -14,6 +14,29 @@ test.use({ storageState: estadoDe("admin") });
 
 const ref = (nome: string) => JSON.parse(fs.readFileSync(path.join(PASTA_REF, `${nome}.json`), "utf8")) as Conteudo & { extras?: Record<string, string[]> };
 const comparavel = (c: Conteudo) => normalizarApresentacao(semRuidoHistorico(c));
+
+// Tabela integrada (04/12): régua POR PRODUTO gravada uma vez no código de base 635c457 (antes-tabela.e2e.ts, pasta fora do Git)
+const PASTA_TABELA = process.env.E2E_PASTA_TABELA || path.join(__dirname, "referencia-tabela");
+const refTabela = (nome: string) => JSON.parse(fs.readFileSync(path.join(PASTA_TABELA, `${nome}.json`), "utf8")) as { porProduto: LinhasPorProduto };
+const ordenado = (l: string[]) => [...l].sort();
+function tirarUma(lista: string[], t: string) { const i = lista.indexOf(t); if (i >= 0) lista.splice(i, 1); }
+/**
+ * Conteúdo da lista "Itens previstos" + tabela de andamento (base) × tabela integrada (nova):
+ *  1. por produto: os tokens da linha integrada = tokens da entrada da lista + tokens da linha de andamento (sem o nome repetido);
+ *  2. mesma ordem dos produtos; mesmo "Produzido fora da previsão";
+ *  3. o bloco inteiro como multiconjunto: itens + andamento da referência da integração, menos o título repetido "Itens previstos" da
+ *     tabela de andamento e o nome repetido em cada linha de andamento (agora uma linha só por produto).
+ */
+async function conferirTabelaIntegrada(page: Page, nome: string, antes: Conteudo, depois: Conteudo) {
+  const base = refTabela(nome).porProduto;
+  const agora = await extrairLinhasPorProduto(page);
+  expect.soft(agora.ordem, "mesma ordem dos produtos").toEqual(base.ordem);
+  expect.soft(agora.linhas, "conteúdo por produto").toEqual(base.linhas);
+  expect.soft(agora.fora, "produzido fora da previsão").toEqual(base.fora);
+  const esperado = [...(antes.blocos.itens || []), ...(antes.blocos.andamento || [])];
+  if (antes.blocos.andamento) { tirarUma(esperado, "Itens previstos"); for (const n of base.ordem) tirarUma(esperado, n); }
+  expect.soft(ordenado(depois.blocos.itens || []), "bloco itens (multiconjunto)").toEqual(ordenado(esperado));
+}
 
 /** Escrita no banco = POST/PATCH/PUT/DELETE em tabela, ou RPC de gravação (upsert_*, previsao_produto_* (encerrar/reabrir), registrar_*). */
 const ehEscrita = (r: Request) => {
@@ -40,7 +63,11 @@ for (const c of CENARIOS) {
     const antes = comparavel(ref(c.nome));
     expect(depois.ordem, "mesmos blocos, agrupados por domínio").toEqual(ordemEsperada(antes.ordem));
     // soft (integração 03/12): compara TODOS os blocos e lista cada diferença, em vez de parar no primeiro
-    for (const b of antes.ordem) expect.soft(depois.blocos[b], `bloco ${b}`).toEqual(antes.blocos[b]);
+    for (const b of antes.ordem) {
+      if (MODO_TABELA && (b === "itens" || b === "andamento")) continue; // conferidos por produto, abaixo
+      expect.soft(depois.blocos[b], `bloco ${b}`).toEqual(antes.blocos[b]);
+    }
+    if (MODO_TABELA) await conferirTabelaIntegrada(page, c.nome, antes, depois);
     if (c.extras) expect(await c.extras(page)).toEqual(ref(c.nome).extras);
     expect(escritas, "abrir e navegar não grava nada").toEqual([]);
     await ctx.close();
@@ -60,7 +87,12 @@ test("perfil sem a permissão Previsão: mesma mensagem; erro de carga: mesma me
   const d = comparavel(await extrairConteudo(p2));
   const a = comparavel(ref("admin-erro-carga"));
   expect(d.ordem).toEqual(ordemEsperada(a.ordem));
-  for (const b of a.ordem) expect(d.blocos[b], `bloco ${b}`).toEqual(a.blocos[b]);
+  for (const b of a.ordem) if (!(MODO_TABELA && (b === "itens" || b === "andamento"))) expect(d.blocos[b], `bloco ${b}`).toEqual(a.blocos[b]);
+  if (MODO_TABELA) { // sem régua por produto para este caso: o bloco inteiro como multiconjunto (nome repetido = produtos da tabela)
+    const esperado = [...(a.blocos.itens || []), ...(a.blocos.andamento || [])];
+    if (a.blocos.andamento) { tirarUma(esperado, "Itens previstos"); for (const n of (await extrairLinhasPorProduto(p2)).ordem) tirarUma(esperado, n); }
+    expect(ordenado(d.blocos.itens || [])).toEqual(ordenado(esperado));
+  }
   expect(await p2.locator("[data-pv=erros] [role=alert]").count()).toBeGreaterThan(0);
   await ctx2.close();
 });
@@ -70,7 +102,7 @@ test("rotas alternativas: indicador indisponível é role=status e o Possível n
   await irParaSemana(page, SEMANAS.rotas);
   const ind = page.locator("[data-pv=painel] [data-indicador-indisponivel]");
   await expect(ind.first()).toHaveAttribute("role", "status");
-  await expect(page.locator("[data-pv=painel] .pxpv-painel__dom[data-dominio=capacidade] .pxpv-leitura__v")).toHaveText("—");
+  await expect(page.locator("[data-pv=painel] :is(.pxpv-painel__dom, .pxpv-kpi)[data-dominio=capacidade] .pxpv-leitura__v")).toHaveText("—");
   await expect(page.locator("[data-pv=painel]")).toContainText("estimativa indisponível");
   // a régua de capacidade não mostra percentual inventado: sem valor quando o Possível é desconhecido
   await expect(page.locator("[data-pv=painel] .pxpv-leitura__v", { hasText: /^0$/ })).toHaveCount(0);
@@ -120,7 +152,7 @@ test.describe("gravação (semana vazia 21/12, dados restaurados ao final)", () 
     const maqAntes = (await itensPrevistos())[0].previsao_item_maquinas.length;
 
     // editar: quantidade 1500 e alternar uma máquina da etapa
-    await painelItens(page).locator(".stx-entry", { hasText: "Sintético P — Simples" }).getByTitle("Editar").click();
+    await painelItens(page).locator(":is(.stx-entry, [data-pv-linha])", { hasText: "Sintético P — Simples" }).getByTitle("Editar").click();
     await page.getByPlaceholder("Ex: 10").first().fill("1500");
     const chips = page.locator(".stx-maquina-chip input[type=checkbox]:not(:disabled)");
     const estado0 = await chips.first().isChecked();
@@ -132,14 +164,14 @@ test.describe("gravação (semana vazia 21/12, dados restaurados ao final)", () 
 
     // encerrar: confirmação nativa + motivo (mesmo fluxo de antes)
     page.once("dialog", (d) => { expect(d.type()).toBe("confirm"); d.accept(); page.once("dialog", (d2) => { expect(d2.type()).toBe("prompt"); d2.accept("motivo e2e fase5"); }); });
-    await painelItens(page).locator(".stx-entry", { hasText: "Sintético P — Simples" }).getByTitle(/^Encerrar este produto/).click();
+    await painelItens(page).locator(":is(.stx-entry, [data-pv-linha])", { hasText: "Sintético P — Simples" }).getByTitle(/^Encerrar este produto/).click();
     await expect.poll(async () => (await ler()).previsao_encerramentos.map((e) => [e.motivo, e.quantidade_original])).toEqual([["motivo e2e fase5", 1500]]);
     await esperarEstavel(page);
 
     // excluir: outro item, criado e removido
     await novoItem(page, "Sintético P — Gargalo", "300");
     await expect.poll(async () => (await itensPrevistos()).length).toBe(2);
-    await painelItens(page).locator(".stx-entry", { hasText: "Sintético P — Gargalo" }).getByTitle("Excluir").click();
+    await painelItens(page).locator(":is(.stx-entry, [data-pv-linha])", { hasText: "Sintético P — Gargalo" }).getByTitle("Excluir").click();
     await expect.poll(async () => (await itensPrevistos()).map((i) => i.produto_nome)).toEqual(["Sintético P — Simples"]);
   });
 
@@ -199,10 +231,28 @@ test.describe("simulação (semana 14/12, dados restaurados ao final)", () => {
     await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").fill("2000");
     await page.waitForTimeout(500);
     expect(escritas).toEqual([]);
+    // refino (Fase 5b): o estado da faixa diz que é simulação; recalcular (nova quantidade) e "Ajustar para capacidade" dentro da
+    // simulação mudam só a quantidade simulada — o banco continua com a quantidade gravada até o clique em "Aplicar simulação"
+    await expect(page.locator(".pxpv-estado")).toHaveText(/Simulação · não gravada/);
+    await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").fill("90000");
+    await page.waitForTimeout(500);
+    const exp = page.locator(".stx-prev-status button.stx-status-header", { hasText: "Expandir" });
+    if (await exp.count()) await exp.first().click();
+    await page.getByRole("button", { name: "AJUSTAR PARA CAPACIDADE" }).click();
+    await page.locator(".stx-modal-card").getByRole("button", { name: /Aplicar|Ajustar|Confirmar/ }).last().click();
+    await page.waitForTimeout(500);
+    const ajustada = await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").inputValue();
+    expect(Number(ajustada)).toBeLessThan(90000); // o ajuste agiu sobre a simulação…
+    expect(escritas).toEqual([]); // …sem nenhuma gravação
+    expect(await qtdGargalo()).toBe(q0); // conferido no banco
+    await page.getByLabel("Quantidade simulada de Sintético P — Gargalo").fill("2000");
+    await page.waitForTimeout(500);
+    expect(await qtdGargalo()).toBe(q0);
     page.on("dialog", (d) => d.accept());
     await page.getByRole("button", { name: "Aplicar simulação" }).click();
     await expect.poll(qtdGargalo, { timeout: 30_000 }).toBe(2000);
     expect(escritas.length).toBeGreaterThan(0);
+    await expect(page.locator(".pxpv-estado")).toHaveText(/Dados gravados/);
   });
 });
 
