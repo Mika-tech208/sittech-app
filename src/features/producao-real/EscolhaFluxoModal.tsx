@@ -4,6 +4,8 @@
 // fluxos hoje suportados. Nada é gravado aqui, só decide qual formulário
 // abrir em seguida.
 
+import { useId } from "react";
+
 export interface EscolhaFluxoModalProps {
   maquinaNome: string;
   periodoNome: string;
@@ -16,11 +18,13 @@ export interface EscolhaFluxoModalProps {
 export default function EscolhaFluxoModal({
   maquinaNome, periodoNome, periodoHorario, onRegistrarProducao, onSemProducao, onFechar,
 }: EscolhaFluxoModalProps) {
+  // Fase 8 / Frente A (A13): o cartão é anunciado como diálogo modal, com o título como nome. Nada muda no comportamento.
+  const idTitulo = useId();
   return (
     <div className="stx-modal-backdrop" onClick={onFechar}>
-      <div className="stx-ap-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div className="stx-ap-modal-card" role="dialog" aria-modal="true" aria-labelledby={idTitulo} onClick={(e) => e.stopPropagation()}>
         <p className="stx-ap-modal-eyebrow">{maquinaNome} · {periodoNome} · {periodoHorario}</p>
-        <p className="stx-ap-modal-title">O que aconteceu neste período?</p>
+        <p className="stx-ap-modal-title" id={idTitulo}>O que aconteceu neste período?</p>
 
         <div className="stx-ap-choice-actions">
           <button type="button" className="stx-ap-choice-btn primario" onClick={onRegistrarProducao}>Registrar produção</button>

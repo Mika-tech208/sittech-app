@@ -22,7 +22,7 @@ export default function RecursoPressionadoCard({ recurso, indisponivel = false }
     <Plate className="pxvg-gar" aria-label="Recurso mais pressionado">
       <SectionHeader
         title="Recurso mais pressionado"
-        action={<Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real/validacao-previsao")}>Ver →</Button>}
+        action={<Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real/validacao-previsao")}>Ver <span aria-hidden="true">→</span></Button>}
       />
 
       {indisponivel ? (

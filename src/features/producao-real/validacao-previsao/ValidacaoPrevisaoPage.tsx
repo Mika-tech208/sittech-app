@@ -38,7 +38,7 @@ import { temPermissao } from "@/lib/permissoes";
 import { formatBRL, setModoPrivadoAtivo, toNumber } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
-import { PrecisionRoot, PageHeader } from "@/components/precision";
+import { PrecisionRoot, PageHeader, LoadingState, Alert } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
 import "@/features/producao-real/analise.css";
 
@@ -192,21 +192,22 @@ export default function ValidacaoPrevisaoPage() {
           />
           {/* Precision UI (Fase 7 / Frente B): só o conteúdo da tela fica no escopo do design system; o tema é o mesmo do app. */}
           <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxan-root pxan-validacao">
-          <PageHeader title="Validação da Previsão" />
+          <PageHeader
+            title="Validação da Previsão"
+            subtitle="Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa."
+          />
 
-          <p className="stx-panel-sub" style={{ marginBottom: 8 }}>
-            Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.
-          </p>
-
-          {janelaHook.erro && <p className="stx-save-error">{janelaHook.erro}</p>}
+          {janelaHook.erro && (
+            <div data-campo="erro"><Alert tone="critical" live="assertive" className="pxan-alerta">{janelaHook.erro}</Alert></div>
+          )}
 
           {janelaHook.loading ? (
-            <div className="stx-empty">Carregando…</div>
+            <LoadingState label="Carregando…" className="stx-empty" />
           ) : (
             <>
               <ResumoSemanaCards resultado={resultado} />
 
-              <div className="stx-ind-tabs" style={{ marginTop: 12 }}>
+              <div className="stx-ind-tabs" role="group" aria-label="Visão" style={{ marginTop: 12 }}>
                 {VISOES.map((v) => (
                   <button key={v.key} type="button" className={`stx-ind-tab ${visao === v.key ? "active" : ""}`} aria-pressed={visao === v.key} onClick={() => setVisao(v.key)}>
                     {v.label}

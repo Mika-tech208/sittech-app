@@ -43,7 +43,7 @@ import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
-import { PrecisionRoot, PageHeader } from "@/components/precision";
+import { PrecisionRoot, PageHeader, SectionHeader, LoadingState, Alert } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
 import "@/features/producao-real/analise.css";
 
@@ -213,32 +213,35 @@ export default function DesviosPage() {
           />
           {/* Precision UI (Fase 7 / Frente B): só o conteúdo da tela fica no escopo do design system; o tema é o mesmo do app. */}
           <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxan-root pxan-desvios">
-          <PageHeader title="Desvios" />
+          <PageHeader
+            title="Desvios"
+            subtitle="Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais."
+          />
 
           <div className="stx-pr-filtros-painel">
             <div className="stx-pr-filtros-grid">
               <div>
-                <label className="stx-label">Tipo de desvio</label>
-                <select className="stx-select" value={domFiltro} onChange={(e) => setDomFiltro(e.target.value as DominioDesvio | "")}>
+                <label className="stx-label" htmlFor="pxdv-f-tipo">Tipo de desvio</label>
+                <select id="pxdv-f-tipo" className="stx-select" value={domFiltro} onChange={(e) => setDomFiltro(e.target.value as DominioDesvio | "")}>
                   {DOMINIOS.map((d) => <option key={d.key} value={d.key}>{d.label}</option>)}
                 </select>
               </div>
               <div>
-                <label className="stx-label">Severidade</label>
-                <select className="stx-select" value={sevFiltro} onChange={(e) => setSevFiltro(e.target.value as SeveridadeDesvio | "")}>
+                <label className="stx-label" htmlFor="pxdv-f-sev">Severidade</label>
+                <select id="pxdv-f-sev" className="stx-select" value={sevFiltro} onChange={(e) => setSevFiltro(e.target.value as SeveridadeDesvio | "")}>
                   {SEVERIDADES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
                 </select>
               </div>
               <div>
-                <label className="stx-label">Produto</label>
-                <select className="stx-select" value={produtoFiltro} onChange={(e) => setProdutoFiltro(e.target.value)}>
+                <label className="stx-label" htmlFor="pxdv-f-produto">Produto</label>
+                <select id="pxdv-f-produto" className="stx-select" value={produtoFiltro} onChange={(e) => setProdutoFiltro(e.target.value)}>
                   <option value="">Todos</option>
                   {produtosHook.produtos.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
                 </select>
               </div>
               <div>
-                <label className="stx-label">Máquina</label>
-                <select className="stx-select" value={maquinaFiltro} onChange={(e) => setMaquinaFiltro(e.target.value)}>
+                <label className="stx-label" htmlFor="pxdv-f-maquina">Máquina</label>
+                <select id="pxdv-f-maquina" className="stx-select" value={maquinaFiltro} onChange={(e) => setMaquinaFiltro(e.target.value)}>
                   <option value="">Todas</option>
                   {maquinasHook.maquinas.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
                 </select>
@@ -249,17 +252,19 @@ export default function DesviosPage() {
             </p>
           </div>
 
-          {desviosHook.erro && <p className="stx-save-error">{desviosHook.erro}</p>}
+          {desviosHook.erro && (
+            <div data-campo="erro"><Alert tone="critical" live="assertive" className="pxan-alerta">{desviosHook.erro}</Alert></div>
+          )}
 
           {desviosHook.loading ? (
-            <div className="stx-empty">Carregando…</div>
+            <LoadingState label="Carregando…" className="stx-empty" />
           ) : (
             <>
               <ResumoDesviosCards incidentes={incidentesFiltrados} />
-              <div className="stx-section">
-                <p className="stx-panel-title">Fila de atenção</p>
+              <section className="stx-section pxdv-fila-secao" aria-labelledby="pxdv-fila-titulo">
+                <SectionHeader id="pxdv-fila-titulo" title="Fila de atenção" count={`${incidentesFiltrados.length.toLocaleString("pt-BR")} ${incidentesFiltrados.length === 1 ? "situação" : "situações"}`} />
                 <FilaDesvios incidentes={incidentesFiltrados} />
-              </div>
+              </section>
             </>
           )}
           </PrecisionRoot>

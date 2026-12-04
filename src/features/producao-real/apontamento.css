@@ -66,13 +66,15 @@
 
 [data-ui="precision"] .pxap-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
 [data-ui="precision"] .stx-ap-btn-ocorrencia {
-  font: inherit; font-size: 16px; font-weight: var(--px-fw-bold); color: #FFFFFF; background: #B42318; border: 0;
+  font: inherit; font-size: 16px; font-weight: var(--px-fw-bold); color: var(--px-on-red); background: var(--px-red); border: 0;
   border-radius: var(--px-radius-md); min-height: var(--pxap-crit); padding: 0 24px; cursor: pointer; flex: 1 1 260px;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
 }
-[data-ui="precision"] .stx-ap-btn-ocorrencia:hover { background: #C42A1E; }
+[data-ui="precision"] .stx-ap-btn-ocorrencia:hover { background: color-mix(in srgb, var(--px-red) 90%, var(--px-on-red)); }
 [data-ui="precision"] .stx-ap-btn-ocorrencia:active { transform: translateY(var(--px-pressed-shift)); }
-[data-ui="precision"] .stx-ap-btn-ocorrencia:focus-visible { outline-color: #F4F4F1; outline-offset: 3px; }
+[data-ui="precision"] .stx-ap-btn-ocorrencia:focus-visible { outline-color: var(--px-console-ink); outline-offset: 3px; }
+/* Fase 8 / Frente A (A10): cores do botão de ocorrência pelos tokens (no tema claro o resultado é o mesmo #B42318/#FFFFFF/#F4F4F1;
+   no escuro segue o vermelho do tema, como .stx-ap-btn-danger.solido). O hover deriva do próprio token. */
 [data-ui="precision"] .pxap-console .stx-ap-btn-primary {
   flex: 1 1 260px; background: transparent; color: var(--px-console-ink); border: var(--px-border-hair) solid var(--px-console-rule);
   min-height: var(--pxap-crit); font-size: var(--px-fs-sm); letter-spacing: 0.03em; padding: 0 18px;

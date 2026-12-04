@@ -36,7 +36,11 @@ export default function ListaFuncionarios({
           style={{ gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr", cursor: "pointer" }}
           onClick={() => onSelecionar(f.funcionarioId)}
         >
-          <span style={{ fontFamily: "inherit" }}>{f.funcionarioNome}</span>
+          {/* Fase 8 / Frente A (FP7): o nome é um botão de verdade, para abrir a análise pelo teclado. O clique continua
+              sendo tratado pela linha (o evento do botão sobe até ela), então não há chamada dupla nem regra nova. */}
+          <span style={{ fontFamily: "inherit" }}>
+            <button type="button" className="pxan-linha-btn" aria-label={`Ver análise de ${f.funcionarioNome}`}>{f.funcionarioNome}</button>
+          </span>
           <span>{f.cobertura.quantidadeProdutos}</span>
           <span>{f.cobertura.quantidadeOperacoes}</span>
           <span>{f.cobertura.quantidadeMaquinas}</span>

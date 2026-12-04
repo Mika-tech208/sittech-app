@@ -37,7 +37,7 @@ export default function CardsSinais({
         const periodosComSinal = s.persistencia.percentual !== null ? Math.round((s.persistencia.percentual / 100) * s.amostraFuncionario.periodos) : null;
         return (
           <div key={s.id} className="stx-queue-item">
-            <span className={`stx-performance-badge ${polaridade === "atencao" ? "critico" : "atingido"}`}>
+            <span className={`stx-performance-badge ${polaridade === "atencao" ? "atencao" : "atingido"}`}>
               {polaridade === "atencao" ? "Atenção" : "Destaque positivo"}
             </span>
             <p className="stx-panel-title" style={{ marginTop: 6 }}>{s.funcionarioNome}</p>

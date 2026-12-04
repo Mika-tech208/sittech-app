@@ -213,23 +213,276 @@
   [data-ui="precision"].pxan-root .stx-capacidade-reais-valor { font-size: var(--px-fs-h2); }
 }
 
-/* ---------- Desvios: marcador lateral e glifo por severidade (texto do selo continua o mesmo; glifo fora do texto) ---------- */
-[data-ui="precision"].pxan-desvios .stx-section > div > .stx-queue-item { padding-left: 14px; padding-right: 8px; }
-[data-ui="precision"].pxan-desvios .stx-queue-item:has(> div > div > .stx-performance-badge.critico) { box-shadow: inset 3px 0 0 var(--px-red); }
-[data-ui="precision"].pxan-desvios .stx-queue-item:has(> div > div > .stx-performance-badge.atencao) { box-shadow: inset 3px 0 0 var(--px-amber); }
-[data-ui="precision"].pxan-desvios .stx-queue-item:has(> div > div > .stx-performance-badge.informativo) { box-shadow: inset 3px 0 0 var(--px-rule-2); }
-[data-ui="precision"].pxan-desvios .stx-performance-badge.critico::before { content: "▲"; font-size: 9px; }
-[data-ui="precision"].pxan-desvios .stx-performance-badge.atencao::before { content: "◆"; font-size: 9px; }
-[data-ui="precision"].pxan-desvios .stx-performance-badge:is(.informativo, .indisponivel)::before { content: "●"; font-size: 8px; }
-/* detalhe aberto (evidências): bloco recuado em faixa clara, sem 2º marcador */
-[data-ui="precision"].pxan-desvios .stx-queue-item .stx-queue-item { box-shadow: none; padding: 10px 0 4px; }
-
-/* ---------- Validação da previsão: a lista de produtos programados vira placa; marcador lateral pelo estado já calculado ---------- */
-[data-ui="precision"].pxan-validacao > .stx-panel-sub:first-of-type { margin: -4px 0 14px; color: var(--px-ink-2); }
-[data-ui="precision"].pxan-validacao .stx-ind-tabs + div > div:has(> .stx-queue-item) {
-  background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 6px var(--px-plate-pad);
+/* ---------- Fase 8 / Frente C: indicador indisponível ("—" + motivo curto, nunca 0) — mesmo padrão da Previsão ---------- */
+[data-ui="precision"].pxan-root .pxan-na { display: inline-flex; align-items: baseline; gap: 6px; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-root .pxan-na__traco { color: var(--px-ink-2); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"].pxan-root .pxan-na__motivo { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); letter-spacing: 0; font-stretch: 100%; }
+[data-ui="precision"].pxan-root .pxan-alerta { margin: 0 0 14px; }
+[data-ui="precision"].pxan-root .px-state.stx-empty { display: grid; justify-items: center; gap: 4px; }
+[data-ui="precision"].pxan-root .px-state--loading.stx-empty { display: flex; }
+/* mensagem oficial de rotas alternativas (texto exato): faixa neutra, frase em caixa normal (só CSS) */
+[data-ui="precision"].pxan-validacao [data-indicador-indisponivel]:not(span) {
+  display: block; margin: 8px 0; padding: 9px 12px 9px 14px; border-radius: var(--px-radius-md); background: var(--px-plate-2);
+  border-left: 3px solid var(--px-ink-3); color: var(--px-ink-2) !important; font-size: var(--px-fs-sm); line-height: 1.45; text-transform: lowercase;
 }
-[data-ui="precision"].pxan-validacao .stx-queue-item:has(> div > div > .stx-performance-badge.critico) { box-shadow: inset 3px 0 0 var(--px-red); padding-left: 12px; }
-[data-ui="precision"].pxan-validacao .stx-queue-item:has(> div > div > .stx-performance-badge.atencao) { box-shadow: inset 3px 0 0 var(--px-amber); padding-left: 12px; }
-[data-ui="precision"].pxan-validacao .stx-queue-item:has(> div > div > .stx-performance-badge.atingido) { box-shadow: inset 3px 0 0 var(--px-green); padding-left: 12px; }
-[data-ui="precision"].pxan-validacao .stx-ind-tabs + div > div > .stx-queue-item { padding-left: 12px; padding-right: 4px; }
+[data-ui="precision"].pxan-validacao [data-indicador-indisponivel]:not(span)::first-letter { text-transform: uppercase; }
+[data-ui="precision"].pxan-validacao [data-indicador-indisponivel] > span { text-transform: none; color: var(--px-ink-2); }
+
+/* ---------- Desvios (Fase 8 / Frente C): Situação → Recurso/produto → Comparação → Evidência → Confiança → Ações ---------- */
+[data-ui="precision"].pxan-desvios .pxdv-resumo__faixa { margin-top: 4px; }
+[data-ui="precision"].pxan-desvios .pxdv-resumo__faixa > :first-child { padding-left: 0; border-left: 0; }
+[data-ui="precision"].pxan-desvios .pxdv-fila-secao .px-sh { padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-desvios .pxdv-fila { list-style: none; margin: 0; padding: 0; }
+[data-ui="precision"].pxan-desvios .pxdv-item { padding: 14px 8px 14px 16px; border-top: 1px solid var(--px-rule); box-shadow: inset 3px 0 0 var(--px-rule-2); }
+[data-ui="precision"].pxan-desvios .pxdv-item:first-child { border-top: 0; }
+[data-ui="precision"].pxan-desvios .pxdv-item[data-sev="critico"] { box-shadow: inset 3px 0 0 var(--px-red); }
+[data-ui="precision"].pxan-desvios .pxdv-item[data-sev="atencao"] { box-shadow: inset 3px 0 0 var(--px-amber); }
+[data-ui="precision"].pxan-desvios .pxdv-item__cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+[data-ui="precision"].pxan-desvios .pxdv-item__corpo { flex: 1; min-width: 0; }
+[data-ui="precision"].pxan-desvios .pxdv-item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; }
+[data-ui="precision"].pxan-desvios .pxdv-chip {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: var(--px-radius-xs); background: var(--px-plate-2);
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); line-height: 1.6;
+}
+[data-ui="precision"].pxan-desvios .pxdv-item__titulo {
+  margin: 0 0 6px; font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); color: var(--px-ink); line-height: 1.3; letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+[data-ui="precision"].pxan-desvios .pxdv-item__linha { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 2px 0 0; font-size: var(--px-fs-sm); color: var(--px-ink); line-height: 1.45; }
+[data-ui="precision"].pxan-desvios .pxdv-rotulo { flex: 0 0 auto; min-width: 190px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); letter-spacing: 0.02em; line-height: 1.9; }
+[data-ui="precision"].pxan-desvios .pxdv-item__acao { flex: 0 0 auto; }
+
+/* detalhe aberto */
+[data-ui="precision"].pxan-desvios .pxdv-det { margin: 12px 0 2px; padding: 12px 14px 14px; background: var(--px-plate-2); border-radius: var(--px-radius-md); }
+[data-ui="precision"].pxan-desvios .pxdv-det__nota { margin: 0 0 10px; font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.5; max-width: 110ch; }
+[data-ui="precision"].pxan-desvios .pxdv-det__nota strong { color: var(--px-ink); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"].pxan-desvios .pxdv-det__grupo {
+  margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--px-rule-2);
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--px-ink-2);
+}
+[data-ui="precision"].pxan-desvios .pxdv-bloco + .pxdv-bloco, [data-ui="precision"].pxan-desvios .pxdv-det__grupo + .pxdv-bloco { margin-top: 12px; }
+[data-ui="precision"].pxan-desvios .pxdv-det__efeitos .pxdv-bloco { padding: 12px 0 0; }
+[data-ui="precision"].pxan-desvios .pxdv-det__efeitos .pxdv-bloco + .pxdv-bloco { border-top: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-desvios .pxdv-bloco__titulo { margin: 0 0 8px; font-size: var(--px-fs-body); font-weight: var(--px-fw-semibold); color: var(--px-ink); line-height: 1.35; overflow-wrap: anywhere; }
+[data-ui="precision"].pxan-desvios .pxdv-campos { display: grid; gap: 10px; margin: 0; }
+[data-ui="precision"].pxan-desvios .pxdv-campo { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; }
+[data-ui="precision"].pxan-desvios .pxdv-campo__rotulo { font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--px-ink-2); line-height: 1.5; }
+[data-ui="precision"].pxan-desvios .pxdv-campo__ressalva { display: block; margin-top: 2px; font-weight: var(--px-fw-medium); letter-spacing: 0; text-transform: none; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-desvios .pxdv-campo__valor { margin: 0; min-width: 0; font-size: var(--px-fs-sm); color: var(--px-ink); line-height: 1.5; }
+[data-ui="precision"].pxan-desvios .pxdv-janela { margin: 0 0 2px; font-size: var(--px-fs-xs); color: var(--px-ink-2); }
+[data-ui="precision"].pxan-desvios .pxdv-valores {
+  margin: 0; font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); font-stretch: 110%; color: var(--px-ink); font-variant-numeric: tabular-nums; line-height: 1.3;
+}
+[data-ui="precision"].pxan-desvios .pxdv-valores__ref { color: var(--px-ink-2); }
+[data-ui="precision"].pxan-desvios .pxdv-valores__delta { font-size: var(--px-fs-sm); font-weight: var(--px-fw-medium); font-stretch: 100%; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-desvios .pxdv-sub { margin: 2px 0 0; font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.5; max-width: 100ch; }
+[data-ui="precision"].pxan-desvios .pxdv-lista { margin: 0; padding-left: 18px; max-width: 110ch; }
+[data-ui="precision"].pxan-desvios .pxdv-lista li + li { margin-top: 4px; }
+[data-ui="precision"].pxan-desvios .pxdv-lista__valor { font-weight: var(--px-fw-semibold); font-variant-numeric: tabular-nums; }
+[data-ui="precision"].pxan-desvios .pxdv-lista__fonte { color: var(--px-ink-2); font-size: var(--px-fs-xs); }
+[data-ui="precision"].pxan-desvios [data-confianca="estimativa"] { font-weight: var(--px-fw-semibold); }
+[data-ui="precision"].pxan-desvios .pxdv-det__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--px-rule-2); }
+
+/* ---------- Validação da previsão (Fase 8 / Frente C) ---------- */
+[data-ui="precision"].pxan-validacao .pxvp-resumo__tempo { display: grid; grid-template-columns: minmax(180px, max-content) minmax(0, 1fr); gap: 6px 28px; align-items: end; margin-bottom: 12px; }
+[data-ui="precision"].pxan-validacao .pxvp-resumo__tempo .stx-panel-sub { margin: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-resumo__faixa { padding-top: 12px; border-top: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-validacao .pxvp-resumo__faixa > :first-child { padding-left: 0; border-left: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-estado { display: inline-flex; align-items: center; gap: 5px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.03em; text-transform: uppercase; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-validacao .pxvp-estado b { font-size: 10px; }
+[data-ui="precision"].pxan-validacao .pxvp-estado--positivo { color: var(--px-green-ink); }
+[data-ui="precision"].pxan-validacao .pxvp-estado--atencao { color: var(--px-amber); }
+[data-ui="precision"].pxan-validacao .pxvp-estado--critico { color: var(--px-red); }
+[data-ui="precision"].pxan-validacao .pxvp-lista { background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 8px var(--px-plate-pad); }
+[data-ui="precision"].pxan-validacao .pxvp-lista__aviso { padding: 4px 0 6px; }
+[data-ui="precision"].pxan-validacao .pxvp-itens { list-style: none; margin: 0; padding: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-item { padding: 14px 4px 14px 14px; border-top: 1px solid var(--px-rule); box-shadow: inset 3px 0 0 var(--px-rule-2); }
+[data-ui="precision"].pxan-validacao .pxvp-item:first-child { border-top: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-item[data-tom="critico"] { box-shadow: inset 3px 0 0 var(--px-red); }
+[data-ui="precision"].pxan-validacao .pxvp-item[data-tom="atencao"] { box-shadow: inset 3px 0 0 var(--px-amber); }
+[data-ui="precision"].pxan-validacao .pxvp-item[data-tom="positivo"] { box-shadow: inset 3px 0 0 var(--px-green); }
+[data-ui="precision"].pxan-validacao .pxvp-item__cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+[data-ui="precision"].pxan-validacao .pxvp-item__corpo { flex: 1; min-width: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-item__meta { margin: 0 0 4px; }
+[data-ui="precision"].pxan-validacao .pxvp-item__titulo { margin: 0 0 8px; font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); color: var(--px-ink); line-height: 1.3; }
+[data-ui="precision"].pxan-validacao .pxvp-leituras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 0; margin: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-leitura { padding: 0 14px; border-left: 1px solid var(--px-rule); min-width: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-leitura:first-child { padding-left: 0; border-left: 0; }
+[data-ui="precision"].pxan-validacao .pxvp-leitura__rotulo { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); line-height: 1.3; min-height: 2.6em; display: flex; align-items: flex-end; }
+[data-ui="precision"].pxan-validacao .pxvp-leitura__valor {
+  margin: 2px 0 0; font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); font-stretch: 110%; color: var(--px-ink); font-variant-numeric: tabular-nums; line-height: 1.25;
+}
+[data-ui="precision"].pxan-validacao .pxvp-leitura__valor .pxan-na { flex-wrap: wrap; }
+[data-ui="precision"].pxan-validacao .pxvp-item__acao { flex: 0 0 auto; }
+[data-ui="precision"].pxan-validacao .pxvp-det { margin: 12px 0 2px; padding: 12px 14px 14px; background: var(--px-plate-2); border-radius: var(--px-radius-md); }
+[data-ui="precision"].pxan-validacao .pxvp-det [data-indicador-indisponivel]:not(span) { background: var(--px-plate); }
+[data-ui="precision"].pxan-validacao .pxvp-linhas { display: grid; gap: 6px; margin: 0 0 10px; }
+[data-ui="precision"].pxan-validacao .pxvp-linha { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: 2px 16px; align-items: baseline; font-size: var(--px-fs-sm); }
+[data-ui="precision"].pxan-validacao .pxvp-linha__rotulo { color: var(--px-ink-2); }
+[data-ui="precision"].pxan-validacao .pxvp-linha__rotulo strong { color: var(--px-ink); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"].pxan-validacao .pxvp-linha__valor { margin: 0; color: var(--px-ink); font-variant-numeric: tabular-nums; }
+[data-ui="precision"].pxan-validacao .pxvp-linha__valor > [data-campo="v"] { font-weight: var(--px-fw-semibold); }
+[data-ui="precision"].pxan-validacao .pxvp-linha__nota { color: var(--px-ink-2); }
+[data-ui="precision"].pxan-validacao .pxvp-det__bloco { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--px-rule-2); }
+[data-ui="precision"].pxan-validacao .pxvp-det__titulo { margin: 0 0 4px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-validacao .pxvp-det__ressalva { font-weight: var(--px-fw-medium); letter-spacing: 0; text-transform: none; }
+[data-ui="precision"].pxan-validacao .pxvp-det__na { margin: 0; font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"].pxan-validacao .pxvp-det__lista, [data-ui="precision"].pxan-validacao .pxvp-evid { margin: 0; padding-left: 18px; font-size: var(--px-fs-sm); color: var(--px-ink); line-height: 1.5; max-width: 110ch; }
+[data-ui="precision"].pxan-validacao .pxvp-det__lista li + li, [data-ui="precision"].pxan-validacao .pxvp-evid li + li { margin-top: 4px; }
+[data-ui="precision"].pxan-validacao .pxvp-det__fonte { color: var(--px-ink-2); font-size: var(--px-fs-xs); }
+[data-ui="precision"].pxan-validacao .pxvp-det__nota { margin-top: 10px; }
+[data-ui="precision"].pxan-validacao .pxvp-det__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--px-rule-2); }
+[data-ui="precision"].pxan-validacao .pxvp-recursos__na-valor { margin: 6px 0 0; font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); }
+
+/* ---------- Fase 8 / Frente C: tablet e celular ---------- */
+@media (max-width: 1023px) {
+  [data-ui="precision"].pxan-validacao .pxvp-leituras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-ui="precision"].pxan-validacao .pxvp-leitura:nth-child(4) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 767px) {
+  [data-ui="precision"].pxan-desvios .pxdv-campo { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="precision"].pxan-desvios .pxdv-rotulo { min-width: 0; flex-basis: 100%; line-height: 1.4; }
+  [data-ui="precision"].pxan-validacao .pxvp-linha { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="precision"].pxan-validacao .pxvp-resumo__tempo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  [data-ui="precision"].pxan-desvios .pxdv-item__cab, [data-ui="precision"].pxan-validacao .pxvp-item__cab { flex-direction: column; align-items: stretch; gap: 10px; }
+  [data-ui="precision"].pxan-desvios .pxdv-item { padding-left: 12px; padding-right: 4px; }
+  [data-ui="precision"].pxan-desvios .pxdv-det { padding: 10px; margin-left: -4px; }
+  [data-ui="precision"].pxan-validacao .pxvp-leituras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"].pxan-validacao .pxvp-leitura { padding: 0 10px; }
+  [data-ui="precision"].pxan-validacao .pxvp-leitura:nth-child(odd) { padding-left: 0; border-left: 0; }
+  [data-ui="precision"].pxan-validacao .pxvp-leitura:nth-child(4) { padding-left: 10px; border-left: 1px solid var(--px-rule); }
+}
+/* rótulos de 1 ou 2 linhas na faixa de estados: os números ficam na mesma linha de base */
+[data-ui="precision"].pxan-validacao .pxvp-resumo__faixa .px-metric__label { min-height: 2.6em; display: flex; align-items: flex-end; }
+
+/* =====================================================================================================================
+ * Fase 8 / Frente B — Resumo geral da Produtividade (ResumoCards). Só arrumação: 4 blocos lado a lado no desktop.
+ * Grade por LARGURA DO CONTEINER (não da janela): a barra lateral aberta/recolhida muda o espaço útil.
+ *   < 640 px  : 1 coluna — Acabada, Eficiência, Perdas, Processada.
+ *   640–1179  : 2 colunas — Acabada (alta, à esquerda) | Eficiência / Perdas; Processada na largura toda.
+ *   ≥ 1180 px : 3 colunas — Acabada (alta) | Eficiência | Perdas; Processada sob Eficiência+Perdas.
+ * Hierarquia: produção acabada = número herói com marcador verde; processada = número menor, cinza, filete tracejado.
+ * Sem tom de "bom/ruim" nos indicadores (não há limiar definido pelo negócio): tudo neutro.
+ * ===================================================================================================================== */
+[data-ui="precision"].pxan-root .pxr-resumo { container-type: inline-size; container-name: pxr; margin: 0 0 14px; }
+[data-ui="precision"].pxan-root .pxr-grade {
+  display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "acabada" "eficiencia" "perdas" "processada";
+}
+@container pxr (min-width: 640px) {
+  [data-ui="precision"].pxan-root .pxr-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "acabada eficiencia" "acabada perdas" "processada processada";
+  }
+}
+@container pxr (min-width: 1180px) {
+  [data-ui="precision"].pxan-root .pxr-grade {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "acabada eficiencia perdas" "acabada processada processada";
+    grid-template-rows: auto 1fr;
+  }
+}
+[data-ui="precision"].pxan-root .pxr-acabada { grid-area: acabada; }
+[data-ui="precision"].pxan-root .pxr-eficiencia { grid-area: eficiencia; }
+[data-ui="precision"].pxan-root .pxr-perdas { grid-area: perdas; }
+[data-ui="precision"].pxan-root .pxr-processada { grid-area: processada; }
+
+[data-ui="precision"].pxan-root .pxr-bloco {
+  background: var(--px-plate); border-radius: var(--px-radius-lg); padding: var(--px-plate-pad); min-width: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+[data-ui="precision"].pxan-root .pxr-bloco > .px-sh { padding-bottom: 8px; border-bottom: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-root .pxr-bloco .px-sh__title {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--px-ink-2); margin: 0;
+}
+[data-ui="precision"].pxan-root .pxr-bloco .stx-panel-sub { margin: 0; }
+[data-ui="precision"].pxan-root .pxr-bloco .stx-analise-secao-titulo { margin: 8px 0 2px; }
+
+/* 1. Produção acabada: o número que responde "quanto foi produzido" */
+[data-ui="precision"].pxan-root .pxr-acabada { box-shadow: inset 3px 0 0 var(--px-green); }
+[data-ui="precision"].pxan-root .pxr-acabada .px-sh__title { color: var(--px-ink); }
+[data-ui="precision"].pxan-root .pxr-acabada__valor {
+  margin: 4px 0 2px; font-size: clamp(32px, 4.2vw, 52px); font-weight: var(--px-fw-semibold); font-stretch: 116%;
+  letter-spacing: -0.025em; line-height: 1.05; color: var(--px-ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+
+/* 2 e 3. Eficiência e Perdas: uma leitura principal (OEE / minutos de parada) e as leituras que a compõem */
+[data-ui="precision"].pxan-root .pxr-principal .px-metric__value { font-size: clamp(30px, 3vw, 40px); }
+[data-ui="precision"].pxan-root .pxr-leituras {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px 0;
+  border-top: 1px solid var(--px-rule); padding-top: 10px;
+}
+[data-ui="precision"].pxan-root .pxr-leituras > .px-metric { padding: 0 12px; border-left: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-root .pxr-leituras > .px-metric:first-child { padding-left: 0; border-left: 0; }
+[data-ui="precision"].pxan-root .pxr-leituras .px-metric__label {
+  font-size: var(--px-fs-label); font-weight: var(--px-fw-medium); letter-spacing: 0; text-transform: none; color: var(--px-ink-2);
+  line-height: 1.3; min-height: 2.6em; display: flex; align-items: flex-end; /* rótulos de 1 ou 2 linhas: valores na mesma linha de base */
+}
+[data-ui="precision"].pxan-root .pxr-leituras .px-metric__value { font-size: var(--px-fs-metric-sm); font-weight: var(--px-fw-semibold); font-stretch: 110%; }
+[data-ui="precision"].pxan-root .pxr-leituras--base { border-top: 0; padding-top: 0; }
+[data-ui="precision"].pxan-root .pxr-leituras--base .px-metric__value { font-size: var(--px-fs-h3); }
+[data-ui="precision"].pxan-root .pxr-bloco .px-metric__na { font-size: 0.8em; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-root .pxr-bloco .px-metric__reason { color: var(--px-ink-2); font-weight: var(--px-fw-medium); }
+[data-ui="precision"].pxan-root .pxr-principal .px-metric__label { font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); color: var(--px-ink); }
+
+/* 4. Produção processada: secundária de propósito (não é produto pronto) */
+[data-ui="precision"].pxan-root .pxr-processada { background: transparent; box-shadow: inset 0 0 0 1px var(--px-rule); border-left: 3px dashed var(--px-rule-2); }
+[data-ui="precision"].pxan-root .pxr-processada .px-sh__title { color: var(--px-ink-2); }
+[data-ui="precision"].pxan-root .pxr-processada__valor {
+  margin: 2px 0; font-size: var(--px-fs-h2); font-weight: var(--px-fw-medium); color: var(--px-ink-2); font-variant-numeric: tabular-nums;
+}
+
+/* listas por produto: rolam dentro do bloco se forem longas; processada usa 2 colunas quando há espaço */
+[data-ui="precision"].pxan-root .pxr-lista__linhas { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 28px; }
+[data-ui="precision"].pxan-root .pxr-lista .stx-tabela-producao-linha { max-width: none; min-height: 34px; padding-left: 0; padding-right: 0; }
+@container pxr (min-width: 900px) {
+  [data-ui="precision"].pxan-root .pxr-processada .pxr-lista__linhas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+[data-ui="precision"].pxan-root .pxr-vazio { color: var(--px-ink-2); }
+
+/* rodapé: ressalva metodológica (sempre visível) + atalhos para o detalhamento */
+[data-ui="precision"].pxan-root .pxr-rodape { display: grid; gap: 14px; margin-top: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container pxr (min-width: 1180px) { [data-ui="precision"].pxan-root .pxr-rodape { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+[data-ui="precision"].pxan-root .pxr-ressalva {
+  margin: 0; padding: 10px 14px; background: var(--px-plate); border-radius: var(--px-radius-lg); box-shadow: inset 3px 0 0 var(--px-rule-2); max-width: none;
+}
+[data-ui="precision"].pxan-root .pxr-atalhos { background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 10px 14px 12px; display: grid; gap: 6px; }
+[data-ui="precision"].pxan-root .pxr-atalhos .stx-analise-secao-titulo { margin: 0; }
+[data-ui="precision"].pxan-root .pxr-atalhos .stx-panel-sub { margin: 0; }
+[data-ui="precision"].pxan-root .pxr-atalhos__botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+[data-ui="precision"].pxan-root .pxr-atalhos__botoes .px-btn::after { content: "›"; margin-left: 2px; color: var(--px-ink-3); }
+@media (pointer: coarse) { [data-ui="precision"].pxan-root .pxr-atalhos__botoes .px-btn { min-height: 44px; } }
+@container pxr (max-width: 420px) {
+  [data-ui="precision"].pxan-root .pxr-leituras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"].pxan-root .pxr-leituras > .px-metric:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* carregamento no padrão Precision (mesmo texto "Carregando…", agora com role=status) */
+[data-ui="precision"].pxan-root .px-state--loading.stx-empty { display: flex; }
+
+/* Fase 8 / Frente B — toque: botões do campo de data (limpar / calendário) com alvo de 44 px de altura dentro do campo;
+ * no celular as datas ocupam a linha toda para a data não ficar cortada. Só nesta tela (escopo .pxan-produtividade). */
+@media (pointer: coarse) {
+  [data-ui="precision"].pxan-produtividade :is(.stx-datepicker-limpar, .stx-datepicker-icone) { min-height: 44px; min-width: 36px; }
+  [data-ui="precision"].pxan-produtividade .stx-datepicker-icone { right: 2px; }
+  [data-ui="precision"].pxan-produtividade .stx-datepicker-limpar { right: 38px; }
+  [data-ui="precision"].pxan-produtividade .stx-datepicker-campo input { padding-right: 80px !important; }
+}
+@media (max-width: 599px) {
+  [data-ui="precision"].pxan-produtividade .stx-pr-filtros-grid > div:has(.stx-datepicker) { grid-column: 1 / -1; }
+}
+
+/* ---------- Funcionários (produção) — Fase 8 / Frente A (só apresentação) ---------- */
+/* FP9: glifo de estado nos selos (a cor nunca é a única pista), com os mesmos glifos de Desvios */
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge.critico::before { content: "▲"; font-size: 9px; }
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge.atencao::before { content: "◆"; font-size: 9px; }
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge:is(.atingido, .informativo, .indisponivel)::before { content: "●"; font-size: 8px; }
+/* FP10: espaço acima das leituras do resumo (o antigo marginTop: 12) */
+[data-ui="precision"].pxan-funcionarios .pxan-func-resumo { margin-top: 12px; }
+/* FP7: o nome na lista é um botão (teclado); visual de texto da célula, foco visível do design system */
+[data-ui="precision"].pxan-funcionarios .pxan-linha-btn {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere;
+}
+[data-ui="precision"].pxan-funcionarios .pxan-linha-btn:focus-visible { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: var(--px-focus-offset); }

@@ -308,6 +308,10 @@
 }
 [data-ui="precision"] .stx-icon-btn:hover { background: var(--px-plate-2); color: var(--px-ink); }
 [data-ui="precision"] .stx-icon-btn.danger:hover { background: var(--px-red-wash); color: var(--px-red); }
+/* Fase 8 / Frente A (PV9): em toque, alvo mínimo de 44 px nos botões de ícone (como cadastros.css). O desktop não muda. */
+@media (pointer: coarse) {
+  [data-ui="precision"].pxpv-root .stx-icon-btn { min-width: var(--px-touch-target); min-height: var(--px-touch-target); }
+}
 [data-ui="precision"] .stx-badge {
   display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold);
   background: var(--px-plate-2) !important; color: var(--px-ink-2) !important; border: 1px solid var(--px-rule-2); letter-spacing: .02em; margin: 0;

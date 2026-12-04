@@ -24,13 +24,13 @@ const TEMPLATE_COLUNAS = "1.6fr 1fr 1fr 1fr 1fr 1fr";
 
 function Linha({ grupo }: { grupo: GrupoParadas }) {
   return (
-    <div className="stx-ind-tabela-linha" style={{ gridTemplateColumns: TEMPLATE_COLUNAS, cursor: "default" }}>
-      <span style={{ fontFamily: "inherit" }}>{grupo.rotulo || "(sem valor)"}</span>
-      <span>{formatarMinutos(grupo.resumo.minutosParadosTotal)}</span>
-      <span>{grupo.resumo.quantidadeParadas}</span>
-      <span>{formatarBRLIndicador(grupo.resumo.custoTempoOciosoTotal)}</span>
-      <span>{formatarPecas(grupo.resumo.capacidadePerdidaTotal)}</span>
-      <span>{formatarPercentualIndicador(grupo.resumo.pctTempoApontadoPerdido)}</span>
+    <div className="stx-ind-tabela-linha" role="row" style={{ gridTemplateColumns: TEMPLATE_COLUNAS, cursor: "default" }}>
+      <span role="rowheader" style={{ fontFamily: "inherit" }}>{grupo.rotulo || "(sem valor)"}</span>
+      <span role="cell">{formatarMinutos(grupo.resumo.minutosParadosTotal)}</span>
+      <span role="cell">{grupo.resumo.quantidadeParadas}</span>
+      <span role="cell">{formatarBRLIndicador(grupo.resumo.custoTempoOciosoTotal)}</span>
+      <span role="cell">{formatarPecas(grupo.resumo.capacidadePerdidaTotal)}</span>
+      <span role="cell">{formatarPercentualIndicador(grupo.resumo.pctTempoApontadoPerdido)}</span>
     </div>
   );
 }
@@ -45,9 +45,9 @@ export default function AnaliseParadasPorRecurso({ paradas, apontamentos }: { pa
 
   return (
     <div>
-      <div className="stx-ind-tabs" style={{ margin: "0 0 14px 0" }}>
+      <div className="stx-ind-tabs" role="group" aria-label="Agrupar paradas por" style={{ margin: "0 0 14px 0" }}>
         {DIMENSOES.map((d) => (
-          <button key={d.key} type="button" className={`stx-ind-tab ${dimensao === d.key ? "active" : ""}`} onClick={() => setDimensao(d.key)}>
+          <button key={d.key} type="button" className={`stx-ind-tab ${dimensao === d.key ? "active" : ""}`} aria-pressed={dimensao === d.key} onClick={() => setDimensao(d.key)}>
             {d.label}
           </button>
         ))}
@@ -55,14 +55,14 @@ export default function AnaliseParadasPorRecurso({ paradas, apontamentos }: { pa
       {grupos.length === 0 ? (
         <div className="stx-empty">Nenhuma parada no período/filtro.</div>
       ) : (
-        <div className="stx-ind-tabela-wrap">
-          <div className="stx-ind-tabela-header" style={{ gridTemplateColumns: TEMPLATE_COLUNAS }}>
-            <span>{DIMENSOES.find((d) => d.key === dimensao)?.label}</span>
-            <span>Minutos</span>
-            <span>Qtd.</span>
-            <span>Custo ocioso</span>
-            <span>Cap. perdida</span>
-            <span>% tempo perdido</span>
+        <div className="stx-ind-tabela-wrap" role="table" aria-label={`Paradas por ${DIMENSOES.find((d) => d.key === dimensao)?.label.toLowerCase()}`}>
+          <div className="stx-ind-tabela-header" role="row" style={{ gridTemplateColumns: TEMPLATE_COLUNAS }}>
+            <span role="columnheader">{DIMENSOES.find((d) => d.key === dimensao)?.label}</span>
+            <span role="columnheader">Minutos</span>
+            <span role="columnheader">Qtd.</span>
+            <span role="columnheader">Custo ocioso</span>
+            <span role="columnheader">Cap. perdida</span>
+            <span role="columnheader">% tempo perdido</span>
           </div>
           {grupos.map((g) => (
             <Linha key={g.chave} grupo={g} />
