@@ -166,3 +166,106 @@ Não tocados: motores, hooks, consultas, permissões, regras, arredondamentos, p
 Gateway: `GW_PORTA=54324 PGRST_PORTA=54334 PGRST_HOST=<ip-wsl> node e2e/ambiente/gateway.mjs` (fase0). Next: `npx next dev -p 3102 -H 127.0.0.1`.
 
 Suítes: `bash e2e-previsao/rodar.sh login|previsao|refino|capturas`. Comparação: `E2E_PASTA_COMPARAR=C:/dev/Sittech-Fase5b/previsao … capturas "comparações refino"`.
+
+## 9. Tabela integrada (04/12) — uma linha por produto
+
+Branch `feat/precision-ui-previsao-refino` (worktree `.worktrees/ref-previsao`), sobre a base 635c457. Commits:
+
+- 9e6f4cf: régua de DOM gravada na base;
+- 3c13399: tabela integrada;
+- 0002321: ajuste do cartão de produto encerrado;
+- 0b2129c: harness.
+
+Só DEV isolado, sem push, merge ou deploy.
+
+### O que mudou (só composição da interface)
+
+- A lista "Itens previstos" e a tabela de andamento viraram **uma tabela**, com uma linha por item e três grupos de colunas:
+  - Programação: Previsto e Valor;
+  - Capacidade: Possível e Atingibilidade;
+  - Andamento: [Realizado, no legado], Apontado real, Falta e %.
+  - Também há Ações e os detalhes do item (máquinas, adicional, avisos) na largura toda, embaixo da linha.
+- Linha Total, avisos de encerrados e excedente, aviso de Possível indisponível e "Produzido fora da previsão": no fim da mesma tabela, com os mesmos textos.
+- **Correspondência só pelo id do item** (`PrevisaoItem.id` = `ProdutoProgramado.itemId`), nunca pelo nome.
+  - Andamento sem item correspondente vira linha própria (`data-pv-linha="andamento"`).
+  - Produção sem item previsto continua em "Produzido fora da previsão".
+- Como as partes foram reaproveitadas (nada de fórmula ou consulta nova):
+  - `ItensPrevistos` ganhou a render prop `renderLista`, com as partes de cada item: foto, selos, avisos, detalhes, valor e ações. Os cálculos e o JSX são os de antes.
+  - `ProdutosProgramados` e `ProdutosProgramadosLegado` exportam as células, o total, os avisos e o bloco "fora da previsão".
+  - Sem a tabela, os componentes montam **o mesmo HTML** de antes. A régua de DOM gravada na base passa 5/5 sem regravar.
+- A seção "Programação · Capacidade · Andamento" fica na coluna principal, ao lado do lateral. Embaixo dela ficam o realizado manual (legado), a cobertura, o WIP, os dias e a meta; o Status, o Resultado e o Histórico continuam no lateral.
+- Três modos por largura do contêiner (container query):
+
+  | Modo | Largura do contêiner | Como aparece |
+  |---|---|---|
+  | Tabela | ≥ 1140 px | Números em uma linha |
+  | Compacta | 600–1139 px | Nome, atingibilidade e ações em cima; números embaixo |
+  | Cartão | < 600 px | Números com o rótulo da coluna |
+
+- Semântica de tabela: `role=table/row/columnheader/cell`, com o cabeçalho "Detalhes do item" só para leitor de tela.
+- Simulação:
+  - Previsto, Possível, Falta e % usam a quantidade simulada (selo SIMULADO).
+  - Valor, atingibilidade, avisos e ações continuam os gravados (selo GRAVADO) até "Aplicar simulação".
+  - Nada grava antes disso: conferido no banco.
+- V15: sem Financeiro, os valores ficam ocultos com aviso, nunca R$ 0,00. O ponto de encaixe `verMargem` foi preservado.
+- Nenhum hook, consulta, motor, persistência ou permissão foi alterado.
+
+### Altura da página (mesmos dados; antes = 635c457)
+
+| Captura | Antes | Depois | Variação |
+|---|---:|---:|---:|
+| 01 · 1920 | 1998 | 1906 | −4,6% |
+| 05 · 1920 inteira | 2227 | 2227 | 0 |
+| 07/43 · rotas | 2257 | 2073 | −8,2% |
+| 12/42 · simulação | 2004 | 1947 | −2,8% |
+| 14 · formulário novo | 2506 | 2411 | −3,8% |
+| 19 · cobertura | 4717 | 4531 | −3,9% |
+| 21 · legado | 3385 | 3200 | −5,5% |
+| 03 · 1366 | 2602 | 2594 | −0,3% |
+| 41 · 1366 inteira | 2744 | 2744 | 0 |
+| 20 · vazia | 1383 | 1405 | +1,6% |
+| 24 / 25 · 768 | 3554 / 4324 | 3554 / 4316 | 0 / −0,2% |
+| 28 · 390 | 5296 | 5423 | +2,4% |
+
+- Nas páginas de 1920 com gargalos (05, 06, 22, 45) a altura é ditada pelo painel lateral (Capacidade, Histórico), por isso não muda.
+- Em 390 px o cartão mostra os rótulos das colunas. Daí o aumento de cerca de 2%.
+
+### Testes (resultados reais)
+
+| Verificação | Resultado |
+|---|---|
+| `previsao` (12 cenários por produto + multiconjunto, permissões, rotas, sem Financeiro, gravações, simulação no banco, PDF, teclado) | **21/21 × 3 rodadas** |
+| `refino` (Novo item, faixa, semana vazia, perfis Financeiro e só Previsão, nomes longos sem rolagem horizontal em 1920, 1366, 768 e 390) | **5/5 × 3** |
+| `tabela`: id = previsao_itens no banco, rotas "—" e nunca 0, encerrado travado, excedente 105%, legado com Realizado, semana futura e vazia, simulação sem gravar, teclado, modos por largura, produto sem fluxo, **gravações idênticas à base** | **9/9 × 3** |
+| vitest (previsao, produtos, capacidade, produto-canonico, components/precision) | **505/505** (38 arquivos) |
+| `tsc --noEmit` | 0 erros |
+| eslint (src/features/previsao, e2e-previsao) | 1 erro e 3 avisos, todos preexistentes (CoberturaEquipe; hooks da página iguais na base) |
+| `next build` (`.next` limpo) | ok, `/previsao` estático |
+| Arquivos protegidos tocados (sha256 + adendo) | exatamente 4 mistos de apresentação: ItensPrevistos, ProdutosProgramados, ProdutosProgramadosLegado e PrevisaoSemanalPage |
+
+Detalhes das verificações:
+
+- Antes de cada rodada, o banco `sittech_e2e_prevref` foi recriado.
+- A régua por produto (`referencia-tabela/`) e a de gravações (`gravacoes-base.json`) foram gravadas **uma vez** na base 635c457, sem sobrescrever nenhum arquivo.
+- Nas gravações, as escritas (4 `upsert_previsao_semana` e 1 `previsao_produto_encerrar`) têm corpos idênticos depois de numerar os ids gerados.
+- Defeito achado e corrigido no próprio teste: no cartão de 390 px o selo ENCERRADO estourava. O commit 0002321 dá a linha inteira ao produto encerrado.
+
+### Riscos e pendências
+
+- Na largura 1140–1199 px do contêiner a tabela fica compacta; acima disso, em tabela.
+- No modo compacto, os cabeçalhos "Produto" e "Atingibilidade" ficam ocultos (o leitor de tela ainda lê as células).
+- "Valor" e "Atingibilidade" na simulação seguem os gravados (por decisão: a viabilidade simulada vem do motor e não foi duplicada). O aviso na seção diz isso.
+- Não foi conferido com login real nem em PROD.
+
+### Capturas (`C:\dev\Sittech-Fase7\previsao\`)
+
+São 6 arquivos `tabela-integrada-*.png`:
+
+- 05: 1920, claro, página inteira;
+- 41: 1366, gargalos;
+- 28: 390, cartão;
+- 42: simulação;
+- 21: legado;
+- 43: rotas, escuro.
+
+Reprodução: `e2e-previsao/.tabint/` (fora do Git). Portas: Next 3101, gateway 54323 e PostgREST 54333. Comando: `bash e2e-previsao/rodar.sh previsao|refino|tabela|capturas`.
