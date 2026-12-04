@@ -1879,19 +1879,19 @@ export default function SittechApp() {
               <div className="pxf-filtro__campos" data-f7="campos">
                 {biFiltroModo === "mes" && (
                   <div className="px-field" data-f7-campo="">
-                    <label className="px-field__label">Mês</label>
-                    <MonthPicker className="px-input" value={biMes} onChange={setBiMes} />
+                    <label className="px-field__label" htmlFor="pxf-bi-mes">Mês</label>
+                    <MonthPicker id="pxf-bi-mes" className="px-input" value={biMes} onChange={setBiMes} />
                   </div>
                 )}
                 {biFiltroModo === "intervalo" && (
                   <>
                     <div className="px-field" data-f7-campo="">
-                      <label className="px-field__label">De</label>
-                      <MonthPicker className="px-input" value={biMesInicio} onChange={setBiMesInicio} />
+                      <label className="px-field__label" htmlFor="pxf-bi-de">De</label>
+                      <MonthPicker id="pxf-bi-de" className="px-input" value={biMesInicio} onChange={setBiMesInicio} />
                     </div>
                     <div className="px-field" data-f7-campo="">
-                      <label className="px-field__label">Até</label>
-                      <MonthPicker className="px-input" value={biMesFim} onChange={setBiMesFim} />
+                      <label className="px-field__label" htmlFor="pxf-bi-ate">Até</label>
+                      <MonthPicker id="pxf-bi-ate" className="px-input" value={biMesFim} onChange={setBiMesFim} />
                     </div>
                   </>
                 )}

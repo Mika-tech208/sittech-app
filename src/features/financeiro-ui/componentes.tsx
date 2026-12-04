@@ -3,6 +3,7 @@
 // e a cor semântica já decidida pela regra existente (corPorMargemPct etc.). Nada aqui calcula, busca dado ou decide
 // permissão. Os atributos data-f7* são marcadores de teste (e2e-financeiro/extrair.ts), sem efeito visual.
 import type { ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Plate, SectionHeader, type Tone } from "@/components/precision";
 
 /** Cor CSS que a regra existente devolve (ex.: corPorMargemPct → "var(--danger)") → tom do design system. */
@@ -106,9 +107,9 @@ export function Secao({ titulo, descricao, acao, campo, children, className, id,
 export function NavegacaoMes({ rotulo, onAnterior, onProximo }: { rotulo: ReactNode; onAnterior: () => void; onProximo: () => void }) {
   return (
     <div className="px-week pxf-mes" role="group" aria-label="Mês">
-      <button type="button" className="px-week__btn" aria-label="Mês anterior" title="Mês anterior" onClick={onAnterior}>‹</button>
+      <button type="button" className="px-week__btn" aria-label="Mês anterior" title="Mês anterior" onClick={onAnterior}><ChevronLeft size={16} aria-hidden="true" /></button>
       <span className="px-week__label" aria-live="polite" data-f7="mes">{rotulo}</span>
-      <button type="button" className="px-week__btn" aria-label="Próximo mês" title="Próximo mês" onClick={onProximo}>›</button>
+      <button type="button" className="px-week__btn" aria-label="Próximo mês" title="Próximo mês" onClick={onProximo}><ChevronRight size={16} aria-hidden="true" /></button>
     </div>
   );
 }
