@@ -374,7 +374,7 @@ Colunas: **Rota** · **Arquivo principal** · **Gate UI** · **Proteção efetiv
 | PV7 | `custo_hora` grava `funcionarios` e `fixed_costs` (D16 resíduo) | banco | permissão de escrita mais larga que a tela | Fora do escopo visual. |
 | PV8 | "Dados importados" sem permissão própria | menu | placeholder sem dados | Baixo. |
 | PV9 | Visão geral linka para Validação/Apontamento sem checar permissão (D8 do inv. 03) | Visão geral | a página destino bloqueia (`AcessoNegado`) | UX, não segurança. |
-| F1 (funcional, **I**) | Capacidade "só Capacidade" pode não conseguir alternar máquina (RLS de previsão exige `previsao` desde a etapa 3) | Capacidade | — | Confirmar no banco isolado antes da Fase 7; não é efeito do redesign. |
+| F1 (funcional, **V**) | Capacidade "só Capacidade" (sem `previsao`) não consegue alternar máquina: a tela chama `upsert_previsao_semana` (invoker), e a etapa 3 (#35) exige `previsao` em `previsao_maquinas_indisponiveis` (migration 20261202185100:17). Hoje afeta **0 contas** de PROD (3 admin + 2 operadores, sem Capacidade) | Capacidade | — | Conferido no código em 04/12. A correção (dar `capacidade` nessa tabela ou exigir `previsao` na tela) é decisão de segurança separada; não faz parte do redesign. |
 
 ---
 
