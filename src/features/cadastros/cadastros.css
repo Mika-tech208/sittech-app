@@ -42,7 +42,8 @@
   min-height: calc(100vh - 90px);
 }
 @media (max-width: 1023px) { [data-ui="precision"].pxcad { margin: -18px -20px -40px; padding: 6px 20px 40px; } }
-@media (max-width: 599px) { [data-ui="precision"].pxcad { margin: -14px -14px -32px; padding: 4px 14px 32px; } }
+/* gaveta (≤767): o invólucro do shell já tem respiro próprio; o fundo do conteúdo segue o da página para não desenhar uma faixa */
+@media (max-width: 767px) { [data-ui="precision"].pxcad:not(.pxcad-camada) { background: transparent; } }
 /* camada dos modais (fora do conteúdo): sem margem nem fundo próprio */
 [data-ui="precision"].pxcad.pxcad-camada { margin: 0; padding: 0; min-height: 0; background: transparent; }
 
@@ -238,11 +239,13 @@
 /* ======================= Dados importados (placeholder "Aguardando integração") ======================= */
 [data-ui="precision"].pxcad .stx-placeholder-pr {
   background: var(--px-plate); border: 1px dashed var(--px-rule-2); border-radius: var(--px-radius-lg); box-shadow: none;
-  padding: 28px 28px 24px; max-width: 760px; display: grid; gap: 8px; justify-items: start;
+  padding: 28px 28px 24px; max-width: 760px; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
 }
 [data-ui="precision"].pxcad .stx-placeholder-pr-icone { color: var(--px-ink-3); background: var(--px-plate-2); border-radius: var(--px-radius-md); width: 48px; height: 48px; display: grid; place-items: center; }
 [data-ui="precision"].pxcad .stx-placeholder-pr-titulo { font-size: var(--px-fs-h2); font-weight: var(--px-fw-semibold); color: var(--px-ink); margin: 0; }
-[data-ui="precision"].pxcad .stx-placeholder-pr-pergunta { font-size: var(--px-fs-body); font-weight: var(--px-fw-medium); color: var(--px-ink); margin: 0; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-pergunta { font-size: var(--px-fs-body); font-weight: var(--px-fw-medium); font-style: normal; color: var(--px-ink); margin: 0; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-icone { margin: 0 0 4px; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-status svg { flex: none; width: 14px; height: 14px; }
 [data-ui="precision"].pxcad .stx-placeholder-pr-descricao { font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.5; margin: 0; }
 [data-ui="precision"].pxcad .stx-placeholder-pr-status {
   display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold);

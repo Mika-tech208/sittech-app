@@ -132,7 +132,7 @@ function PainelAguardandoIntegracao({ icone, titulo, pergunta, descricao }) {
 
 // Precision UI (Fase 7, Frente D): abas do monólito já redesenhadas. Nelas o cabeçalho e o conteúdo entram no escopo do
 // design system (PrecisionRoot .pxcad, só CSS sobre as mesmas classes stx-*); nas demais abas nada muda (fragmento puro).
-const ABAS_PRECISION_D = new Set(["funcionarios", "usuarios", "importar"]);
+const ABAS_PRECISION_D = new Set(["funcionarios", "usuarios", "importar", "prDadosImportados"]);
 function EscopoPrecisionD({ aba, tema, camada = false, children }) {
   if (!ABAS_PRECISION_D.has(aba)) return <>{children}</>;
   return <PrecisionRoot theme={tema} fontClassName={archivo.variable} className={camada ? "pxcad pxcad-camada" : "pxcad"}>{children}</PrecisionRoot>;
