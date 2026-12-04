@@ -1,0 +1,153 @@
+/*
+ * Precision UI — Fase 7 / Frente E: Apontamentos realizados, Faltas e Ausências, Relatórios.
+ * SÓ apresentação. Tudo escopado em [data-ui="precision"].pxop (PrecisionRoot): as classes stx-* das telas continuam as mesmas
+ * (marcação, testes e2e e textos iguais). Os controles stx-ap-* / stx-apr-* (campos, botões, linhas, modais) já ganham o
+ * padrão operacional da Fase 6 em apontamento.css (56 px nas ações, 64 px nas críticas); aqui fica o que é próprio destas telas.
+ * Marca: grafite + neutros; verde #30B09B só como acento; texto sobre o verde = #1D1D1B. Modo TV e Intelligence: fora.
+ */
+
+/* ======================= raiz: ponte das variáveis antigas → tokens ======================= */
+[data-ui="precision"].pxop {
+  --bg: var(--px-canvas);
+  --surface: var(--px-plate);
+  --surface-hover: var(--px-plate-2);
+  --surface-raised: var(--px-plate);
+  --line: var(--px-rule);
+  --border: var(--px-rule);
+  --text: var(--px-ink);
+  --text-2: var(--px-ink-2);
+  --text-3: var(--px-ink-3);
+  --text-muted: var(--px-ink-3);
+  --label: var(--px-ink-3);
+  --accent: var(--px-green-ink);
+  --accent-hover: var(--px-green-ink);
+  --accent-soft: var(--px-green-wash);
+  --blueprint: var(--px-green-ink);
+  --warning: var(--px-amber);
+  --danger: var(--px-red);
+  --on-accent: var(--px-on-green);
+  --font-display: var(--px-font);
+  --font-body: var(--px-font);
+  --font-mono: var(--px-font);
+}
+
+/* ======================= cabeçalho comum ======================= */
+[data-ui="precision"].pxop .stx-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+  margin: 10px 0 16px; padding: 0 0 14px; border-bottom: var(--px-border-hair) solid var(--px-rule);
+}
+[data-ui="precision"].pxop .stx-title { font-family: var(--px-font); font-size: var(--px-fs-h1); font-weight: var(--px-fw-semibold); font-stretch: 104%; letter-spacing: 0; color: var(--px-ink); margin: 0; }
+
+/* ======================= filtros (Realizados e Ausências) ======================= */
+[data-ui="precision"].pxop .stx-apr-filtros-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; }
+@media (max-width: 1023px) { [data-ui="precision"].pxop .stx-apr-filtros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { [data-ui="precision"].pxop .stx-apr-filtros-grid { grid-template-columns: 1fr; } }
+[data-ui="precision"].pxop .stx-apr-filtros-toggle svg { color: var(--px-ink-3); }
+[data-ui="precision"].pxop .stx-apr-filtros-toggle[aria-expanded="true"] { background: var(--px-plate-2); }
+
+/* ======================= Apontamentos realizados ======================= */
+/* linha: 1ª linha = data · período · máquina | performance + estado; 2ª = detalhe. Foco de teclado visível (linha é acionável). */
+[data-ui="precision"].pxop .stx-apr-row:focus-visible { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: -2px; }
+[data-ui="precision"].pxop .stx-apr-row-right { min-width: 0; }
+[data-ui="precision"].pxop .stx-apr-row-right > :first-child { font-variant-numeric: tabular-nums; font-size: var(--px-fs-sm); }
+[data-ui="precision"].pxop .stx-apr-pill { min-width: 112px; text-align: right; }
+[data-ui="precision"].pxop .stx-apr-ref { background: var(--px-amber-wash); color: var(--px-amber); border-radius: var(--px-radius-md); padding: 8px 12px; font-weight: var(--px-fw-medium); }
+
+/* ======================= Faltas e Ausências ======================= */
+[data-ui="precision"].pxop .stx-header .stx-add-btn {
+  font-family: var(--px-font); font-size: 15px; font-weight: var(--px-fw-bold); color: var(--px-on-green); background: var(--px-green);
+  border: var(--px-border-hair) solid var(--px-green); border-radius: var(--px-radius-md); min-height: var(--px-control-xl);
+  padding: 0 22px; margin: 0; cursor: pointer; box-shadow: none;
+}
+[data-ui="precision"].pxop .stx-header .stx-add-btn:hover { background: var(--px-green-hover); }
+/* atraso EM ABERTO: a marca vermelha à esquerda (inline, antes) continua; aqui ganha fundo de alerta e o selo vira faixa */
+[data-ui="precision"].pxop .stx-apr-row[style*="--danger"] { background: var(--px-red-wash); }
+[data-ui="precision"].pxop .stx-apr-row[style*="--danger"] .stx-apr-pill { color: var(--px-red); }
+[data-ui="precision"].pxop .stx-apr-row[style*="--danger"] .stx-apr-pill::before { content: "■ "; }
+[data-ui="precision"].pxop .stx-apr-row .stx-ap-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+[data-ui="precision"].pxop .stx-apr-row .stx-ap-actions > button { flex: 0 1 auto; padding: 0 20px; }
+/* resumo do período */
+[data-ui="precision"].pxop .stx-header .stx-panel-title { font-family: var(--px-font); font-size: var(--px-fs-h2); font-weight: var(--px-fw-semibold); letter-spacing: 0; text-transform: none; color: var(--px-ink); margin: 0; }
+[data-ui="precision"].pxop .stx-ausencia-topo-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 4px; }
+[data-ui="precision"].pxop .stx-ausencia-topo-stats > div { background: var(--px-plate); border: 0; border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule); padding: 14px 18px; }
+[data-ui="precision"].pxop .stx-ausencia-topo-stats span { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); margin-bottom: 6px; }
+[data-ui="precision"].pxop .stx-ausencia-topo-stats b { font-family: var(--px-font); font-size: var(--px-fs-metric-sm); font-weight: var(--px-fw-bold); font-stretch: 104%; color: var(--px-ink); font-variant-numeric: tabular-nums; }
+[data-ui="precision"].pxop .stx-hist-table { background: var(--px-plate); border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule); padding: 0 16px; overflow-x: auto; }
+[data-ui="precision"].pxop .stx-ausencia-row { font-size: var(--px-fs-sm); padding: 12px 2px; border-bottom: var(--px-border-hair) solid var(--px-rule); color: var(--px-ink); min-width: 560px; }
+[data-ui="precision"].pxop .stx-ausencia-row span:not(:first-child) { font-family: var(--px-font); font-variant-numeric: tabular-nums; }
+[data-ui="precision"].pxop .stx-ausencia-row-head { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); text-transform: none; letter-spacing: 0; color: var(--px-ink-3); }
+[data-ui="precision"].pxop .stx-ausencia-row-total { font-weight: var(--px-fw-bold); font-size: var(--px-fs-sm); border-top: var(--px-border-strong) solid var(--px-rule-2); }
+/* modal: prévia do lote */
+[data-ui="precision"] .pxop .stx-ausencia-preview, [data-ui="precision"].pxop .stx-ausencia-preview {
+  background: var(--px-plate-2); border: 0; border-radius: var(--px-radius-md); box-shadow: inset 0 0 0 1px var(--px-rule); color: var(--px-ink-2); font-size: var(--px-fs-sm);
+}
+[data-ui="precision"] .pxop .stx-ausencia-preview b, [data-ui="precision"].pxop .stx-ausencia-preview b { font-family: var(--px-font); color: var(--px-ink); font-variant-numeric: tabular-nums; }
+[data-ui="precision"].pxop .stx-maquina-chip { min-height: var(--px-control-lg); border-radius: var(--px-radius-md); font-family: var(--px-font); }
+
+/* ======================= Relatórios ======================= */
+[data-ui="precision"].pxop-relatorios { margin: -22px -32px -48px; padding: 8px 32px 48px; min-height: calc(100vh - 90px); }
+/* o invólucro do shell (.stx-content-wrapper) só muda o respiro para 18px 20px 40px na gaveta, ≤767 px */
+@media (max-width: 767px) {
+  /* na gaveta a .stx-root ganha 14px de respiro com o fundo antigo: o conteúdo usa fundo transparente para não desenhar faixa */
+  [data-ui="precision"].pxop-relatorios { margin: -18px -20px -40px; padding: 6px 20px 40px; background: transparent; }
+}
+[data-ui="precision"].pxop .stx-rel-secao { background: var(--px-plate); border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule); padding: 16px 18px 18px; margin: 0; }
+[data-ui="precision"].pxop .stx-rel-secao h2 { font-family: var(--px-font); font-size: var(--px-fs-label); font-weight: var(--px-fw-bold); letter-spacing: 0.06em; color: var(--px-ink-2); margin: 0 0 12px; }
+[data-ui="precision"].pxop .stx-rel-filtros { gap: 10px 12px; margin-bottom: 14px; }
+[data-ui="precision"].pxop .stx-rel-filtros label { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); gap: 5px; }
+[data-ui="precision"].pxop .stx-rel-filtros select, [data-ui="precision"].pxop .stx-rel-filtros input {
+  font-family: var(--px-font); font-size: var(--px-fs-body); background: var(--px-plate); color: var(--px-ink);
+  border: var(--px-border-hair) solid var(--px-border-control); border-radius: var(--px-radius-md); min-height: 38px; padding: 0 10px;
+}
+[data-ui="precision"].pxop .stx-rel-filtros input:focus-visible, [data-ui="precision"].pxop .stx-rel-filtros select:focus-visible { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: 1px; }
+[data-ui="precision"].pxop .stx-rel-scroll { border: 0; border-radius: var(--px-radius-md); box-shadow: inset 0 0 0 1px var(--px-rule); }
+[data-ui="precision"].pxop .stx-rel-tabela th {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0; color: var(--px-ink-3); background: var(--px-plate-2);
+  border-bottom: var(--px-border-hair) solid var(--px-rule-2); padding: 9px 12px;
+}
+[data-ui="precision"].pxop .stx-rel-tabela td { font-size: var(--px-fs-sm); color: var(--px-ink); border-bottom: var(--px-border-hair) solid var(--px-rule); padding: 10px 12px; font-variant-numeric: tabular-nums; }
+[data-ui="precision"].pxop .stx-rel-tabela tbody tr:hover > td { background: var(--px-plate-2); }
+[data-ui="precision"].pxop .stx-rel-tabela td:first-child { font-weight: var(--px-fw-semibold); white-space: nowrap; }
+[data-ui="precision"].pxop .stx-rel-badge { font-family: var(--px-font); font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); border: 0; border-radius: var(--px-radius-xs); padding: 1px 7px; background: var(--px-plate-2); color: var(--px-ink-2); box-shadow: inset 0 0 0 1px var(--px-rule-2); }
+[data-ui="precision"].pxop .stx-rel-badge.principal { background: var(--px-ink); color: var(--px-canvas); box-shadow: none; }
+[data-ui="precision"].pxop .stx-rel-badge.final { background: var(--px-green-wash); color: var(--px-green-ink); box-shadow: inset 0 0 0 1px var(--px-green); }
+[data-ui="precision"].pxop .stx-rel-discreto { font-size: var(--px-fs-xs); color: var(--px-ink-3); }
+[data-ui="precision"].pxop .stx-rel-alerta { color: var(--px-amber); font-weight: var(--px-fw-semibold); font-size: var(--px-fs-sm); }
+[data-ui="precision"].pxop .stx-rel-acoes { gap: 6px; }
+[data-ui="precision"].pxop .stx-rel-acoes button, [data-ui="precision"].pxop .stx-rel-acoes a {
+  font-family: var(--px-font); font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); min-height: var(--px-control-md); padding: 0 12px;
+  border-radius: var(--px-radius-md); border: var(--px-border-hair) solid var(--px-border-control); background: var(--px-plate); color: var(--px-ink); white-space: nowrap;
+}
+[data-ui="precision"].pxop .stx-rel-acoes button:hover:not(:disabled), [data-ui="precision"].pxop .stx-rel-acoes a:hover { background: var(--px-plate-2); border-color: var(--px-ink-3); }
+[data-ui="precision"].pxop .stx-rel-acoes .primaria { background: var(--px-green); color: var(--px-on-green); border-color: var(--px-green); font-weight: var(--px-fw-bold); }
+[data-ui="precision"].pxop .stx-rel-acoes .primaria:hover:not(:disabled) { background: var(--px-green-hover); border-color: var(--px-green-hover); }
+[data-ui="precision"].pxop .stx-rel-versoes > td { background: var(--px-plate-2); }
+[data-ui="precision"].pxop .stx-rel-versao { font-size: var(--px-fs-sm); border-bottom: 1px dashed var(--px-rule-2); }
+[data-ui="precision"].pxop .stx-rel-card { background: var(--px-plate); border: 0; border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule); font-size: var(--px-fs-sm); }
+[data-ui="precision"].pxop .stx-rel-card .rot { font-size: var(--px-fs-xs); color: var(--px-ink-3); }
+[data-ui="precision"].pxop .stx-rel-paginacao { font-size: var(--px-fs-sm); color: var(--px-ink-2); }
+[data-ui="precision"].pxop .stx-rel-paginacao .stx-esc-btn {
+  font-family: var(--px-font); font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); min-height: var(--px-control-md); padding: 0 12px;
+  border-radius: var(--px-radius-md); border: var(--px-border-hair) solid var(--px-border-control); background: var(--px-plate); color: var(--px-ink); cursor: pointer;
+}
+[data-ui="precision"].pxop .stx-rel-paginacao .stx-esc-btn:disabled { opacity: var(--px-disabled-opacity, 0.45); cursor: not-allowed; }
+[data-ui="precision"].pxop .stx-esc-banner { border-radius: var(--px-radius-md); padding: 10px 14px; font-size: var(--px-fs-sm); margin: 0 0 12px; border: 0; }
+[data-ui="precision"].pxop .stx-esc-banner.info { background: var(--px-plate-2); color: var(--px-ink); box-shadow: inset 3px 0 0 var(--px-ink-3); }
+[data-ui="precision"].pxop .stx-esc-banner.erro { background: var(--px-red-wash); color: var(--px-red); box-shadow: inset 3px 0 0 var(--px-red); }
+[data-ui="precision"].pxop .stx-esc-muted { color: var(--px-ink-3); }
+@media (pointer: coarse) {
+  [data-ui="precision"].pxop .stx-rel-acoes button, [data-ui="precision"].pxop .stx-rel-acoes a, [data-ui="precision"].pxop .stx-rel-paginacao .stx-esc-btn,
+  [data-ui="precision"].pxop .stx-rel-filtros select, [data-ui="precision"].pxop .stx-rel-filtros input { min-height: 44px; }
+}
+
+/* ======================= ajustes de leitura (Relatórios e filtros) ======================= */
+/* filtros: 4 colunas só quando cabem (≥1280 px); abaixo, 2 colunas — a data não é cortada */
+@media (max-width: 1279px) { [data-ui="precision"].pxop .stx-apr-filtros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* tabela de relatórios: código numa linha só; coluna Ações fixa à direita enquanto a tabela rola na horizontal */
+[data-ui="precision"].pxop .stx-rel-tabela td:nth-child(3) { white-space: nowrap; }
+[data-ui="precision"].pxop .stx-rel-tabela th:last-child, [data-ui="precision"].pxop .stx-rel-tabela td:last-child {
+  position: sticky; right: 0; z-index: 1; background: var(--px-plate); box-shadow: inset 1px 0 0 var(--px-rule);
+}
+[data-ui="precision"].pxop .stx-rel-tabela th:last-child { background: var(--px-plate-2); }
+[data-ui="precision"].pxop .stx-rel-tabela tbody tr:hover > td:last-child { background: var(--px-plate-2); }
+[data-ui="precision"].pxop .stx-rel-tabela .stx-rel-acoes { flex-direction: column; align-items: stretch; }

@@ -40,6 +40,10 @@ import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento, calcularHorasProdutivasFuncionario, calcularTotalHorasProdutivasEmpresa } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/producao-real/apontamento.css";
+import "@/features/producao-real/operacao.css";
 
 function primeiroDiaDoMes(d = new Date()): string {
   return toISODate(new Date(d.getFullYear(), d.getMonth(), 1));
@@ -266,6 +270,8 @@ export default function AusenciasPage() {
             abaAtiva="prAusencias"
             onAbrirMenu={shell.abrirGaveta}
           />
+          {/* Precision UI (Fase 7, Frente E): só o conteúdo entra no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxap pxop pxop-ausencias">
           <div className="stx-header">
             <div>
               <h1 className="stx-title">Faltas e Ausências</h1>
@@ -273,7 +279,7 @@ export default function AusenciasPage() {
             <button type="button" className="stx-add-btn" onClick={() => setMostrarRegistrar(true)}>+ Registrar ausência</button>
           </div>
 
-          <button type="button" className="stx-apr-filtros-toggle" onClick={() => setFiltrosAbertos((v) => !v)}>
+          <button type="button" className="stx-apr-filtros-toggle" aria-expanded={filtrosAbertos} onClick={() => setFiltrosAbertos((v) => !v)}>
             {filtrosAbertos ? <ChevronDown size={15} /> : <ChevronRight size={15} />} Filtros
           </button>
 
@@ -335,7 +341,7 @@ export default function AusenciasPage() {
                   if (a.emAberto) {
                     const v = visaoAtrasoAberto(a, hoje);
                     return (
-                      <div key={a.id} className="stx-apr-row" style={{ borderLeft: "3px solid var(--danger)" }} onClick={() => { setAbrirEmChegada(false); setAusenciaSelecionada(a); }}>
+                      <div key={a.id} className="stx-apr-row" style={{ borderLeft: "3px solid var(--danger)" }} tabIndex={0} onClick={() => { setAbrirEmChegada(false); setAusenciaSelecionada(a); }} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setAbrirEmChegada(false); setAusenciaSelecionada(a); } }}>
                         <div className="stx-apr-row-top">
                           <span className="stx-apr-row-data">{a.data.split("-").reverse().join("/")} · {a.funcionarioNome || "—"}</span>
                           <span className="stx-apr-pill" style={{ color: "var(--danger)" }}>EM ABERTO</span>
@@ -356,7 +362,7 @@ export default function AusenciasPage() {
                     );
                   }
                   return (
-                    <div key={a.id} className="stx-apr-row" onClick={() => { setAbrirEmChegada(false); setAusenciaSelecionada(a); }}>
+                    <div key={a.id} className="stx-apr-row" role="button" tabIndex={0} onClick={() => { setAbrirEmChegada(false); setAusenciaSelecionada(a); }} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setAbrirEmChegada(false); setAusenciaSelecionada(a); } }}>
                       <div className="stx-apr-row-top">
                         <span className="stx-apr-row-data">{a.data.split("-").reverse().join("/")} · {a.funcionarioNome || "—"}</span>
                         <span className="stx-apr-pill">{formatarDuracao(a.duracaoMinutos)}</span>
@@ -414,6 +420,7 @@ export default function AusenciasPage() {
               <span>{formatarDuracao(totalEquipe.minutosPerdidos)}</span>
             </div>
           </div>
+          </PrecisionRoot>
         </div>
       </div>
 
@@ -431,6 +438,8 @@ export default function AusenciasPage() {
         onSalvar={auth.alterarMinhaSenha}
       />
 
+      {/* Precision UI (Fase 7): camada dos modais (mesmo tema do app) */}
+      <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxap pxap-camada pxop">
       {mostrarRegistrar && (
         <RegistrarAusenciaModal
           funcionariosAtivos={funcionariosAtivosSimples}
@@ -453,6 +462,7 @@ export default function AusenciasPage() {
           modoInicial={abrirEmChegada ? "chegada" : undefined}
         />
       )}
+      </PrecisionRoot>
     </div>
   );
 }

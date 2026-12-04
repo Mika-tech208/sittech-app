@@ -22,6 +22,9 @@ import { baixarPdfArquivado, buscarArquivo, buscarVersoes, gerarNovaVersao } fro
 import { modeloLinha, SECOES, TAMANHO_PAGINA, type Arquivo, type FiltrosArquivo, type ItemArquivo, type LinhaModelo, type StatusRelatorio, type TipoRelatorio } from "./arquivo";
 import { ESTILOS_RELATORIOS } from "./estilos";
 import ListaArquivo, { chaveFamilia, type VersoesAbertas } from "./ListaArquivo";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/producao-real/operacao.css";
 
 const TIPOS: { v: TipoRelatorio | ""; r: string }[] = [{ v: "", r: "Todos" }, { v: "executada", r: "Executado" }, { v: "planejada", r: "Planejado" }];
 const STATUS: { v: StatusRelatorio | ""; r: string }[] = [{ v: "", r: "Todos" }, { v: "final", r: "FINAL" }, { v: "parcial", r: "PARCIAL" }];
@@ -166,6 +169,8 @@ export default function RelatoriosPage() {
             tema={tema} onToggleTema={() => setTema((t) => (t === "dark" ? "light" : "dark"))}
             usuarioLogado={auth.usuarioLogado} abaAtiva="relatorios" onAbrirMenu={shell.abrirGaveta}
           />
+          {/* Precision UI (Fase 7, Frente E): só o conteúdo entra no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxop pxop-relatorios">
           <div className="stx-header"><div><h1 className="stx-title">Relatórios</h1></div></div>
 
           {SECOES.map((sec) => (
@@ -211,6 +216,7 @@ export default function RelatoriosPage() {
               )}
             </section>
           ))}
+          </PrecisionRoot>
         </div>
       </div>
       <AccountModal

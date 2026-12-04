@@ -37,6 +37,9 @@ import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "./apontamento.css";
 
 const FILTROS_VAZIOS: FiltrosApontamentos = {};
 
@@ -241,6 +244,8 @@ export default function ApontamentosRealizadosPage() {
             abaAtiva="producaoRealApontamentos"
             onAbrirMenu={shell.abrirGaveta}
           />
+          {/* Precision UI (Fase 6): só o conteúdo entra no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxap pxap-realizados pxop">
           <div className="stx-header">
             <div>
               <h1 className="stx-title">Apontamentos realizados</h1>
@@ -250,7 +255,7 @@ export default function ApontamentosRealizadosPage() {
             )}
           </div>
 
-          <button type="button" className="stx-apr-filtros-toggle" onClick={() => setFiltrosAbertos((v) => !v)}>
+          <button type="button" className="stx-apr-filtros-toggle" aria-expanded={filtrosAbertos} onClick={() => setFiltrosAbertos((v) => !v)}>
             {filtrosAbertos ? <ChevronDown size={15} /> : <ChevronRight size={15} />} Filtros
           </button>
 
@@ -334,7 +339,7 @@ export default function ApontamentosRealizadosPage() {
               )}
               <div className="stx-apr-list">
                 {apontamentosComFuncionario.map((a) => (
-                  <div key={a.id} className="stx-apr-row" onClick={() => setApontamentoSelecionado(a)}>
+                  <div key={a.id} className="stx-apr-row" role="button" tabIndex={0} onClick={() => setApontamentoSelecionado(a)} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setApontamentoSelecionado(a); } }}>
                     <div className="stx-apr-row-top">
                       <span className="stx-apr-row-data">{a.data.split("-").reverse().join("/")} · {a.periodoNome} · {a.maquinaNome}</span>
                       <div className="stx-apr-row-right">
@@ -352,6 +357,7 @@ export default function ApontamentosRealizadosPage() {
               </div>
             </>
           )}
+          </PrecisionRoot>
         </div>
       </div>
 
@@ -369,6 +375,8 @@ export default function ApontamentosRealizadosPage() {
         onSalvar={auth.alterarMinhaSenha}
       />
 
+      {/* Precision UI (Fase 6): camada dos modais (mesmo tema do app) */}
+      <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxap pxap-camada">
       {regularizacaoAberta && (
         <RegularizacaoHistoricaModal onFechar={() => { setRegularizacaoAberta(false); apontamentosHook.buscar(filtrosForm); }} />
       )}
@@ -391,6 +399,7 @@ export default function ApontamentosRealizadosPage() {
           }}
         />
       )}
+      </PrecisionRoot>
     </div>
   );
 }

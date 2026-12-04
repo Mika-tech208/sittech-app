@@ -1,0 +1,5 @@
+# sessões de teste, resultados, retratos (ANTES/DEPOIS) e a cópia da suíte antiga — locais, podem conter tokens e volumes da cópia anonimizada; nunca versionar
+.auth/
+resultados/
+retratos/
+.suite-antiga/
