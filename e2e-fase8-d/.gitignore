@@ -1,0 +1,5 @@
+# sessões, resultados e retratos (ANTES/DEPOIS) — locais; podem conter tokens e dados da cópia anonimizada. Nunca versionar.
+.auth/
+resultados/
+retratos/
+log-*.txt
