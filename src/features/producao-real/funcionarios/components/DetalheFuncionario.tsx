@@ -8,7 +8,15 @@
 import { useRouter } from "next/navigation";
 import { rotuloContextoFuncionario } from "@/features/producao-real/funcionarios/contexto";
 import type { AnaliseFuncionarioContexto, ResultadoAnaliseFuncionarios } from "@/features/producao-real/funcionarios/types";
-import { formatarBRLIndicador, formatarMinutos, formatarPecas, formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
+import { formatarBRLIndicador, formatarMinutos, formatarPecas } from "@/features/producao-real/indicadores/format";
+import { formatarPercentualBR } from "@/features/producao-real/visao-geral/components/formatoBR";
+import { Button } from "@/components/precision";
+
+// Fase 8 / Frente A (só apresentação): percentuais com vírgula decimal pelo mesmo embrulho da Visão geral (FP5:
+// mesmo arredondamento e mesmo "N/A" de formatarPercentualIndicador), e a seta "→" fora do leitor de tela (FP6).
+function Seta() {
+  return (<><span aria-hidden="true">→</span><span className="px-sr-only"> para </span></>);
+}
 
 function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof useRouter>, verPreco: boolean) {
   function verEmParadas() {
@@ -30,8 +38,8 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
       ) : (
         <>
           <p className="stx-panel-sub" style={{ marginTop: 6 }}>
-            <strong>Performance:</strong> {formatarPercentualIndicador(a.performanceFuncionario)}
-            {a.performancePares !== null && ` · Referência comparável (outros operadores): ${formatarPercentualIndicador(a.performancePares)}`}
+            <strong>Performance:</strong> {formatarPercentualBR(a.performanceFuncionario)}
+            {a.performancePares !== null && ` · Referência comparável (outros operadores): ${formatarPercentualBR(a.performancePares)}`}
             {a.performancePares === null && " · Meta oficial: 100,0%"}
           </p>
           {!a.amostraPares.suficiente && (
@@ -40,11 +48,11 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
 
           {a.amostraFuncionarioQualidade.suficiente ? (
             <p className="stx-panel-sub">
-              <strong>Qualidade:</strong> {formatarPercentualIndicador(a.qualidadeFuncionario)}
+              <strong>Qualidade:</strong> {formatarPercentualBR(a.qualidadeFuncionario)}
               {a.qualidadePares !== null
-                ? ` · Referência comparável: ${formatarPercentualIndicador(a.qualidadePares)}`
+                ? ` · Referência comparável: ${formatarPercentualBR(a.qualidadePares)}`
                 : a.evolucao.qualidadeAnterior !== null
-                ? ` · Histórico do próprio funcionário (janela anterior): ${formatarPercentualIndicador(a.evolucao.qualidadeAnterior)}`
+                ? ` · Histórico do próprio funcionário (janela anterior): ${formatarPercentualBR(a.evolucao.qualidadeAnterior)}`
                 : " · Sem referência disponível ainda (pares e histórico próprio insuficientes)"}
             </p>
           ) : (
@@ -54,9 +62,10 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
           <p className="stx-panel-sub" style={{ marginTop: 8 }}><strong>Evolução</strong> (mesmo contexto, janela atual vs. anterior)</p>
           {a.evolucao.disponivel ? (
             <p className="stx-panel-sub">
-              Performance: {formatarPercentualIndicador(a.evolucao.performanceAnterior)} → {formatarPercentualIndicador(a.evolucao.performanceAtual)}
-              {a.evolucao.qualidadeAnterior !== null && a.evolucao.qualidadeAtual !== null &&
-                ` · Qualidade: ${formatarPercentualIndicador(a.evolucao.qualidadeAnterior)} → ${formatarPercentualIndicador(a.evolucao.qualidadeAtual)}`}
+              Performance: {formatarPercentualBR(a.evolucao.performanceAnterior)} <Seta /> {formatarPercentualBR(a.evolucao.performanceAtual)}
+              {a.evolucao.qualidadeAnterior !== null && a.evolucao.qualidadeAtual !== null && (
+                <> · Qualidade: {formatarPercentualBR(a.evolucao.qualidadeAnterior)} <Seta /> {formatarPercentualBR(a.evolucao.qualidadeAtual)}</>
+              )}
             </p>
           ) : (
             <p className="stx-panel-sub">Evolução indisponível: {a.evolucao.motivoIndisponivel}.</p>
@@ -89,11 +98,11 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
           {/* V15 (02/12): a margem vem do preço de venda; sem autorização a linha não aparece */}
           {verPreco && <p className="stx-panel-sub">
             {a.economia.margemDisponivel
-              ? `Margem de processamento: ${formatarPercentualIndicador(a.economia.margemPct)}`
+              ? `Margem de processamento: ${formatarPercentualBR(a.economia.margemPct)}`
               : "Margem de processamento: não aplicável (funcionário não trabalhou a última etapa do roteiro neste contexto/janela)."}
           </p>}
 
-          <button type="button" className="stx-btn-secondary" style={{ marginTop: 8 }} onClick={verEmParadas}>Ver em Paradas</button>
+          <Button variant="secondary" style={{ marginTop: 8 }} onClick={verEmParadas}>Ver em Paradas</Button>
         </>
       )}
     </div>
@@ -118,7 +127,7 @@ export default function DetalheFuncionario({
     <div className="stx-section">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <p className="stx-panel-title">{cobertura.funcionarioNome}</p>
-        <button type="button" className="stx-btn-secondary" onClick={onFechar}>Fechar</button>
+        <Button variant="secondary" onClick={onFechar}>Fechar</Button>
       </div>
       <p className="stx-panel-sub">
         Cobertura operacional observada: {cobertura.cobertura.quantidadeProdutos} produto(s) · {cobertura.cobertura.quantidadeOperacoes} operação(ões) · {cobertura.cobertura.quantidadeMaquinas} máquina(s) · {cobertura.cobertura.quantidadeContextosDistintos} contexto(s) distinto(s) — fato observado, não é medida de competência.

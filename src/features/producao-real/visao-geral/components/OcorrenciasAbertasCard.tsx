@@ -28,7 +28,7 @@ export default function OcorrenciasAbertasCard({ ocorrencias }: { ocorrencias: O
         {/* Refinamento 02/12: sem ocorrências, a mensagem fica na própria linha do título (console sem faixa vazia). */}
         {ocorrencias.length === 0 && <p className="pxvg-empty pxvg-agora__vazio">Nenhuma máquina parada agora.</p>}
         <Button variant="ghost" size="sm" className="pxvg-link" onClick={() => router.push("/producao-real")}>
-          Ir para apontamento →
+          Ir para apontamento <span aria-hidden="true">→</span>
         </Button>
       </div>
 
