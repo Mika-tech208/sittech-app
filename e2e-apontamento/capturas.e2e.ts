@@ -3,6 +3,7 @@ import { test, expect, recriarBanco, novaPagina, abrirPainel, abrirRealizados, i
 import type { Page, Route } from "@playwright/test";
 
 test.describe.configure({ mode: "serial" });
+test.beforeAll(async () => { await recriarBanco(22); });
 const tile = (p: Page, nome: string) => p.locator(".stx-ap-tile").filter({ has: p.locator(".stx-ap-tile-nome", { hasText: new RegExp(`^${nome.replace(/[()]/g, "\\$&")}$`) }) });
 
 type Tela = { nome: string; w: number; h: number; tema: Tema; perfil?: PerfilId; inteira?: boolean; rota?: "painel" | "realizados"; antes?: (p: Page) => Promise<void>; semEsperar?: boolean };
