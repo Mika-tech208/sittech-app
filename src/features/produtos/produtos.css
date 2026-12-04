@@ -111,6 +111,23 @@ body:has([data-ui="precision"].pxpr-root) { overflow-x: clip; overflow-y: visibl
 
 /* roteiro numerado: nº | operação | máquinas | metas (colunas fixas = alinhadas em toda a lista) */
 [data-ui="precision"] .pxpr-rt { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
+/* roteiro extenso (> 4 etapas): 3 primeiras + "Mostrar mais N etapas" (que diz quais são) / "Mostrar menos". A lista fica em .pxpr-rt__l;
+   as etapas recolhidas continuam no DOM com hidden="until-found" (o Ctrl+F acha e abre) ou hidden comum onde não há suporte. */
+[data-ui="precision"] .pxpr-rt__l { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
+[data-ui="precision"] .pxpr-rt__l > .pxpr-et[hidden]:not([hidden="until-found"]) { display: none; }
+[data-ui="precision"] .pxpr-rt__l > .pxpr-et[hidden="until-found"] { content-visibility: hidden; min-height: 0; padding: 0; border: 0; }
+[data-ui="precision"] .pxpr-rt__mais {
+  justify-self: start; display: inline-flex; align-items: flex-start; gap: 7px; min-height: 32px; margin: 2px 0 0; padding: 5px 10px 5px 1px;
+  border: 0; border-radius: var(--px-radius-sm); background: transparent; color: var(--px-ink-2); font: inherit; font-size: var(--px-fs-sm);
+  line-height: 1.35; text-align: left; cursor: pointer; max-width: 100%;
+}
+[data-ui="precision"] .pxpr-rt__mais svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; }
+[data-ui="precision"] .pxpr-rt__mais:hover { background: var(--px-plate-2); color: var(--px-ink); }
+[data-ui="precision"] .pxpr-rt__mais-txt { display: flex; flex-wrap: wrap; column-gap: 8px; min-width: 0; }
+[data-ui="precision"] .pxpr-rt__mais-t { font-weight: var(--px-fw-semibold); color: var(--px-ink); white-space: nowrap; }
+[data-ui="precision"] .pxpr-rt__mais-d { color: var(--px-ink-2); overflow-wrap: anywhere; }
+[data-ui="precision"] .pxpr-prd[data-pausado] .pxpr-rt__mais-t { color: color-mix(in srgb, var(--px-red) 40%, var(--px-ink-2)); }
+@media (pointer: coarse) { [data-ui="precision"] .pxpr-rt__mais { min-height: var(--px-touch-target, 44px); min-width: var(--px-touch-target, 44px); align-items: center; padding: 8px 12px 8px 1px; } [data-ui="precision"] .pxpr-rt__mais svg { margin-top: 0; } }
 [data-ui="precision"] .pxpr-rt--vazio { color: var(--px-ink-3); font-size: var(--px-fs-sm); padding-top: 3px; }
 [data-ui="precision"] .pxpr-et { display: grid; grid-template-columns: 22px minmax(110px, 160px) minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 28px; position: relative; font-size: var(--px-fs-sm); }
 [data-ui="precision"] .pxpr-et + .pxpr-et::before { content: ""; position: absolute; left: 10.5px; top: -6px; height: 8px; border-left: 1px dotted var(--px-rule-2); }

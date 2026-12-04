@@ -4,7 +4,7 @@
 // (etapa, máquinas e metas M1…T3 em colunas alinhadas em toda a lista) e economia (valor recebido, custo de produção,
 // margem, lucro/hora). APRESENTAÇÃO PURA: todos os números chegam prontos da página (mesmas fórmulas de antes);
 // as cores chegam prontas de corPorMargemPct/corPorLucroHora (ou ausentes, como antes, para pausado/sem roteiro).
-import type { ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Badge, Button } from "@/components/precision";
 import type { MargemRota } from "@/features/produto-canonico/margemRotas";
 import { valorDaRota, type CampoRota } from "@/features/produto-canonico/components/ValoresPorRota";
@@ -35,37 +35,101 @@ function ValorDestacado({ texto, cor, testId }: { texto: string; cor?: string; t
   );
 }
 
+/**
+ * Roteiro extenso (pedido aprovado em 04/12, proposta "roteiro compacto"): com MAIS DE 4 etapas, a lista abre mostrando as 3
+ * primeiras e um botão "Mostrar mais N etapas" que já diz quais são (nomes + nº de máquinas). Nada some de vez:
+ *  - as etapas recolhidas continuam no DOM (mesmos textos/metas; o resumo acessível `fluxo-texto` segue completo);
+ *  - um clique/toque/Enter/Espaço mostra tudo e o botão vira "Mostrar menos" (`aria-expanded` + `aria-controls` = a lista);
+ *  - onde o navegador suporta `hidden="until-found"` (Chrome/Edge/Firefox recentes), o Ctrl+F acha a etapa recolhida e o
+ *    evento `beforematch` abre o roteiro; nos demais, vira `hidden` comum (o botão continua sendo o caminho).
+ * Estado só local (ao recarregar volta compacto). Produto único: cada rota compacta de forma independente.
+ * Não muda ordem, textos, metas, cálculos nem handlers.
+ */
+export const ROTEIRO_LIMITE = 4;
+export const ROTEIRO_VISIVEIS = 3;
+const suportaAteAchar = () => typeof document !== "undefined" && "onbeforematch" in document.body;
+
+const IconeChevron = ({ aberto }: { aberto: boolean }) => svg(aberto ? <path d="M6 15l6-6 6 6" /> : <path d="M6 9l6 6 6-6" />);
+
+/** Texto do botão fechado, sem a ação: "Rosquear, Etiquetar e Embalar · 4 máquinas" (máquinas distintas das etapas recolhidas). */
+export function resumoRecolhidas(ocultas: EtapaFluxo[]): string {
+  const nomes = ocultas.map((e) => e.operacao.trim());
+  const lista = nomes.length <= 1 ? nomes.join("") : `${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}`;
+  const maqs = new Set(ocultas.flatMap((e) => e.maquinas.map((m) => m.trim())).filter(Boolean)).size;
+  return `${lista} · ${maqs === 0 ? "sem máquina" : `${maqs} ${maqs === 1 ? "máquina" : "máquinas"}`}`;
+}
+
 function Roteiro({ etapas, comuns, comMetas, label }: { etapas: EtapaFluxo[]; comuns?: Set<string>; comMetas: boolean; label: string }) {
+  const compacto = etapas.length > ROTEIRO_LIMITE;
+  const [aberto, setAberto] = useState(false);
+  const idLista = useId();
+  const olRef = useRef<HTMLOListElement>(null);
+  const recolhido = compacto && !aberto;
+
+  // `hidden` é aplicado aqui (e não como prop) porque o React só conhece o booleano e o valor "until-found" é o que deixa o Ctrl+F achar.
+  useLayoutEffect(() => {
+    const ol = olRef.current;
+    if (!ol) return;
+    const valor = suportaAteAchar() ? "until-found" : "";
+    ol.querySelectorAll<HTMLElement>(":scope > [data-recolhivel]").forEach((li) => {
+      if (recolhido) li.setAttribute("hidden", valor);
+      else li.removeAttribute("hidden");
+    });
+  });
+  useEffect(() => {
+    const ol = olRef.current;
+    if (!ol || !compacto) return;
+    const abrir = () => setAberto(true); // Ctrl+F / link com âncora achou uma etapa recolhida
+    ol.addEventListener("beforematch", abrir);
+    return () => ol.removeEventListener("beforematch", abrir);
+  }, [compacto]);
+
+  const ocultas = compacto ? etapas.slice(ROTEIRO_VISIVEIS) : [];
   return (
-    <ol className="pxpr-rt" aria-label={label}>
-      {etapas.map((e, i) => {
-        const comum = comuns?.has(e.id);
-        return (
-          <li key={e.id} className="pxpr-et" data-comum={comum || undefined} data-testid="etapa">
-            <span className="pxpr-et__n" aria-hidden="true">{i + 1}</span>
-            <span className="pxpr-et__op">
-              <span className="px-sr-only">Etapa {i + 1}: </span>
-              <span data-testid="etapa-operacao">{e.operacao}</span>
-              {comum ? <span className="pxpr-et__tag">comum às rotas</span> : null}
-            </span>
-            <span className="pxpr-et__maq" data-testid="etapa-maquinas">
-              {e.maquinas.length ? e.maquinas.join(", ") : <span className="pxpr-et__sem">sem máquina</span>}
-            </span>
-            {comMetas ? (
-              <span className="pxpr-et__metas">
-                {e.metas.map((m) => (
-                  <span key={m.periodoId} className="pxpr-et__meta px-num" data-periodo={m.nome} data-testid="etapa-meta">
-                    <span className="pxpr-et__meta-p" aria-hidden="true">{m.nome}</span>
-                    <span className="px-sr-only">{m.nome}: </span>
-                    <span data-testid="etapa-meta-valor">{formatarMeta(m.valor)}</span>
-                  </span>
-                ))}
+    <div className="pxpr-rt" data-compacto={compacto || undefined} data-aberto={compacto ? String(aberto) : undefined}>
+      <ol className="pxpr-rt__l" aria-label={label} id={idLista} ref={olRef}>
+        {etapas.map((e, i) => {
+          const comum = comuns?.has(e.id);
+          return (
+            <li key={e.id} className="pxpr-et" data-comum={comum || undefined} data-recolhivel={(compacto && i >= ROTEIRO_VISIVEIS) || undefined} data-testid="etapa">
+              <span className="pxpr-et__n" aria-hidden="true">{i + 1}</span>
+              <span className="pxpr-et__op">
+                <span className="px-sr-only">Etapa {i + 1}: </span>
+                <span data-testid="etapa-operacao">{e.operacao}</span>
+                {comum ? <span className="pxpr-et__tag">comum às rotas</span> : null}
               </span>
-            ) : null}
-          </li>
-        );
-      })}
-    </ol>
+              <span className="pxpr-et__maq" data-testid="etapa-maquinas">
+                {e.maquinas.length ? e.maquinas.join(", ") : <span className="pxpr-et__sem">sem máquina</span>}
+              </span>
+              {comMetas ? (
+                <span className="pxpr-et__metas">
+                  {e.metas.map((m) => (
+                    <span key={m.periodoId} className="pxpr-et__meta px-num" data-periodo={m.nome} data-testid="etapa-meta">
+                      <span className="pxpr-et__meta-p" aria-hidden="true">{m.nome}</span>
+                      <span className="px-sr-only">{m.nome}: </span>
+                      <span data-testid="etapa-meta-valor">{formatarMeta(m.valor)}</span>
+                    </span>
+                  ))}
+                </span>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+      {compacto ? (
+        <button type="button" className="pxpr-rt__mais" aria-expanded={aberto} aria-controls={idLista} data-testid="roteiro-expandir" onClick={() => setAberto((a) => !a)}>
+          <IconeChevron aberto={aberto} />
+          {aberto ? (
+            <span className="pxpr-rt__mais-t">Mostrar menos</span>
+          ) : (
+            <span className="pxpr-rt__mais-txt">
+              <span className="pxpr-rt__mais-t">Mostrar mais {ocultas.length} etapas</span>
+              <span className="pxpr-rt__mais-d"><span className="px-sr-only">: </span>{resumoRecolhidas(ocultas)}</span>
+            </span>
+          )}
+        </button>
+      ) : null}
+    </div>
   );
 }
 
