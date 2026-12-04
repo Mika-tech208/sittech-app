@@ -1,0 +1,210 @@
+/*
+ * Telas de análise da Produção real (Fase 7 / Frente B): Produtividade, Desvios, Paradas, Validação da previsão e
+ * Funcionários (produção) sobre o Sittech Precision UI.
+ * SÓ apresentação: tudo escopado em [data-ui="precision"] + `.pxan-root` (nada vaza para o resto do app).
+ * Os componentes de cada tela (cálculo, ordem, textos e permissões) NÃO mudam: este arquivo reestiliza as mesmas classes
+ * `stx-*` que eles já usam e remapeia as variáveis antigas (--text, --accent, --line…) para os tokens `--px-*`.
+ * Marca: grafite + verde #30B09B só como acento (aba ativa, CTA "Filtrar", progresso); texto sobre verde é preto;
+ * vermelho/âmbar só para semântica (crítico/atenção). Sem sombra decorativa, sem gradiente.
+ */
+
+/* ---------- casca e remapeamento das variáveis antigas ---------- */
+[data-ui="precision"].pxan-root {
+  margin: -22px -32px -48px;
+  padding: 8px 32px 48px;
+  min-height: calc(100vh - 90px);
+  /* Variáveis usadas pelos componentes existentes (inclusive em style={{…}} inline): passam a apontar para os tokens. */
+  --bg: var(--px-canvas);
+  --surface: var(--px-plate);
+  --surface-hover: var(--px-plate-2);
+  --surface-raised: var(--px-plate);
+  --plane: var(--px-plate-2);
+  --line: var(--px-rule);
+  --border: var(--px-rule);
+  --text: var(--px-ink);
+  --text-2: var(--px-ink-2);
+  --text-3: var(--px-ink-3);
+  --text-muted: var(--px-ink-2);
+  --label: var(--px-ink-3);
+  --faint: var(--px-ink-3);
+  --accent: var(--px-green-ink); /* usado como COR DE TEXTO pelos componentes → verde-texto (contraste AA) */
+  --accent-hover: var(--px-green-ink);
+  --accent-soft: var(--px-green-wash);
+  --warning: var(--px-amber);
+  --danger: var(--px-red);
+  --on-accent: var(--px-on-green);
+  --pill-bg: var(--px-plate-2);
+  --pill-bg-hover: var(--px-selected);
+  --font-body: var(--px-font);
+  --font-display: var(--px-font);
+  --font-mono: var(--px-font);
+  --font-sans: var(--px-font);
+  font-family: var(--px-font);
+  color: var(--px-ink);
+}
+@media (max-width: 1023px) { [data-ui="precision"].pxan-root { margin: -18px -20px -40px; padding: 6px 20px 40px; } }
+@media (max-width: 599px) { [data-ui="precision"].pxan-root { margin: -14px -14px -32px; padding: 4px 14px 32px; } }
+[data-ui="precision"].pxan-root .px-ph { padding: 10px 0 12px; }
+[data-ui="precision"].pxan-root .px-ph__sub { max-width: 80ch; }
+
+/* ---------- textos de apoio ---------- */
+[data-ui="precision"].pxan-root .stx-panel-title {
+  font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); color: var(--px-ink); letter-spacing: -0.005em; line-height: 1.3; margin: 0 0 4px;
+}
+[data-ui="precision"].pxan-root .stx-panel-sub {
+  font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.5; margin: 0 0 4px; max-width: 110ch;
+}
+[data-ui="precision"].pxan-root .stx-panel-sub strong { color: var(--px-ink); font-weight: var(--px-fw-semibold); }
+[data-ui="precision"].pxan-root .stx-analise-secao-titulo {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--px-ink-2); margin: 16px 0 8px;
+}
+[data-ui="precision"].pxan-root ul { padding-left: 18px; }
+
+/* ---------- placas (cada bloco .stx-section vira uma placa V5) ---------- */
+[data-ui="precision"].pxan-root .stx-section {
+  background: var(--px-plate); border-radius: var(--px-radius-lg); padding: var(--px-plate-pad); margin: 0 0 14px; min-width: 0;
+}
+[data-ui="precision"].pxan-root .stx-section > .stx-panel-title {
+  padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--px-rule);
+}
+[data-ui="precision"].pxan-root .stx-section .stx-section { background: transparent; padding: 0; } /* placa dentro de placa: sem 2º fundo */
+
+/* ---------- filtros ---------- */
+[data-ui="precision"].pxan-root .stx-pr-filtros-toggle {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--px-control-h); padding: 0 12px 0 8px; margin: 0 0 10px;
+  font: inherit; font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); color: var(--px-ink-2);
+  background: transparent; border: 1px solid transparent; border-radius: var(--px-radius-md); cursor: pointer;
+}
+[data-ui="precision"].pxan-root .stx-pr-filtros-toggle:hover { background: var(--px-plate); color: var(--px-ink); }
+[data-ui="precision"].pxan-root .stx-pr-filtros-painel {
+  background: var(--px-plate); border: 0; border-radius: var(--px-radius-lg); padding: 14px var(--px-plate-pad) 16px; margin: 0 0 14px;
+}
+[data-ui="precision"].pxan-root .stx-pr-filtros-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px 14px; }
+[data-ui="precision"].pxan-root .stx-pr-filtros-painel > .stx-panel-sub { margin: 10px 0 0; color: var(--px-ink-3); font-size: var(--px-fs-label); }
+[data-ui="precision"].pxan-root .stx-label {
+  display: block; font-size: var(--px-fs-label); font-weight: var(--px-fw-medium); color: var(--px-ink-2); margin: 0 0 5px; letter-spacing: 0; text-transform: none;
+}
+[data-ui="precision"].pxan-root :is(.stx-input, .stx-select) {
+  width: 100%; height: 38px; min-height: 38px; padding: 0 10px; font: inherit; font-size: var(--px-fs-body); color: var(--px-ink);
+  background: var(--px-plate); border: 1px solid var(--px-border-control); border-radius: var(--px-radius-md); box-shadow: none; font-variant-numeric: tabular-nums;
+}
+[data-ui="precision"].pxan-root .stx-pr-filtros-painel :is(.stx-input, .stx-select) { background: var(--px-canvas); }
+[data-ui="precision"].pxan-root :is(.stx-input, .stx-select):hover { border-color: var(--px-ink-3); }
+[data-ui="precision"].pxan-root :is(.stx-input, .stx-select):focus { outline: none; }
+[data-ui="precision"].pxan-root :is(.stx-input, .stx-select, button, [tabindex]):focus-visible { outline: 2px solid var(--px-focus); outline-offset: 2px; }
+[data-ui="precision"].pxan-root .stx-form-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* ---------- botões ---------- */
+[data-ui="precision"].pxan-root :is(.stx-btn-primary, .stx-btn-secondary) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--px-control-h); padding: 0 14px;
+  font: inherit; font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); line-height: 1.2; border-radius: var(--px-radius-md);
+  box-shadow: none; transform: none; cursor: pointer; white-space: nowrap;
+}
+[data-ui="precision"].pxan-root .stx-btn-primary { background: var(--px-green); color: var(--px-on-green); border: 1px solid var(--px-green); }
+[data-ui="precision"].pxan-root .stx-btn-primary:hover { background: var(--px-green-hover); border-color: var(--px-green-hover); box-shadow: none; transform: none; }
+[data-ui="precision"].pxan-root .stx-btn-primary:active { background: var(--px-green-active); }
+[data-ui="precision"].pxan-root .stx-btn-secondary { background: var(--px-plate); color: var(--px-ink); border: 1px solid var(--px-border-control); }
+[data-ui="precision"].pxan-root .stx-btn-secondary:hover { background: var(--px-plate-2); border-color: var(--px-ink-3); color: var(--px-ink); }
+
+/* ---------- abas: sublinhado verde na aba ativa; seletores internos (métrica, dimensão) em controle segmentado ---------- */
+[data-ui="precision"].pxan-root .stx-ind-tabs {
+  display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin: 4px 0 14px; border-bottom: 1px solid var(--px-rule);
+}
+[data-ui="precision"].pxan-root .stx-ind-tab {
+  flex: 0 0 auto; padding: 9px 14px 10px; margin-bottom: -1px; font: inherit; font-size: var(--px-fs-sm); font-weight: var(--px-fw-medium);
+  color: var(--px-ink-2); background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0; cursor: pointer; white-space: nowrap;
+}
+[data-ui="precision"].pxan-root .stx-ind-tab:hover { color: var(--px-ink); background: transparent; }
+[data-ui="precision"].pxan-root .stx-ind-tab.active,
+[data-ui="precision"].pxan-root .stx-ind-tab.active:hover { color: var(--px-ink); background: transparent; font-weight: var(--px-fw-semibold); border-bottom-color: var(--px-green); }
+[data-ui="precision"].pxan-root .stx-section .stx-ind-tabs {
+  border-bottom: 0; background: var(--px-plate-2); border-radius: var(--px-radius-md); padding: 3px; width: max-content; max-width: 100%; gap: 2px;
+}
+[data-ui="precision"].pxan-root .stx-section .stx-ind-tab { padding: 6px 12px; margin: 0; border: 0; border-radius: var(--px-radius-sm); }
+[data-ui="precision"].pxan-root .stx-section .stx-ind-tab.active,
+[data-ui="precision"].pxan-root .stx-section .stx-ind-tab.active:hover { background: var(--px-plate); color: var(--px-ink); box-shadow: inset 0 -2px 0 var(--px-green); }
+
+/* ---------- faixa de leituras (antigo "capacidade-reais"): números grandes, tabulares, com filete entre leituras ---------- */
+[data-ui="precision"].pxan-root .stx-capacidade-reais-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 0; margin-top: 14px;
+  border-top: 1px solid var(--px-rule);
+}
+[data-ui="precision"].pxan-root .stx-capacidade-reais-grid { border-bottom: 1px solid var(--px-rule); padding: 4px 0; }
+[data-ui="precision"].pxan-root .stx-capacidade-reais-grid > div { padding: 10px 14px 10px 0; min-width: 0; }
+[data-ui="precision"].pxan-root .stx-capacidade-reais-label {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--px-ink-2); margin: 0 0 6px; line-height: 1.3;
+  min-height: 2.6em; display: flex; align-items: flex-end; /* rótulo de 1 ou 2 linhas: os números ficam na mesma linha de base */
+}
+[data-ui="precision"].pxan-root .stx-capacidade-reais-valor {
+  font-family: var(--px-font); font-size: var(--px-fs-metric-sm); font-weight: var(--px-fw-semibold); font-stretch: 110%; letter-spacing: -0.01em;
+  color: var(--px-ink); line-height: 1.1; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+[data-ui="precision"].pxan-root .stx-produto-programado-valor {
+  font-family: var(--px-font); font-weight: var(--px-fw-semibold); font-stretch: 110%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--px-ink); margin: 6px 0 2px;
+}
+
+/* ---------- tabelas em grade (cabeçalho caixa-alta, números tabulares, rolagem horizontal só dentro da tabela) ---------- */
+[data-ui="precision"].pxan-root .stx-ind-tabela-wrap { overflow-x: auto; min-width: 0; }
+[data-ui="precision"].pxan-root :is(.stx-ind-tabela-header, .stx-ind-tabela-linha, .stx-tabela-producao-linha, .stx-tabela-producao-header) {
+  display: grid; gap: 10px; align-items: center; padding: 0 8px; font-variant-numeric: tabular-nums;
+}
+[data-ui="precision"].pxan-root .stx-ind-tabela-header {
+  min-height: 34px; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--px-ink-2); border-bottom: 1px solid var(--px-rule-2);
+}
+[data-ui="precision"].pxan-root :is(.stx-ind-tabela-linha, .stx-tabela-producao-linha) {
+  min-height: 40px; padding-top: 6px; padding-bottom: 6px; font-family: var(--px-font); font-size: var(--px-fs-sm); color: var(--px-ink);
+  border-bottom: 1px solid var(--px-rule);
+}
+[data-ui="precision"].pxan-root .stx-ind-tabela-linha:hover { background: var(--px-plate-2); }
+/* detalhamentos de 2 colunas (rótulo · quantidade): largura de leitura, número à direita */
+[data-ui="precision"].pxan-root .stx-tabela-producao-linha { max-width: 760px; min-height: 36px; }
+[data-ui="precision"].pxan-root .stx-tabela-producao-linha > span:last-child { text-align: right; }
+[data-ui="precision"].pxan-root .stx-ind-tabela-linha > span:first-child { font-weight: var(--px-fw-medium); overflow-wrap: anywhere; }
+[data-ui="precision"].pxan-root .stx-ind-drilldown {
+  padding: 10px 12px 14px; margin: 0 0 6px; background: var(--px-plate-2); border-bottom: 0; border-radius: 0 0 var(--px-radius-sm) var(--px-radius-sm);
+  box-shadow: inset 3px 0 0 var(--px-rule-2);
+}
+[data-ui="precision"].pxan-root .stx-ind-drilldown .stx-ind-tabela-linha:hover { background: var(--px-selected); }
+/* tabelas largas rolam dentro da placa (abaixo de ~800 px úteis); a página nunca rola na horizontal */
+[data-ui="precision"].pxan-root .stx-ind-tabela-wrap > * { min-width: 780px; }
+
+/* ---------- selos (texto + cor; nunca só cor) ---------- */
+[data-ui="precision"].pxan-root .stx-performance-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: var(--px-radius-xs);
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.02em; line-height: 1.5; white-space: nowrap;
+  background: var(--px-plate-2); color: var(--px-ink-2);
+}
+[data-ui="precision"].pxan-root .stx-performance-badge.critico { background: var(--px-red-wash); color: var(--px-red); }
+[data-ui="precision"].pxan-root .stx-performance-badge.atencao { background: var(--px-amber-wash); color: var(--px-amber); }
+[data-ui="precision"].pxan-root .stx-performance-badge.atingido { background: var(--px-green-wash); color: var(--px-green-ink); }
+[data-ui="precision"].pxan-root .stx-performance-badge.indisponivel { background: var(--px-plate-2); color: var(--px-ink-2); }
+
+/* ---------- filas de itens (desvios, produtos programados, sinais) ---------- */
+[data-ui="precision"].pxan-root .stx-queue-item { padding: 14px 4px; border-top: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-root .stx-queue-item:first-child { border-top: 0; padding-top: 4px; }
+
+/* ---------- estados ---------- */
+[data-ui="precision"].pxan-root .stx-empty {
+  padding: 22px 16px; text-align: center; font-size: var(--px-fs-sm); color: var(--px-ink-2); background: var(--px-plate); border-radius: var(--px-radius-lg); border: 0;
+}
+[data-ui="precision"].pxan-root .stx-section .stx-empty { background: var(--px-plate-2); }
+[data-ui="precision"].pxan-root .stx-save-error {
+  margin: 0 0 12px; padding: 10px 14px; border-radius: var(--px-radius-md); background: var(--px-red-wash); color: var(--px-red);
+  font-size: var(--px-fs-sm); font-weight: var(--px-fw-medium); box-shadow: inset 3px 0 0 var(--px-red); border: 0;
+}
+
+/* ---------- toque: alvos ≥ 44 px ---------- */
+@media (pointer: coarse) {
+  [data-ui="precision"].pxan-root :is(.stx-btn-primary, .stx-btn-secondary, .stx-pr-filtros-toggle, .stx-ind-tab, .stx-input, .stx-select) { min-height: 44px; }
+  [data-ui="precision"].pxan-root .stx-ind-tab { display: inline-flex; align-items: center; }
+  [data-ui="precision"].pxan-root .stx-ind-tabela-linha { min-height: 44px; }
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 599px) {
+  [data-ui="precision"].pxan-root .stx-section { padding: 14px; }
+  [data-ui="precision"].pxan-root .stx-pr-filtros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"].pxan-root .stx-capacidade-reais-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"].pxan-root .stx-capacidade-reais-valor { font-size: var(--px-fs-h2); }
+}
