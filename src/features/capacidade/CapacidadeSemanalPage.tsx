@@ -38,7 +38,7 @@ import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/se
 import {
   calcularItensSemanaAgregados, calcularCapacidadeInicialPorMaquina, calcularAlocacaoSemanal, prioridadeNeutra,
 } from "@/features/capacidade/calculations";
-import { maquinasDaSemanaPorOperacao } from "@/features/capacidade/apresentacao";
+import { fixoBR, maquinasDaSemanaPorOperacao } from "@/features/capacidade/apresentacao";
 import { NumerosDaSemana, ResumoDaSemana } from "@/features/capacidade/components/LeituraDaSemana";
 import AlocacaoPorProduto from "@/features/capacidade/components/AlocacaoPorProduto";
 import CapacidadePorOperacao, { AvisoSobrecarga } from "@/features/capacidade/components/CapacidadePorOperacao";
@@ -318,7 +318,7 @@ export default function CapacidadeSemanalPage() {
                     resultados={alocacaoSemanal.resultados}
                     refOrdenacao={verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}
                     rotuloLucroHora={verPreco && verMargem ? "Lucro/hora" : ""}
-                    lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${getLucroHora(r.produto).toFixed(0)}` : "—")}
+                    lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${fixoBR(getLucroHora(r.produto), 0)}` : "—")}
                     aviso={!verPreco || !verMargem ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
                   />
                   <CapacidadePorOperacao usoPorOperacao={alocacaoSemanal.usoPorOperacao} />

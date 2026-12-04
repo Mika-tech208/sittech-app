@@ -83,3 +83,83 @@ export function maquinasDaSemanaPorOperacao(
 export function textoDiasProdutivos(n: number): string {
   return `${n} dia${n === 1 ? "" : "s"} produtivo${n === 1 ? "" : "s"}`;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Fase 5b (refino): FORMATAÇÃO pt-BR. Só troca a pontuação do texto que o JavaScript já produzia (toFixed/String): o
+// arredondamento é exatamente o de antes. Milhar com ponto, decimal com vírgula, horas com espaço ("34,9 h").
+// __tests__/apresentacao.test.ts confere que desfazer a pontuação devolve o texto antigo, caractere por caractere.
+
+/** Repontua um número já em texto ("-1234.5" -> "-1.234,5"). Não arredonda nada. */
+export function repontuar(textoNumero: string): string {
+  const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(textoNumero);
+  if (!m) return textoNumero; // "NaN", "Infinity", notação científica: mantém o texto original
+  const [, sinal, inteiro, decimal] = m;
+  const agrupado = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `${sinal}${agrupado}${decimal !== undefined ? `,${decimal}` : ""}`;
+}
+/** `n.toFixed(casas)` em pt-BR (mesmo arredondamento do toFixed). */
+export const fixoBR = (n: number, casas: number) => repontuar(n.toFixed(casas));
+/** `String(n)` em pt-BR (quantidades exibidas cruas na tela antiga). */
+export const numeroBR = (n: number) => repontuar(String(n));
+/** Horas: `${n.toFixed(casas)}h` -> "34,9 h". */
+export const horasBR = (n: number, casas = 1) => `${fixoBR(n, casas)} h`;
+
+/** situacaoAlocacao com o déficit em pt-BR ("Déficit 12.000"). Mesmo tom e mesma regra. */
+export function situacaoAlocacaoBR(r: AlocacaoItemResultado): { texto: string; tom: TomCap } {
+  const s = situacaoAlocacao(r);
+  // só o ramo "Déficit N" da expressão antiga tem número; os demais textos não mudam
+  return s.texto === `Déficit ${Math.ceil(r.deficit)}` ? { ...s, texto: `Déficit ${numeroBR(Math.ceil(r.deficit))}` } : s;
+}
+/** alocadoTexto em pt-BR. */
+export function alocadoTextoBR(r: AlocacaoItemResultado): { texto: string; tom: TomCap } {
+  const a = alocadoTexto(r);
+  return { ...a, texto: numeroBR(Math.floor(r.quantidadeAlocada)) };
+}
+/** textoUsoOperacao em pt-BR: "58,1 h de 34,9 h" e "167%" (o % é inteiro, igual). */
+export function textoUsoOperacaoBR(u: UsoPorOperacao): { horas: string; pct: string } {
+  const t = textoUsoOperacao(u);
+  return { horas: `${horasBR(u.usado)} de ${horasBR(u.total)}`, pct: t.pct };
+}
+/** textoDetalheOperacao em pt-BR (mesma montagem da frase). */
+export function textoDetalheOperacaoBR(u: UsoPorOperacao): string {
+  const inicio = u.usado <= 0.01
+    ? "nenhuma máquina precisa rodar essa semana"
+    : [
+        u.maquinasIntegrais > 0 ? `${u.maquinasIntegrais} máquina${u.maquinasIntegrais > 1 ? "s" : ""} rodando a semana inteira` : null,
+        u.horasParcial > 0.05 ? `mais 1 máquina por ${horasBR(u.horasParcial)}` : null,
+      ].filter(Boolean).join(" + ");
+  return `${inicio} (${u.numMaquinas} cadastrada${u.numMaquinas > 1 ? "s" : ""})${u.restante > 0.01 ? ` · ${horasBR(u.restante)} ociosas` : ""}`;
+}
+
+/**
+ * Excesso da operação em sobrecarga, ESCRITO (a régua tem teto visual de 125%). Só para `emSobrecarga(u)` (critério do motor,
+ * `restante < 0`, NÃO alterado).
+ * - `pontos`: o % inteiro já exibido menos 100 (167% -> "+67%"), para o texto bater com o número ao lado;
+ * - `horas`: horas acima da capacidade = -restante (o mesmo dado que o motor devolve; usado - total);
+ * - `noLimite` (04/12): o excesso é menor do que "0,0 h" consegue mostrar (< 0,05 h). Antes a tela escrevia "+0% · 0,0 h a mais"
+ *   ao lado de "100%" e do selo, sem explicar. Agora `horas` ganha a precisão necessária ("0,04 h", "12 s" ou "menos de 1 s") e a
+ *   linha diz que a operação está no limite. Caso real: Etiquetar 21/12 sobra -1,78e-15 h (= -2^-49 h, ~6e-12 s): resíduo de
+ *   ponto flutuante do arredondamento de peças inteiras (#34). Ver docs/precision-ui/fase5b/capacidade-refino.md §3.1.
+ * `alemDoTeto`: o valor passa do que a régua desenha (125%) — a ponta "›" indica o corte.
+ */
+export const TETO_REGUA_PCT = 125; // geometria do CapacityMeter (100 + HEADROOM_POINTS); não é regra de negócio
+/** Menor excesso que "x,x h" mostra sem virar "0,0 h" (toFixed(1) arredonda 0,05 para 0,1). Só apresentação. */
+export const EXCESSO_VISIVEL_H = 0.05;
+/** Excesso pequeno escrito com a precisão necessária: "0,04 h" (≥ 18 s), "12 s" (≥ 1 s) ou "menos de 1 s". */
+export function horasExcessoFinas(h: number): string {
+  if (h >= 0.005) return horasBR(h, 2);
+  const s = h * 3600;
+  return s >= 1 ? `${Math.round(s)} s` : "menos de 1 s";
+}
+export function excessoOperacao(u: UsoPorOperacao): { pontos: string; horas: string; alemDoTeto: boolean; noLimite: boolean } | null {
+  if (!emSobrecarga(u) || !(u.total > 0)) return null;
+  const pctInteiro = Number(((u.usado / u.total) * 100).toFixed(0));
+  const excesso = -u.restante;
+  const noLimite = excesso < EXCESSO_VISIVEL_H;
+  return {
+    pontos: `+${Math.max(0, pctInteiro - 100)}%`,
+    horas: noLimite ? horasExcessoFinas(excesso) : horasBR(excesso),
+    alemDoTeto: (u.usado / u.total) * 100 > TETO_REGUA_PCT,
+    noLimite,
+  };
+}

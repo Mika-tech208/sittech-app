@@ -33,5 +33,9 @@ export default defineConfig({
     // DEPOIS: estado idêntico à referência (4 semanas, 2 perfis, modo privado), gravação da semana e do padrão permanente, perfis.
     { name: "capacidade", testMatch: /capacidade\.e2e\.ts$/, use: desktop },
     { name: "capturas", testMatch: /capturas\.e2e\.ts$/, use: desktop },
+    // Fase 5b (refino): régua da integração 988cc99 (roda antes do refino), comparação DEPOIS e capturas do refino.
+    { name: "ref-integracao", testMatch: /ref-integracao\.e2e\.ts$/, use: desktop },
+    { name: "refino", testMatch: /depois-refino\.e2e\.ts$/, use: desktop },
+    { name: "capturas-refino", testMatch: /fotos-refino\.e2e\.ts$/, use: desktop },
   ],
 });

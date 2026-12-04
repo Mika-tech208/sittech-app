@@ -26,6 +26,9 @@ export const PERFIS = [
   { id: "admin", email: "admin1@e2e.invalid" },
   { id: "capacidade", email: "capacidade@e2e.invalid" }, // sintético: só a permissão "capacidade" (sem Financeiro)
   { id: "usuario1", email: "usuario1@e2e.invalid" }, // sem a permissão "capacidade"
+  // Fase 5b (refino): perfis extras do banco sittech_e2e_capref (só existem lá; o login dos demais bancos não os usa)
+  { id: "capprev", email: "capprev@e2e.invalid" }, // capacidade + previsão: vê preço, SEM Financeiro (perfil-sem-financeiro.sql)
+  { id: "financeiro", email: "financeiro-integ@e2e.invalid" }, // financeiro + gestão (perfis-integracao.sql do modelo da integração)
 ] as const;
 export type PerfilId = (typeof PERFIS)[number]["id"];
 export const estadoDe = (id: PerfilId) => path.join(PASTA_AUTH, `${id}.json`);
@@ -221,4 +224,37 @@ export async function capturar(browser: Browser, c: Captura) {
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(PASTA_IMAGENS, `${c.nome}.png`), fullPage: !!c.inteira });
   await ctx.close();
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Fase 5b (refino): a tela passou a escrever números em pt-BR. A comparação com a referência da integração (988cc99) desfaz
+// SÓ a formatação, regra por regra (documentadas em docs/precision-ui/fase5b/capacidade-refino.md), e exige o resto idêntico:
+//   R1  separador de milhar "20.000" -> "20000" (só grupos de 3 dígitos depois de 1–3 dígitos; números antigos nunca tinham)
+//   R2  vírgula decimal "34,9" -> "34.9" (só dígito,dígito; vírgula de lista tem espaço depois)
+//   R3  unidade de horas com espaço "34,9 h" -> "34.9h" (só dígito + espaço + h isolado)
+// Nenhuma regra mexe em valor: só remove/ troca caractere de formatação.
+export function desformatarTexto(s: string): string {
+  return s
+    .replace(/(?<![\d.,])(\d{1,3}(?:\.\d{3})+)(?![\d])/g, (m) => m.replace(/\./g, "")) // R1
+    .replace(/(\d),(\d)/g, "$1.$2") // R2
+    .replace(/(\d) h(?![\p{L}])/gu, "$1h"); // R3
+}
+export function desformatarEstado(e: EstadoCap): EstadoCap {
+  const d = desformatarTexto;
+  return {
+    ...e,
+    resumo: e.resumo.map((r) => ({ ...r, texto: d(r.texto) })),
+    numeros: e.numeros.map((n) => ({ ...n, valor: d(n.valor) })),
+    alocacao: e.alocacao.map((a) => ({ ...a, lucro: d(a.lucro), previsto: d(a.previsto), alocado: d(a.alocado), situacao: d(a.situacao) })),
+    operacoes: e.operacoes.map((o) => ({ ...o, uso: d(o.uso), detalhe: d(o.detalhe) })),
+  };
+}
+export const desformatarSemanas = (m: Record<string, EstadoCap>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, desformatarEstado(v)]));
+
+/** Régua de cada operação: nome acessível (role=img) — o % do aria-label tem de continuar o mesmo. */
+export async function ariaReguas(page: Page): Promise<{ operacao: string; aria: string }[]> {
+  return page.getByTestId("cap-operacao").evaluateAll((els) => els.map((el) => ({
+    operacao: (el.querySelector('[data-testid="operacao"]')?.textContent ?? "").trim(),
+    aria: el.querySelector('[role="img"]')?.getAttribute("aria-label") ?? "",
+  })));
 }
