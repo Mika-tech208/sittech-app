@@ -624,6 +624,8 @@
   [data-ui="precision"] .pxpv-ti__c--apontado > .num { justify-content: flex-start; }
   [data-ui="precision"] .pxpv-ti__c--pct .stx-prev-bar-cell { text-align: left; }
   [data-ui="precision"] .pxpv-ti__c--pct .stx-prev-bar-cell .stx-badge { justify-self: start; }
+  /* produto encerrado: "produzidas antes do encerramento" e o selo ENCERRADO não cabem num terço do cartão → ganham a linha */
+  [data-ui="precision"] .pxpv-ti:not([data-metodologia="legado"]) .pxpv-ti__linha[data-encerrado] { --ti-areas: "prod prod acoes" "ating ating ating" "det det det" "prev val poss" "apon apon falta" "pct pct pct"; }
   [data-ui="precision"] .pxpv-ti__fora .stx-prev-table-row { grid-template-columns: minmax(0, 1fr) 96px !important; }
   [data-ui="precision"] .pxpv-ti__avisos, [data-ui="precision"] .pxpv-ti__fora, [data-ui="precision"] .pxpv-itens .stx-custos-total { padding-left: 0; padding-right: 0; }
 }
