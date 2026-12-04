@@ -17,7 +17,7 @@ const editarItem = async (p: Page) => { await p.locator(".stx-entry", { hasText:
 const modalAjuste = async (p: Page) => { await expandirStatus(p); await p.getByRole("button", { name: "AJUSTAR PARA CAPACIDADE" }).click(); await p.waitForTimeout(400); };
 const fotoAmpliada = async (p: Page) => { await p.locator(".stx-entry").first().getByTitle("Ver foto").click(); await p.waitForTimeout(400); };
 const simulacao = async (p: Page) => { await entrarSimulacao(p); await p.locator(".stx-simulacao-input").first().fill("2000"); await p.waitForTimeout(600); };
-const cobertura = async (p: Page) => { await p.getByRole("button", { name: "Cobertura da equipe" }).click(); await p.getByRole("button", { name: "Analisar cobertura" }).click(); await p.getByText(/Analisando…/).waitFor({ state: "detached", timeout: 90_000 }).catch(() => {}); await p.waitForTimeout(1200); await ate(".stx-cob-pct, .pxpv-col--cobertura")(p); };
+const cobertura = async (p: Page) => { await p.getByRole("button", { name: "Cobertura da equipe" }).click(); await p.getByRole("button", { name: "Analisar cobertura" }).click(); await p.getByText(/Analisando…/).waitFor({ state: "detached", timeout: 90_000 }).catch(() => {}); await p.waitForTimeout(1200); await ate(".stx-cob-pct, .pxpv-col--cobertura, #pxpv-dom-capacidade-equipe")(p); };
 const capacidade = async (p: Page) => { await expandirStatus(p); await ate("[data-dominio=capacidade]")(p); };
 const andamento = ate("section[data-dominio=andamento]");
 
