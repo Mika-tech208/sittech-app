@@ -3452,21 +3452,7 @@
       "Crítico",
       "\"Falta de operador\" recorrente em Embalagem 17",
       "Embalagem 17 · Semana atual",
-      "Ocultar",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "(semana atual até agora vs. mesmo trecho da semana anterior)",
-      "Comparação",
-      "0.0% → 100.0%",
-      "Magnitude: forte · Persistência: sim (100% dos períodos)",
-      "Magnitude forte (≥50%) e persistente (≥40% dos períodos afetados).",
-      "(mesmo contexto e janela — não prova causa)",
-      "Evidências relacionadas",
-      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
-      "7 de 7 períodos apontados",
-      "Calculado a partir dos snapshots oficiais",
-      "Confiança:",
-      "Ver em Paradas",
-      "Ver em Funcionários",
+      "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Rosqueadeira 5",
       "Rosqueadeira 5 · Semana atual",
@@ -3539,7 +3525,21 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Etiquetadora 15",
       "Etiquetadora 15 · Semana atual",
-      "Ver evidências",
+      "Ocultar",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "(semana atual até agora vs. mesmo trecho da semana anterior)",
+      "Comparação",
+      "0.0% → 57.1%",
+      "Magnitude: relevante · Persistência: sim (57% dos períodos)",
+      "Deterioração relevante confirmada (magnitude relevante, ≥20%).",
+      "(mesmo contexto e janela — não prova causa)",
+      "Evidências relacionadas",
+      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
+      "4 de 7 períodos apontados",
+      "Calculado a partir dos snapshots oficiais",
+      "Confiança:",
+      "Ver em Paradas",
+      "Ver em Funcionários",
       "Atenção",
       "\"Falta de operador\" recorrente em Parafusadeira 9",
       "Parafusadeira 9 · Semana atual",
@@ -3700,6 +3700,91 @@
     ],
     "botoes": [
       {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
         "texto": "Ocultar",
         "desabilitado": false,
         "ativo": false
@@ -3711,91 +3796,6 @@
       },
       {
         "texto": "Ver em Funcionários",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
         "desabilitado": false,
         "ativo": false
       },
@@ -4085,21 +4085,7 @@
       "Crítico",
       "\"Falta de operador\" recorrente em Embalagem 17",
       "Embalagem 17 · Semana atual",
-      "Ocultar",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "(semana atual até agora vs. mesmo trecho da semana anterior)",
-      "Comparação",
-      "0.0% → 100.0%",
-      "Magnitude: forte · Persistência: sim (100% dos períodos)",
-      "Magnitude forte (≥50%) e persistente (≥40% dos períodos afetados).",
-      "(mesmo contexto e janela — não prova causa)",
-      "Evidências relacionadas",
-      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
-      "7 de 7 períodos apontados",
-      "Calculado a partir dos snapshots oficiais",
-      "Confiança:",
-      "Ver em Paradas",
-      "Ver em Funcionários",
+      "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Rosqueadeira 5",
       "Rosqueadeira 5 · Semana atual",
@@ -4232,7 +4218,21 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Etiquetadora 15",
       "Etiquetadora 15 · Últimos 28 dias",
-      "Ver evidências",
+      "Ocultar",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "(últimos 28 dias vs. 28 dias anteriores)",
+      "Comparação",
+      "0.0% → 46.1%",
+      "Magnitude: relevante · Persistência: sim (46% dos períodos)",
+      "Deterioração relevante confirmada (magnitude relevante, ≥20%).",
+      "(mesmo contexto e janela — não prova causa)",
+      "Evidências relacionadas",
+      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
+      "47 de 102 períodos apontados",
+      "Calculado a partir dos snapshots oficiais",
+      "Confiança:",
+      "Ver em Paradas",
+      "Ver em Funcionários",
       "Atenção",
       "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
       "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
@@ -4333,6 +4333,161 @@
     ],
     "botoes": [
       {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
         "texto": "Ocultar",
         "desabilitado": false,
         "ativo": false
@@ -4344,161 +4499,6 @@
       },
       {
         "texto": "Ver em Funcionários",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
         "desabilitado": false,
         "ativo": false
       },

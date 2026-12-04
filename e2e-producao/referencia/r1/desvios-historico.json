@@ -17,10 +17,6 @@
       "13",
       "Fila de atenção",
       "Crítico",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "Embalagem 17 · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Rosqueadeira 5",
       "Rosqueadeira 5 · Semana atual",
       "Ver evidências",
@@ -29,12 +25,16 @@
       "Rosqueadeira 3 · Semana atual",
       "Ver evidências",
       "Crítico",
-      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
-      "Parafusadeira Dupla · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira 11",
       "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
       "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira Dupla",
@@ -54,13 +54,13 @@
       "Possíveis fatores: Mudança de operador",
       "Ver evidências",
       "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
       "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
       "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
       "Possíveis fatores: Mudança de operador",
-      "Ver evidências",
-      "Crítico",
-      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
-      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
       "Ver evidências",
       "Crítico",
       "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
@@ -82,20 +82,16 @@
       "Parafusadeira Pino 2 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Rosqueadeira 7",
-      "Rosqueadeira 7 · Semana atual",
-      "Ver evidências",
-      "Atenção",
       "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
       "Montagem 14 (Plug) · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Etiquetadora 15",
-      "Etiquetadora 15 · Semana atual",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Parafusadeira 9",
-      "Parafusadeira 9 · Semana atual",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
       "Ver evidências",
       "Atenção",
       "\"Falta de operador\" recorrente em Montagem 20",
@@ -104,6 +100,10 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Parafusadeira 12",
       "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
       "Ver evidências",
       "Atenção",
       "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
@@ -631,13 +631,13 @@
       "Possíveis fatores: Mudança de operador",
       "Ver evidências",
       "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
       "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
       "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
       "Possíveis fatores: Mudança de operador",
-      "Ver evidências",
-      "Crítico",
-      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
-      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
       "Ver evidências",
       "Crítico",
       "Performance de Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 caiu de 85.4% para 83.1%",
@@ -1045,10 +1045,6 @@
       "0",
       "Fila de atenção",
       "Crítico",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "Embalagem 17 · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Rosqueadeira 5",
       "Rosqueadeira 5 · Semana atual",
       "Ver evidências",
@@ -1057,12 +1053,16 @@
       "Rosqueadeira 3 · Semana atual",
       "Ver evidências",
       "Crítico",
-      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
-      "Parafusadeira Dupla · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira 11",
       "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
       "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira Dupla",
@@ -1081,20 +1081,16 @@
       "Parafusadeira Pino 2 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Rosqueadeira 7",
-      "Rosqueadeira 7 · Semana atual",
-      "Ver evidências",
-      "Atenção",
       "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
       "Montagem 14 (Plug) · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Etiquetadora 15",
-      "Etiquetadora 15 · Semana atual",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Parafusadeira 9",
-      "Parafusadeira 9 · Semana atual",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
       "Ver evidências",
       "Atenção",
       "\"Falta de operador\" recorrente em Montagem 20",
@@ -1103,6 +1099,10 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Parafusadeira 12",
       "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
       "Ver evidências",
       "Atenção",
       "\"Falta de operador\" recorrente em Rosqueadeira 6",
@@ -1760,10 +1760,6 @@
       "0",
       "Fila de atenção",
       "Crítico",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "Embalagem 17 · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Rosqueadeira 5",
       "Rosqueadeira 5 · Semana atual",
       "Ver evidências",
@@ -1772,12 +1768,16 @@
       "Rosqueadeira 3 · Semana atual",
       "Ver evidências",
       "Crítico",
-      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
-      "Parafusadeira Dupla · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira 11",
       "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
       "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira Dupla",
@@ -1797,13 +1797,13 @@
       "Possíveis fatores: Mudança de operador",
       "Ver evidências",
       "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
       "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
       "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
       "Possíveis fatores: Mudança de operador",
-      "Ver evidências",
-      "Crítico",
-      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
-      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
       "Ver evidências",
       "Crítico",
       "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
@@ -2000,20 +2000,16 @@
       "Parafusadeira Pino 2 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Rosqueadeira 7",
-      "Rosqueadeira 7 · Semana atual",
-      "Ver evidências",
-      "Atenção",
       "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
       "Montagem 14 (Plug) · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Etiquetadora 15",
-      "Etiquetadora 15 · Semana atual",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Parafusadeira 9",
-      "Parafusadeira 9 · Semana atual",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
       "Ver evidências",
       "Atenção",
       "\"Falta de operador\" recorrente em Montagem 20",
@@ -2022,6 +2018,10 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Parafusadeira 12",
       "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
       "Ver evidências",
       "Atenção",
       "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
@@ -2817,6 +2817,18 @@
       "13",
       "Fila de atenção",
       "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
       "\"Falta de operador\" recorrente em Embalagem 17",
       "Embalagem 17 · Semana atual",
       "Ocultar",
@@ -2835,20 +2847,8 @@
       "Ver em Paradas",
       "Ver em Funcionários",
       "Crítico",
-      "\"Falta de operador\" recorrente em Rosqueadeira 5",
-      "Rosqueadeira 5 · Semana atual",
-      "Ver evidências",
-      "Crítico",
-      "\"Falta de operador\" recorrente em Rosqueadeira 3",
-      "Rosqueadeira 3 · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira Dupla",
       "Parafusadeira Dupla · Semana atual",
-      "Ver evidências",
-      "Crítico",
-      "\"Falta de operador\" recorrente em Parafusadeira 11",
-      "Parafusadeira 11 · Semana atual",
       "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira Dupla",
@@ -2868,13 +2868,13 @@
       "Possíveis fatores: Mudança de operador",
       "Ver evidências",
       "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
       "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
       "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
       "Possíveis fatores: Mudança de operador",
-      "Ver evidências",
-      "Crítico",
-      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
-      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
       "Ver evidências",
       "Crítico",
       "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
@@ -2896,20 +2896,16 @@
       "Parafusadeira Pino 2 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Rosqueadeira 7",
-      "Rosqueadeira 7 · Semana atual",
-      "Ver evidências",
-      "Atenção",
       "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
       "Montagem 14 (Plug) · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Etiquetadora 15",
-      "Etiquetadora 15 · Semana atual",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Parafusadeira 9",
-      "Parafusadeira 9 · Semana atual",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
       "Ver evidências",
       "Atenção",
       "\"Falta de operador\" recorrente em Montagem 20",
@@ -2918,6 +2914,10 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Parafusadeira 12",
       "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
       "Ver evidências",
       "Atenção",
       "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
@@ -3067,6 +3067,21 @@
     ],
     "botoes": [
       {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
         "texto": "Ocultar",
         "desabilitado": false,
         "ativo": false
@@ -3078,21 +3093,6 @@
       },
       {
         "texto": "Ver em Funcionários",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
         "desabilitado": false,
         "ativo": false
       },
@@ -3450,24 +3450,6 @@
       "13",
       "Fila de atenção",
       "Crítico",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "Embalagem 17 · Semana atual",
-      "Ocultar",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "(semana atual até agora vs. mesmo trecho da semana anterior)",
-      "Comparação",
-      "0.0% → 100.0%",
-      "Magnitude: forte · Persistência: sim (100% dos períodos)",
-      "Magnitude forte (≥50%) e persistente (≥40% dos períodos afetados).",
-      "(mesmo contexto e janela — não prova causa)",
-      "Evidências relacionadas",
-      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
-      "7 de 7 períodos apontados",
-      "Calculado a partir dos snapshots oficiais",
-      "Confiança:",
-      "Ver em Paradas",
-      "Ver em Funcionários",
-      "Crítico",
       "\"Falta de operador\" recorrente em Rosqueadeira 5",
       "Rosqueadeira 5 · Semana atual",
       "Ver evidências",
@@ -3476,12 +3458,16 @@
       "Rosqueadeira 3 · Semana atual",
       "Ver evidências",
       "Crítico",
-      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
-      "Parafusadeira Dupla · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira 11",
       "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
       "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira Dupla",
@@ -3501,13 +3487,13 @@
       "Possíveis fatores: Mudança de operador",
       "Ver evidências",
       "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
       "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
       "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
       "Possíveis fatores: Mudança de operador",
-      "Ver evidências",
-      "Crítico",
-      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
-      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
       "Ver evidências",
       "Crítico",
       "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
@@ -3529,21 +3515,31 @@
       "Parafusadeira Pino 2 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Rosqueadeira 7",
-      "Rosqueadeira 7 · Semana atual",
-      "Ver evidências",
-      "Atenção",
       "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
       "Montagem 14 (Plug) · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Etiquetadora 15",
-      "Etiquetadora 15 · Semana atual",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Parafusadeira 9",
-      "Parafusadeira 9 · Semana atual",
-      "Ver evidências",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
+      "Ocultar",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "(semana atual até agora vs. mesmo trecho da semana anterior)",
+      "Comparação",
+      "0.0% → 57.1%",
+      "Magnitude: relevante · Persistência: sim (57% dos períodos)",
+      "Deterioração relevante confirmada (magnitude relevante, ≥20%).",
+      "(mesmo contexto e janela — não prova causa)",
+      "Evidências relacionadas",
+      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
+      "4 de 7 períodos apontados",
+      "Calculado a partir dos snapshots oficiais",
+      "Confiança:",
+      "Ver em Paradas",
+      "Ver em Funcionários",
       "Atenção",
       "\"Falta de operador\" recorrente em Montagem 20",
       "Montagem 20 · Semana atual",
@@ -3551,6 +3547,10 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Parafusadeira 12",
       "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
       "Ver evidências",
       "Atenção",
       "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
@@ -3700,6 +3700,91 @@
     ],
     "botoes": [
       {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
         "texto": "Ocultar",
         "desabilitado": false,
         "ativo": false
@@ -3711,91 +3796,6 @@
       },
       {
         "texto": "Ver em Funcionários",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
         "desabilitado": false,
         "ativo": false
       },
@@ -4083,24 +4083,6 @@
       "13",
       "Fila de atenção",
       "Crítico",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "Embalagem 17 · Semana atual",
-      "Ocultar",
-      "\"Falta de operador\" recorrente em Embalagem 17",
-      "(semana atual até agora vs. mesmo trecho da semana anterior)",
-      "Comparação",
-      "0.0% → 100.0%",
-      "Magnitude: forte · Persistência: sim (100% dos períodos)",
-      "Magnitude forte (≥50%) e persistente (≥40% dos períodos afetados).",
-      "(mesmo contexto e janela — não prova causa)",
-      "Evidências relacionadas",
-      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
-      "7 de 7 períodos apontados",
-      "Calculado a partir dos snapshots oficiais",
-      "Confiança:",
-      "Ver em Paradas",
-      "Ver em Funcionários",
-      "Crítico",
       "\"Falta de operador\" recorrente em Rosqueadeira 5",
       "Rosqueadeira 5 · Semana atual",
       "Ver evidências",
@@ -4109,12 +4091,16 @@
       "Rosqueadeira 3 · Semana atual",
       "Ver evidências",
       "Crítico",
-      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
-      "Parafusadeira Dupla · Semana atual",
-      "Ver evidências",
-      "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira 11",
       "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
       "Ver evidências",
       "Crítico",
       "\"Falta de operador\" recorrente em Parafusadeira Dupla",
@@ -4134,13 +4120,13 @@
       "Possíveis fatores: Mudança de operador",
       "Ver evidências",
       "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
       "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
       "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
       "Possíveis fatores: Mudança de operador",
-      "Ver evidências",
-      "Crítico",
-      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
-      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
       "Ver evidências",
       "Crítico",
       "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
@@ -4162,20 +4148,16 @@
       "Parafusadeira Pino 2 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Rosqueadeira 7",
-      "Rosqueadeira 7 · Semana atual",
-      "Ver evidências",
-      "Atenção",
       "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
       "Montagem 14 (Plug) · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Etiquetadora 15",
-      "Etiquetadora 15 · Semana atual",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
       "Ver evidências",
       "Atenção",
-      "\"Falta de operador\" recorrente em Parafusadeira 9",
-      "Parafusadeira 9 · Semana atual",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
       "Ver evidências",
       "Atenção",
       "\"Falta de operador\" recorrente em Montagem 20",
@@ -4184,6 +4166,10 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Parafusadeira 12",
       "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
       "Ver evidências",
       "Atenção",
       "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
@@ -4232,7 +4218,21 @@
       "Atenção",
       "\"Falta de operador\" recorrente em Etiquetadora 15",
       "Etiquetadora 15 · Últimos 28 dias",
-      "Ver evidências",
+      "Ocultar",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "(últimos 28 dias vs. 28 dias anteriores)",
+      "Comparação",
+      "0.0% → 46.1%",
+      "Magnitude: relevante · Persistência: sim (46% dos períodos)",
+      "Deterioração relevante confirmada (magnitude relevante, ≥20%).",
+      "(mesmo contexto e janela — não prova causa)",
+      "Evidências relacionadas",
+      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
+      "47 de 102 períodos apontados",
+      "Calculado a partir dos snapshots oficiais",
+      "Confiança:",
+      "Ver em Paradas",
+      "Ver em Funcionários",
       "Atenção",
       "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
       "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
@@ -4333,6 +4333,161 @@
     ],
     "botoes": [
       {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
         "texto": "Ocultar",
         "desabilitado": false,
         "ativo": false
@@ -4344,161 +4499,6 @@
       },
       {
         "texto": "Ver em Funcionários",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
-        "desabilitado": false,
-        "ativo": false
-      },
-      {
-        "texto": "Ver evidências",
         "desabilitado": false,
         "ativo": false
       },

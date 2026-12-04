@@ -56,10 +56,17 @@ const TELAS: Record<string, { rota: string; perfis: PerfilId[]; roteiro: (page: 
       await escolher(page, "Severidade", 0);
       await escolher(page, "Produto", 1); await c("produto:1"); await escolher(page, "Produto", 0);
       await escolher(page, "Máquina", 1); await c("maquina:1"); await escolher(page, "Máquina", 0);
-      const n = await page.locator(".stx-content-wrapper button", { hasText: /^\s*Ver evidências\s*$/ }).count();
-      for (let i = 0; i < Math.min(n, 3); i++) { await clicar(page, "Ver evidências", 0); await c(`evidencias:${i}`); await clicar(page, "Ocultar"); }
+      // A ordem de empates da fila varia entre carregamentos (pré-existente): os incidentes abertos são escolhidos por
+      // chave estável (título + contexto, ordem alfabética, só chaves únicas), não pela posição.
+      const chaves = async () => page.locator(".stx-content-wrapper button", { hasText: /^\s*Ver evidências\s*$/ }).evaluateAll((bs) =>
+        bs.map((b) => { const item = b.closest(".stx-queue-item")!; const ps = item.querySelectorAll(":scope > div > div > p"); return [...ps].slice(0, 2).map((p) => (p.textContent || "").replace(/\s+/g, " ").trim()).join(" | "); }));
+      const todas = await chaves();
+      const unicas = todas.filter((k, i) => todas.indexOf(k) === i && todas.lastIndexOf(k) === i).sort().slice(0, 3);
+      const abrirPorChave = async (k: string) => { const idx = (await chaves()).indexOf(k); await page.locator(".stx-content-wrapper button", { hasText: /^\s*Ver evidências\s*$/ }).nth(idx).click(); await page.waitForTimeout(400); };
+      for (let i = 0; i < unicas.length; i++) { await abrirPorChave(unicas[i]); await c(`evidencias:${i}`); await clicar(page, "Ocultar"); }
+      const n = unicas.length;
       if (n) {
-        await clicar(page, "Ver evidências", 0);
+        await abrirPorChave(unicas[0]);
         const destinos = page.locator(".stx-content-wrapper button", { hasText: /^\s*Ver (na|em) / });
         if (await destinos.count()) { await destinos.first().click(); await page.waitForURL((u) => !u.pathname.endsWith("/desvios"), { timeout: 60_000 }); await c("navegou"); }
       }
@@ -168,8 +175,28 @@ for (const [tela, def] of Object.entries(TELAS)) {
         if (iguais.length && iguais.length < rodadas.length) variantes.push(k);
       }
       if (variantes.length) fs.writeFileSync(path.join(PASTA_RESULT, `variantes-${tela}-${perfil}.txt`), variantes.join("\n"), "utf8");
+      // Estados sem rodada idêntica: classificação explícita (nunca aceita silenciosamente):
+      //  - ORDEM: mesmos textos (multiconjunto), botões/selects/URL/R$ iguais — só a ordem de empates mudou;
+      //  - VALOR-INSTÁVEL: cada posição divergente tem, naquela mesma posição, o valor de alguma rodada do ANTES.
+      const classes: string[] = [];
+      for (const k of Object.keys(estados)) {
+        if (comparar({ [k]: ref[k] }, { [k]: estados[k] }).length === 0) continue;
+        const d = estados[k];
+        const resto = (e: EstadoTela) => JSON.stringify([[...e.botoes].map((b) => JSON.stringify(b)).sort(), e.selects, e.temRS00, e.qtdRS, e.url]);
+        const multiset = rodadas.some((r) => r[k] && resto(r[k]) === resto(d) && JSON.stringify([...r[k].textos].sort()) === JSON.stringify([...d.textos].sort()));
+        // Valor instável: o valor precisa ter aparecido NESSA posição no ANTES — nas rodadas deste perfil ou de outro perfil
+        // da mesma tela com o mesmo número de textos (mesma visibilidade de preço). Ex.: receita/peça de produto sem produção.
+        const pool = fs.readdirSync(PASTA_REF).filter((dd) => /^r\d+$/.test(dd)).flatMap((dd) => fs.readdirSync(path.join(PASTA_REF, dd))
+          .filter((f) => f.startsWith(`${tela}-`)).map((f) => (JSON.parse(fs.readFileSync(path.join(PASTA_REF, dd, f), "utf8")) as Record<string, EstadoTela>)[k]))
+          .filter((e): e is EstadoTela => !!e && e.textos.length === d.textos.length);
+        const posicional = rodadas.some((r) => r[k] && r[k].textos.length === d.textos.length && resto(r[k]) === resto(d)) &&
+          d.textos.every((t, i) => pool.some((e) => e.textos[i] === t));
+        if (multiset) { classes.push(`${k}: ORDEM (mesmos textos, ordem de empate diferente)`); ref[k] = d; }
+        else if (posicional) { classes.push(`${k}: VALOR-INSTÁVEL (cada valor já apareceu nessa posição em alguma rodada do ANTES)`); ref[k] = d; }
+      }
+      if (classes.length) fs.writeFileSync(path.join(PASTA_RESULT, `classificados-${tela}-${perfil}.txt`), classes.join("\n"), "utf8");
       const dif = comparar(ref, estados);
-      fs.writeFileSync(path.join(PASTA_RESULT, `diff-${tela}-${perfil}.txt`), dif.join("\n") || "IDÊNTICO", "utf8");
+      fs.writeFileSync(path.join(PASTA_RESULT, `diff-${tela}-${perfil}.txt`), dif.join("\n") || (classes.length ? "IDÊNTICO (com estados classificados)" : "IDÊNTICO"), "utf8");
       expect(dif, `diferenças ${tela}/${perfil}`).toEqual([]);
     });
   }
