@@ -1,0 +1,25 @@
+#!/bin/bash
+# PostgREST da Fase 8 Frente B na porta 54331, banco sittech_e2e_f8b. Uso: pgrst.sh [parar]
+set -e
+H=$HOME/pg-isolado-fase0; DB=sittech_e2e_f8b
+SEG=$(grep '^E2E_JWT_SECRET=' /mnt/c/dev/sittech-app/.worktrees/precision-ui-fase0/e2e/.env.e2e.local | cut -d= -f2-)
+IP=$(ip -4 addr show eth0 | awk '/inet /{print $2}' | cut -d/ -f1)
+PID=$H/postgrest-f8b.pid
+if [ -f $PID ] && kill -0 $(cat $PID) 2>/dev/null; then kill $(cat $PID); sleep 1; fi
+if [ "$1" = "parar" ]; then rm -f $H/postgrest-f8b.conf $PID; echo parado; exit 0; fi
+umask 077
+cat > $H/postgrest-f8b.conf <<CONF
+db-uri = "postgres://authenticator@/$DB?host=/tmp&port=55432"
+db-schemas = "public"
+db-anon-role = "anon"
+db-pool = 10
+jwt-secret = "$SEG"
+server-host = "$IP"
+server-port = 54331
+log-level = "warn"
+CONF
+nohup setsid $H/bin/postgrest $H/postgrest-f8b.conf > $H/postgrest-f8b.log 2>&1 < /dev/null &
+echo $! > $PID
+for i in $(seq 1 30); do curl -s -o /dev/null http://$IP:54331/ && break; sleep 0.3; done
+curl -s -o /dev/null -w "postgrest $DB http %{http_code} em $IP:54331\n" http://$IP:54331/
+echo "IP=$IP"
