@@ -1,0 +1,4941 @@
+{
+  "inicial": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "14",
+      "Atenção",
+      "27",
+      "Informativo",
+      "13",
+      "Fila de atenção",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Parafusar — Parafusadeira 11 caiu de 96.8% para 85.2%",
+      "Conector 3/4\" — Parafusar — Parafusadeira 11 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
+      "Conector 1.1/4\" — Rosquear — Rosqueadeira 7 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 caiu de 85.4% para 83.1%",
+      "Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 3/4\" — Etiquetar — Etiquetadora 15 aumentou",
+      "Conector 3/4\" — Etiquetar — Etiquetadora 15 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
+      "Montagem 14 (Plug) · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 20",
+      "Montagem 20 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 12",
+      "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
+      "Caixa Amarela 4x2 — Montar Presilha · Semana atual",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Minutos parados de Caixa Amarela 4x2 — Montar Presilha — Montagem 18B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B · Últimos 28 dias · +5 efeito(s) relacionado(s)",
+      "Possíveis fatores: Manutenção, Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 6",
+      "Rosqueadeira 6 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Maquina Automatica 8",
+      "Maquina Automatica 8 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Etiquetar",
+      "Caixa Amarela 4x2 — Etiquetar · Últimos 28 dias",
+      "Possíveis fatores: Etiquetar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x4 — Montar Presilha",
+      "Caixa Amarela 4x4 — Montar Presilha · Últimos 28 dias",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 1.1/4\" — Rosquear",
+      "Conector 1.1/4\" — Rosquear · Últimos 28 dias",
+      "Possíveis fatores: Rosquear",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3/4\" — Embalar",
+      "Conector 3/4\" — Embalar · Últimos 28 dias",
+      "Possíveis fatores: Embalar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Pino — Parafusar (Pino) — Parafusadeira Pino 2 aumentou",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 6 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 6 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Embalar — Embalagem 17 aumentou",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Plug Macho — Parafusar — Parafusadeira Pino 2 caiu de 99.9% para 95.8%",
+      "Plug Macho — Parafusar — Parafusadeira Pino 2 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 3 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 3 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "tipo:1": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "4",
+      "Atenção",
+      "0",
+      "Informativo",
+      "6",
+      "Fila de atenção",
+      "Crítico",
+      "Performance de Conector 3/4\" — Parafusar — Parafusadeira 11 caiu de 96.8% para 85.2%",
+      "Conector 3/4\" — Parafusar — Parafusadeira 11 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 caiu de 85.4% para 83.1%",
+      "Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Plug Macho — Parafusar — Parafusadeira Pino 2 caiu de 99.9% para 95.8%",
+      "Plug Macho — Parafusar — Parafusadeira Pino 2 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "Produtividade",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "tipo:2": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "0",
+      "Atenção",
+      "1",
+      "Informativo",
+      "0",
+      "Fila de atenção",
+      "Atenção",
+      "Minutos parados de Caixa Amarela 4x2 — Montar Presilha — Montagem 18B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B · Últimos 28 dias · +5 efeito(s) relacionado(s)",
+      "Possíveis fatores: Manutenção, Mudança de operador",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "Paradas",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "tipo:3": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "0",
+      "Atenção",
+      "0",
+      "Informativo",
+      "0",
+      "Fila de atenção",
+      "Nenhum desvio identificado no filtro atual — tudo dentro do esperado, ou amostra insuficiente pra comparar."
+    ],
+    "botoes": [],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "Qualidade",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "tipo:4": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "8",
+      "Atenção",
+      "14",
+      "Informativo",
+      "0",
+      "Fila de atenção",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
+      "Montagem 14 (Plug) · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 20",
+      "Montagem 20 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 12",
+      "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 6",
+      "Rosqueadeira 6 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Maquina Automatica 8",
+      "Maquina Automatica 8 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Últimos 28 dias",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "Sem produção",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "tipo:5": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "2",
+      "Atenção",
+      "3",
+      "Informativo",
+      "7",
+      "Fila de atenção",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
+      "Conector 1.1/4\" — Rosquear — Rosqueadeira 7 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 3/4\" — Etiquetar — Etiquetadora 15 aumentou",
+      "Conector 3/4\" — Etiquetar — Etiquetadora 15 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Pino — Parafusar (Pino) — Parafusadeira Pino 2 aumentou",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 6 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 6 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Embalar — Embalagem 17 aumentou",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 3 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 3 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "Economia",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "tipo:6": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "0",
+      "Atenção",
+      "9",
+      "Informativo",
+      "0",
+      "Fila de atenção",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
+      "Caixa Amarela 4x2 — Montar Presilha · Semana atual",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Etiquetar",
+      "Caixa Amarela 4x2 — Etiquetar · Últimos 28 dias",
+      "Possíveis fatores: Etiquetar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x4 — Montar Presilha",
+      "Caixa Amarela 4x4 — Montar Presilha · Últimos 28 dias",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 1.1/4\" — Rosquear",
+      "Conector 1.1/4\" — Rosquear · Últimos 28 dias",
+      "Possíveis fatores: Rosquear",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3/4\" — Embalar",
+      "Conector 3/4\" — Embalar · Últimos 28 dias",
+      "Possíveis fatores: Embalar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "Fluxo",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "sev:1": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "14",
+      "Atenção",
+      "0",
+      "Informativo",
+      "0",
+      "Fila de atenção",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Parafusar — Parafusadeira 11 caiu de 96.8% para 85.2%",
+      "Conector 3/4\" — Parafusar — Parafusadeira 11 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
+      "Conector 1.1/4\" — Rosquear — Rosqueadeira 7 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 caiu de 85.4% para 83.1%",
+      "Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 3/4\" — Etiquetar — Etiquetadora 15 aumentou",
+      "Conector 3/4\" — Etiquetar — Etiquetadora 15 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "Crítico",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "sev:2": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "0",
+      "Atenção",
+      "27",
+      "Informativo",
+      "0",
+      "Fila de atenção",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
+      "Montagem 14 (Plug) · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 20",
+      "Montagem 20 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 12",
+      "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
+      "Caixa Amarela 4x2 — Montar Presilha · Semana atual",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Minutos parados de Caixa Amarela 4x2 — Montar Presilha — Montagem 18B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B · Últimos 28 dias · +5 efeito(s) relacionado(s)",
+      "Possíveis fatores: Manutenção, Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 6",
+      "Rosqueadeira 6 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Maquina Automatica 8",
+      "Maquina Automatica 8 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Etiquetar",
+      "Caixa Amarela 4x2 — Etiquetar · Últimos 28 dias",
+      "Possíveis fatores: Etiquetar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x4 — Montar Presilha",
+      "Caixa Amarela 4x4 — Montar Presilha · Últimos 28 dias",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 1.1/4\" — Rosquear",
+      "Conector 1.1/4\" — Rosquear · Últimos 28 dias",
+      "Possíveis fatores: Rosquear",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3/4\" — Embalar",
+      "Conector 3/4\" — Embalar · Últimos 28 dias",
+      "Possíveis fatores: Embalar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "Atenção",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "sev:3": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "0",
+      "Atenção",
+      "0",
+      "Informativo",
+      "13",
+      "Fila de atenção",
+      "Informativo",
+      "Custo observado/peça de Pino — Parafusar (Pino) — Parafusadeira Pino 2 aumentou",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 6 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 6 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Embalar — Embalagem 17 aumentou",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Plug Macho — Parafusar — Parafusadeira Pino 2 caiu de 99.9% para 95.8%",
+      "Plug Macho — Parafusar — Parafusadeira Pino 2 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 3 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 3 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "Informativo",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "produto:1": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "0",
+      "Atenção",
+      "0",
+      "Informativo",
+      "0",
+      "Fila de atenção",
+      "Nenhum desvio identificado no filtro atual — tudo dentro do esperado, ou amostra insuficiente pra comparar."
+    ],
+    "botoes": [],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "Luva 3\"",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "maquina:1": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "1",
+      "Atenção",
+      "1",
+      "Informativo",
+      "1",
+      "Fila de atenção",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 3 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 3 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "Rosqueadeira 3",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "evidencias:0": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "14",
+      "Atenção",
+      "27",
+      "Informativo",
+      "13",
+      "Fila de atenção",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ocultar",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "(semana atual até agora vs. mesmo trecho da semana anterior)",
+      "Comparação",
+      "0.0% → 100.0%",
+      "Magnitude: forte · Persistência: sim (100% dos períodos)",
+      "Magnitude forte (≥50%) e persistente (≥40% dos períodos afetados).",
+      "(mesmo contexto e janela — não prova causa)",
+      "Evidências relacionadas",
+      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
+      "7 de 7 períodos apontados",
+      "Calculado a partir dos snapshots oficiais",
+      "Confiança:",
+      "Ver em Paradas",
+      "Ver em Funcionários",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Parafusar — Parafusadeira 11 caiu de 96.8% para 85.2%",
+      "Conector 3/4\" — Parafusar — Parafusadeira 11 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
+      "Conector 1.1/4\" — Rosquear — Rosqueadeira 7 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 caiu de 85.4% para 83.1%",
+      "Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 3/4\" — Etiquetar — Etiquetadora 15 aumentou",
+      "Conector 3/4\" — Etiquetar — Etiquetadora 15 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
+      "Montagem 14 (Plug) · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 20",
+      "Montagem 20 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 12",
+      "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
+      "Caixa Amarela 4x2 — Montar Presilha · Semana atual",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Minutos parados de Caixa Amarela 4x2 — Montar Presilha — Montagem 18B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B · Últimos 28 dias · +5 efeito(s) relacionado(s)",
+      "Possíveis fatores: Manutenção, Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 6",
+      "Rosqueadeira 6 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Maquina Automatica 8",
+      "Maquina Automatica 8 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Etiquetar",
+      "Caixa Amarela 4x2 — Etiquetar · Últimos 28 dias",
+      "Possíveis fatores: Etiquetar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x4 — Montar Presilha",
+      "Caixa Amarela 4x4 — Montar Presilha · Últimos 28 dias",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 1.1/4\" — Rosquear",
+      "Conector 1.1/4\" — Rosquear · Últimos 28 dias",
+      "Possíveis fatores: Rosquear",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3/4\" — Embalar",
+      "Conector 3/4\" — Embalar · Últimos 28 dias",
+      "Possíveis fatores: Embalar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Pino — Parafusar (Pino) — Parafusadeira Pino 2 aumentou",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 6 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 6 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Embalar — Embalagem 17 aumentou",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Plug Macho — Parafusar — Parafusadeira Pino 2 caiu de 99.9% para 95.8%",
+      "Plug Macho — Parafusar — Parafusadeira Pino 2 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 3 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 3 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver em Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver em Funcionários",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "evidencias:1": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "14",
+      "Atenção",
+      "27",
+      "Informativo",
+      "13",
+      "Fila de atenção",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ocultar",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "(semana atual até agora vs. mesmo trecho da semana anterior)",
+      "Comparação",
+      "0.0% → 100.0%",
+      "Magnitude: forte · Persistência: sim (100% dos períodos)",
+      "Magnitude forte (≥50%) e persistente (≥40% dos períodos afetados).",
+      "(mesmo contexto e janela — não prova causa)",
+      "Evidências relacionadas",
+      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
+      "7 de 7 períodos apontados",
+      "Calculado a partir dos snapshots oficiais",
+      "Confiança:",
+      "Ver em Paradas",
+      "Ver em Funcionários",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Parafusar — Parafusadeira 11 caiu de 96.8% para 85.2%",
+      "Conector 3/4\" — Parafusar — Parafusadeira 11 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
+      "Conector 1.1/4\" — Rosquear — Rosqueadeira 7 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 caiu de 85.4% para 83.1%",
+      "Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 3/4\" — Etiquetar — Etiquetadora 15 aumentou",
+      "Conector 3/4\" — Etiquetar — Etiquetadora 15 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
+      "Montagem 14 (Plug) · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 20",
+      "Montagem 20 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 12",
+      "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
+      "Caixa Amarela 4x2 — Montar Presilha · Semana atual",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Minutos parados de Caixa Amarela 4x2 — Montar Presilha — Montagem 18B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B · Últimos 28 dias · +5 efeito(s) relacionado(s)",
+      "Possíveis fatores: Manutenção, Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 6",
+      "Rosqueadeira 6 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Maquina Automatica 8",
+      "Maquina Automatica 8 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Etiquetar",
+      "Caixa Amarela 4x2 — Etiquetar · Últimos 28 dias",
+      "Possíveis fatores: Etiquetar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x4 — Montar Presilha",
+      "Caixa Amarela 4x4 — Montar Presilha · Últimos 28 dias",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 1.1/4\" — Rosquear",
+      "Conector 1.1/4\" — Rosquear · Últimos 28 dias",
+      "Possíveis fatores: Rosquear",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3/4\" — Embalar",
+      "Conector 3/4\" — Embalar · Últimos 28 dias",
+      "Possíveis fatores: Embalar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Pino — Parafusar (Pino) — Parafusadeira Pino 2 aumentou",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 6 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 6 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Embalar — Embalagem 17 aumentou",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Plug Macho — Parafusar — Parafusadeira Pino 2 caiu de 99.9% para 95.8%",
+      "Plug Macho — Parafusar — Parafusadeira Pino 2 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 3 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 3 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver em Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver em Funcionários",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "evidencias:2": {
+    "textos": [
+      "Desvios",
+      "Tipo de desvio",
+      "Severidade",
+      "Produto",
+      "Máquina",
+      "Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).",
+      "Resumo",
+      "Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.",
+      "Crítico",
+      "14",
+      "Atenção",
+      "27",
+      "Informativo",
+      "13",
+      "Fila de atenção",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "Embalagem 17 · Semana atual",
+      "Ocultar",
+      "\"Falta de operador\" recorrente em Embalagem 17",
+      "(semana atual até agora vs. mesmo trecho da semana anterior)",
+      "Comparação",
+      "0.0% → 100.0%",
+      "Magnitude: forte · Persistência: sim (100% dos períodos)",
+      "Magnitude forte (≥50%) e persistente (≥40% dos períodos afetados).",
+      "(mesmo contexto e janela — não prova causa)",
+      "Evidências relacionadas",
+      "Registros explícitos de \"Falta de operador\" nesta máquina — sem minutos/custo/capacidade inventados. — (Sem produção (Paradas V1))",
+      "7 de 7 períodos apontados",
+      "Calculado a partir dos snapshots oficiais",
+      "Confiança:",
+      "Ver em Paradas",
+      "Ver em Funcionários",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Semana atual",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira Dupla",
+      "Parafusadeira Dupla · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Parafusadeira 11",
+      "Parafusadeira 11 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "\"Falta de operador\" recorrente em Rosqueadeira 5",
+      "Rosqueadeira 5 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Parafusar — Parafusadeira 11 caiu de 96.8% para 85.2%",
+      "Conector 3/4\" — Parafusar — Parafusadeira 11 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Rosquear — Rosqueadeira 5 caiu de 90.0% para 84.4%",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 5 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 1.1/4\" — Rosquear — Rosqueadeira 7 aumentou",
+      "Conector 1.1/4\" — Rosquear — Rosqueadeira 7 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Performance de Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 caiu de 85.4% para 83.1%",
+      "Conector 3/4\" - Maquina Automatica — Rosquear + Parafusar — Maquina Automatica 8 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Crítico",
+      "Diferença entre custo teórico e observado de Conector 3/4\" — Etiquetar — Etiquetadora 15 aumentou",
+      "Conector 3/4\" — Etiquetar — Etiquetadora 15 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 14 (Plug)",
+      "Montagem 14 (Plug) · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Montagem 20",
+      "Montagem 20 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 12",
+      "Parafusadeira 12 · Semana atual",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Montar Presilha",
+      "Caixa Amarela 4x2 — Montar Presilha · Semana atual",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Semana atual",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Minutos parados de Caixa Amarela 4x2 — Montar Presilha — Montagem 18B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B · Últimos 28 dias · +5 efeito(s) relacionado(s)",
+      "Possíveis fatores: Manutenção, Mudança de operador",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 6",
+      "Rosqueadeira 6 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira 9",
+      "Parafusadeira 9 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 3",
+      "Rosqueadeira 3 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Rosqueadeira 7",
+      "Rosqueadeira 7 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Parafusadeira Pino 2",
+      "Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Maquina Automatica 8",
+      "Maquina Automatica 8 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "\"Falta de operador\" recorrente em Etiquetadora 15",
+      "Etiquetadora 15 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Diferença entre custo teórico e observado de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x2 — Etiquetar",
+      "Caixa Amarela 4x2 — Etiquetar · Últimos 28 dias",
+      "Possíveis fatores: Etiquetar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Caixa Amarela 4x4 — Montar Presilha",
+      "Caixa Amarela 4x4 — Montar Presilha · Últimos 28 dias",
+      "Possíveis fatores: Montar Presilha",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 1.1/4\" — Rosquear",
+      "Conector 1.1/4\" — Rosquear · Últimos 28 dias",
+      "Possíveis fatores: Rosquear",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3\" — Parafusar",
+      "Conector 3\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Conector 3/4\" — Embalar",
+      "Conector 3/4\" — Embalar · Últimos 28 dias",
+      "Possíveis fatores: Embalar",
+      "Ver evidências",
+      "Atenção",
+      "Possível restrição operacional em Luva 1.1/4\" — Parafusar",
+      "Luva 1.1/4\" — Parafusar · Últimos 28 dias",
+      "Possíveis fatores: Parafusar",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Pino — Parafusar (Pino) — Parafusadeira Pino 2 aumentou",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 6 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 6 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 19 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Caixa Amarela 4x2 — Montar Presilha — Montagem 18 aumentou",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Conector 3/4\" — Embalar — Embalagem 17 caiu de 86.3% para 79.1%",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Embalar — Embalagem 17 aumentou",
+      "Conector 3/4\" — Embalar — Embalagem 17 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Pino — Parafusar (Pino) — Parafusadeira Pino 2 caiu de 120.8% para 116.9%",
+      "Pino — Parafusar (Pino) — Parafusadeira Pino 2 · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Plug Macho — Parafusar — Parafusadeira Pino 2 caiu de 99.9% para 95.8%",
+      "Plug Macho — Parafusar — Parafusadeira Pino 2 · Últimos 28 dias · +3 efeito(s) relacionado(s)",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Custo observado/peça de Conector 3/4\" — Rosquear — Rosqueadeira 3 aumentou",
+      "Conector 3/4\" — Rosquear — Rosqueadeira 3 · Últimos 28 dias",
+      "Possíveis fatores: Mudança de operador",
+      "Ver evidências",
+      "Informativo",
+      "Performance de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências",
+      "Informativo",
+      "Atingimento de meta de Caixa Amarela 4x2 — Montar Presilha — Montagem 19B caiu de 96.3% para 95.2%",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B · Últimos 28 dias",
+      "Ver evidências"
+    ],
+    "botoes": [
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver em Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver em Funcionários",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver evidências",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Tipo de desvio",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Produtividade",
+          "Paradas",
+          "Qualidade",
+          "Sem produção",
+          "Economia",
+          "Fluxo"
+        ]
+      },
+      {
+        "rotulo": "Severidade",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Crítico",
+          "Atenção",
+          "Informativo"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  },
+  "navegou": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Resumo do período",
+      "Minutos, quantidade, origem e motivo são fatos diretos dos apontamentos. Custo do tempo ocioso e capacidade perdida são calculados a partir dos mesmos snapshots do Motor Econômico V1 — nunca faturamento perdido. Valor de produção não realizada e Impacto econômico estimado (abaixo) são sempre ESTIMATIVA — peso por esforço-tempo padrão da operação, nunca faturamento/receita/prejuízo real.",
+      "Minutos parados",
+      "0 min",
+      "Quantidade de paradas",
+      "0",
+      "Duração média",
+      "N/A",
+      "Maior parada",
+      "N/A",
+      "Custo do tempo ocioso",
+      "N/A",
+      "Capacidade local perdida (peças)",
+      "N/A",
+      "% do tempo apontado perdido",
+      "N/A",
+      "% do tempo apontado perdido = minutos parados ÷ duração dos apontamentos produzindo do filtro — não é disponibilidade industrial da fábrica, e nunca inclui períodos \"sem produção\" nesse cálculo."
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "Embalagem 17",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas?dataInicial=2026-11-30&dataFinal=2026-12-01&maquinaId=ba7adcbd-835c-45a3-92c6-f93fa87d3775"
+  }
+}

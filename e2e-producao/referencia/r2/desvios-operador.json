@@ -1,0 +1,13 @@
+{
+  "acesso-negado": {
+    "textos": [
+      "Acesso restrito",
+      "Você não tem permissão para acessar esta área."
+    ],
+    "botoes": [],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/desvios"
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "inicial": {
+    "textos": [
+      "Funcionários",
+      "Resumo da equipe",
+      "Sempre por contexto (produto + operação + máquina) — nunca uma nota geral da pessoa. Semana atual até agora, comparada ao mesmo trecho da semana anterior.",
+      "Funcionários com dados suficientes",
+      "0",
+      "Contextos analisados",
+      "17",
+      "Atenção",
+      "0",
+      "Destaque",
+      "0",
+      "Merecem atenção",
+      "Destaques positivos",
+      "Lista de funcionários",
+      "Nenhum sinal de atenção identificado no filtro atual — ou amostra insuficiente pra comparar."
+    ],
+    "botoes": [
+      {
+        "texto": "Merecem atenção",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Destaques positivos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Lista de funcionários",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios"
+  },
+  "aba:Destaques positivos": {
+    "textos": [
+      "Funcionários",
+      "Resumo da equipe",
+      "Sempre por contexto (produto + operação + máquina) — nunca uma nota geral da pessoa. Semana atual até agora, comparada ao mesmo trecho da semana anterior.",
+      "Funcionários com dados suficientes",
+      "0",
+      "Contextos analisados",
+      "17",
+      "Atenção",
+      "0",
+      "Destaque",
+      "0",
+      "Merecem atenção",
+      "Destaques positivos",
+      "Lista de funcionários",
+      "Nenhum destaque positivo identificado no filtro atual — ou amostra insuficiente pra comparar."
+    ],
+    "botoes": [
+      {
+        "texto": "Merecem atenção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Destaques positivos",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Lista de funcionários",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios"
+  },
+  "aba:Lista de funcionários": {
+    "textos": [
+      "Funcionários",
+      "Resumo da equipe",
+      "Sempre por contexto (produto + operação + máquina) — nunca uma nota geral da pessoa. Semana atual até agora, comparada ao mesmo trecho da semana anterior.",
+      "Funcionários com dados suficientes",
+      "0",
+      "Contextos analisados",
+      "17",
+      "Atenção",
+      "0",
+      "Destaque",
+      "0",
+      "Merecem atenção",
+      "Destaques positivos",
+      "Lista de funcionários",
+      "Funcionário",
+      "Produtos",
+      "Operações",
+      "Máquinas",
+      "Contextos distintos",
+      "Funcionário 02",
+      "4",
+      "5",
+      "7",
+      "7",
+      "Funcionário 03",
+      "3",
+      "5",
+      "7",
+      "7",
+      "Funcionário 06",
+      "3",
+      "4",
+      "7",
+      "7",
+      "Funcionário 07",
+      "3",
+      "4",
+      "6",
+      "6",
+      "Funcionário 09",
+      "4",
+      "5",
+      "6",
+      "6",
+      "Funcionário 11",
+      "5",
+      "3",
+      "7",
+      "7",
+      "Funcionário 12",
+      "4",
+      "5",
+      "7",
+      "7",
+      "Funcionário 13",
+      "3",
+      "5",
+      "6",
+      "6",
+      "Funcionário 14",
+      "4",
+      "3",
+      "5",
+      "5",
+      "Funcionário 15",
+      "4",
+      "5",
+      "6",
+      "6",
+      "Funcionário 16",
+      "5",
+      "6",
+      "7",
+      "7",
+      "Funcionário 17",
+      "3",
+      "5",
+      "6",
+      "6"
+    ],
+    "botoes": [
+      {
+        "texto": "Merecem atenção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Destaques positivos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Lista de funcionários",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios"
+  },
+  "aba:Merecem atenção": {
+    "textos": [
+      "Funcionários",
+      "Resumo da equipe",
+      "Sempre por contexto (produto + operação + máquina) — nunca uma nota geral da pessoa. Semana atual até agora, comparada ao mesmo trecho da semana anterior.",
+      "Funcionários com dados suficientes",
+      "0",
+      "Contextos analisados",
+      "17",
+      "Atenção",
+      "0",
+      "Destaque",
+      "0",
+      "Merecem atenção",
+      "Destaques positivos",
+      "Lista de funcionários",
+      "Nenhum sinal de atenção identificado no filtro atual — ou amostra insuficiente pra comparar."
+    ],
+    "botoes": [
+      {
+        "texto": "Merecem atenção",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Destaques positivos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Lista de funcionários",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios"
+  },
+  "lista:detalhe0": {
+    "textos": [
+      "Funcionários",
+      "Funcionário 02",
+      "Fechar",
+      "Cobertura operacional observada: 4 produto(s) · 5 operação(ões) · 7 máquina(s) · 7 contexto(s) distinto(s) — fato observado, não é medida de competência.",
+      "Contextos trabalhados",
+      "Luva 1.1/4\" — Rosquear — Rosqueadeira 4 — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 — 1 período(s)",
+      "Pino — Parafusar — Parafusadeira Pino 2 — 1 período(s)",
+      "Conector 1\" (Produto Único) — Rosquear + Parafusar — Maquina Automatica 8 — 1 período(s)",
+      "Conector 1\" (Produto Único) — Etiquetar — Etiquetadora 15 — 1 período(s)",
+      "Luva 1.1/4\" — Rosquear — Rosqueadeira 4",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Pino — Parafusar — Parafusadeira Pino 2",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Conector 1\" (Produto Único) — Rosquear + Parafusar — Maquina Automatica 8",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Conector 1\" (Produto Único) — Etiquetar — Etiquetadora 15",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos."
+    ],
+    "botoes": [
+      {
+        "texto": "Fechar",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios"
+  },
+  "lista:detalhe1": {
+    "textos": [
+      "Funcionários",
+      "Funcionário 03",
+      "Fechar",
+      "Cobertura operacional observada: 3 produto(s) · 5 operação(ões) · 7 máquina(s) · 7 contexto(s) distinto(s) — fato observado, não é medida de competência.",
+      "Contextos trabalhados",
+      "Conector 3\" — Parafusar — Parafusadeira 9 — 1 período(s)",
+      "Conector 3\" — Embalar — Embalagem 17B — 1 período(s)",
+      "Caixa Amarela 4x2 — Etiquetar — Etiquetadora 16 — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 — 1 período(s)",
+      "Conector 1\" (Produto Único) — Rosquear — Rosqueadeira 6 — 1 período(s)",
+      "Conector 1\" (Produto Único) — Parafusar — Parafusadeira 12 — 1 período(s)",
+      "Conector 3\" — Parafusar — Parafusadeira 9",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Conector 3\" — Embalar — Embalagem 17B",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Etiquetar — Etiquetadora 16",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19B",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Conector 1\" (Produto Único) — Rosquear — Rosqueadeira 6",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Conector 1\" (Produto Único) — Parafusar — Parafusadeira 12",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos."
+    ],
+    "botoes": [
+      {
+        "texto": "Fechar",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios"
+  },
+  "lista:detalhe2": {
+    "textos": [
+      "Funcionários",
+      "Funcionário 06",
+      "Fechar",
+      "Cobertura operacional observada: 3 produto(s) · 4 operação(ões) · 7 máquina(s) · 7 contexto(s) distinto(s) — fato observado, não é medida de competência.",
+      "Contextos trabalhados",
+      "Luva 1.1/4\" — Rosquear — Rosqueadeira 4 — 1 período(s)",
+      "Luva 1.1/4\" — Parafusar — Parafusadeira 10 — 1 período(s)",
+      "Caixa Amarela 4x2 — Etiquetar — Etiquetadora 16 — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19 — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B — 1 período(s)",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18 — 1 período(s)",
+      "Pino — Parafusar — Montagem 20 — 1 período(s)",
+      "Luva 1.1/4\" — Rosquear — Rosqueadeira 4",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Luva 1.1/4\" — Parafusar — Parafusadeira 10",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Etiquetar — Etiquetadora 16",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 19",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18B",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Caixa Amarela 4x2 — Montar Presilha — Montagem 18",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos.",
+      "Pino — Parafusar — Montagem 20",
+      "Amostra insuficiente neste contexto: menos de 5 períodos (1); menos de 100 min produtivos."
+    ],
+    "botoes": [
+      {
+        "texto": "Fechar",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios"
+  },
+  "url:maquina": {
+    "textos": [
+      "Funcionários",
+      "Filtrado a partir de um desvio (contexto preservado).",
+      "Resumo da equipe",
+      "Sempre por contexto (produto + operação + máquina) — nunca uma nota geral da pessoa. Semana atual até agora, comparada ao mesmo trecho da semana anterior.",
+      "Funcionários com dados suficientes",
+      "0",
+      "Contextos analisados",
+      "1",
+      "Atenção",
+      "0",
+      "Destaque",
+      "0",
+      "Merecem atenção",
+      "Destaques positivos",
+      "Lista de funcionários",
+      "Nenhum sinal de atenção identificado no filtro atual — ou amostra insuficiente pra comparar."
+    ],
+    "botoes": [
+      {
+        "texto": "Merecem atenção",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Destaques positivos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Lista de funcionários",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios?maquinaId=1c0ebcb4-ba4e-41c5-b02f-7438ee56b4ad"
+  },
+  "url:lista": {
+    "textos": [
+      "Funcionários",
+      "Filtrado a partir de um desvio (contexto preservado).",
+      "Resumo da equipe",
+      "Sempre por contexto (produto + operação + máquina) — nunca uma nota geral da pessoa. Semana atual até agora, comparada ao mesmo trecho da semana anterior.",
+      "Funcionários com dados suficientes",
+      "0",
+      "Contextos analisados",
+      "1",
+      "Atenção",
+      "0",
+      "Destaque",
+      "0",
+      "Merecem atenção",
+      "Destaques positivos",
+      "Lista de funcionários",
+      "Funcionário",
+      "Produtos",
+      "Operações",
+      "Máquinas",
+      "Contextos distintos",
+      "Funcionário 02",
+      "4",
+      "5",
+      "7",
+      "7",
+      "Funcionário 03",
+      "3",
+      "5",
+      "7",
+      "7",
+      "Funcionário 06",
+      "3",
+      "4",
+      "7",
+      "7",
+      "Funcionário 07",
+      "3",
+      "4",
+      "6",
+      "6",
+      "Funcionário 09",
+      "4",
+      "5",
+      "6",
+      "6",
+      "Funcionário 11",
+      "5",
+      "3",
+      "7",
+      "7",
+      "Funcionário 12",
+      "4",
+      "5",
+      "7",
+      "7",
+      "Funcionário 13",
+      "3",
+      "5",
+      "6",
+      "6",
+      "Funcionário 14",
+      "4",
+      "3",
+      "5",
+      "5",
+      "Funcionário 15",
+      "4",
+      "5",
+      "6",
+      "6",
+      "Funcionário 16",
+      "5",
+      "6",
+      "7",
+      "7",
+      "Funcionário 17",
+      "3",
+      "5",
+      "6",
+      "6"
+    ],
+    "botoes": [
+      {
+        "texto": "Merecem atenção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Destaques positivos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Lista de funcionários",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/funcionarios?maquinaId=1c0ebcb4-ba4e-41c5-b02f-7438ee56b4ad"
+  }
+}
