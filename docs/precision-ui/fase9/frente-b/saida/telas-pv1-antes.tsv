@@ -1,0 +1,85 @@
+rotulo	perfil	rota	bloqueado	R$	R$0,00	—	margem100	lucroHora	equilibrio	jaCobre	na	ocultos	rede_valores_monetarios	rede_origens_monetarias	rede_4xx	rede_5xx	hash_texto
+pv1-antes	semperm	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	b9b1c4fed291
+pv1-antes	usuario1	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	e16ffab90e7c
+pv1-antes	usuario2	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	174dccc82aad
+pv1-antes	admin1	/?aba=custos	0	30	1	0	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	22ffdedeebba
+pv1-antes	semperm	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	799916b4b69d
+pv1-antes	usuario1	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	47f98c5dc7df
+pv1-antes	usuario2	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	c2df8adfbd13
+pv1-antes	admin1	/?aba=funcionarios	0	198	0	0	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	ce4a8eb4c033
+pv1-antes	semperm	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	5e7a01bc4f66
+pv1-antes	admin1	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	fcc4bdcb2ee9
+pv1-antes	usuario1	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	fde76d40a3a1
+pv1-antes	usuario2	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	db2b1900beba
+pv1-antes	semperm	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	ee91b590b6b0
+pv1-antes	usuario1	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	ef64153efa99
+pv1-antes	usuario2	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	ca62a85d14de
+pv1-antes	admin1	/?aba=bi	0	7	0	0	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	1c72ddd8929c
+pv1-antes	semperm	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	2cf7afb56f0d
+pv1-antes	usuario1	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	487eb82e3416
+pv1-antes	usuario2	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	404e08781496
+pv1-antes	admin1	/?aba=importar	0	1	0	2	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	aef07441dbcb
+pv1-antes	semperm	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	f7473179c6ff
+pv1-antes	semperm	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	4e58db40484e
+pv1-antes	admin1	/?aba=usuarios	0	1	0	16	0	0	0	0	0	0	1104	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	74e069e815ca
+pv1-antes	usuario1	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	4de29bf14e6c
+pv1-antes	usuario2	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	3fd064f5dea8
+pv1-antes	f9-so-custo-hora	/?aba=custos	0	29	1	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	9e6eeca914db
+pv1-antes	usuario2	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	bbe6c434f532
+pv1-antes	admin1	/custo-hora	0	24	0	0	0	0	0	0	0	0	380	fixed_costs funcionarios previsao_itens_preco_venda	0	0	e67f751b655d
+pv1-antes	usuario1	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	e0152deca086
+pv1-antes	f9-so-custo-hora	/?aba=funcionarios	0	197	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	526813771c41
+pv1-antes	f9-so-financeiro	/?aba=custos	0	30	1	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	a77ef4c26573
+pv1-antes	f9-so-funcionarios	/?aba=custos	0	3	3	0	0	0	0	0	0	0	204	funcionarios	0	0	cbdd4b7d417e
+pv1-antes	produtos-integ	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	78fd51add672
+pv1-antes	f9-so-custo-hora	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	cca1fcf87564
+pv1-antes	produtos-integ	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	5ca093d3044b
+pv1-antes	f9-so-financeiro	/?aba=funcionarios	0	2	1	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	44a9b01210ce
+pv1-antes	f9-so-funcionarios	/?aba=funcionarios	0	197	0	0	0	0	0	0	0	0	204	funcionarios	0	0	977a829ae276
+pv1-antes	f9-so-custo-hora	/?aba=bi	0	4	4	2	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	453690909df2
+pv1-antes	produtos-integ	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	bcf691405225
+pv1-antes	f9-so-financeiro	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	25597287ba1b
+pv1-antes	f9-so-funcionarios	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	204	funcionarios	0	0	2db50e4987a0
+pv1-antes	f9-so-custo-hora	/?aba=importar	0	0	0	2	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	9884a34bbf09
+pv1-antes	produtos-integ	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	9ef7fc2141d8
+pv1-antes	f9-so-funcionarios	/?aba=bi	0	4	4	2	0	0	0	0	0	0	204	funcionarios	0	0	38d6f116f9bf
+pv1-antes	f9-so-financeiro	/?aba=bi	0	7	0	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	c3e8264f8cdf
+pv1-antes	f9-so-custo-hora	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	9e9dd11097a7
+pv1-antes	produtos-integ	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	faf17b669662
+pv1-antes	f9-so-funcionarios	/?aba=importar	0	0	0	2	0	0	0	0	0	0	204	funcionarios	0	0	1e97cac9a099
+pv1-antes	f9-so-financeiro	/?aba=importar	0	1	0	2	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	970615a9aa15
+pv1-antes	f9-so-custo-hora	/custo-hora	0	23	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	9e5f269e0093
+pv1-antes	produtos-integ	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	803824344f42
+pv1-antes	f9-so-funcionarios	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	626f4641b5d1
+pv1-antes	f9-so-financeiro	/?aba=usuarios	1	1	0	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	a38763fb2841
+pv1-antes	previsao-integ	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	bdb496d23f31
+pv1-antes	produtos-integ	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	83149e98f9c7
+pv1-antes	f9-so-funcionarios	/custo-hora	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	62f976b79a89
+pv1-antes	f9-so-financeiro	/custo-hora	1	1	0	0	0	0	0	0	0	0	176	fixed_costs previsao_itens_preco_venda	0	0	c34fbb9f377b
+pv1-antes	previsao-integ	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	88e6453ae531
+pv1-antes	capacidade-integ	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	6961238bbf15
+pv1-antes	f9-hist-sem-fin	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	fedb55eeec7a
+pv1-antes	f9-so-escala	/?aba=custos	0	3	3	0	0	0	0	0	0	0	0		0	0	e878348baac7
+pv1-antes	previsao-integ	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	0e40d9ccc17b
+pv1-antes	capacidade-integ	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	f71bb5af231f
+pv1-antes	f9-hist-sem-fin	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	c66bef2f9c27
+pv1-antes	f9-so-escala	/?aba=funcionarios	0	1	1	0	0	0	0	0	0	0	0		0	0	215c77797e3e
+pv1-antes	previsao-integ	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	6af597925ef6
+pv1-antes	capacidade-integ	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	2fab194a5483
+pv1-antes	f9-hist-sem-fin	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	735391fff963
+pv1-antes	f9-so-escala	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	60b59268f883
+pv1-antes	previsao-integ	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	14e6bfeb690f
+pv1-antes	capacidade-integ	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	3db22a6a9e1f
+pv1-antes	f9-hist-sem-fin	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	8b30d464e4dc
+pv1-antes	f9-so-escala	/?aba=bi	0	4	4	2	0	0	0	0	0	0	0		0	0	03c88deac84c
+pv1-antes	previsao-integ	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	bca96e1e59a5
+pv1-antes	capacidade-integ	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	138c56145439
+pv1-antes	f9-hist-sem-fin	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	f9449f7923c4
+pv1-antes	f9-so-escala	/?aba=importar	0	0	0	2	0	0	0	0	0	0	0		0	0	a0c57089907c
+pv1-antes	previsao-integ	/custo-hora	1	0	0	0	0	0	0	0	0	0	162	previsao_itens_preco_venda	0	0	8ee585752fa9
+pv1-antes	f9-hist-sem-fin	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	3e0a788937e8
+pv1-antes	capacidade-integ	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	15c519e0c435
+pv1-antes	f9-so-escala	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	2cb24279d1ce
+pv1-antes	f9-hist-sem-fin	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	4ba1326ebd4f
+pv1-antes	capacidade-integ	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	20e7a7a61eae
+pv1-antes	f9-so-escala	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	978b097830ca

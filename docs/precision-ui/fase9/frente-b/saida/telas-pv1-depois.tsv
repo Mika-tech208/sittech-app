@@ -1,0 +1,85 @@
+rotulo	perfil	rota	bloqueado	R$	R$0,00	—	margem100	lucroHora	equilibrio	jaCobre	na	ocultos	rede_valores_monetarios	rede_origens_monetarias	rede_4xx	rede_5xx	hash_texto
+pv1-depois	admin1	/?aba=custos	0	30	1	0	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	22ffdedeebba
+pv1-depois	admin1	/?aba=funcionarios	0	198	0	0	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	ce4a8eb4c033
+pv1-depois	admin1	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	fcc4bdcb2ee9
+pv1-depois	admin1	/?aba=bi	0	7	0	0	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	1c72ddd8929c
+pv1-depois	admin1	/?aba=importar	0	1	0	2	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	aef07441dbcb
+pv1-depois	admin1	/?aba=usuarios	0	1	0	16	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	74e069e815ca
+pv1-depois	admin1	/custo-hora	0	24	0	0	0	0	0	0	0	0	380	fixed_costs funcionarios previsao_itens_preco_venda	0	0	e67f751b655d
+pv1-depois	semperm	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	63ee04c12840
+pv1-depois	semperm	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	9f07e2821c69
+pv1-depois	semperm	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	a41e98b1847d
+pv1-depois	semperm	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	76274c1c48f2
+pv1-depois	semperm	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	bc65c0f00525
+pv1-depois	semperm	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	f7473179c6ff
+pv1-depois	semperm	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	4e58db40484e
+pv1-depois	usuario1	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	98862e2ea272
+pv1-depois	usuario1	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	6f4bc260c413
+pv1-depois	usuario1	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	a044d0a30bc8
+pv1-depois	usuario1	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	78acf3316bd7
+pv1-depois	usuario1	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	fdf8be2fa6c1
+pv1-depois	usuario1	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	4de29bf14e6c
+pv1-depois	usuario1	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	e0152deca086
+pv1-depois	usuario2	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	295b92793854
+pv1-depois	usuario2	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	768b4b7fbe42
+pv1-depois	usuario2	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	7c2c7ebcbad0
+pv1-depois	usuario2	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	3175715ea6ac
+pv1-depois	usuario2	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	55cc06abf9c3
+pv1-depois	usuario2	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	3fd064f5dea8
+pv1-depois	usuario2	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	bbe6c434f532
+pv1-depois	f9-so-custo-hora	/?aba=custos	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	f58024fac7e5
+pv1-depois	f9-so-custo-hora	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	81203f7f1f6b
+pv1-depois	f9-so-custo-hora	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	1ec4c83ffd25
+pv1-depois	f9-so-custo-hora	/?aba=bi	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	99436e41e185
+pv1-depois	f9-so-custo-hora	/?aba=importar	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	92ae5a11b73f
+pv1-depois	f9-so-custo-hora	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	9e9dd11097a7
+pv1-depois	f9-so-custo-hora	/custo-hora	0	23	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	9e5f269e0093
+pv1-depois	f9-so-financeiro	/?aba=custos	0	30	1	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	a77ef4c26573
+pv1-depois	f9-so-financeiro	/?aba=funcionarios	1	1	0	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	5d25a521e30e
+pv1-depois	f9-so-financeiro	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	25597287ba1b
+pv1-depois	f9-so-financeiro	/?aba=bi	0	7	0	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	c3e8264f8cdf
+pv1-depois	f9-so-financeiro	/?aba=importar	1	1	0	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	a40425fccbb5
+pv1-depois	f9-so-financeiro	/?aba=usuarios	1	1	0	0	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	a38763fb2841
+pv1-depois	f9-so-financeiro	/custo-hora	1	1	0	0	0	0	0	0	0	0	176	fixed_costs previsao_itens_preco_venda	0	0	c34fbb9f377b
+pv1-depois	f9-so-funcionarios	/?aba=custos	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	c1294f7ed1fb
+pv1-depois	f9-so-funcionarios	/?aba=funcionarios	0	197	0	0	0	0	0	0	0	0	204	funcionarios	0	0	977a829ae276
+pv1-depois	f9-so-funcionarios	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	1cc2c72fda7e
+pv1-depois	f9-so-funcionarios	/?aba=bi	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	c8ce918cd782
+pv1-depois	f9-so-funcionarios	/?aba=importar	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	8c54d56d4430
+pv1-depois	f9-so-funcionarios	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	626f4641b5d1
+pv1-depois	f9-so-funcionarios	/custo-hora	1	0	0	0	0	0	0	0	0	0	204	funcionarios	0	0	62f976b79a89
+pv1-depois	produtos-integ	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	29c6c41fa8d9
+pv1-depois	produtos-integ	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	6c0c669ba163
+pv1-depois	produtos-integ	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	acfffa1585ae
+pv1-depois	produtos-integ	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	668ca23683c7
+pv1-depois	produtos-integ	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	9f64274750b4
+pv1-depois	produtos-integ	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	803824344f42
+pv1-depois	produtos-integ	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	83149e98f9c7
+pv1-depois	previsao-integ	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	e23075695546
+pv1-depois	previsao-integ	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	a27814409505
+pv1-depois	previsao-integ	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	216786fbb7b5
+pv1-depois	previsao-integ	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	3dbfacaa0f7b
+pv1-depois	previsao-integ	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	df4b77ee674a
+pv1-depois	previsao-integ	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	bca96e1e59a5
+pv1-depois	previsao-integ	/custo-hora	1	0	0	0	0	0	0	0	0	0	162	previsao_itens_preco_venda	0	0	8ee585752fa9
+pv1-depois	capacidade-integ	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	71168b698d17
+pv1-depois	capacidade-integ	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	5f4472ba9d24
+pv1-depois	capacidade-integ	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	aca3a9b66940
+pv1-depois	capacidade-integ	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	8c6d4bfcea5c
+pv1-depois	capacidade-integ	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	830c3c6c2644
+pv1-depois	capacidade-integ	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	15c519e0c435
+pv1-depois	capacidade-integ	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	20e7a7a61eae
+pv1-depois	f9-hist-sem-fin	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	638bc6ec0b42
+pv1-depois	f9-hist-sem-fin	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	adcb54c82c10
+pv1-depois	f9-hist-sem-fin	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	0872e6e2deae
+pv1-depois	f9-hist-sem-fin	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	bfdbcaaab08c
+pv1-depois	f9-hist-sem-fin	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	d10584d0ff54
+pv1-depois	f9-hist-sem-fin	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	3e0a788937e8
+pv1-depois	f9-hist-sem-fin	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	4ba1326ebd4f
+pv1-depois	f9-so-escala	/?aba=custos	1	0	0	0	0	0	0	0	0	0	0		0	0	de65d439e496
+pv1-depois	f9-so-escala	/?aba=funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	b02ecf8cfec6
+pv1-depois	f9-so-escala	/?aba=faturamento	1	0	0	0	0	0	0	0	0	0	0		0	0	efbb771d3d50
+pv1-depois	f9-so-escala	/?aba=bi	1	0	0	0	0	0	0	0	0	0	0		0	0	1555fbc76b65
+pv1-depois	f9-so-escala	/?aba=importar	1	0	0	0	0	0	0	0	0	0	0		0	0	978a8c79a480
+pv1-depois	f9-so-escala	/?aba=usuarios	1	0	0	0	0	0	0	0	0	0	0		0	0	2cb24279d1ce
+pv1-depois	f9-so-escala	/custo-hora	1	0	0	0	0	0	0	0	0	0	0		0	0	978b097830ca

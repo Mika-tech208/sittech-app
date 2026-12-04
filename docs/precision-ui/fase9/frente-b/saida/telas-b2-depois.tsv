@@ -1,0 +1,56 @@
+rotulo	perfil	rota	bloqueado	R$	R$0,00	—	margem100	lucroHora	equilibrio	jaCobre	na	ocultos	rede_valores_monetarios	rede_origens_monetarias	rede_4xx	rede_5xx	hash_texto
+b2-depois	capacidade-integ	/	0	0	0	1	0	0	0	0	0	1	0		0	0	0de3c797a070
+b2-depois	produtos-integ	/	0	0	0	1	0	0	0	0	0	1	0		0	0	0f89d946dc9a
+b2-depois	previsao-integ	/	0	0	0	1	0	0	0	0	0	1	0		0	0	268703df338c
+b2-depois	financeiro-integ	/	0	10	1	4	0	0	1	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	0cb6813c1174
+b2-depois	f9-so-financeiro	/	0	5	1	9	0	0	1	0	0	1	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	c0b4d9b192bf
+b2-depois	admin1	/	0	10	1	4	0	0	1	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	c027acf12be8
+b2-depois	capacidade-integ	/produtos	1	0	0	0	0	0	0	0	0	0	0		0	0	20e7a7a61eae
+b2-depois	produtos-integ	/produtos	0	20	0	64	0	1	0	0	0	1	20	produtos_preco_venda	0	0	51f3f5fca552
+b2-depois	admin1	/produtos	0	69	0	5	0	1	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	0cb857e1038f
+b2-depois	f9-so-financeiro	/produtos	1	1	0	0	0	0	0	0	0	0	196	fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	c34fbb9f377b
+b2-depois	previsao-integ	/produtos	1	0	0	0	0	0	0	0	0	0	182	previsao_itens_preco_venda produtos_preco_venda	0	0	8ee585752fa9
+b2-depois	financeiro-integ	/produtos	0	69	0	5	0	1	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	2f4db664ba6c
+b2-depois	f9-so-financeiro	/previsao	1	1	0	0	0	0	0	0	0	0	196	fixed_costs previsao_itens_preco_venda produtos_preco_venda	7	0	9dcb8a76f4dd
+b2-depois	produtos-integ	/previsao	1	0	0	0	0	0	0	0	0	0	20	produtos_preco_venda	7	0	88999676f6c9
+b2-depois	capacidade-integ	/previsao	1	0	0	0	0	0	0	0	0	0	0		7	0	9a0e6c7040e1
+b2-depois	financeiro-integ	/previsao	0	53	0	10	0	0	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	caed9afbae19
+b2-depois	previsao-integ	/previsao	0	48	0	10	0	1	0	0	0	1	182	previsao_itens_preco_venda produtos_preco_venda	0	0	7660ad279057
+b2-depois	admin1	/previsao	0	53	0	10	0	0	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	0945191e0d7f
+b2-depois	admin1	/capacidade	0	1	0	2	0	1	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	ee40533f2e60
+b2-depois	previsao-integ	/capacidade	1	0	0	0	0	0	0	0	0	0	182	previsao_itens_preco_venda produtos_preco_venda	0	0	60e7a18ff23a
+b2-depois	f9-so-financeiro	/capacidade	1	1	0	0	0	0	0	0	0	0	196	fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	9dcb8a76f4dd
+b2-depois	financeiro-integ	/capacidade	0	1	0	2	0	1	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	8af004149f3d
+b2-depois	produtos-integ	/capacidade	1	0	0	0	0	0	0	0	0	0	20	produtos_preco_venda	0	0	88999676f6c9
+b2-depois	capacidade-integ	/capacidade	0	0	0	2	0	0	0	0	0	0	0		0	0	42e3a8af9449
+b2-depois	admin1	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	fcc4bdcb2ee9
+b2-depois	produtos-integ	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	adc81c27b01b
+b2-depois	previsao-integ	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	4433af51f3ef
+b2-depois	capacidade-integ	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	5ec061cf402b
+b2-depois	financeiro-integ	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	6d0641d1359e
+b2-depois	f9-so-financeiro	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	091d254447bd
+b2-depois	f9-capac-prev	/	0	0	0	1	0	0	0	0	0	1	0		0	0	457eaa9c2d14
+b2-depois	f9-fin-ch	/	0	10	1	4	0	0	1	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	cc87943f6106
+b2-depois	f9-prod-ch	/	0	0	0	0	0	0	0	0	0	1	218	fixed_costs funcionarios	0	0	f0eb19a39453
+b2-depois	f9-prev-ch	/	0	0	0	0	0	0	0	0	0	1	218	fixed_costs funcionarios	0	0	69751601621e
+b2-depois	f9-prod-fin	/	0	5	1	9	0	0	1	0	0	1	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	6316409eccba
+b2-depois	f9-prod-fin	/produtos	0	21	0	64	0	1	0	0	0	1	196	fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	5ba37b80402d
+b2-depois	f9-capac-prev	/produtos	1	0	0	0	0	0	0	0	0	0	182	previsao_itens_preco_venda produtos_preco_venda	0	0	5dd7c6de573c
+b2-depois	f9-fin-ch	/produtos	1	1	0	0	0	0	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	cc728a3cb7c5
+b2-depois	f9-prod-ch	/produtos	0	20	0	64	0	1	0	0	0	1	238	fixed_costs funcionarios produtos_preco_venda	0	0	e048283099ab
+b2-depois	f9-prev-ch	/produtos	1	0	0	0	0	0	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	b495956e64c9
+b2-depois	f9-prod-fin	/previsao	1	1	0	0	0	0	0	0	0	0	196	fixed_costs previsao_itens_preco_venda produtos_preco_venda	7	0	7fed9b82cffa
+b2-depois	f9-fin-ch	/previsao	1	1	0	0	0	0	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	7	0	9e921c517abd
+b2-depois	f9-capac-prev	/previsao	0	48	0	10	0	1	0	0	0	1	182	previsao_itens_preco_venda produtos_preco_venda	0	0	e6a3d5d79c45
+b2-depois	f9-prod-ch	/previsao	1	0	0	0	0	0	0	0	0	0	238	fixed_costs funcionarios produtos_preco_venda	7	0	a79d3fb6cd2e
+b2-depois	f9-prev-ch	/previsao	0	48	0	10	0	1	0	0	0	1	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	5b4bdfc78f85
+b2-depois	f9-prod-fin	/capacidade	1	1	0	0	0	0	0	0	0	0	196	fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	7fed9b82cffa
+b2-depois	f9-fin-ch	/capacidade	1	1	0	0	0	0	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	9e921c517abd
+b2-depois	f9-capac-prev	/capacidade	0	0	0	2	0	0	0	0	0	0	182	previsao_itens_preco_venda produtos_preco_venda	0	0	a39638f0be16
+b2-depois	f9-prod-ch	/capacidade	1	0	0	0	0	0	0	0	0	0	238	fixed_costs funcionarios produtos_preco_venda	0	0	a79d3fb6cd2e
+b2-depois	f9-prev-ch	/capacidade	1	0	0	0	0	0	0	0	0	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	b36fd9ae3d78
+b2-depois	f9-prod-fin	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	348	faturamentos fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	2a7380a127c5
+b2-depois	f9-prev-ch	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	375b39efdd7c
+b2-depois	f9-capac-prev	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	0		0	0	ed9013c8bdc6
+b2-depois	f9-prod-ch	/?aba=faturamento	0	9	7	1	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	14f03342a863
+b2-depois	f9-fin-ch	/?aba=faturamento	0	79	8	1	0	0	0	0	0	0	552	faturamentos fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	0eccaa614253

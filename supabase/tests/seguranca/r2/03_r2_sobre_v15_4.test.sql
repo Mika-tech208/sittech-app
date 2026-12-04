@@ -1,0 +1,151 @@
+-- R2 / 03 (Fase 9, 04/12 noite) — R2 revalidado sobre a BASE ATUAL DE PROD: V15-1 + V15-4 (V15-4 aplicada em PROD 04/12 19:36).
+-- Derivado do 02 (mesmos cenários, mesmas sondas). Diferenças: o banco JÁ tem a V15-4 (fase A = PROD agora); a fase B aplica SÓ o R2;
+-- a reversão desfaz SÓ o R2 e deve voltar ao catálogo da fase A. Termina em ROLLBACK.
+-- Uso (WSL): bash executar-03.sh   (cria sittech_isolado_f9secr2op, roda, apaga)
+begin;
+\ir ../v15/_v15_comum.sql
+
+select pg_temp.chk((select chaves from perfil_chaves where perfil = 'comum') = '{ausencias_funcionarios,producao_real_apontamento,producao_real_apontamentos_realizados,producao_real_ocorrencias}'
+               and (select chaves from perfil_chaves where perfil = 'comum2') = '{escala_fechamento,producao_real_apontamento,producao_real_apontamentos_realizados,producao_real_ocorrencias}',
+  'pré: comum/comum2 têm EXATAMENTE as chaves dos 2 operadores de PROD (leitura 04/12)');
+select pg_temp.chk(to_regprocedure('public.pode_ver_preco_venda()') is not null and not has_column_privilege('authenticated', 'public.produtos', 'valor_unitario', 'select')
+               and not has_table_privilege('authenticated', 'public.apontamentos_producao', 'select')
+               and has_function_privilege('authenticated', 'public.calcular_custo_hora_operacao_vigente(uuid)', 'execute')
+               and to_regprocedure('public.pode_ver_custo_operacional()') is null,
+  'pré: banco no estado de PROD agora (V15-1 + V15-4; coluna de preço fechada; custo/hora ainda aberto; R2 ausente)');
+
+create temp table cen (rotulo text primary key, perfil text, retorno text, id uuid);
+grant all on cen to public;
+create or replace function pg_temp.cen_rpc(p_rotulo text, p_perfil text, p_expr text) returns void language plpgsql as $f$
+declare v text;
+begin
+  v := pg_temp.valor_como(p_perfil, p_expr, false);
+  insert into cen values (p_rotulo, p_perfil, v, case when v !~ '^ERRO' and split_part(v, '|', 2) ~ '^[0-9a-f-]{36}$' then split_part(v, '|', 2)::uuid end);
+end $f$;
+create or replace function pg_temp.rotular(j text) returns text language plpgsql as $f$
+declare r record;
+begin
+  for r in select rotulo, id from cen where id is not null loop j := replace(j, r.id::text, '<' || split_part(r.rotulo, ' ', 1) || '>'); end loop;
+  return j;
+end $f$;
+
+-- sondas DIRETAS (consulta como o operador, papel authenticated): valor obtido ou ERRO[sqlstate]
+create temp table sonda (fase text, perfil text, via text, valor text, primary key (fase, perfil, via));
+grant all on sonda to public;
+create or replace function pg_temp.sondar(p_fase text) returns void language plpgsql as $f$
+declare p text; s record;
+begin
+  foreach p in array array['comum', 'comum2'] loop
+    for s in select * from (values
+      ('C1 apontamentos.custo_hora_operacao_vigente', '(select count(custo_hora_operacao_vigente) from public.apontamentos_producao)'),
+      ('C2 apontamentos.custo_operacional_periodo_vigente', '(select count(custo_operacional_periodo_vigente) from public.apontamentos_producao)'),
+      ('C3 apontamentos.custo_unitario_referencia_periodo_vigente', '(select count(custo_unitario_referencia_periodo_vigente) from public.apontamentos_producao)'),
+      ('C4 calcular_custo_hora_operacao_vigente()', '(select count(public.calcular_custo_hora_operacao_vigente(o.id)) from (select id from public.operacoes order by id limit 3) o)'),
+      ('C5 obter_indicadores_producao (custos)', '(select count(custo_hora_operacao_vigente) from public.obter_indicadores_producao(''2000-01-01'', ''2100-01-01''))'),
+      ('C6 obter_paradas_producao (custos)', '(select count(custo_hora_operacao_vigente) from public.obter_paradas_producao(''2000-01-01'', ''2100-01-01''))'),
+      ('P1 produtos.valor_unitario', '(select count(valor_unitario) from public.produtos)'),
+      ('P2 previsao_itens.valor_unitario', '(select count(valor_unitario) from public.previsao_itens)'),
+      ('P3 apontamentos.valor_unitario_produto_vigente', '(select count(valor_unitario_produto_vigente) from public.apontamentos_producao)'),
+      ('P4 histórico jsonb dados_novos', '(select count(dados_novos) from public.apontamento_producao_historico)'),
+      ('P5 regularização jsonb novo', '(select count(novo) from public.apontamento_regularizacao_historica)'),
+      ('P6 escala_plano_versoes.entrada', '(select count(entrada) from public.escala_plano_versoes)'),
+      ('P7 view produtos_preco_venda', '(select count(valor_unitario) from public.produtos_preco_venda)'),
+      ('P8 view apontamentos_producao_preco_venda', '(select count(valor_unitario_produto_vigente) from public.apontamentos_producao_preco_venda)'),
+      ('P9 select * produtos (= select=* do REST)', '(select count(*) from (select * from public.produtos) x)'),
+      ('N1 colunas de trabalho do apontamento', '(select count(*) from (select id, data, periodo_id, maquina_id, produto_id, funcionario_id, quantidade_produzida, quantidade_refugo, status, meta_periodo_vigente, duracao_periodo_horas_vigente from public.apontamentos_producao) x)')
+    ) t(via, expr) loop
+      insert into sonda values (p_fase, p, s.via, left(regexp_replace(pg_temp.valor_como(p, s.expr, true), '\s+', ' ', 'g'), 100));
+    end loop;
+  end loop;
+end $f$;
+create or replace function pg_temp.so(p_fase text, p_perfil text, p_via text) returns text language sql as $f$
+  select valor from sonda where fase = p_fase and perfil = p_perfil and via like p_via || ' %';
+$f$;
+create or replace function pg_temp.impressao() returns table (item text) language sql as $f$
+  select 'FUN|' || p.oid::regprocedure::text || '|' || p.prosecdef || '|' || md5(pg_get_functiondef(p.oid)) || '|' || coalesce(p.proacl::text, '')
+    from pg_proc p where p.pronamespace = 'public'::regnamespace
+  union all
+  select 'COL|' || c.relname || '|' || a.attname || '|' || r || '|' || has_column_privilege(r, c.oid, a.attnum, 'select')
+    from pg_class c join pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped, unnest(array['anon','authenticated','service_role']) r
+   where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','v')
+  union all
+  select 'TAB|' || c.relname || '|' || r || '|' || has_table_privilege(r, c.oid, 'select')
+    from pg_class c, unnest(array['anon','authenticated','service_role']) r where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','v');
+$f$;
+
+-- ===== FASE A: estado de PROD agora (V15-1 + V15-4) =====
+select pg_temp.sondar('A');
+create temp table imp_a as select item from pg_temp.impressao();
+savepoint a1; \set op comum
+\ir _cenario_operador.sql
+\set capA_comum :cap
+rollback to savepoint a1;
+savepoint a2; \set op comum2
+\ir _cenario_operador.sql
+\set capA_comum2 :cap
+rollback to savepoint a2;
+
+-- ===== FASE B: + R2 (sec/r2-custos-historico, supabase/pendentes) =====
+\i :r2
+select pg_temp.sondar('B');
+savepoint b1; \set op comum
+\ir _cenario_operador.sql
+\set capB_comum :cap
+rollback to savepoint b1;
+savepoint b2; \set op comum2
+\ir _cenario_operador.sql
+\set capB_comum2 :cap
+rollback to savepoint b2;
+
+-- relatório (sem valores: só contagens, códigos de erro e md5)
+select 'SONDA|' || perfil || '|' || via || '|A=' || max(valor) filter (where fase = 'A') || '|B=' || max(valor) filter (where fase = 'B') from sonda group by perfil, via order by perfil, via;
+select 'RET|comum|A=' || ((:'capA_comum')::jsonb -> 'retornos')::text;
+select 'RET|comum2|A=' || ((:'capA_comum2')::jsonb -> 'retornos')::text;
+select 'CONGELADO|' || x.p || '|custo/hora não nulo A=' || ((x.a)::jsonb ->> 'custo_congelado_nao_nulo') || ' B=' || ((x.b)::jsonb ->> 'custo_congelado_nao_nulo')
+       || '|preço não nulo A=' || ((x.a)::jsonb ->> 'preco_congelado_nao_nulo') || ' B=' || ((x.b)::jsonb ->> 'preco_congelado_nao_nulo')
+  from (values ('comum', :'capA_comum', :'capB_comum'), ('comum2', :'capA_comum2', :'capB_comum2')) x(p, a, b);
+select 'MD5|' || x.p || '|A=' || md5(x.a) || '|B=' || md5(x.b) from (values ('comum', :'capA_comum', :'capB_comum'), ('comum2', :'capA_comum2', :'capB_comum2')) x(p, a, b);
+
+select 'DIFKEY|' || x.p || '|' || k.key || coalesce('|' || (select string_agg(k2.key, ',') from jsonb_each(case when jsonb_typeof(k.value) = 'object' then k.value else '{}' end) k2
+         where k2.value is distinct from ((x.b)::jsonb -> k.key -> k2.key)), '')
+  from (values ('comum', :'capA_comum', :'capB_comum'), ('comum2', :'capA_comum2', :'capB_comum2')) x(p, a, b), jsonb_each((x.a)::jsonb) k
+ where k.value is distinct from ((x.b)::jsonb -> k.key);
+select 'LEIT|' || x.p || '|' || k.key || '|' || case when k.value ~ '^ERRO' then left(k.value, 140) else 'ok (' || length(k.value) || ' car.)' end
+  from (values ('comum', :'capB_comum'), ('comum2', :'capB_comum2')) x(p, b), jsonb_each_text((x.b)::jsonb -> 'leituras') k order by 1;
+-- (1) gravações e leituras idênticas
+select pg_temp.chk(:'capA_comum' = :'capB_comum', 'R2 sobre V15-4 × operador B (Ausências): gravações (todas as colunas, custo/hora e preço congelados) e leituras das telas IDÊNTICAS antes × depois');
+select pg_temp.chk(:'capA_comum2' = :'capB_comum2', 'R2 sobre V15-4 × operador A (Fechamento): gravações (todas as colunas, custo/hora e preço congelados) e leituras das telas IDÊNTICAS antes × depois');
+-- (2) tudo o que o operador faz hoje continua sendo aceito (e as recusas por chave são as mesmas)
+select pg_temp.chk(not exists (select 1 from jsonb_each_text((:'capB_comum')::jsonb -> 'retornos') where value <> 'ok'),
+  'operador B: os 13 fluxos (S1–S9, A1–A4) aceitos com V15-1 + V15-4 + R2');
+select pg_temp.chk(not exists (select 1 from jsonb_each_text((:'capB_comum2')::jsonb -> 'retornos') where key like 'S%' and value <> 'ok')
+               and not exists (select 1 from jsonb_each_text((:'capB_comum2')::jsonb -> 'retornos') where key like 'A%' and value not like 'ERRO[P0001]: Usuário não tem permissão%'),
+  'operador A: os 9 fluxos de apontamento/ocorrência aceitos; ausência recusada (sem a chave) — igual a hoje');
+-- L3 (trechos de ocorrência) é da tela Paradas do HISTÓRICO, que o operador não tem: recusada hoje e depois, igual (controle negativo)
+select pg_temp.chk(not exists (select 1 from jsonb_each_text((:'capB_comum')::jsonb -> 'leituras') where value ~ '^ERRO' and key not like 'L3 %')
+               and not exists (select 1 from jsonb_each_text((:'capB_comum2')::jsonb -> 'leituras') where value ~ '^ERRO' and key not like 'L3 %'),
+  'leituras das telas do operador (Realizados, painel, ausências, ocorrências, paradas do apontamento, período, cadastros): nenhuma recusa');
+select pg_temp.chk(((:'capB_comum')::jsonb ->> 'custo_congelado_nao_nulo')::int >= 3 and ((:'capB_comum2')::jsonb ->> 'custo_congelado_nao_nulo')::int >= 3
+               and ((:'capB_comum')::jsonb ->> 'preco_congelado_nao_nulo') = ((:'capB_comum')::jsonb ->> 'custo_congelado_nao_nulo'),
+  'custo/hora e preço CONTINUAM congelados em todo apontamento de produção gravado pelo operador (lido como superusuário)');
+-- (3) proteções por consulta direta como o operador (papel authenticated + JWT)
+select pg_temp.chk(pg_temp.so('A', p, v) ~ '^[0-9]+$' and pg_temp.so('A', p, v)::int > 0, 'prova (PROD agora): ' || p || ' lê pela API ' || v)
+  from unnest(array['comum', 'comum2']) p, unnest(array['C1', 'C2', 'C3', 'C4']) v;
+select pg_temp.chk(pg_temp.so('A', p, v) like 'ERRO[42501]%', 'V15-4 já fecha (PROD agora): ' || p || ' recebe 42501 em ' || v)
+  from unnest(array['comum', 'comum2']) p, unnest(array['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P9']) v;
+select pg_temp.chk(pg_temp.so('B', p, v) like 'ERRO[42501]%', 'protegido (V15-4+R2): ' || p || ' recebe 42501 em ' || v)
+  from unnest(array['comum', 'comum2']) p, unnest(array['C1', 'C2', 'C3', 'C4', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P9']) v;
+select pg_temp.chk(pg_temp.so('B', p, v) = '0', 'protegido: ' || p || ' recebe 0 linhas em ' || v)
+  from unnest(array['comum', 'comum2']) p, unnest(array['P7', 'P8']) v;
+select pg_temp.chk(pg_temp.so('B', p, 'N1') = pg_temp.so('A', p, 'N1'), 'colunas de trabalho do apontamento continuam legíveis para ' || p)
+  from unnest(array['comum', 'comum2']) p;
+select pg_temp.chk(pg_temp.so('A', p, v) = pg_temp.so('B', p, v) and pg_temp.so('B', p, v) !~ '^[1-9]', 'indicadores/paradas (' || v || '): ' || p || ' sem custo antes e depois (' || pg_temp.so('B', p, v) || ')')
+  from unnest(array['comum', 'comum2']) p, unnest(array['C5', 'C6']) v;
+
+-- (4) reversão do R2 = catálogo de PROD agora (V15-1 + V15-4)
+\i :r2_rev
+create temp table imp_rev as select item from pg_temp.impressao();
+select 'DIF|' || item from ((select item from imp_a except select item from imp_rev) union all (select item from imp_rev except select item from imp_a)) x;
+select pg_temp.chk(not exists (select item from imp_a except select item from imp_rev) and not exists (select item from imp_rev except select item from imp_a),
+  'REVERSÃO do R2: catálogo idêntico ao de PROD agora (funções/ACL, privilégios por coluna e de tabela)');
+rollback;

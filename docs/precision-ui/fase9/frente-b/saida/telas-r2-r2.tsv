@@ -1,0 +1,37 @@
+rotulo	perfil	rota	bloqueado	R$	R$0,00	—	margem100	lucroHora	equilibrio	jaCobre	na	ocultos	rede_valores_monetarios	rede_origens_monetarias	rede_4xx	rede_5xx	hash_texto
+r2-r2	usuario1	/producao-real/visao-geral	1	0	0	0	0	0	0	0	0	0	0		0	0	a42685e203b5
+r2-r2	usuario2	/producao-real/visao-geral	1	0	0	0	0	0	0	0	0	0	0		0	0	d9ccb30ed852
+r2-r2	admin1	/producao-real/visao-geral	0	1	0	0	0	0	0	0	0	0	4960	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	fd68a94d18fa
+r2-r2	f9-hist-sem-fin	/producao-real/visao-geral	0	0	0	0	0	0	0	0	0	0	0		0	0	6600ab327b0e
+r2-r2	f9-hist-ch	/producao-real/visao-geral	0	0	0	0	0	0	0	0	0	0	3637	fixed_costs funcionarios rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	24dcc64f39e8
+r2-r2	f9-hist-fin	/producao-real/visao-geral	0	1	0	0	0	0	0	0	0	0	4756	fixed_costs previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	6bebd0129410
+r2-r2	usuario1	/producao-real/indicadores	1	0	0	0	0	0	0	0	0	0	0		0	0	a42685e203b5
+r2-r2	usuario2	/producao-real/indicadores	1	0	0	0	0	0	0	0	0	0	0		0	0	d9ccb30ed852
+r2-r2	admin1	/producao-real/indicadores	0	1	0	4	0	0	0	0	0	0	828	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao	0	0	4fd8850e457c
+r2-r2	f9-hist-sem-fin	/producao-real/indicadores	0	0	0	4	0	0	0	0	0	0	0		0	0	06e8de147108
+r2-r2	f9-hist-fin	/producao-real/indicadores	0	1	0	4	0	0	0	0	0	0	624	fixed_costs previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao	0	0	5237929429d1
+r2-r2	f9-hist-ch	/producao-real/indicadores	0	0	0	4	0	0	0	0	0	0	539	fixed_costs funcionarios rpc/obter_indicadores_producao	0	0	ae8a85afa4c1
+r2-r2	usuario2	/producao-real/paradas	1	0	0	0	0	0	0	0	0	0	0		0	0	d9ccb30ed852
+r2-r2	usuario1	/producao-real/paradas	1	0	0	0	0	0	0	0	0	0	0		0	0	a42685e203b5
+r2-r2	f9-hist-fin	/producao-real/paradas	0	4	0	3	0	0	0	0	0	0	1952	fixed_costs previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	19cc199690f2
+r2-r2	admin1	/producao-real/paradas	0	4	0	3	0	0	0	0	0	0	2156	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	61bf626e245a
+r2-r2	f9-hist-sem-fin	/producao-real/paradas	0	0	0	3	0	0	0	0	1	0	0		0	0	9ef2c783db65
+r2-r2	f9-hist-ch	/producao-real/paradas	0	1	0	3	0	0	0	0	0	0	1534	fixed_costs funcionarios rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	85e544b48c64
+r2-r2	usuario2	/producao-real/desvios	1	0	0	0	0	0	0	0	0	0	0		0	0	d9ccb30ed852
+r2-r2	usuario1	/producao-real/desvios	1	0	0	0	0	0	0	0	0	0	0		0	0	a42685e203b5
+r2-r2	admin1	/producao-real/desvios	0	1	0	143	0	0	0	0	0	0	10172	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	30a8816e888f
+r2-r2	f9-hist-fin	/producao-real/desvios	0	1	0	143	0	0	0	0	0	0	9968	fixed_costs previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	f300efecd400
+r2-r2	f9-hist-sem-fin	/producao-real/desvios	0	0	0	83	0	0	0	0	0	0	0		0	0	861f85115a6a
+r2-r2	f9-hist-ch	/producao-real/desvios	0	0	0	135	0	0	0	0	0	0	7544	fixed_costs funcionarios rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	17a7d9c8beb3
+r2-r2	usuario1	/producao-real/funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	a42685e203b5
+r2-r2	usuario2	/producao-real/funcionarios	1	0	0	0	0	0	0	0	0	0	0		0	0	d9ccb30ed852
+r2-r2	admin1	/producao-real/funcionarios	0	1	0	2	0	0	0	0	0	0	2156	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	b71c7ac0c437
+r2-r2	f9-hist-fin	/producao-real/funcionarios	0	1	0	2	0	0	0	0	0	0	1952	fixed_costs previsao_itens_preco_venda produtos_preco_venda rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	f9e03d4f2037
+r2-r2	f9-hist-sem-fin	/producao-real/funcionarios	0	0	0	2	0	0	0	0	0	0	0		0	0	8432cd7de79d
+r2-r2	f9-hist-ch	/producao-real/funcionarios	0	0	0	2	0	0	0	0	0	0	1534	fixed_costs funcionarios rpc/obter_indicadores_producao rpc/obter_paradas_producao	0	0	c9a136fb1e5c
+r2-r2	usuario1	/producao-real/apontamentos	0	0	0	1	0	0	0	0	1	0	0		0	0	48ede7a7b151
+r2-r2	usuario2	/producao-real/apontamentos	0	0	0	1	0	0	0	0	1	0	0		0	0	96bc2a411e9b
+r2-r2	admin1	/producao-real/apontamentos	0	1	0	1	0	0	0	0	1	0	400	fixed_costs funcionarios previsao_itens_preco_venda produtos_preco_venda	0	0	004859fd0e5c
+r2-r2	f9-hist-fin	/producao-real/apontamentos	1	1	0	0	0	0	0	0	0	0	196	fixed_costs previsao_itens_preco_venda produtos_preco_venda	0	0	7bcb7463a5ae
+r2-r2	f9-hist-sem-fin	/producao-real/apontamentos	1	0	0	0	0	0	0	0	0	0	0		0	0	b07cd7a3c676
+r2-r2	f9-hist-ch	/producao-real/apontamentos	1	0	0	0	0	0	0	0	0	0	218	fixed_costs funcionarios	0	0	f33d6a8b3baa

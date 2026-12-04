@@ -1,0 +1,649 @@
+fase	perfil	via	resultado
+B_r2	service_role	P1 produtos.valor_unitario (coluna)	200:L20:V20
+B_r2	service_role	P2 view produtos_preco_venda	200:L20:V20
+B_r2	service_role	C1 custos congelados (3 colunas)	403:42501
+B_r2	service_role	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	service_role	C1c colunas de trabalho do apontamento	403:42501
+B_r2	service_role	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	service_role	C3 rpc obter_indicadores_producao (custos)	403:42501
+B_r2	service_role	C3b rpc obter_indicadores_producao (preço)	403:42501
+B_r2	service_role	C4 rpc obter_paradas_producao (custo/h)	403:42501
+B_r2	service_role	C4b rpc obter_paradas_producao (valor atrib.)	403:42501
+B_r2	service_role	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	service_role	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	service_role	F1 fixed_costs.valor	403:42501
+B_r2	service_role	F1b variable_entries.valor	403:42501
+B_r2	service_role	F2 funcionarios.salario_base	200:L17:V17
+B_r2	service_role	F3 faturamentos (custos e totais)	403:42501
+B_r2	service_role	F4 receitas.valor	403:42501
+B_r2	service_role	F5 funcionario_custos.valor	403:42501
+B_r2	service_role	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	service_role	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	service_role	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	service_role	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	service_role	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	service_role	W6 INSERT receitas (rollback)	403:42501
+B_r2	service_role	W7 PATCH fixed_costs todos (rollback)	403:42501
+B_r2	service_role	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	service_role	X1 rpc escala_wip_modo	403:42501
+B_r2	anon	P1 produtos.valor_unitario (coluna)	401:42501
+B_r2	anon	P2 view produtos_preco_venda	401:42501
+B_r2	anon	C1 custos congelados (3 colunas)	401:42501
+B_r2	anon	C1b apontamentos select=* (limit 50)	401:42501
+B_r2	anon	C1c colunas de trabalho do apontamento	401:42501
+B_r2	anon	C2 rpc calcular_custo_hora_operacao_vigente	401:42501
+B_r2	anon	C3 rpc obter_indicadores_producao (custos)	401:42501
+B_r2	anon	C3b rpc obter_indicadores_producao (preço)	401:42501
+B_r2	anon	C4 rpc obter_paradas_producao (custo/h)	401:42501
+B_r2	anon	C4b rpc obter_paradas_producao (valor atrib.)	401:42501
+B_r2	anon	C5 rpc obter_paradas_producao__nucleo (R2)	401:42501
+B_r2	anon	C6 rpc obter_indicadores_producao__nucleo	401:42501
+B_r2	anon	F1 fixed_costs.valor	401:42501
+B_r2	anon	F1b variable_entries.valor	401:42501
+B_r2	anon	F2 funcionarios.salario_base	401:42501
+B_r2	anon	F3 faturamentos (custos e totais)	401:42501
+B_r2	anon	F4 receitas.valor	401:42501
+B_r2	anon	F5 funcionario_custos.valor	401:42501
+B_r2	anon	W1 INSERT fixed_costs (rollback)	401:42501
+B_r2	anon	W2 INSERT variable_entries (rollback)	401:42501
+B_r2	anon	W3 INSERT funcionarios (rollback)	401:42501
+B_r2	anon	W4 INSERT funcionario_custos (rollback)	401:42501
+B_r2	anon	W5 INSERT faturamentos (rollback)	401:42501
+B_r2	anon	W6 INSERT receitas (rollback)	401:42501
+B_r2	anon	W7 PATCH fixed_costs todos (rollback)	401:42501
+B_r2	anon	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	401:42501
+B_r2	anon	X1 rpc escala_wip_modo	401:42501
+B_r2	admin1	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	admin1	P2 view produtos_preco_venda	200:L20:V20
+B_r2	admin1	C1 custos congelados (3 colunas)	403:42501
+B_r2	admin1	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	admin1	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	admin1	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	admin1	C3 rpc obter_indicadores_producao (custos)	200:L6587:V12873
+B_r2	admin1	C3b rpc obter_indicadores_producao (preço)	200:L6587:V4291
+B_r2	admin1	C4 rpc obter_paradas_producao (custo/h)	200:L14:V12
+B_r2	admin1	C4b rpc obter_paradas_producao (valor atrib.)	200:L14:V12
+B_r2	admin1	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	admin1	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	admin1	F1 fixed_costs.valor	200:L14:V14
+B_r2	admin1	F1b variable_entries.valor	200:L0:V0
+B_r2	admin1	F2 funcionarios.salario_base	200:L17:V17
+B_r2	admin1	F3 faturamentos (custos e totais)	200:L23:V46
+B_r2	admin1	F4 receitas.valor	200:L106:V106
+B_r2	admin1	F5 funcionario_custos.valor	200:L187:V187
+B_r2	admin1	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	admin1	W2 INSERT variable_entries (rollback)	201:null
+B_r2	admin1	W3 INSERT funcionarios (rollback)	201:null
+B_r2	admin1	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	admin1	W5 INSERT faturamentos (rollback)	201:null
+B_r2	admin1	W6 INSERT receitas (rollback)	201:null
+B_r2	admin1	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	admin1	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	200:string
+B_r2	admin1	X1 rpc escala_wip_modo	200:string
+B_r2	semperm	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	semperm	P2 view produtos_preco_venda	200:L0:V0
+B_r2	semperm	C1 custos congelados (3 colunas)	403:42501
+B_r2	semperm	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	semperm	C1c colunas de trabalho do apontamento	200:L0
+B_r2	semperm	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	semperm	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	semperm	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	semperm	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	semperm	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	semperm	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	semperm	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	semperm	F1 fixed_costs.valor	200:L0:V0
+B_r2	semperm	F1b variable_entries.valor	200:L0:V0
+B_r2	semperm	F2 funcionarios.salario_base	200:L0:V0
+B_r2	semperm	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	semperm	F4 receitas.valor	200:L0:V0
+B_r2	semperm	F5 funcionario_custos.valor	200:L0:V0
+B_r2	semperm	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	semperm	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	semperm	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	semperm	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	semperm	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	semperm	W6 INSERT receitas (rollback)	403:42501
+B_r2	semperm	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	semperm	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	semperm	X1 rpc escala_wip_modo	200:string
+B_r2	usuario1	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	usuario1	P2 view produtos_preco_venda	200:L0:V0
+B_r2	usuario1	C1 custos congelados (3 colunas)	403:42501
+B_r2	usuario1	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	usuario1	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	usuario1	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	usuario1	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	usuario1	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	usuario1	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	usuario1	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	usuario1	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	usuario1	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	usuario1	F1 fixed_costs.valor	200:L0:V0
+B_r2	usuario1	F1b variable_entries.valor	200:L0:V0
+B_r2	usuario1	F2 funcionarios.salario_base	200:L0:V0
+B_r2	usuario1	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	usuario1	F4 receitas.valor	200:L0:V0
+B_r2	usuario1	F5 funcionario_custos.valor	200:L0:V0
+B_r2	usuario1	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	usuario1	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	usuario1	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	usuario1	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	usuario1	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	usuario1	W6 INSERT receitas (rollback)	403:42501
+B_r2	usuario1	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	usuario1	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	usuario1	X1 rpc escala_wip_modo	200:string
+B_r2	usuario2	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	usuario2	P2 view produtos_preco_venda	200:L0:V0
+B_r2	usuario2	C1 custos congelados (3 colunas)	403:42501
+B_r2	usuario2	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	usuario2	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	usuario2	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	usuario2	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	usuario2	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	usuario2	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	usuario2	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	usuario2	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	usuario2	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	usuario2	F1 fixed_costs.valor	200:L0:V0
+B_r2	usuario2	F1b variable_entries.valor	200:L0:V0
+B_r2	usuario2	F2 funcionarios.salario_base	200:L0:V0
+B_r2	usuario2	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	usuario2	F4 receitas.valor	200:L0:V0
+B_r2	usuario2	F5 funcionario_custos.valor	200:L0:V0
+B_r2	usuario2	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	usuario2	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	usuario2	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	usuario2	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	usuario2	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	usuario2	W6 INSERT receitas (rollback)	403:42501
+B_r2	usuario2	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	usuario2	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	usuario2	X1 rpc escala_wip_modo	200:string
+B_r2	operador-integ	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	operador-integ	P2 view produtos_preco_venda	200:L0:V0
+B_r2	operador-integ	C1 custos congelados (3 colunas)	403:42501
+B_r2	operador-integ	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	operador-integ	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	operador-integ	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	operador-integ	C3 rpc obter_indicadores_producao (custos)	200:L6587:V0
+B_r2	operador-integ	C3b rpc obter_indicadores_producao (preço)	200:L6587:V0
+B_r2	operador-integ	C4 rpc obter_paradas_producao (custo/h)	200:L14:V0
+B_r2	operador-integ	C4b rpc obter_paradas_producao (valor atrib.)	200:L14:V0
+B_r2	operador-integ	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	operador-integ	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	operador-integ	F1 fixed_costs.valor	200:L0:V0
+B_r2	operador-integ	F1b variable_entries.valor	200:L0:V0
+B_r2	operador-integ	F2 funcionarios.salario_base	200:L0:V0
+B_r2	operador-integ	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	operador-integ	F4 receitas.valor	200:L0:V0
+B_r2	operador-integ	F5 funcionario_custos.valor	200:L0:V0
+B_r2	operador-integ	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	operador-integ	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	operador-integ	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	operador-integ	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	operador-integ	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	operador-integ	W6 INSERT receitas (rollback)	403:42501
+B_r2	operador-integ	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	operador-integ	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	operador-integ	X1 rpc escala_wip_modo	200:string
+B_r2	capacidade-integ	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	capacidade-integ	P2 view produtos_preco_venda	200:L0:V0
+B_r2	capacidade-integ	C1 custos congelados (3 colunas)	403:42501
+B_r2	capacidade-integ	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	capacidade-integ	C1c colunas de trabalho do apontamento	200:L0
+B_r2	capacidade-integ	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	capacidade-integ	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	capacidade-integ	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	capacidade-integ	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	capacidade-integ	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	capacidade-integ	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	capacidade-integ	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	capacidade-integ	F1 fixed_costs.valor	200:L0:V0
+B_r2	capacidade-integ	F1b variable_entries.valor	200:L0:V0
+B_r2	capacidade-integ	F2 funcionarios.salario_base	200:L0:V0
+B_r2	capacidade-integ	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	capacidade-integ	F4 receitas.valor	200:L0:V0
+B_r2	capacidade-integ	F5 funcionario_custos.valor	200:L0:V0
+B_r2	capacidade-integ	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	capacidade-integ	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	capacidade-integ	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	capacidade-integ	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	capacidade-integ	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	capacidade-integ	W6 INSERT receitas (rollback)	403:42501
+B_r2	capacidade-integ	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	capacidade-integ	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	capacidade-integ	X1 rpc escala_wip_modo	200:string
+B_r2	previsao-integ	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	previsao-integ	P2 view produtos_preco_venda	200:L20:V20
+B_r2	previsao-integ	C1 custos congelados (3 colunas)	403:42501
+B_r2	previsao-integ	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	previsao-integ	C1c colunas de trabalho do apontamento	200:L0
+B_r2	previsao-integ	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	previsao-integ	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	previsao-integ	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	previsao-integ	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	previsao-integ	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	previsao-integ	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	previsao-integ	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	previsao-integ	F1 fixed_costs.valor	200:L0:V0
+B_r2	previsao-integ	F1b variable_entries.valor	200:L0:V0
+B_r2	previsao-integ	F2 funcionarios.salario_base	200:L0:V0
+B_r2	previsao-integ	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	previsao-integ	F4 receitas.valor	200:L0:V0
+B_r2	previsao-integ	F5 funcionario_custos.valor	200:L0:V0
+B_r2	previsao-integ	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	previsao-integ	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	previsao-integ	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	previsao-integ	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	previsao-integ	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	previsao-integ	W6 INSERT receitas (rollback)	403:42501
+B_r2	previsao-integ	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	previsao-integ	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	200:string
+B_r2	previsao-integ	X1 rpc escala_wip_modo	200:string
+B_r2	produtos-integ	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	produtos-integ	P2 view produtos_preco_venda	200:L20:V20
+B_r2	produtos-integ	C1 custos congelados (3 colunas)	403:42501
+B_r2	produtos-integ	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	produtos-integ	C1c colunas de trabalho do apontamento	200:L0
+B_r2	produtos-integ	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	produtos-integ	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	produtos-integ	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	produtos-integ	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	produtos-integ	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	produtos-integ	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	produtos-integ	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	produtos-integ	F1 fixed_costs.valor	200:L0:V0
+B_r2	produtos-integ	F1b variable_entries.valor	200:L0:V0
+B_r2	produtos-integ	F2 funcionarios.salario_base	200:L0:V0
+B_r2	produtos-integ	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	produtos-integ	F4 receitas.valor	200:L0:V0
+B_r2	produtos-integ	F5 funcionario_custos.valor	200:L0:V0
+B_r2	produtos-integ	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	produtos-integ	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	produtos-integ	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	produtos-integ	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	produtos-integ	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	produtos-integ	W6 INSERT receitas (rollback)	403:42501
+B_r2	produtos-integ	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	produtos-integ	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	produtos-integ	X1 rpc escala_wip_modo	200:string
+B_r2	financeiro-integ	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	financeiro-integ	P2 view produtos_preco_venda	200:L20:V20
+B_r2	financeiro-integ	C1 custos congelados (3 colunas)	403:42501
+B_r2	financeiro-integ	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	financeiro-integ	C1c colunas de trabalho do apontamento	200:L0
+B_r2	financeiro-integ	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	financeiro-integ	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	financeiro-integ	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	financeiro-integ	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	financeiro-integ	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	financeiro-integ	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	financeiro-integ	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	financeiro-integ	F1 fixed_costs.valor	200:L14:V14
+B_r2	financeiro-integ	F1b variable_entries.valor	200:L0:V0
+B_r2	financeiro-integ	F2 funcionarios.salario_base	200:L17:V17
+B_r2	financeiro-integ	F3 faturamentos (custos e totais)	200:L23:V46
+B_r2	financeiro-integ	F4 receitas.valor	200:L106:V106
+B_r2	financeiro-integ	F5 funcionario_custos.valor	200:L187:V187
+B_r2	financeiro-integ	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	financeiro-integ	W2 INSERT variable_entries (rollback)	201:null
+B_r2	financeiro-integ	W3 INSERT funcionarios (rollback)	201:null
+B_r2	financeiro-integ	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	financeiro-integ	W5 INSERT faturamentos (rollback)	201:null
+B_r2	financeiro-integ	W6 INSERT receitas (rollback)	201:null
+B_r2	financeiro-integ	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	financeiro-integ	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	200:string
+B_r2	financeiro-integ	X1 rpc escala_wip_modo	200:string
+B_r2	f9-so-custo-hora	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-so-custo-hora	P2 view produtos_preco_venda	200:L0:V0
+B_r2	f9-so-custo-hora	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-so-custo-hora	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-so-custo-hora	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-so-custo-hora	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-so-custo-hora	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-so-custo-hora	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-so-custo-hora	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-so-custo-hora	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-so-custo-hora	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-so-custo-hora	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-so-custo-hora	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-so-custo-hora	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-so-custo-hora	F2 funcionarios.salario_base	200:L17:V17
+B_r2	f9-so-custo-hora	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-so-custo-hora	F4 receitas.valor	200:L0:V0
+B_r2	f9-so-custo-hora	F5 funcionario_custos.valor	200:L187:V187
+B_r2	f9-so-custo-hora	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-so-custo-hora	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-so-custo-hora	W3 INSERT funcionarios (rollback)	201:null
+B_r2	f9-so-custo-hora	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	f9-so-custo-hora	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-so-custo-hora	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-so-custo-hora	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-so-custo-hora	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-so-custo-hora	X1 rpc escala_wip_modo	200:string
+B_r2	f9-so-financeiro	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-so-financeiro	P2 view produtos_preco_venda	200:L20:V20
+B_r2	f9-so-financeiro	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-so-financeiro	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-so-financeiro	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-so-financeiro	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-so-financeiro	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-so-financeiro	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-so-financeiro	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-so-financeiro	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-so-financeiro	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-so-financeiro	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-so-financeiro	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-so-financeiro	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-so-financeiro	F2 funcionarios.salario_base	200:L0:V0
+B_r2	f9-so-financeiro	F3 faturamentos (custos e totais)	200:L23:V46
+B_r2	f9-so-financeiro	F4 receitas.valor	200:L106:V106
+B_r2	f9-so-financeiro	F5 funcionario_custos.valor	200:L0:V0
+B_r2	f9-so-financeiro	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-so-financeiro	W2 INSERT variable_entries (rollback)	201:null
+B_r2	f9-so-financeiro	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	f9-so-financeiro	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	f9-so-financeiro	W5 INSERT faturamentos (rollback)	201:null
+B_r2	f9-so-financeiro	W6 INSERT receitas (rollback)	201:null
+B_r2	f9-so-financeiro	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-so-financeiro	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-so-financeiro	X1 rpc escala_wip_modo	200:string
+B_r2	f9-so-funcionarios	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-so-funcionarios	P2 view produtos_preco_venda	200:L0:V0
+B_r2	f9-so-funcionarios	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-so-funcionarios	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-so-funcionarios	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-so-funcionarios	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-so-funcionarios	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-so-funcionarios	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-so-funcionarios	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-so-funcionarios	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-so-funcionarios	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-so-funcionarios	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-so-funcionarios	F1 fixed_costs.valor	200:L0:V0
+B_r2	f9-so-funcionarios	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-so-funcionarios	F2 funcionarios.salario_base	200:L17:V17
+B_r2	f9-so-funcionarios	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-so-funcionarios	F4 receitas.valor	200:L0:V0
+B_r2	f9-so-funcionarios	F5 funcionario_custos.valor	200:L187:V187
+B_r2	f9-so-funcionarios	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	f9-so-funcionarios	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-so-funcionarios	W3 INSERT funcionarios (rollback)	201:null
+B_r2	f9-so-funcionarios	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	f9-so-funcionarios	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-so-funcionarios	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-so-funcionarios	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	f9-so-funcionarios	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-so-funcionarios	X1 rpc escala_wip_modo	200:string
+B_r2	f9-so-escala	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-so-escala	P2 view produtos_preco_venda	200:L0:V0
+B_r2	f9-so-escala	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-so-escala	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-so-escala	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-so-escala	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-so-escala	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-so-escala	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-so-escala	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-so-escala	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-so-escala	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-so-escala	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-so-escala	F1 fixed_costs.valor	200:L0:V0
+B_r2	f9-so-escala	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-so-escala	F2 funcionarios.salario_base	200:L0:V0
+B_r2	f9-so-escala	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-so-escala	F4 receitas.valor	200:L0:V0
+B_r2	f9-so-escala	F5 funcionario_custos.valor	200:L0:V0
+B_r2	f9-so-escala	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	f9-so-escala	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-so-escala	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	f9-so-escala	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	f9-so-escala	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-so-escala	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-so-escala	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	f9-so-escala	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-so-escala	X1 rpc escala_wip_modo	200:string
+B_r2	f9-so-apontamento	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-so-apontamento	P2 view produtos_preco_venda	200:L0:V0
+B_r2	f9-so-apontamento	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-so-apontamento	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-so-apontamento	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	f9-so-apontamento	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-so-apontamento	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-so-apontamento	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-so-apontamento	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-so-apontamento	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-so-apontamento	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-so-apontamento	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-so-apontamento	F1 fixed_costs.valor	200:L0:V0
+B_r2	f9-so-apontamento	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-so-apontamento	F2 funcionarios.salario_base	200:L0:V0
+B_r2	f9-so-apontamento	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-so-apontamento	F4 receitas.valor	200:L0:V0
+B_r2	f9-so-apontamento	F5 funcionario_custos.valor	200:L0:V0
+B_r2	f9-so-apontamento	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	f9-so-apontamento	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-so-apontamento	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	f9-so-apontamento	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	f9-so-apontamento	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-so-apontamento	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-so-apontamento	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	f9-so-apontamento	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-so-apontamento	X1 rpc escala_wip_modo	200:string
+B_r2	f9-hist-sem-fin	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-hist-sem-fin	P2 view produtos_preco_venda	200:L0:V0
+B_r2	f9-hist-sem-fin	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-hist-sem-fin	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-hist-sem-fin	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	f9-hist-sem-fin	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-hist-sem-fin	C3 rpc obter_indicadores_producao (custos)	200:L6587:V0
+B_r2	f9-hist-sem-fin	C3b rpc obter_indicadores_producao (preço)	200:L6587:V0
+B_r2	f9-hist-sem-fin	C4 rpc obter_paradas_producao (custo/h)	200:L14:V0
+B_r2	f9-hist-sem-fin	C4b rpc obter_paradas_producao (valor atrib.)	200:L14:V0
+B_r2	f9-hist-sem-fin	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-hist-sem-fin	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-hist-sem-fin	F1 fixed_costs.valor	200:L0:V0
+B_r2	f9-hist-sem-fin	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-hist-sem-fin	F2 funcionarios.salario_base	200:L0:V0
+B_r2	f9-hist-sem-fin	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-hist-sem-fin	F4 receitas.valor	200:L0:V0
+B_r2	f9-hist-sem-fin	F5 funcionario_custos.valor	200:L0:V0
+B_r2	f9-hist-sem-fin	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	f9-hist-sem-fin	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-hist-sem-fin	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	f9-hist-sem-fin	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	f9-hist-sem-fin	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-hist-sem-fin	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-hist-sem-fin	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	f9-hist-sem-fin	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-hist-sem-fin	X1 rpc escala_wip_modo	200:string
+B_r2	f9-hist-fin	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-hist-fin	P2 view produtos_preco_venda	200:L20:V20
+B_r2	f9-hist-fin	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-hist-fin	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-hist-fin	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	f9-hist-fin	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-hist-fin	C3 rpc obter_indicadores_producao (custos)	200:L6587:V12873
+B_r2	f9-hist-fin	C3b rpc obter_indicadores_producao (preço)	200:L6587:V4291
+B_r2	f9-hist-fin	C4 rpc obter_paradas_producao (custo/h)	200:L14:V12
+B_r2	f9-hist-fin	C4b rpc obter_paradas_producao (valor atrib.)	200:L14:V12
+B_r2	f9-hist-fin	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-hist-fin	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-hist-fin	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-hist-fin	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-hist-fin	F2 funcionarios.salario_base	200:L0:V0
+B_r2	f9-hist-fin	F3 faturamentos (custos e totais)	200:L23:V46
+B_r2	f9-hist-fin	F4 receitas.valor	200:L106:V106
+B_r2	f9-hist-fin	F5 funcionario_custos.valor	200:L0:V0
+B_r2	f9-hist-fin	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-hist-fin	W2 INSERT variable_entries (rollback)	201:null
+B_r2	f9-hist-fin	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	f9-hist-fin	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	f9-hist-fin	W5 INSERT faturamentos (rollback)	201:null
+B_r2	f9-hist-fin	W6 INSERT receitas (rollback)	201:null
+B_r2	f9-hist-fin	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-hist-fin	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-hist-fin	X1 rpc escala_wip_modo	200:string
+B_r2	f9-hist-ch	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-hist-ch	P2 view produtos_preco_venda	200:L0:V0
+B_r2	f9-hist-ch	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-hist-ch	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-hist-ch	C1c colunas de trabalho do apontamento	200:L6587
+B_r2	f9-hist-ch	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-hist-ch	C3 rpc obter_indicadores_producao (custos)	200:L6587:V12873
+B_r2	f9-hist-ch	C3b rpc obter_indicadores_producao (preço)	200:L6587:V0
+B_r2	f9-hist-ch	C4 rpc obter_paradas_producao (custo/h)	200:L14:V12
+B_r2	f9-hist-ch	C4b rpc obter_paradas_producao (valor atrib.)	200:L14:V0
+B_r2	f9-hist-ch	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-hist-ch	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-hist-ch	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-hist-ch	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-hist-ch	F2 funcionarios.salario_base	200:L17:V17
+B_r2	f9-hist-ch	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-hist-ch	F4 receitas.valor	200:L0:V0
+B_r2	f9-hist-ch	F5 funcionario_custos.valor	200:L187:V187
+B_r2	f9-hist-ch	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-hist-ch	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-hist-ch	W3 INSERT funcionarios (rollback)	201:null
+B_r2	f9-hist-ch	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	f9-hist-ch	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-hist-ch	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-hist-ch	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-hist-ch	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-hist-ch	X1 rpc escala_wip_modo	200:string
+B_r2	f9-prod-ch	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-prod-ch	P2 view produtos_preco_venda	200:L20:V20
+B_r2	f9-prod-ch	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-prod-ch	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-prod-ch	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-prod-ch	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-prod-ch	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-prod-ch	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-prod-ch	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-prod-ch	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-prod-ch	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-prod-ch	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-prod-ch	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-prod-ch	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-prod-ch	F2 funcionarios.salario_base	200:L17:V17
+B_r2	f9-prod-ch	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-prod-ch	F4 receitas.valor	200:L0:V0
+B_r2	f9-prod-ch	F5 funcionario_custos.valor	200:L187:V187
+B_r2	f9-prod-ch	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-prod-ch	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-prod-ch	W3 INSERT funcionarios (rollback)	201:null
+B_r2	f9-prod-ch	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	f9-prod-ch	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-prod-ch	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-prod-ch	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-prod-ch	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-prod-ch	X1 rpc escala_wip_modo	200:string
+B_r2	f9-prev-ch	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-prev-ch	P2 view produtos_preco_venda	200:L20:V20
+B_r2	f9-prev-ch	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-prev-ch	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-prev-ch	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-prev-ch	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-prev-ch	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-prev-ch	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-prev-ch	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-prev-ch	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-prev-ch	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-prev-ch	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-prev-ch	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-prev-ch	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-prev-ch	F2 funcionarios.salario_base	200:L17:V17
+B_r2	f9-prev-ch	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-prev-ch	F4 receitas.valor	200:L0:V0
+B_r2	f9-prev-ch	F5 funcionario_custos.valor	200:L187:V187
+B_r2	f9-prev-ch	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-prev-ch	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-prev-ch	W3 INSERT funcionarios (rollback)	201:null
+B_r2	f9-prev-ch	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	f9-prev-ch	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-prev-ch	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-prev-ch	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-prev-ch	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	200:string
+B_r2	f9-prev-ch	X1 rpc escala_wip_modo	200:string
+B_r2	f9-prod-fin	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-prod-fin	P2 view produtos_preco_venda	200:L20:V20
+B_r2	f9-prod-fin	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-prod-fin	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-prod-fin	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-prod-fin	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-prod-fin	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-prod-fin	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-prod-fin	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-prod-fin	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-prod-fin	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-prod-fin	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-prod-fin	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-prod-fin	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-prod-fin	F2 funcionarios.salario_base	200:L0:V0
+B_r2	f9-prod-fin	F3 faturamentos (custos e totais)	200:L23:V46
+B_r2	f9-prod-fin	F4 receitas.valor	200:L106:V106
+B_r2	f9-prod-fin	F5 funcionario_custos.valor	200:L0:V0
+B_r2	f9-prod-fin	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-prod-fin	W2 INSERT variable_entries (rollback)	201:null
+B_r2	f9-prod-fin	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	f9-prod-fin	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	f9-prod-fin	W5 INSERT faturamentos (rollback)	201:null
+B_r2	f9-prod-fin	W6 INSERT receitas (rollback)	201:null
+B_r2	f9-prod-fin	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-prod-fin	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-prod-fin	X1 rpc escala_wip_modo	200:string
+B_r2	f9-fin-ch	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-fin-ch	P2 view produtos_preco_venda	200:L20:V20
+B_r2	f9-fin-ch	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-fin-ch	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-fin-ch	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-fin-ch	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-fin-ch	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-fin-ch	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-fin-ch	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-fin-ch	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-fin-ch	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-fin-ch	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-fin-ch	F1 fixed_costs.valor	200:L14:V14
+B_r2	f9-fin-ch	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-fin-ch	F2 funcionarios.salario_base	200:L17:V17
+B_r2	f9-fin-ch	F3 faturamentos (custos e totais)	200:L23:V46
+B_r2	f9-fin-ch	F4 receitas.valor	200:L106:V106
+B_r2	f9-fin-ch	F5 funcionario_custos.valor	200:L187:V187
+B_r2	f9-fin-ch	W1 INSERT fixed_costs (rollback)	201:null
+B_r2	f9-fin-ch	W2 INSERT variable_entries (rollback)	201:null
+B_r2	f9-fin-ch	W3 INSERT funcionarios (rollback)	201:null
+B_r2	f9-fin-ch	W4 INSERT funcionario_custos (rollback)	201:null
+B_r2	f9-fin-ch	W5 INSERT faturamentos (rollback)	201:null
+B_r2	f9-fin-ch	W6 INSERT receitas (rollback)	201:null
+B_r2	f9-fin-ch	W7 PATCH fixed_costs todos (rollback)	200:L14
+B_r2	f9-fin-ch	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	403:42501
+B_r2	f9-fin-ch	X1 rpc escala_wip_modo	200:string
+B_r2	f9-capac-prev	P1 produtos.valor_unitario (coluna)	403:42501
+B_r2	f9-capac-prev	P2 view produtos_preco_venda	200:L20:V20
+B_r2	f9-capac-prev	C1 custos congelados (3 colunas)	403:42501
+B_r2	f9-capac-prev	C1b apontamentos select=* (limit 50)	403:42501
+B_r2	f9-capac-prev	C1c colunas de trabalho do apontamento	200:L0
+B_r2	f9-capac-prev	C2 rpc calcular_custo_hora_operacao_vigente	403:42501
+B_r2	f9-capac-prev	C3 rpc obter_indicadores_producao (custos)	400:P0001
+B_r2	f9-capac-prev	C3b rpc obter_indicadores_producao (preço)	400:P0001
+B_r2	f9-capac-prev	C4 rpc obter_paradas_producao (custo/h)	400:P0001
+B_r2	f9-capac-prev	C4b rpc obter_paradas_producao (valor atrib.)	400:P0001
+B_r2	f9-capac-prev	C5 rpc obter_paradas_producao__nucleo (R2)	403:42501
+B_r2	f9-capac-prev	C6 rpc obter_indicadores_producao__nucleo	403:42501
+B_r2	f9-capac-prev	F1 fixed_costs.valor	200:L0:V0
+B_r2	f9-capac-prev	F1b variable_entries.valor	200:L0:V0
+B_r2	f9-capac-prev	F2 funcionarios.salario_base	200:L0:V0
+B_r2	f9-capac-prev	F3 faturamentos (custos e totais)	200:L0:V0
+B_r2	f9-capac-prev	F4 receitas.valor	200:L0:V0
+B_r2	f9-capac-prev	F5 funcionario_custos.valor	200:L0:V0
+B_r2	f9-capac-prev	W1 INSERT fixed_costs (rollback)	403:42501
+B_r2	f9-capac-prev	W2 INSERT variable_entries (rollback)	403:42501
+B_r2	f9-capac-prev	W3 INSERT funcionarios (rollback)	403:42501
+B_r2	f9-capac-prev	W4 INSERT funcionario_custos (rollback)	403:42501
+B_r2	f9-capac-prev	W5 INSERT faturamentos (rollback)	403:42501
+B_r2	f9-capac-prev	W6 INSERT receitas (rollback)	403:42501
+B_r2	f9-capac-prev	W7 PATCH fixed_costs todos (rollback)	200:L0
+B_r2	f9-capac-prev	K1 rpc upsert_previsao_semana (só indisponíveis, rollback)	200:string
+B_r2	f9-capac-prev	X1 rpc escala_wip_modo	200:string
