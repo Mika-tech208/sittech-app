@@ -14,6 +14,7 @@ export interface ImagemProdutoProps {
  * clique em qualquer lugar, `data-testid="visualizador-imagem"`. Fase 5 (só apresentação): fundo Sittech Black, legenda com o nome,
  * botão "Fechar foto" com foco inicial, `aria-modal`, e o foco volta para quem abriu (a miniatura) ao fechar.
  * Estilos inline de propósito: o componente também aparece fora do escopo do Precision UI.
+ * Fase 8 / Frente A (PR3/PR4): "Fechar foto" com 44 px e cores pelos tokens --px-console* (com o valor antigo de reserva fora do escopo).
  */
 export function VisualizadorImagem({ url, nome, onFechar }: { url: string; nome: string; onFechar: () => void }) {
   useEffect(() => {
@@ -38,16 +39,16 @@ export function VisualizadorImagem({ url, nome, onFechar }: { url: string; nome:
         aria-label="Fechar foto"
         autoFocus
         onClick={onFechar}
-        style={{ position: "absolute", top: 16, right: 16, width: 40, height: 40, display: "grid", placeItems: "center", padding: 0, borderRadius: 8, border: "1px solid rgba(255,255,255,.28)", background: "#1D1D1B", color: "#fff", cursor: "pointer" }}
+        style={{ position: "absolute", top: 16, right: 16, width: 44, height: 44, display: "grid", placeItems: "center", padding: 0, borderRadius: 8, border: "1px solid rgba(255,255,255,.28)", background: "var(--px-console, #1D1D1B)", color: "var(--px-console-ink, #fff)", cursor: "pointer" }}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
       </button>
       <figure style={{ margin: 0, display: "grid", gap: 10, justifyItems: "center", maxWidth: "min(90vw, 1100px)" }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada temporária do Storage (não passa pelo otimizador de imagens) */}
         <img src={url} alt={nome} style={{ maxWidth: "min(90vw, 1100px)", maxHeight: "calc(90vh - 48px)", borderRadius: 8, background: "#fff", display: "block" }} />
-        <figcaption style={{ display: "flex", gap: 14, alignItems: "baseline", flexWrap: "wrap", justifyContent: "center", color: "#fff", fontSize: 14, lineHeight: 1.4 }}>
+        <figcaption style={{ display: "flex", gap: 14, alignItems: "baseline", flexWrap: "wrap", justifyContent: "center", color: "var(--px-console-ink, #fff)", fontSize: 14, lineHeight: 1.4 }}>
           <span style={{ fontWeight: 600 }}>{nome}</span>
-          <span style={{ color: "rgba(255,255,255,.66)", fontSize: 12.5 }}>Esc ou clique para fechar</span>
+          <span style={{ color: "var(--px-console-ink-2, rgba(255,255,255,.66))", fontSize: 12.5 }}>Esc ou clique para fechar</span>
         </figcaption>
       </figure>
     </div>

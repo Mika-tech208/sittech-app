@@ -4,6 +4,8 @@ import { isoParaBR } from "@/lib/date";
 import { resumirEquipe } from "@/features/capacidade/diasEEquipe";
 import type { MembroEquipeSemana } from "@/types/domain";
 import Recolhivel from "@/features/previsao/components/Recolhivel";
+// Fase 8 / Frente A (PV8): mesmas 2 casas de antes, com vírgula decimal (pt-BR).
+import { fixoBR } from "@/features/capacidade/apresentacao";
 
 const NOMES_DIA = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
 
@@ -52,7 +54,7 @@ export default function DiasEEquipeSemana({
         ))}
       </div>
       <p className="stx-custos-total" style={{ marginTop: 10 }}>
-        {diasProdutivos.length} dia{diasProdutivos.length === 1 ? "" : "s"} produtivo{diasProdutivos.length === 1 ? "" : "s"} × {horasPorDia.toFixed(2)}h = <b>{horasPorMaquinaSemana.toFixed(2)}h</b> de capacidade por máquina na semana
+        {diasProdutivos.length} dia{diasProdutivos.length === 1 ? "" : "s"} produtivo{diasProdutivos.length === 1 ? "" : "s"} × {fixoBR(horasPorDia, 2)}h = <b>{fixoBR(horasPorMaquinaSemana, 2)}h</b> de capacidade por máquina na semana
       </p>
       {diasProdutivos.length === 0 && (
         <p className="stx-panel-sub" style={{ color: "var(--warning)", margin: "6px 0 0" }}>

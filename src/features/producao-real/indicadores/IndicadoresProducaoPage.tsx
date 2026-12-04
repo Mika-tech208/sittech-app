@@ -50,7 +50,7 @@ import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
-import { PrecisionRoot, PageHeader } from "@/components/precision";
+import { PrecisionRoot, PageHeader, LoadingState } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
 import "@/features/producao-real/analise.css";
 
@@ -395,13 +395,13 @@ export default function IndicadoresProducaoPage() {
             ))}
           </div>
 
-          {indicadoresHook.erro && <p className="stx-save-error">{indicadoresHook.erro}</p>}
+          {indicadoresHook.erro && <p className="stx-save-error" role="alert">{indicadoresHook.erro}</p>}
 
           {indicadoresHook.loading ? (
-            <div className="stx-empty">Carregando…</div>
+            <LoadingState className="stx-empty" label="Carregando…" />
           ) : (
             <>
-              {visao === "resumo" && <ResumoCards resumo={resumoGeral} />}
+              {visao === "resumo" && <ResumoCards resumo={resumoGeral} onAbrirVisao={setVisao} />}
 
               {visao === "diario" && (
                 <div className="stx-section">

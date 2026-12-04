@@ -3,6 +3,7 @@
 // Resumo da equipe (§17-A) — só contagens do que já saiu do motor de
 // análise. Nenhuma fórmula aqui.
 
+import { Metric, MetricGroup } from "@/components/precision";
 import type { ResultadoAnaliseFuncionarios } from "@/features/producao-real/funcionarios/types";
 
 export default function ResumoEquipeCards({ resultado }: { resultado: ResultadoAnaliseFuncionarios }) {
@@ -17,28 +18,13 @@ export default function ResumoEquipeCards({ resultado }: { resultado: ResultadoA
       <p className="stx-panel-sub">
         Sempre por contexto (produto + operação + máquina) — nunca uma nota geral da pessoa. Semana atual até agora, comparada ao mesmo trecho da semana anterior.
       </p>
-      <div className="stx-capacidade-reais-grid" style={{ marginTop: 12 }}>
-        <div>
-          <p className="stx-capacidade-reais-label">Funcionários com dados suficientes</p>
-          <p className="stx-capacidade-reais-valor">{funcionariosComDadosSuficientes}</p>
-        </div>
-        <div>
-          <p className="stx-capacidade-reais-label">Contextos analisados</p>
-          <p className="stx-capacidade-reais-valor">{contextosAnalisados}</p>
-        </div>
-        <div>
-          <p className="stx-capacidade-reais-label">
-            <span className="stx-performance-badge critico" style={{ marginRight: 6 }}>Atenção</span>
-          </p>
-          <p className="stx-capacidade-reais-valor">{resultado.atencao.length}</p>
-        </div>
-        <div>
-          <p className="stx-capacidade-reais-label">
-            <span className="stx-performance-badge atingido" style={{ marginRight: 6 }}>Destaque</span>
-          </p>
-          <p className="stx-capacidade-reais-valor">{resultado.destaques.length}</p>
-        </div>
-      </div>
+      {/* Fase 8 / Frente A: mesmas contagens, na leitura `Metric` do design system (FP10); "Atenção" em âmbar como em Desvios e Validação (FP3). */}
+      <MetricGroup variant="bare" label="Resumo da equipe" className="pxan-func-resumo">
+        <Metric label="Funcionários com dados suficientes" value={funcionariosComDadosSuficientes} />
+        <Metric label="Contextos analisados" value={contextosAnalisados} />
+        <Metric label={<span className="stx-performance-badge atencao">Atenção</span>} value={resultado.atencao.length} />
+        <Metric label={<span className="stx-performance-badge atingido">Destaque</span>} value={resultado.destaques.length} />
+      </MetricGroup>
     </div>
   );
 }

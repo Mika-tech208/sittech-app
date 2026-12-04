@@ -356,3 +356,132 @@
 }
 /* rótulos de 1 ou 2 linhas na faixa de estados: os números ficam na mesma linha de base */
 [data-ui="precision"].pxan-validacao .pxvp-resumo__faixa .px-metric__label { min-height: 2.6em; display: flex; align-items: flex-end; }
+
+/* ==============================================================================================================
+ * Fase 8 / Frente B — Resumo geral da Produtividade (ResumoCards). Só arrumação: 4 blocos lado a lado no desktop.
+ * Grade por LARGURA DO CONTEINER (não da janela): a barra lateral aberta/recolhida muda o espaço útil.
+ *   < 640 px  : 1 coluna — Acabada, Eficiência, Perdas, Processada.
+ *   640–1179  : 2 colunas — Acabada (alta, à esquerda) | Eficiência / Perdas; Processada na largura toda.
+ *   ≥ 1180 px : 3 colunas — Acabada (alta) | Eficiência | Perdas; Processada sob Eficiência+Perdas.
+ * Hierarquia: produção acabada = número herói com marcador verde; processada = número menor, cinza, filete tracejado.
+ * Sem tom de "bom/ruim" nos indicadores (não há limiar definido pelo negócio): tudo neutro.
+ * ===================================================================================================================== */
+[data-ui="precision"].pxan-root .pxr-resumo { container-type: inline-size; container-name: pxr; margin: 0 0 14px; }
+[data-ui="precision"].pxan-root .pxr-grade {
+  display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "acabada" "eficiencia" "perdas" "processada";
+}
+@container pxr (min-width: 640px) {
+  [data-ui="precision"].pxan-root .pxr-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "acabada eficiencia" "acabada perdas" "processada processada";
+  }
+}
+@container pxr (min-width: 1180px) {
+  [data-ui="precision"].pxan-root .pxr-grade {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "acabada eficiencia perdas" "acabada processada processada";
+    grid-template-rows: auto 1fr;
+  }
+}
+[data-ui="precision"].pxan-root .pxr-acabada { grid-area: acabada; }
+[data-ui="precision"].pxan-root .pxr-eficiencia { grid-area: eficiencia; }
+[data-ui="precision"].pxan-root .pxr-perdas { grid-area: perdas; }
+[data-ui="precision"].pxan-root .pxr-processada { grid-area: processada; }
+
+[data-ui="precision"].pxan-root .pxr-bloco {
+  background: var(--px-plate); border-radius: var(--px-radius-lg); padding: var(--px-plate-pad); min-width: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+[data-ui="precision"].pxan-root .pxr-bloco > .px-sh { padding-bottom: 8px; border-bottom: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-root .pxr-bloco .px-sh__title {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--px-ink-2); margin: 0;
+}
+[data-ui="precision"].pxan-root .pxr-bloco .stx-panel-sub { margin: 0; }
+[data-ui="precision"].pxan-root .pxr-bloco .stx-analise-secao-titulo { margin: 8px 0 2px; }
+
+/* 1. Produção acabada: o número que responde "quanto foi produzido" */
+[data-ui="precision"].pxan-root .pxr-acabada { box-shadow: inset 3px 0 0 var(--px-green); }
+[data-ui="precision"].pxan-root .pxr-acabada .px-sh__title { color: var(--px-ink); }
+[data-ui="precision"].pxan-root .pxr-acabada__valor {
+  margin: 4px 0 2px; font-size: clamp(32px, 4.2vw, 52px); font-weight: var(--px-fw-semibold); font-stretch: 116%;
+  letter-spacing: -0.025em; line-height: 1.05; color: var(--px-ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+
+/* 2 e 3. Eficiência e Perdas: uma leitura principal (OEE / minutos de parada) e as leituras que a compõem */
+[data-ui="precision"].pxan-root .pxr-principal .px-metric__value { font-size: clamp(30px, 3vw, 40px); }
+[data-ui="precision"].pxan-root .pxr-leituras {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px 0;
+  border-top: 1px solid var(--px-rule); padding-top: 10px;
+}
+[data-ui="precision"].pxan-root .pxr-leituras > .px-metric { padding: 0 12px; border-left: 1px solid var(--px-rule); }
+[data-ui="precision"].pxan-root .pxr-leituras > .px-metric:first-child { padding-left: 0; border-left: 0; }
+[data-ui="precision"].pxan-root .pxr-leituras .px-metric__label {
+  font-size: var(--px-fs-label); font-weight: var(--px-fw-medium); letter-spacing: 0; text-transform: none; color: var(--px-ink-2);
+  line-height: 1.3; min-height: 2.6em; display: flex; align-items: flex-end; /* rótulos de 1 ou 2 linhas: valores na mesma linha de base */
+}
+[data-ui="precision"].pxan-root .pxr-leituras .px-metric__value { font-size: var(--px-fs-metric-sm); font-weight: var(--px-fw-semibold); font-stretch: 110%; }
+[data-ui="precision"].pxan-root .pxr-leituras--base { border-top: 0; padding-top: 0; }
+[data-ui="precision"].pxan-root .pxr-leituras--base .px-metric__value { font-size: var(--px-fs-h3); }
+[data-ui="precision"].pxan-root .pxr-bloco .px-metric__na { font-size: 0.8em; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-root .pxr-bloco .px-metric__reason { color: var(--px-ink-2); font-weight: var(--px-fw-medium); }
+[data-ui="precision"].pxan-root .pxr-principal .px-metric__label { font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); color: var(--px-ink); }
+
+/* 4. Produção processada: secundária de propósito (não é produto pronto) */
+[data-ui="precision"].pxan-root .pxr-processada { background: transparent; box-shadow: inset 0 0 0 1px var(--px-rule); border-left: 3px dashed var(--px-rule-2); }
+[data-ui="precision"].pxan-root .pxr-processada .px-sh__title { color: var(--px-ink-2); }
+[data-ui="precision"].pxan-root .pxr-processada__valor {
+  margin: 2px 0; font-size: var(--px-fs-h2); font-weight: var(--px-fw-medium); color: var(--px-ink-2); font-variant-numeric: tabular-nums;
+}
+
+/* listas por produto: rolam dentro do bloco se forem longas; processada usa 2 colunas quando há espaço */
+[data-ui="precision"].pxan-root .pxr-lista__linhas { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 28px; }
+[data-ui="precision"].pxan-root .pxr-lista .stx-tabela-producao-linha { max-width: none; min-height: 34px; padding-left: 0; padding-right: 0; }
+@container pxr (min-width: 900px) {
+  [data-ui="precision"].pxan-root .pxr-processada .pxr-lista__linhas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+[data-ui="precision"].pxan-root .pxr-vazio { color: var(--px-ink-2); }
+
+/* rodapé: ressalva metodológica (sempre visível) + atalhos para o detalhamento */
+[data-ui="precision"].pxan-root .pxr-rodape { display: grid; gap: 14px; margin-top: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container pxr (min-width: 1180px) { [data-ui="precision"].pxan-root .pxr-rodape { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+[data-ui="precision"].pxan-root .pxr-ressalva {
+  margin: 0; padding: 10px 14px; background: var(--px-plate); border-radius: var(--px-radius-lg); box-shadow: inset 3px 0 0 var(--px-rule-2); max-width: none;
+}
+[data-ui="precision"].pxan-root .pxr-atalhos { background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 10px 14px 12px; display: grid; gap: 6px; }
+[data-ui="precision"].pxan-root .pxr-atalhos .stx-analise-secao-titulo { margin: 0; }
+[data-ui="precision"].pxan-root .pxr-atalhos .stx-panel-sub { margin: 0; }
+[data-ui="precision"].pxan-root .pxr-atalhos__botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+[data-ui="precision"].pxan-root .pxr-atalhos__botoes .px-btn::after { content: "›"; margin-left: 2px; color: var(--px-ink-3); }
+@media (pointer: coarse) { [data-ui="precision"].pxan-root .pxr-atalhos__botoes .px-btn { min-height: 44px; } }
+@container pxr (max-width: 420px) {
+  [data-ui="precision"].pxan-root .pxr-leituras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"].pxan-root .pxr-leituras > .px-metric:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* carregamento no padrão Precision (mesmo texto "Carregando…", agora com role=status) */
+[data-ui="precision"].pxan-root .px-state--loading.stx-empty { display: flex; }
+
+/* Fase 8 / Frente B — toque: botões do campo de data (limpar / calendário) com alvo de 44 px de altura dentro do campo;
+ * no celular as datas ocupam a linha toda para a data não ficar cortada. Só nesta tela (escopo .pxan-produtividade). */
+@media (pointer: coarse) {
+  [data-ui="precision"].pxan-produtividade :is(.stx-datepicker-limpar, .stx-datepicker-icone) { min-height: 44px; min-width: 36px; }
+  [data-ui="precision"].pxan-produtividade .stx-datepicker-icone { right: 2px; }
+  [data-ui="precision"].pxan-produtividade .stx-datepicker-limpar { right: 38px; }
+  [data-ui="precision"].pxan-produtividade .stx-datepicker-campo input { padding-right: 80px !important; }
+}
+@media (max-width: 599px) {
+  [data-ui="precision"].pxan-produtividade .stx-pr-filtros-grid > div:has(.stx-datepicker) { grid-column: 1 / -1; }
+}
+/* ---------- Funcionários (produção) — Fase 8 / Frente A (só apresentação) ---------- */
+/* FP9: glifo de estado nos selos (a cor nunca é a única pista), com os mesmos glifos de Desvios */
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge.critico::before { content: "▲"; font-size: 9px; }
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge.atencao::before { content: "◆"; font-size: 9px; }
+[data-ui="precision"].pxan-funcionarios .stx-performance-badge:is(.atingido, .informativo, .indisponivel)::before { content: "●"; font-size: 8px; }
+/* FP10: espaço acima das leituras do resumo (o antigo marginTop: 12) */
+[data-ui="precision"].pxan-funcionarios .pxan-func-resumo { margin-top: 12px; }
+/* FP7: o nome na lista é um botão (teclado); visual de texto da célula, foco visível do design system */
+[data-ui="precision"].pxan-funcionarios .pxan-linha-btn {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere;
+}
+[data-ui="precision"].pxan-funcionarios .pxan-linha-btn:focus-visible { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: var(--px-focus-offset); }
