@@ -41,9 +41,9 @@ import {
   calcularAnaliseCapacidadeSemanal, calcularCapacidadeMaximaSemana, calcularObservacoesSetup,
 } from "@/features/capacidade/calculations";
 import { uid } from "@/lib/id";
-import ItensPrevistos, { type PrevItemFormState } from "@/features/previsao/components/ItensPrevistos";
+import { type PrevItemFormState } from "@/features/previsao/components/ItensPrevistos";
+import TabelaIntegradaPrevisao from "@/features/previsao/components/TabelaIntegradaPrevisao";
 import StatusProgramacao from "@/features/previsao/components/StatusProgramacao";
-import ProdutosProgramados from "@/features/previsao/components/ProdutosProgramados";
 import { useApontadoRealSemana, useApontadoRealSemanas } from "@/hooks/useApontadoRealSemana";
 import AjustarCapacidadeModal from "@/features/previsao/components/AjustarCapacidadeModal";
 import DiasEEquipeSemana from "@/features/previsao/components/DiasEEquipeSemana";
@@ -56,7 +56,6 @@ import { baixarProgramacaoSemanaPDF } from "@/features/previsao/pdf";
 import { calcularProdutosProgramados, calcularProdutosNaoPrevistos, calcularResumoProgramacaoPecas, calcularHistoricoSemanal, comPossivelIndisponivel } from "@/features/previsao/progressoSemana";
 import { calcularProdutosProgramadosLegado, calcularProdutosNaoPrevistosLegado, calcularResumoProgramacaoPecasLegado } from "@/features/previsao/progressoLegado";
 import { metodologiaDaSemana, APONTADO_REAL_PROGRESSO_DESDE } from "@/features/previsao/vigencia";
-import ProdutosProgramadosLegado from "@/features/previsao/components/ProdutosProgramadosLegado";
 import { formatPct } from "@/features/previsao/formatPct";
 import Recolhivel from "@/features/previsao/components/Recolhivel";
 import HistoricoSemanalPrevisao from "@/features/previsao/components/HistoricoSemanalPrevisao";
@@ -700,78 +699,90 @@ export default function PrevisaoSemanalPage() {
             </div>
           )}
 
-          {/* ---------- ÁREA DE TRABALHO (refino Fase 5b): coluna principal + painel lateral ----------
-              Principal: Programação (itens) → Andamento (tabela, realizado manual) → Capacidade (cobertura, WIP).
-              Lateral: Capacidade (status, gargalos) → Programação (dias, equipe, meta) → Andamento (resultado, histórico).
-              Cada bloco continua identificado pelo seu domínio (rótulo e filete); componentes, ações e dados: os mesmos. */}
+          {/* ---------- ÁREA DE TRABALHO (refino Fase 5b + tabela integrada 04/12) ----------
+              Grade com três áreas: ITENS DA SEMANA (tabela integrada) · principal (Andamento: realizado manual → Capacidade: cobertura, WIP →
+              Programação: dias | meta) · lateral (Capacidade: status, gargalos → Andamento: resultado, histórico).
+              ≥ 1600 px: a tabela fica na coluna principal, ao lado do painel lateral; 1200–1599 px: a tabela ocupa a largura toda e as duas
+              colunas vêm abaixo; < 1200 px: uma coluna. Cada bloco continua identificado pelo seu domínio; componentes, ações e dados: os mesmos. */}
           <div className="pxpv-trabalho">
-          <div className="pxpv-principal">
-          <section className="pxpv-dominio" data-dominio="programacao" aria-labelledby="pxpv-dom-programacao">
+          {/* ---------- ITENS DA SEMANA (tabela integrada, 04/12): uma linha por produto com Programação · Capacidade · Andamento ----------
+              É a espinha da tela e cruza os três domínios (posição pela grade da área de trabalho). SÓ composição: ItensPrevistos continua
+              sendo a fonte do formulário, das máquinas, da viabilidade, das fotos e das ações (editar/encerrar/excluir); ProdutosProgramados /
+              Legado, das células de andamento, do total, dos avisos e do "Produzido fora da previsão". Os dois casam pelo ID do item.
+              Mesmos dados e callbacks de antes (nenhum cálculo novo). */}
+          <section className="pxpv-dominio pxpv-itens" data-dominio="integrada" aria-labelledby="pxpv-dom-itens">
             <header className="pxpv-dominio__cab" data-pv-novo>
-              <span className="pxpv-dominio__n" aria-hidden="true">1</span>
-              <h2 id="pxpv-dom-programacao" className="pxpv-dominio__t">Programação</h2>
-              <p className="pxpv-dominio__d">Produtos, quantidades, valores e máquinas da semana.</p>
+              <span className="pxpv-itens__doms" aria-hidden="true">
+                <span className="pxpv-dominio__n" data-n="programacao">1</span>
+                <span className="pxpv-dominio__n" data-n="capacidade">2</span>
+                <span className="pxpv-dominio__n" data-n="andamento">3</span>
+              </span>
+              <h2 id="pxpv-dom-itens" className="pxpv-dominio__t">Programação · Capacidade · Andamento</h2>
+              <p id="pxpv-ti-desc" className="pxpv-dominio__d">
+                Uma linha por produto: Programação (previsto, valor), Capacidade (possível, atingibilidade) e Andamento
+                {metodologia === "apontado_real" ? " (apontado real da última etapa, falta, %)." : ` — semana anterior a ${APONTADO_REAL_PROGRESSO_DESDE.split("-").reverse().join("/")}: o andamento segue o realizado manual, como sempre foi.`}
+              </p>
             </header>
             {ofertasUnificarSemana.map((oferta) => (
               <UnificarConectorBanner key={oferta.produtoCanonicoId ?? "unico"} oferta={oferta} onUnificar={() => unificarConector(oferta.produtoCanonicoId)} formatarQuantidade={(v) => v.toLocaleString("pt-BR")} />
             ))}
             {modoSimulacao && (
-              <p className="pxpv-gravado" data-pv-novo>Lista gravada: os itens abaixo mostram a Previsão salva. As quantidades simuladas estão na faixa da simulação, acima, e só valem depois de &quot;Aplicar simulação&quot;.</p>
+              <p className="pxpv-gravado" data-pv-novo>Simulação: Previsto, Possível, Falta e % usam as quantidades simuladas (selo SIMULADO). Valor, atingibilidade, avisos e ações continuam sendo os da Previsão gravada até &quot;Aplicar simulação&quot;.</p>
             )}
             <div id="pxpv-itens-previstos" className="pxpv-ancora">
-            <ItensPrevistos
-              loading={previsoesHook.loading}
-              produtos={produtos}
-              maquinas={maquinas}
-              periodosComDuracao={periodosComDuracao}
-              horasPorMaquinaSemana={horasPorMaquinaSemana}
-              semana={semanaAtualRec}
-              showForm={showPrevItemForm}
-              setShowForm={setShowPrevItemForm}
-              editingId={editingPrevItemId}
-              form={prevItemForm}
-              onSelecionarProduto={selecionarProdutoPrevItem}
-              onQuantidadeChange={(v) => setPrevItemForm({ ...prevItemForm, quantidade: v })}
-              onToggleMaquina={toggleMaquinaPrevItem}
-              onSubmit={submitPrevItem}
-              salvando={salvandoPrevItem}
-              onCancelar={resetPrevItemForm}
-              onEditar={editPrevItem}
-              onExcluir={deletePrevItem}
-              onEncerrar={temPermissao(auth.usuarioLogado, "previsao") ? encerrarProdutoDaSemana : undefined}
-              analise={analiseCapacidadeSemana}
-              valorPrevistoSemana={resumoSemana.valorPrevisto}
-              equipeProdutivaCount={equipeProdutivaCount}
-              formatBRL={formatBRL}
-              modelosCanonicos={modelosCanonicos}
-              guardaProdutos={guardaProdutos}
-              fotos={fotosProdutos}
+            <TabelaIntegradaPrevisao
+              modoSimulacao={modoSimulacao}
+              itens={{
+                loading: previsoesHook.loading,
+                produtos,
+                maquinas,
+                periodosComDuracao,
+                horasPorMaquinaSemana,
+                semana: semanaAtualRec,
+                showForm: showPrevItemForm,
+                setShowForm: setShowPrevItemForm,
+                editingId: editingPrevItemId,
+                form: prevItemForm,
+                onSelecionarProduto: selecionarProdutoPrevItem,
+                onQuantidadeChange: (v) => setPrevItemForm({ ...prevItemForm, quantidade: v }),
+                onToggleMaquina: toggleMaquinaPrevItem,
+                onSubmit: submitPrevItem,
+                salvando: salvandoPrevItem,
+                onCancelar: resetPrevItemForm,
+                onEditar: editPrevItem,
+                onExcluir: deletePrevItem,
+                onEncerrar: temPermissao(auth.usuarioLogado, "previsao") ? encerrarProdutoDaSemana : undefined,
+                analise: analiseCapacidadeSemana,
+                valorPrevistoSemana: resumoSemana.valorPrevisto,
+                equipeProdutivaCount,
+                formatBRL,
+                modelosCanonicos,
+                guardaProdutos,
+                fotos: fotosProdutos,
+              }}
+              andamento={metodologia === "apontado_real" ? {
+                metodologia: "apontado_real",
+                produtos: produtosProgramados,
+                naoPrevistos: produtosNaoPrevistos,
+                resumoPecas: resumoProgramacaoPecas,
+                apontadoIndisponivel: apontadoRealHook.erro,
+              } : {
+                metodologia: "legado",
+                produtos: produtosProgramadosLegado,
+                naoPrevistos: produtosNaoPrevistosLegado,
+                resumoPecas: resumoProgramacaoPecasLegado,
+              }}
             />
             </div>
           </section>
 
+          <div className="pxpv-principal">
           <section className="pxpv-dominio" data-dominio="andamento" aria-labelledby="pxpv-dom-andamento">
             <header className="pxpv-dominio__cab" data-pv-novo>
               <span className="pxpv-dominio__n" aria-hidden="true">3</span>
-              <h2 id="pxpv-dom-andamento" className="pxpv-dominio__t">Andamento</h2>
-              <p className="pxpv-dominio__d">{metodologia === "apontado_real" ? "Produzido (apontado real da última etapa), falta e % por produto." : `Semana anterior a ${APONTADO_REAL_PROGRESSO_DESDE.split("-").reverse().join("/")}: o andamento segue o realizado manual, como sempre foi.`}</p>
+              <h2 id="pxpv-dom-andamento" className="pxpv-dominio__t">{metodologia === "apontado_real" ? "Andamento · realizado manual" : "Andamento · itens realizados"}</h2>
+              <p className="pxpv-dominio__d">{metodologia === "apontado_real" ? "Lançamento antigo, só consulta: não entra no andamento." : "Nesta semana o andamento é o realizado manual lançado aqui."}</p>
             </header>
-            {metodologia === "apontado_real" ? (
-              <ProdutosProgramados
-                produtos={produtosProgramados}
-                naoPrevistos={produtosNaoPrevistos}
-                resumoPecas={resumoProgramacaoPecas}
-                apontadoIndisponivel={apontadoRealHook.erro}
-                fotos={fotosProdutos}
-              />
-            ) : (
-              <ProdutosProgramadosLegado
-                produtos={produtosProgramadosLegado}
-                naoPrevistos={produtosNaoPrevistosLegado}
-                resumoPecas={resumoProgramacaoPecasLegado}
-                fotos={fotosProdutos}
-              />
-            )}
 
             {metodologia === "apontado_real" ? (
               <div className="stx-panel pxpv-placa--fina">

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import {
   calcularFuncionariosTotalSemana, calcularMaquinasDaEtapa, encontrarSelecoesInvalidas,
 } from "@/features/capacidade/calculations";
@@ -54,6 +55,30 @@ export interface ItensPrevistosProps {
   guardaProdutos?: GuardaProdutos;
   /** foto de cada produto (produtoId -> URL assinada); ausente = sem fotos (quadro neutro) */
   fotos?: Record<string, string>;
+  /**
+   * Precision UI (tabela integrada, 04/12) — SÓ APRESENTAÇÃO. Ausente = a lista de sempre (mesmo HTML). Presente: a LISTA de itens
+   * (quando há itens) é desenhada por quem chamou, com as partes que ESTE componente monta para cada item (`partesDe`): os mesmos
+   * cálculos, textos, avisos e botões/callbacks. Formulário, carregando, vazio e rodapé continuam aqui, sem mudança.
+   */
+  renderLista?: (itens: PrevisaoItem[], partesDe: (it: PrevisaoItem) => PartesItemPrevisto) => ReactNode;
+}
+
+/** Partes de apresentação de UM item, montadas por ItensPrevistos (nenhum cálculo fora daqui). */
+export interface PartesItemPrevisto {
+  encerrado: boolean;
+  foto: ReactNode;
+  /** selo ENCERRADO (só item encerrado) */
+  seloEncerrado: ReactNode;
+  /** "✓ atinge sozinho" / "faltam N (gargalo)" (só item ativo) */
+  selosAtingibilidade: ReactNode;
+  /** máquina compartilhada em gargalo; seleção de máquina não mais elegível */
+  avisos: ReactNode;
+  /** ativo: quantidade × valor, máquinas/funcionários, adicional; encerrado: previsto original, data, motivo */
+  detalhes: ReactNode;
+  /** valor do item em R$ */
+  valor: ReactNode;
+  /** encerrar, editar, excluir (só item ativo) */
+  acoes: ReactNode;
 }
 
 const ESTILO_COM_FOTO = { display: "flex", gap: 12, alignItems: "flex-start", minWidth: 0 } as const;
@@ -64,6 +89,7 @@ export default function ItensPrevistos({
   loading, produtos, maquinas, periodosComDuracao, horasPorMaquinaSemana, semana,
   showForm, setShowForm, editingId, form, onSelecionarProduto, onQuantidadeChange, onToggleMaquina,
   onSubmit, salvando, onCancelar, onEditar, onExcluir, onEncerrar, analise, valorPrevistoSemana, equipeProdutivaCount, formatBRL, modelosCanonicos = [], guardaProdutos, fotos = {},
+  renderLista,
 }: ItensPrevistosProps) {
   const produtosAtivos = guardaProdutos && guardaProdutos.canonicos.size > 0
     ? produtosSelecionaveisPrevisao(produtos.filter((p) => p.ativo), guardaProdutos, semana.semanaInicio)
@@ -83,6 +109,90 @@ export default function ItensPrevistos({
   const horasPessoaDisponiveis = equipeProdutivaCount * horasPorMaquinaSemana;
   const horasPessoaDemandadas = ehIndisponivel(analise) ? 0 : analise.maquinas.reduce((s, m) => s + m.horasNecessarias, 0);
   const pctEquipe = horasPessoaDisponiveis > 0 ? (horasPessoaDemandadas / horasPessoaDisponiveis) * 100 : 0;
+
+  // Partes de apresentação de cada item: o MESMO JSX e os MESMOS cálculos de antes (só separados em pedaços, para a lista
+  // padrão abaixo e para a tabela integrada da Precision UI usarem a mesma fonte).
+  function partesDe(it: PrevisaoItem): PartesItemPrevisto {
+    const foto = <ImagemProduto url={fotos[it.produtoId]} nome={it.produtoNome} tamanho={40} />;
+    // PRODUTO ENCERRADO NA SEMANA: linha travada (a demanda restante é 0 e a meta original fica preservada); sem editar, excluir, viabilidade nem alertas
+    if (it.encerrado) {
+      return {
+        encerrado: true,
+        foto,
+        seloEncerrado: <span className="stx-badge" style={{ background: "rgba(150,150,150,0.18)", color: "var(--text-2)", marginLeft: 8 }}>ENCERRADO</span>,
+        selosAtingibilidade: null,
+        avisos: null,
+        detalhes: (
+          <>
+            <p className="stx-entry-meta">
+              Previsto original: {it.encerrado.quantidadeOriginal.toLocaleString("pt-BR")} × {formatBRL(it.valorUnitario)} · demanda restante: 0
+              {it.encerrado.encerradoEm ? ` · encerrado em ${new Date(it.encerrado.encerradoEm).toLocaleDateString("pt-BR")}` : ""}
+            </p>
+            {it.encerrado.motivo && <p className="stx-entry-meta">{it.encerrado.motivo}</p>}
+          </>
+        ),
+        valor: <span className="stx-entry-value">{formatBRL(it.encerrado.quantidadeOriginal * it.valorUnitario)}</span>,
+        acoes: null,
+      };
+    }
+    const viab = viabilidadeItemComRotas(it, produtos, periodosComDuracao, horasPorMaquinaSemana, modelosCanonicos);
+    const maquinasDoItem = new Set(Object.values(it.maquinasPorEtapa || {}).flat());
+    const gargalosQueAfetam = ehIndisponivel(analise) ? [] : analise.gargalos.filter((g) => maquinasDoItem.has(g.maquinaId));
+    const produtoDoItem = produtos.find((p) => p.id === it.produtoId);
+    const selecoesInvalidas = produtoDoItem
+      ? encontrarSelecoesInvalidas(it.maquinasPorEtapa, produtoDoItem.roteiro || [], maquinas)
+      : [];
+    return {
+      encerrado: false,
+      foto,
+      seloEncerrado: null,
+      selosAtingibilidade: (
+        <>
+          {viab.atingivel === true && <span className="stx-badge blueprint">✓ atinge sozinho</span>}
+          {viab.atingivel === false && (
+            <span className="stx-badge" style={{ background: "rgba(217,83,79,0.15)", color: "var(--danger)" }}>
+              faltam {it.quantidade - viab.maxPecas} ({viab.gargalo})
+            </span>
+          )}
+        </>
+      ),
+      avisos: (
+        <>
+          {gargalosQueAfetam.length > 0 && (
+            <p className="stx-entry-aviso-compartilhada">
+              ⚠ {gargalosQueAfetam.map((g) => `${g.nome} está em ${g.pct.toFixed(0)}% (compartilhada com outro produto)`).join(" · ")}
+            </p>
+          )}
+          {selecoesInvalidas.length > 0 && (
+            <p className="stx-entry-aviso-compartilhada" style={{ color: "var(--warning)" }}>
+              ⚠ Máquina selecionada não é mais elegível no roteiro atual de {it.produtoNome} (etapa {selecoesInvalidas.map((s) => s.operacao).join(", ")}) — edite o item pra revisar.
+            </p>
+          )}
+        </>
+      ),
+      detalhes: (
+        <>
+          <p className="stx-entry-meta">
+            {it.quantidade} × {formatBRL(it.valorUnitario)}
+            {viab.funcionariosNecessarios > 0 && ` · usa ${viab.funcionariosNecessarios} máquina${viab.funcionariosNecessarios > 1 ? "s" : ""} → precisa de ${viab.funcionariosNecessarios} funcionário${viab.funcionariosNecessarios > 1 ? "s" : ""}`}
+          </p>
+          {(it.quantidadeAdicional ?? 0) > 0 && (
+            <p className="stx-entry-meta">
+              Adicional (camada separada): +{(it.quantidadeAdicional ?? 0).toLocaleString("pt-BR")} · Total programado: {(it.quantidade + (it.quantidadeAdicional ?? 0)).toLocaleString("pt-BR")} — o previsto acima não muda.
+            </p>
+          )}
+        </>
+      ),
+      valor: <span className="stx-entry-value">{formatBRL(it.quantidade * it.valorUnitario)}</span>,
+      acoes: (
+        <>
+          {onEncerrar && <button className="stx-icon-btn" title="Encerrar este produto na semana: guarda a meta original e para de programar o que falta" onClick={() => onEncerrar(it)}>■</button>}
+          <button className="stx-icon-btn" title="Editar" onClick={() => onEditar(it)}>✎</button>
+          <button className="stx-icon-btn danger" title="Excluir" onClick={() => onExcluir(it.id)}>✕</button>
+        </>
+      ),
+    };
+  }
 
   return (
     <div className="stx-panel">
@@ -205,77 +315,28 @@ export default function ItensPrevistos({
         <div className="stx-empty">Carregando…</div>
       ) : semana.itens.length === 0 ? (
         <div className="stx-empty">Nenhum item lançado nessa semana ainda.</div>
+      ) : renderLista ? (
+        renderLista(semana.itens, partesDe)
       ) : (
         semana.itens.map((it) => {
-          // PRODUTO ENCERRADO NA SEMANA: linha travada (a demanda restante é 0 e a meta original fica preservada); sem editar, excluir, viabilidade nem alertas
-          if (it.encerrado) {
-            return (
-              <div className="stx-entry" key={it.id}>
-                <div style={ESTILO_COM_FOTO}>
-                <ImagemProduto url={fotos[it.produtoId]} nome={it.produtoNome} tamanho={40} />
-                <div style={{ minWidth: 0 }}>
-                  <p className="stx-entry-desc">
-                    {it.produtoNome}
-                    <span className="stx-badge" style={{ background: "rgba(150,150,150,0.18)", color: "var(--text-2)", marginLeft: 8 }}>ENCERRADO</span>
-                  </p>
-                  <p className="stx-entry-meta">
-                    Previsto original: {it.encerrado.quantidadeOriginal.toLocaleString("pt-BR")} × {formatBRL(it.valorUnitario)} · demanda restante: 0
-                    {it.encerrado.encerradoEm ? ` · encerrado em ${new Date(it.encerrado.encerradoEm).toLocaleDateString("pt-BR")}` : ""}
-                  </p>
-                  {it.encerrado.motivo && <p className="stx-entry-meta">{it.encerrado.motivo}</p>}
-                </div>
-                </div>
-                <div className="stx-entry-right"><span className="stx-entry-value">{formatBRL(it.encerrado.quantidadeOriginal * it.valorUnitario)}</span></div>
-              </div>
-            );
-          }
-          const viab = viabilidadeItemComRotas(it, produtos, periodosComDuracao, horasPorMaquinaSemana, modelosCanonicos);
-          const maquinasDoItem = new Set(Object.values(it.maquinasPorEtapa || {}).flat());
-          const gargalosQueAfetam = ehIndisponivel(analise) ? [] : analise.gargalos.filter((g) => maquinasDoItem.has(g.maquinaId));
-          const produtoDoItem = produtos.find((p) => p.id === it.produtoId);
-          const selecoesInvalidas = produtoDoItem
-            ? encontrarSelecoesInvalidas(it.maquinasPorEtapa, produtoDoItem.roteiro || [], maquinas)
-            : [];
+          const pt = partesDe(it);
           return (
             <div className="stx-entry" key={it.id}>
               <div style={ESTILO_COM_FOTO}>
-              <ImagemProduto url={fotos[it.produtoId]} nome={it.produtoNome} tamanho={40} />
+              {pt.foto}
               <div style={{ minWidth: 0 }}>
                 <p className="stx-entry-desc">
                   {it.produtoNome}
-                  {viab.atingivel === true && <span className="stx-badge blueprint">✓ atinge sozinho</span>}
-                  {viab.atingivel === false && (
-                    <span className="stx-badge" style={{ background: "rgba(217,83,79,0.15)", color: "var(--danger)" }}>
-                      faltam {it.quantidade - viab.maxPecas} ({viab.gargalo})
-                    </span>
-                  )}
+                  {pt.seloEncerrado}
+                  {pt.selosAtingibilidade}
                 </p>
-                {gargalosQueAfetam.length > 0 && (
-                  <p className="stx-entry-aviso-compartilhada">
-                    ⚠ {gargalosQueAfetam.map((g) => `${g.nome} está em ${g.pct.toFixed(0)}% (compartilhada com outro produto)`).join(" · ")}
-                  </p>
-                )}
-                {selecoesInvalidas.length > 0 && (
-                  <p className="stx-entry-aviso-compartilhada" style={{ color: "var(--warning)" }}>
-                    ⚠ Máquina selecionada não é mais elegível no roteiro atual de {it.produtoNome} (etapa {selecoesInvalidas.map((s) => s.operacao).join(", ")}) — edite o item pra revisar.
-                  </p>
-                )}
-                <p className="stx-entry-meta">
-                  {it.quantidade} × {formatBRL(it.valorUnitario)}
-                  {viab.funcionariosNecessarios > 0 && ` · usa ${viab.funcionariosNecessarios} máquina${viab.funcionariosNecessarios > 1 ? "s" : ""} → precisa de ${viab.funcionariosNecessarios} funcionário${viab.funcionariosNecessarios > 1 ? "s" : ""}`}
-                </p>
-                {(it.quantidadeAdicional ?? 0) > 0 && (
-                  <p className="stx-entry-meta">
-                    Adicional (camada separada): +{(it.quantidadeAdicional ?? 0).toLocaleString("pt-BR")} · Total programado: {(it.quantidade + (it.quantidadeAdicional ?? 0)).toLocaleString("pt-BR")} — o previsto acima não muda.
-                  </p>
-                )}
+                {pt.avisos}
+                {pt.detalhes}
               </div>
               </div>
               <div className="stx-entry-right">
-                <span className="stx-entry-value">{formatBRL(it.quantidade * it.valorUnitario)}</span>
-                {onEncerrar && <button className="stx-icon-btn" title="Encerrar este produto na semana: guarda a meta original e para de programar o que falta" onClick={() => onEncerrar(it)}>■</button>}
-                <button className="stx-icon-btn" title="Editar" onClick={() => onEditar(it)}>✎</button>
-                <button className="stx-icon-btn danger" title="Excluir" onClick={() => onExcluir(it.id)}>✕</button>
+                {pt.valor}
+                {pt.acoes}
               </div>
             </div>
           );

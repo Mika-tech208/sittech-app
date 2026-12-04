@@ -464,3 +464,166 @@
   [data-ui="precision"] .stx-prev-legado .stx-prev-table-head, [data-ui="precision"] .stx-prev-legado .stx-prev-table-row { grid-template-columns: minmax(0, 1.6fr) 58px 70px 58px; }
 }
 @media (max-width: 480px) { [data-ui="precision"] .pxpv-pdf { justify-items: start; } }
+
+/* =====================================================================================================================
+ * TABELA INTEGRADA (04/12) — "Itens previstos" com Programação · Capacidade · Andamento numa linha por produto.
+ * SÓ apresentação (TabelaIntegradaPrevisao.tsx compõe as partes de ItensPrevistos e ProdutosProgramados/Legado).
+ * Posição: área "itens" da grade de trabalho, no topo da coluna principal, ao lado do painel lateral (≥ 1200 px).
+ * A grade da tabela segue a largura da PRÓPRIA seção (container query), não da tela:
+ *   ≥ 1140 px  "tabela": uma linha de números por produto; avisos e detalhes do item na linha de baixo, na largura toda;
+ *   600–1139   "compacta": nome + atingibilidade + ações; números na 2ª linha (mesmas colunas, cabeçalho único); detalhes na 3ª;
+ *   < 600      "cartão": cada número com o seu rótulo.
+ * Filetes dos grupos: Programação = preto sólido; Capacidade = tracejado; Andamento = verde (mesmo código dos domínios).
+ * ===================================================================================================================== */
+[data-ui="precision"] .pxpv-trabalho { grid-template-areas: "itens lateral" "principal lateral"; grid-template-rows: auto 1fr; }
+[data-ui="precision"] .pxpv-itens { grid-area: itens; }
+[data-ui="precision"] .pxpv-principal { grid-area: principal; }
+[data-ui="precision"] .pxpv-lateral { grid-area: lateral; }
+@media (max-width: 1199px) { [data-ui="precision"] .pxpv-trabalho { grid-template-areas: "itens" "principal" "lateral"; grid-template-rows: auto; } }
+
+[data-ui="precision"] .pxpv-itens { container-type: inline-size; container-name: pxpv-itens; }
+[data-ui="precision"] .pxpv-itens .pxpv-dominio__cab { border-bottom-color: var(--px-ink); }
+[data-ui="precision"] .pxpv-itens__doms { display: inline-flex; gap: 3px; align-self: center; }
+[data-ui="precision"] .pxpv-itens__doms .pxpv-dominio__n[data-n="capacidade"] { background: var(--px-plate); color: var(--px-ink); box-shadow: inset 0 0 0 1.5px var(--px-ink-3); }
+[data-ui="precision"] .pxpv-itens__doms .pxpv-dominio__n[data-n="andamento"] { background: var(--px-green); color: var(--px-on-green); }
+
+[data-ui="precision"] .pxpv-ti {
+  --ti-cols: minmax(180px, 1fr) 88px 104px 88px 128px 112px 88px 112px 104px;
+  --ti-areas-1: "prod prev val poss ating apon falta pct acoes";
+  --ti-areas: "prod prev val poss ating apon falta pct acoes" "det det det det det det det det det";
+  --ti-gap: 10px;
+  display: grid; gap: 0; min-width: 0; margin-top: 4px;
+}
+[data-ui="precision"] .pxpv-ti[data-metodologia="legado"] {
+  --ti-cols: minmax(170px, 1fr) 80px 100px 80px 120px 88px 96px 80px 104px 104px;
+  --ti-areas-1: "prod prev val poss ating real apon falta pct acoes";
+  --ti-areas: "prod prev val poss ating real apon falta pct acoes" "det det det det det det det det det det";
+}
+[data-ui="precision"] .pxpv-ti__tabela, [data-ui="precision"] .pxpv-ti__cabeca, [data-ui="precision"] .pxpv-ti__corpo { display: grid; min-width: 0; }
+
+/* grupos de domínio sobre as colunas */
+[data-ui="precision"] .pxpv-ti__grupos {
+  display: grid; grid-template-columns: var(--ti-cols); grid-template-areas: var(--ti-areas-1); column-gap: var(--ti-gap); padding: 0 8px;
+}
+[data-ui="precision"] .pxpv-ti__g {
+  font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: .1em; text-transform: uppercase; text-align: center;
+  padding: 4px 0 5px; border-bottom: 2px solid var(--px-ink); color: var(--px-ink);
+}
+[data-ui="precision"] .pxpv-ti__g--programacao { grid-column: prev-start / val-end; }
+[data-ui="precision"] .pxpv-ti__g--capacidade { grid-column: poss-start / ating-end; border-bottom-style: dashed; border-bottom-color: var(--px-ink-3); color: var(--px-ink-2); }
+[data-ui="precision"] .pxpv-ti__g--andamento { grid-column: apon-start / pct-end; border-bottom-color: var(--px-green); color: var(--px-green-ink); }
+[data-ui="precision"] .pxpv-ti[data-metodologia="legado"] .pxpv-ti__g--andamento { grid-column: real-start / pct-end; }
+
+/* linhas (cabeçalho, item, total) */
+[data-ui="precision"] .pxpv-ti__linha {
+  display: grid; grid-template-columns: var(--ti-cols); grid-template-areas: var(--ti-areas); column-gap: var(--ti-gap); row-gap: 2px;
+  align-items: start; padding: 10px 8px; border-top: 1px solid var(--px-rule); min-width: 0; font-variant-numeric: tabular-nums;
+}
+[data-ui="precision"] .pxpv-ti__linha--cab {
+  grid-template-areas: var(--ti-areas-1); padding-top: 8px; padding-bottom: 8px; border-top: 0; border-bottom: 1px solid var(--px-ink); align-items: end;
+}
+[data-ui="precision"] .pxpv-ti__linha--total { grid-template-areas: var(--ti-areas-1); }
+[data-ui="precision"] .pxpv-ti__corpo > .pxpv-ti__linha:first-child { border-top: 0; }
+[data-ui="precision"] .pxpv-ti__corpo > .pxpv-ti__linha:not(.pxpv-ti__linha--total):hover { background: var(--px-plate-2); }
+[data-ui="precision"] .pxpv-ti__linha[data-encerrado] {
+  background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--px-rule) 55%, transparent) 9px 10px);
+  color: var(--px-ink-2);
+}
+[data-ui="precision"] .pxpv-ti__linha--total { border-top: 2px solid var(--px-ink); background: var(--px-plate-2); font-weight: var(--px-fw-semibold); margin-top: 2px; align-items: center; }
+[data-ui="precision"] .pxpv-ti__linha--total .num { color: var(--px-ink); font-weight: var(--px-fw-bold); }
+
+/* células */
+[data-ui="precision"] .pxpv-ti__c { min-width: 0; font-size: var(--px-fs-body); color: var(--px-ink); }
+[data-ui="precision"] .pxpv-ti__c--produto { grid-area: prod; display: flex; gap: 12px; align-items: center; min-height: 40px; }
+[data-ui="precision"] .pxpv-ti__c--det { grid-area: det; padding-left: 52px; display: grid; gap: 2px; }
+[data-ui="precision"] .pxpv-ti__c--det:empty { display: none; }
+[data-ui="precision"] .pxpv-ti__c--previsto { grid-area: prev; }
+[data-ui="precision"] .pxpv-ti__c--valor { grid-area: val; }
+[data-ui="precision"] .pxpv-ti__c--possivel { grid-area: poss; }
+[data-ui="precision"] .pxpv-ti__c--ating { grid-area: ating; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+[data-ui="precision"] .pxpv-ti__c--realizado { grid-area: real; }
+[data-ui="precision"] .pxpv-ti__c--apontado { grid-area: apon; }
+[data-ui="precision"] .pxpv-ti__c--falta { grid-area: falta; }
+[data-ui="precision"] .pxpv-ti__c--pct { grid-area: pct; }
+[data-ui="precision"] .pxpv-ti__c--acoes { grid-area: acoes; display: flex; justify-content: flex-end; gap: 2px; }
+/* números alinhados à linha do nome (a foto tem 40 px) */
+[data-ui="precision"] .pxpv-ti__corpo .pxpv-ti__linha:not(.pxpv-ti__linha--total) :is(.pxpv-ti__c--previsto, .pxpv-ti__c--valor, .pxpv-ti__c--possivel, .pxpv-ti__c--ating, .pxpv-ti__c--realizado, .pxpv-ti__c--apontado, .pxpv-ti__c--falta, .pxpv-ti__c--pct) { padding-top: 10px; }
+[data-ui="precision"] .pxpv-ti__corpo .pxpv-ti__c--acoes { padding-top: 4px; }
+[data-ui="precision"] :is(.pxpv-ti__c--previsto, .pxpv-ti__c--valor, .pxpv-ti__c--possivel, .pxpv-ti__c--realizado, .pxpv-ti__c--apontado, .pxpv-ti__c--falta, .pxpv-ti__c--pct) { text-align: right; }
+[data-ui="precision"] .pxpv-ti__linha--cab .pxpv-ti__c { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); }
+[data-ui="precision"] .pxpv-ti__linha--cab .pxpv-ti__c--acoes { justify-content: flex-end; }
+[data-ui="precision"] .pxpv-ti__linha--cab .pxpv-kpi__sim { margin-left: 4px; }
+[data-ui="precision"] .pxpv-ti__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-ui="precision"] .pxpv-ti .num { text-align: right; overflow-wrap: anywhere; }
+[data-ui="precision"] .pxpv-ti__c--apontado > .num { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; }
+[data-ui="precision"] .pxpv-ti__c--apontado > .num > span { margin-left: 4px; }
+[data-ui="precision"] .pxpv-ti__c--valor .stx-entry-value { margin: 0; font-weight: var(--px-fw-medium); }
+[data-ui="precision"] .pxpv-ti__c--pct .stx-prev-bar-cell { display: grid; gap: 4px; }
+[data-ui="precision"] .pxpv-ti__c--pct .stx-prev-bar-cell .stx-badge { justify-self: end; }
+/* falta > 0: o mesmo filete âmbar da faixa (nada de número vermelho) */
+[data-ui="precision"] .pxpv-ti__c--falta .num[style*="warning"] { color: var(--px-ink) !important; display: inline-flex; align-items: center; gap: 7px; }
+[data-ui="precision"] .pxpv-ti__c--falta .num[style*="warning"]::before { content: ""; width: 3px; height: 1.1em; border-radius: 1px; background: var(--px-amber); }
+[data-ui="precision"] .pxpv-ti__ident { min-width: 0; }
+[data-ui="precision"] .pxpv-ti__ident .stx-entry-desc { overflow-wrap: anywhere; }
+[data-ui="precision"] .pxpv-ti__c--det .stx-entry-meta { margin: 0; overflow-wrap: anywhere; }
+[data-ui="precision"] .pxpv-ti__c--det .stx-entry-aviso-compartilhada { margin: 2px 0; overflow-wrap: anywhere; }
+[data-ui="precision"] .pxpv-ti__c--produto :is(button[title^="Ver foto"], [data-testid="sem-imagem"]) { border-radius: var(--px-radius-sm) !important; }
+[data-ui="precision"] .pxpv-ti__nota { font-size: var(--px-fs-sm); color: var(--px-ink-3); }
+[data-ui="precision"] .pxpv-ti__rot { display: none; }
+[data-ui="precision"] .pxpv-ti__avisos:empty { display: none; }
+[data-ui="precision"] .pxpv-ti__avisos { display: grid; gap: 6px; padding: 8px 8px 0; }
+[data-ui="precision"] .pxpv-ti__avisos .stx-prev-ref { margin: 0 !important; font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.5; }
+[data-ui="precision"] .pxpv-ti__avisos .stx-prev-ref[style*="warning"] { color: var(--px-amber) !important; }
+[data-ui="precision"] .pxpv-ti__fora { padding: 0 8px; }
+[data-ui="precision"] .pxpv-ti__fora > div { margin-top: 14px !important; }
+[data-ui="precision"] .pxpv-ti__fora .stx-prev-table-row { grid-template-columns: minmax(0, 1fr) 128px !important; padding: 8px 0; }
+[data-ui="precision"] .pxpv-ti__fora .stx-prev-table-row .num { text-align: right; }
+[data-ui="precision"] .pxpv-ti > .stx-prev-ref { margin: 0 0 8px !important; }
+[data-ui="precision"] .pxpv-itens .stx-custos-total { padding: 0 8px; }
+
+/* compacta: nome, atingibilidade e ações na 1ª linha; os números na 2ª (cabeçalho único, mesmas colunas); detalhes na 3ª */
+@container pxpv-itens (max-width: 1139px) {
+  [data-ui="precision"] .pxpv-ti {
+    --ti-cols: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.25fr) 96px;
+    --ti-areas-1: "prev val poss apon falta pct acoes";
+    --ti-areas: "prod prod prod prod ating ating acoes" "prev val poss apon falta pct ." "det det det det det det det";
+    --ti-gap: 8px;
+  }
+  [data-ui="precision"] .pxpv-ti[data-metodologia="legado"] {
+    --ti-cols: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 96px;
+    --ti-areas-1: "prev val poss real apon falta pct acoes";
+    --ti-areas: "prod prod prod prod prod ating ating acoes" "prev val poss real apon falta pct ." "det det det det det det det det";
+  }
+  [data-ui="precision"] .pxpv-ti__linha--cab :is(.pxpv-ti__c--produto, .pxpv-ti__c--ating) { display: none; }
+  [data-ui="precision"] .pxpv-ti__g--capacidade { grid-column: poss-start / poss-end; }
+  [data-ui="precision"] .pxpv-ti__corpo .pxpv-ti__linha:not(.pxpv-ti__linha--total) :is(.pxpv-ti__c--previsto, .pxpv-ti__c--valor, .pxpv-ti__c--possivel, .pxpv-ti__c--realizado, .pxpv-ti__c--apontado, .pxpv-ti__c--falta, .pxpv-ti__c--pct) { padding-top: 0; }
+  [data-ui="precision"] .pxpv-ti__corpo .pxpv-ti__linha:not(.pxpv-ti__linha--total) .pxpv-ti__c--ating { padding-top: 0; align-self: center; justify-content: flex-end; }
+  [data-ui="precision"] .pxpv-ti__corpo .pxpv-ti__c--acoes { padding-top: 4px; }
+  [data-ui="precision"] .pxpv-ti__linha { row-gap: 4px; }
+  [data-ui="precision"] .pxpv-ti__linha--total { grid-template-areas: "prod prod prod prod prod prod prod" "prev val poss apon falta pct ."; }
+  [data-ui="precision"] .pxpv-ti[data-metodologia="legado"] .pxpv-ti__linha--total { grid-template-areas: "prod prod prod prod prod prod prod prod" "prev val poss real apon falta pct ."; }
+  [data-ui="precision"] :is(.pxpv-ti__c--previsto, .pxpv-ti__c--valor, .pxpv-ti__c--possivel, .pxpv-ti__c--realizado, .pxpv-ti__c--apontado, .pxpv-ti__c--falta, .pxpv-ti__c--pct) { font-size: var(--px-fs-sm); }
+  [data-ui="precision"] .pxpv-ti__c--det { padding-left: 52px; }
+}
+
+/* cartão: cada produto vira um cartão; os números ganham o rótulo da coluna */
+@container pxpv-itens (max-width: 599px) {
+  [data-ui="precision"] .pxpv-ti, [data-ui="precision"] .pxpv-ti[data-metodologia="legado"] { --ti-cols: repeat(3, minmax(0, 1fr)); --ti-areas-1: "prod prod acoes"; }
+  [data-ui="precision"] .pxpv-ti { --ti-areas: "prod prod acoes" "ating ating ating" "det det det" "prev val poss" "apon falta pct"; }
+  [data-ui="precision"] .pxpv-ti[data-metodologia="legado"] { --ti-areas: "prod prod acoes" "ating ating ating" "det det det" "prev val poss" "real apon falta" "pct pct pct"; }
+  [data-ui="precision"] .pxpv-ti__cabeca { display: none; }
+  [data-ui="precision"] .pxpv-ti__linha { padding: 12px 0; row-gap: 8px; }
+  [data-ui="precision"] .pxpv-ti__linha--total, [data-ui="precision"] .pxpv-ti[data-metodologia="legado"] .pxpv-ti__linha--total { grid-template-areas: "prod prod prod" "prev val poss" "apon falta pct"; padding: 12px 8px; }
+  [data-ui="precision"] .pxpv-ti[data-metodologia="legado"] .pxpv-ti__linha--total { grid-template-areas: "prod prod prod" "prev val poss" "real apon falta" "pct pct pct"; }
+  [data-ui="precision"] .pxpv-ti__corpo .pxpv-ti__linha .pxpv-ti__c { padding-top: 0 !important; padding-left: 0 !important; }
+  [data-ui="precision"] .pxpv-ti__c--ating { justify-content: flex-start !important; }
+  [data-ui="precision"] .pxpv-ti__rot { display: block; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-3); text-align: left; margin-bottom: 2px; }
+  [data-ui="precision"] .pxpv-ti__c--ating .pxpv-ti__rot { display: none; }
+  [data-ui="precision"] :is(.pxpv-ti__c--previsto, .pxpv-ti__c--valor, .pxpv-ti__c--possivel, .pxpv-ti__c--realizado, .pxpv-ti__c--apontado, .pxpv-ti__c--falta, .pxpv-ti__c--pct) { text-align: left; }
+  [data-ui="precision"] .pxpv-ti .num { text-align: left; }
+  [data-ui="precision"] .pxpv-ti__c--apontado > .num { justify-content: flex-start; }
+  [data-ui="precision"] .pxpv-ti__c--pct .stx-prev-bar-cell { text-align: left; }
+  [data-ui="precision"] .pxpv-ti__c--pct .stx-prev-bar-cell .stx-badge { justify-self: start; }
+  [data-ui="precision"] .pxpv-ti__fora .stx-prev-table-row { grid-template-columns: minmax(0, 1fr) 96px !important; }
+  [data-ui="precision"] .pxpv-ti__avisos, [data-ui="precision"] .pxpv-ti__fora, [data-ui="precision"] .pxpv-itens .stx-custos-total { padding-left: 0; padding-right: 0; }
+}
