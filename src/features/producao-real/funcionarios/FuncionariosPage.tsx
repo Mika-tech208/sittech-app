@@ -39,6 +39,9 @@ import { formatBRL, setModoPrivadoAtivo } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
+import { PrecisionRoot, PageHeader } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/producao-real/analise.css";
 
 const VISOES = [
   { key: "atencao", label: "Merecem atenção" },
@@ -207,9 +210,9 @@ export default function FuncionariosPage() {
             abaAtiva="prFuncionarios"
             onAbrirMenu={shell.abrirGaveta}
           />
-          <div className="stx-header">
-            <div><h1 className="stx-title">Funcionários</h1></div>
-          </div>
+          {/* Precision UI (Fase 7 / Frente B): só o conteúdo da tela fica no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxan-root pxan-funcionarios">
+          <PageHeader title="Funcionários" />
 
           {contextoFiltroAtivo && (
             <p className="stx-panel-sub" style={{ marginBottom: 8 }}>Filtrado a partir de um desvio (contexto preservado).</p>
@@ -227,7 +230,7 @@ export default function FuncionariosPage() {
 
               <div className="stx-ind-tabs" style={{ marginTop: 12 }}>
                 {VISOES.map((v) => (
-                  <button key={v.key} type="button" className={`stx-ind-tab ${visao === v.key ? "active" : ""}`} onClick={() => setVisao(v.key)}>
+                  <button key={v.key} type="button" className={`stx-ind-tab ${visao === v.key ? "active" : ""}`} aria-pressed={visao === v.key} onClick={() => setVisao(v.key)}>
                     {v.label}
                   </button>
                 ))}
@@ -240,6 +243,7 @@ export default function FuncionariosPage() {
               </div>
             </>
           )}
+          </PrecisionRoot>
         </div>
       </div>
 
