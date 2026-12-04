@@ -32,6 +32,10 @@ export interface GradeEscalaProps {
 // de antes; mudou a marcação (tabela com cabeçalho e 1ª coluna fixos, célula clicável = <button>) e as classes `pxesc-grade*`.
 // `stx-esc-cell` fica só como marcador de compatibilidade (testes existentes selecionam a célula por ele; sem estilo: ESTILOS_ESCALA não é mais injetado).
 // Marcas apenas visuais (rótulo do estado na coluna) levam `data-decorativo` e aria-hidden: o texto de cada célula não mudou.
+// Refino (Fase 7): no PLANO FUTURO o aviso longo já está no topo da tela (PlanoFuturoSelo); no cabeçalho de cada período ele vira
+// um selo curto "Plano futuro" (decorativo, com o texto completo em title) e o texto completo continua no elemento
+// data-testid="nao-liberado", só visualmente oculto (lido por leitor de tela e pelos testes). Células com várias peças/produtos
+// mostram um produto por linha; o texto (textContent) da célula é o mesmo de antes — só ganhou elementos para o layout.
 const ROTULO_ESTADO: Record<EstadoCelula, string> = { passado: "concluído", atual: "em andamento", futuro: "futuro" };
 
 export default function GradeEscala({ dia, alocacoes, funcionarios, nomes, agoraMs, onEditar, liberacao, planoFuturo }: GradeEscalaProps) {
@@ -54,7 +58,10 @@ export default function GradeEscala({ dia, alocacoes, funcionarios, nomes, agora
                   <span className="pxesc-grade__per" data-testid="esc-periodo">{p.nome}</span>
                   <span className="pxesc-grade__hora" data-testid="esc-horario">{p.inicio}–{p.fim}</span>
                   <span className={`pxesc-grade__estado pxesc-grade__estado--${estado}`} data-decorativo aria-hidden="true">{ROTULO_ESTADO[estado]}</span>
-                  {naoLiberado(p.id) && <span className="pxesc-grade__nl" data-testid="nao-liberado" title="Plano interno/estimado: só vira escala do chão depois do fechamento físico do período anterior CONFIRMADO">{planoFuturo ? TEXTO_PLANO_FUTURO_CURTO : "ESTIMADO — NÃO LIBERADO"}</span>}
+                  {naoLiberado(p.id) && planoFuturo && (
+                    <span className="pxesc-grade__nl-selo" data-decorativo aria-hidden="true" title={TEXTO_PLANO_FUTURO_CURTO}>Plano futuro</span>
+                  )}
+                  {naoLiberado(p.id) && <span className={`pxesc-grade__nl${planoFuturo ? " pxesc-vh" : ""}`} data-testid="nao-liberado" title="Plano interno/estimado: só vira escala do chão depois do fechamento físico do período anterior CONFIRMADO">{planoFuturo ? TEXTO_PLANO_FUTURO_CURTO : "ESTIMADO — NÃO LIBERADO"}</span>}
                 </th>
               );
             })}
@@ -64,7 +71,7 @@ export default function GradeEscala({ dia, alocacoes, funcionarios, nomes, agora
           {funcionarios.map((fid) => (
             <tr key={fid} data-testid="esc-linha">
               <th scope="row" className="pxesc-grade__fixa pxesc-grade__nome" data-testid="esc-funcionario" title={nomes.funcionarios.get(fid) || "Funcionário"}>
-                <span>{nomes.funcionarios.get(fid) || "Funcionário"}</span>
+                <span className="pxesc-grade__nome-txt">{nomes.funcionarios.get(fid) || "Funcionário"}</span>
               </th>
               {dia.periodos.map((p) => {
                 const a = porChave.get(`${p.id}|${fid}`);
@@ -83,11 +90,17 @@ export default function GradeEscala({ dia, alocacoes, funcionarios, nomes, agora
                 const conteudo = a.maquinaId ? (
                   <>
                     <span className="pxesc-cel__maq">{nomes.maquinas.get(a.maquinaId) || "Máquina"}</span>
-                    <span className="pxesc-cel__det">
+                    <span className={`pxesc-cel__det${a.distribuicao && a.distribuicao.length >= 2 ? " pxesc-cel__det--dist" : ""}`}>
                       {a.distribuicao && a.distribuicao.length >= 2
-                        ? a.distribuicao.map((d) => `${nomes.produtos.get(d.produtoId) || "Produto"} ${Math.round(d.pecas).toLocaleString("pt-BR")}`).join(" + ")
-                        : nomes.produtos.get(a.produtoId || "") || "Produto"}
-                      {" · "}{nomes.operacoes.get(a.operacaoId || "") || "Operação"}
+                        ? a.distribuicao.map((d, i) => (
+                          <span key={i} className="pxesc-dist">
+                            {i > 0 && <span className="pxesc-dist__mais"> + </span>}
+                            <span className="pxesc-dist__prod">{nomes.produtos.get(d.produtoId) || "Produto"}</span>{" "}
+                            <span className="pxesc-dist__pc">{Math.round(d.pecas).toLocaleString("pt-BR")}</span>
+                          </span>
+                        ))
+                        : <span className="pxesc-cel__prod">{nomes.produtos.get(a.produtoId || "") || "Produto"}</span>}
+                      <span className="pxesc-cel__sep">{" · "}</span><span className="pxesc-cel__op">{nomes.operacoes.get(a.operacaoId || "") || "Operação"}</span>
                     </span>
                     <span className="pxesc-cel__tags">
                       {a.excecaoRevezamento && <span className="pxesc-tag pxesc-tag--exc" title={a.motivoExcecao || "Repete a operação do período anterior"}>⚠ repete operação</span>}
