@@ -1,0 +1,6252 @@
+{
+  "inicial": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Resumo do período",
+      "Minutos, quantidade, origem e motivo são fatos diretos dos apontamentos. Custo do tempo ocioso e capacidade perdida são calculados a partir dos mesmos snapshots do Motor Econômico V1 — nunca faturamento perdido. Valor de produção não realizada e Impacto econômico estimado (abaixo) são sempre ESTIMATIVA — peso por esforço-tempo padrão da operação, nunca faturamento/receita/prejuízo real.",
+      "Minutos parados",
+      "35 min",
+      "Quantidade de paradas",
+      "2",
+      "Duração média",
+      "18 min",
+      "Maior parada",
+      "20 min",
+      "Custo do tempo ocioso",
+      "R$ 19,03",
+      "Capacidade local perdida (peças)",
+      "443",
+      "% do tempo apontado perdido",
+      "0.1%",
+      "Valor de produção não realizada (estimativa)",
+      "R$ 36,28",
+      "Impacto econômico estimado",
+      "R$ 55,32",
+      "% do tempo apontado perdido = minutos parados ÷ duração dos apontamentos produzindo do filtro — não é disponibilidade industrial da fábrica, e nunca inclui períodos \"sem produção\" nesse cálculo."
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 3,
+    "url": "/producao-real/paradas"
+  },
+  "aba:Resumo": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Resumo do período",
+      "Minutos, quantidade, origem e motivo são fatos diretos dos apontamentos. Custo do tempo ocioso e capacidade perdida são calculados a partir dos mesmos snapshots do Motor Econômico V1 — nunca faturamento perdido. Valor de produção não realizada e Impacto econômico estimado (abaixo) são sempre ESTIMATIVA — peso por esforço-tempo padrão da operação, nunca faturamento/receita/prejuízo real.",
+      "Minutos parados",
+      "35 min",
+      "Quantidade de paradas",
+      "2",
+      "Duração média",
+      "18 min",
+      "Maior parada",
+      "20 min",
+      "Custo do tempo ocioso",
+      "R$ 19,03",
+      "Capacidade local perdida (peças)",
+      "443",
+      "% do tempo apontado perdido",
+      "0.1%",
+      "Valor de produção não realizada (estimativa)",
+      "R$ 36,28",
+      "Impacto econômico estimado",
+      "R$ 55,32",
+      "% do tempo apontado perdido = minutos parados ÷ duração dos apontamentos produzindo do filtro — não é disponibilidade industrial da fábrica, e nunca inclui períodos \"sem produção\" nesse cálculo."
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 3,
+    "url": "/producao-real/paradas"
+  },
+  "aba:Pareto": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Pareto de paradas",
+      "Manuais e automáticas (vinculadas a ocorrências encerradas) somadas uma única vez cada — nunca duplicadas. O maior número de minutos não é necessariamente o maior impacto: troque pra custo/capacidade pra ver.",
+      "Minutos",
+      "Quantidade",
+      "Custo do tempo ocioso",
+      "Capacidade perdida",
+      "Motivo",
+      "Categoria",
+      "Minutos",
+      "Qtd. paradas",
+      "% acumulado",
+      "Falta de material",
+      "operacional",
+      "20 min",
+      "1",
+      "57%",
+      "Manutenção",
+      "manutencao",
+      "15 min",
+      "1",
+      "100%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Minutos",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Quantidade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Custo do tempo ocioso",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Capacidade perdida",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "aba:Evolução e tendência": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Evolução diária",
+      "Tendência — últimos 7 dias vs 7 dias anteriores",
+      "Minutos parados",
+      "35 min",
+      "Quantidade de paradas",
+      "2",
+      "Duração média",
+      "N/A",
+      "Custo do tempo ocioso",
+      "N/A",
+      "Capacidade perdida",
+      "N/A"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "aba:Recorrência": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Recorrência",
+      "% de períodos afetados = quantos períodos distintos (data + período) daquela máquina tiveram pelo menos uma parada daquele motivo, sobre o total de períodos apontados da máquina no filtro. Destacado em laranja quando ≥40% — sinal de problema recorrente, não evento isolado.",
+      "Máquina",
+      "Motivo",
+      "Períodos afetados",
+      "% dos períodos",
+      "Qtd. paradas",
+      "Duração média",
+      "Montagem 18B",
+      "Manutenção",
+      "1 de 50",
+      "2.0%",
+      "1",
+      "15 min",
+      "Etiquetadora 15",
+      "Falta de material",
+      "1 de 46",
+      "2.2%",
+      "1",
+      "20 min"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "aba:Por máquina/operação/produto": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Por máquina / operação / produto",
+      "Máquina",
+      "Operação",
+      "Produto",
+      "Máquina",
+      "Minutos",
+      "Qtd.",
+      "Custo ocioso",
+      "Cap. perdida",
+      "% tempo perdido",
+      "Etiquetadora 15",
+      "20 min",
+      "1",
+      "R$ 10,88",
+      "333",
+      "2.2%",
+      "Montagem 18B",
+      "15 min",
+      "1",
+      "R$ 8,16",
+      "109",
+      "0.4%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Máquina",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Operação",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Produto",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 2,
+    "url": "/producao-real/paradas"
+  },
+  "aba:Sem produção": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Sem produção — registros explícitos",
+      "Nunca misturado com parada — motivos e significado operacional diferentes. Só contagem de registros (fato); não existe base confiável pra minutos, custo ou capacidade perdida nesses períodos (meta e custo/hora ficam vazios por design quando o status é \"sem produção\").",
+      "452 registros",
+      "Por motivo",
+      "Falta de operador",
+      "450",
+      "Outro",
+      "1",
+      "Falta de material",
+      "1",
+      "Por máquina",
+      "Rosqueadeira 5",
+      "45",
+      "Parafusadeira Dupla",
+      "43",
+      "Rosqueadeira 6",
+      "39",
+      "Parafusadeira 11",
+      "39",
+      "Maquina Automatica 8",
+      "38",
+      "Etiquetadora 15",
+      "36",
+      "Rosqueadeira 3",
+      "35",
+      "Parafusadeira 9",
+      "31",
+      "Embalagem 17",
+      "27",
+      "Montagem 20",
+      "26",
+      "Parafusadeira Pino 2",
+      "24",
+      "Rosqueadeira 7",
+      "23",
+      "Parafusadeira 12",
+      "14",
+      "Parafusadeira 10",
+      "10",
+      "Embalagem 17B",
+      "8",
+      "Montagem 14 (Plug)",
+      "6",
+      "Etiquetadora 16",
+      "4",
+      "Rosqueadeira 4",
+      "2",
+      "Montagem 18B",
+      "1",
+      "Montagem 18",
+      "1",
+      "Por período",
+      "M1",
+      "83",
+      "M3",
+      "81",
+      "T1",
+      "74",
+      "T2",
+      "73",
+      "T3",
+      "73",
+      "M2",
+      "68"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "aba:Detalhado": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Detalhado",
+      "Data",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Motivo",
+      "Origem",
+      "Minutos",
+      "Custo ocioso",
+      "Cap. perdida",
+      "Valor não realizado (estimativa)",
+      "24/11/2026",
+      "M2",
+      "Etiquetadora 15",
+      "Luva 1.1/2\"",
+      "Falta de material",
+      "Manual",
+      "20 min",
+      "R$ 10,88",
+      "333",
+      "R$ 17,74",
+      "24/11/2026",
+      "M1",
+      "Montagem 18B",
+      "Caixa Amarela 4x2",
+      "Manutenção",
+      "Manual",
+      "15 min",
+      "R$ 8,16",
+      "109",
+      "R$ 18,54"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 4,
+    "url": "/producao-real/paradas"
+  },
+  "pareto:Quantidade": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Pareto de paradas",
+      "Manuais e automáticas (vinculadas a ocorrências encerradas) somadas uma única vez cada — nunca duplicadas. O maior número de minutos não é necessariamente o maior impacto: troque pra custo/capacidade pra ver.",
+      "Minutos",
+      "Quantidade",
+      "Custo do tempo ocioso",
+      "Capacidade perdida",
+      "Motivo",
+      "Categoria",
+      "Quantidade",
+      "Qtd. paradas",
+      "% acumulado",
+      "Manutenção",
+      "manutencao",
+      "1",
+      "1",
+      "50%",
+      "Falta de material",
+      "operacional",
+      "1",
+      "1",
+      "100%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Minutos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Quantidade",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Custo do tempo ocioso",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Capacidade perdida",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "pareto:Custo do tempo ocioso": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Pareto de paradas",
+      "Manuais e automáticas (vinculadas a ocorrências encerradas) somadas uma única vez cada — nunca duplicadas. O maior número de minutos não é necessariamente o maior impacto: troque pra custo/capacidade pra ver.",
+      "Minutos",
+      "Quantidade",
+      "Custo do tempo ocioso",
+      "Capacidade perdida",
+      "Motivo",
+      "Categoria",
+      "Custo do tempo ocioso",
+      "Qtd. paradas",
+      "% acumulado",
+      "Falta de material",
+      "operacional",
+      "R$ 10,88",
+      "1",
+      "57%",
+      "Manutenção",
+      "manutencao",
+      "R$ 8,16",
+      "1",
+      "100%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Minutos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Quantidade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Custo do tempo ocioso",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Capacidade perdida",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 2,
+    "url": "/producao-real/paradas"
+  },
+  "pareto:Capacidade perdida": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Pareto de paradas",
+      "Manuais e automáticas (vinculadas a ocorrências encerradas) somadas uma única vez cada — nunca duplicadas. O maior número de minutos não é necessariamente o maior impacto: troque pra custo/capacidade pra ver.",
+      "Minutos",
+      "Quantidade",
+      "Custo do tempo ocioso",
+      "Capacidade perdida",
+      "Motivo",
+      "Categoria",
+      "Capacidade perdida",
+      "Qtd. paradas",
+      "% acumulado",
+      "Falta de material",
+      "operacional",
+      "333 peças",
+      "1",
+      "75%",
+      "Manutenção",
+      "manutencao",
+      "109 peças",
+      "1",
+      "100%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Minutos",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Quantidade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Custo do tempo ocioso",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Capacidade perdida",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "pareto:Minutos": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Pareto de paradas",
+      "Manuais e automáticas (vinculadas a ocorrências encerradas) somadas uma única vez cada — nunca duplicadas. O maior número de minutos não é necessariamente o maior impacto: troque pra custo/capacidade pra ver.",
+      "Minutos",
+      "Quantidade",
+      "Custo do tempo ocioso",
+      "Capacidade perdida",
+      "Motivo",
+      "Categoria",
+      "Minutos",
+      "Qtd. paradas",
+      "% acumulado",
+      "Falta de material",
+      "operacional",
+      "20 min",
+      "1",
+      "57%",
+      "Manutenção",
+      "manutencao",
+      "15 min",
+      "1",
+      "100%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Minutos",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Quantidade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Custo do tempo ocioso",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Capacidade perdida",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "pareto:linha1": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Pareto de paradas",
+      "Manuais e automáticas (vinculadas a ocorrências encerradas) somadas uma única vez cada — nunca duplicadas. O maior número de minutos não é necessariamente o maior impacto: troque pra custo/capacidade pra ver.",
+      "Minutos",
+      "Quantidade",
+      "Custo do tempo ocioso",
+      "Capacidade perdida",
+      "Motivo",
+      "Categoria",
+      "Minutos",
+      "Qtd. paradas",
+      "% acumulado",
+      "Falta de material",
+      "operacional",
+      "20 min",
+      "1",
+      "57%",
+      "Falta de material — por máquina",
+      "Etiquetadora 15",
+      "20 min",
+      "Manutenção",
+      "manutencao",
+      "15 min",
+      "1",
+      "100%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Minutos",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Quantidade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Custo do tempo ocioso",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Capacidade perdida",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "recurso:Operação": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Por máquina / operação / produto",
+      "Máquina",
+      "Operação",
+      "Produto",
+      "Operação",
+      "Minutos",
+      "Qtd.",
+      "Custo ocioso",
+      "Cap. perdida",
+      "% tempo perdido",
+      "Etiquetar",
+      "20 min",
+      "1",
+      "R$ 10,88",
+      "333",
+      "0.4%",
+      "Montar Presilha",
+      "15 min",
+      "1",
+      "R$ 8,16",
+      "109",
+      "0.1%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Máquina",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Operação",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Produto",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 2,
+    "url": "/producao-real/paradas"
+  },
+  "recurso:Produto": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Por máquina / operação / produto",
+      "Máquina",
+      "Operação",
+      "Produto",
+      "Produto",
+      "Minutos",
+      "Qtd.",
+      "Custo ocioso",
+      "Cap. perdida",
+      "% tempo perdido",
+      "Luva 1.1/2\"",
+      "20 min",
+      "1",
+      "R$ 10,88",
+      "333",
+      "0.2%",
+      "Caixa Amarela 4x2",
+      "15 min",
+      "1",
+      "R$ 8,16",
+      "109",
+      "0.1%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Máquina",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Operação",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Produto",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 2,
+    "url": "/producao-real/paradas"
+  },
+  "recurso:Máquina": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Por máquina / operação / produto",
+      "Máquina",
+      "Operação",
+      "Produto",
+      "Máquina",
+      "Minutos",
+      "Qtd.",
+      "Custo ocioso",
+      "Cap. perdida",
+      "% tempo perdido",
+      "Etiquetadora 15",
+      "20 min",
+      "1",
+      "R$ 10,88",
+      "333",
+      "2.2%",
+      "Montagem 18B",
+      "15 min",
+      "1",
+      "R$ 8,16",
+      "109",
+      "0.4%"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Máquina",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Operação",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Produto",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 2,
+    "url": "/producao-real/paradas"
+  },
+  "detalhado:cliques": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Detalhado",
+      "Data",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Motivo",
+      "Origem",
+      "Minutos",
+      "Custo ocioso",
+      "Cap. perdida",
+      "Valor não realizado (estimativa)",
+      "24/11/2026",
+      "M2",
+      "Etiquetadora 15",
+      "Luva 1.1/2\"",
+      "Falta de material",
+      "Manual",
+      "20 min",
+      "R$ 10,88",
+      "333",
+      "R$ 17,74",
+      "24/11/2026",
+      "M1",
+      "Montagem 18B",
+      "Caixa Amarela 4x2",
+      "Manutenção",
+      "Manual",
+      "15 min",
+      "R$ 8,16",
+      "109",
+      "R$ 18,54",
+      "Troca de maquina",
+      "Problema:"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 4,
+    "url": "/producao-real/paradas"
+  },
+  "detalhado:privado": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Detalhado",
+      "Data",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Motivo",
+      "Origem",
+      "Minutos",
+      "Custo ocioso",
+      "Cap. perdida",
+      "Valor não realizado (estimativa)",
+      "24/11/2026",
+      "M2",
+      "Etiquetadora 15",
+      "Luva 1.1/2\"",
+      "Falta de material",
+      "Manual",
+      "20 min",
+      "R$ ••••",
+      "333",
+      "R$ ••••",
+      "24/11/2026",
+      "M1",
+      "Montagem 18B",
+      "Caixa Amarela 4x2",
+      "Manutenção",
+      "Manual",
+      "15 min",
+      "R$ ••••",
+      "109",
+      "R$ ••••",
+      "Troca de maquina",
+      "Problema:"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 4,
+    "url": "/producao-real/paradas"
+  },
+  "origem:1": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Detalhado",
+      "Data",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Motivo",
+      "Origem",
+      "Minutos",
+      "Custo ocioso",
+      "Cap. perdida",
+      "Valor não realizado (estimativa)",
+      "24/11/2026",
+      "M2",
+      "Etiquetadora 15",
+      "Luva 1.1/2\"",
+      "Falta de material",
+      "Manual",
+      "20 min",
+      "R$ 10,88",
+      "333",
+      "R$ 17,74",
+      "24/11/2026",
+      "M1",
+      "Montagem 18B",
+      "Caixa Amarela 4x2",
+      "Manutenção",
+      "Manual",
+      "15 min",
+      "R$ 8,16",
+      "109",
+      "R$ 18,54"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "Manual",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 4,
+    "url": "/producao-real/paradas"
+  },
+  "origem:2": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Detalhado",
+      "Nenhuma parada no período/filtro."
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "Ocorrência",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/paradas"
+  },
+  "limpar": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Detalhado",
+      "Data",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Motivo",
+      "Origem",
+      "Minutos",
+      "Custo ocioso",
+      "Cap. perdida",
+      "Valor não realizado (estimativa)",
+      "24/11/2026",
+      "M2",
+      "Etiquetadora 15",
+      "Luva 1.1/2\"",
+      "Falta de material",
+      "Manual",
+      "20 min",
+      "R$ 10,88",
+      "333",
+      "R$ 17,74",
+      "24/11/2026",
+      "M1",
+      "Montagem 18B",
+      "Caixa Amarela 4x2",
+      "Manutenção",
+      "Manual",
+      "15 min",
+      "R$ 8,16",
+      "109",
+      "R$ 18,54"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 4,
+    "url": "/producao-real/paradas"
+  },
+  "limpar:resumo": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Resumo do período",
+      "Minutos, quantidade, origem e motivo são fatos diretos dos apontamentos. Custo do tempo ocioso e capacidade perdida são calculados a partir dos mesmos snapshots do Motor Econômico V1 — nunca faturamento perdido. Valor de produção não realizada e Impacto econômico estimado (abaixo) são sempre ESTIMATIVA — peso por esforço-tempo padrão da operação, nunca faturamento/receita/prejuízo real.",
+      "Minutos parados",
+      "35 min",
+      "Quantidade de paradas",
+      "2",
+      "Duração média",
+      "18 min",
+      "Maior parada",
+      "20 min",
+      "Custo do tempo ocioso",
+      "R$ 19,03",
+      "Capacidade local perdida (peças)",
+      "443",
+      "% do tempo apontado perdido",
+      "0.1%",
+      "Valor de produção não realizada (estimativa)",
+      "R$ 36,28",
+      "Impacto econômico estimado",
+      "R$ 55,32",
+      "% do tempo apontado perdido = minutos parados ÷ duração dos apontamentos produzindo do filtro — não é disponibilidade industrial da fábrica, e nunca inclui períodos \"sem produção\" nesse cálculo."
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 3,
+    "url": "/producao-real/paradas"
+  },
+  "url:resumo": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Resumo do período",
+      "Minutos, quantidade, origem e motivo são fatos diretos dos apontamentos. Custo do tempo ocioso e capacidade perdida são calculados a partir dos mesmos snapshots do Motor Econômico V1 — nunca faturamento perdido. Valor de produção não realizada e Impacto econômico estimado (abaixo) são sempre ESTIMATIVA — peso por esforço-tempo padrão da operação, nunca faturamento/receita/prejuízo real.",
+      "Minutos parados",
+      "463 min (7h43min)",
+      "Quantidade de paradas",
+      "14",
+      "Duração média",
+      "33 min",
+      "Maior parada",
+      "96 min (1h36min)",
+      "Custo do tempo ocioso",
+      "R$ 243,02",
+      "Capacidade local perdida (peças)",
+      "6.900",
+      "% do tempo apontado perdido",
+      "0.1%",
+      "Valor de produção não realizada (estimativa)",
+      "R$ 539,11",
+      "Impacto econômico estimado parcial",
+      "R$ 782,14",
+      "2 paradas sem contexto econômico",
+      "% do tempo apontado perdido = minutos parados ÷ duração dos apontamentos produzindo do filtro — não é disponibilidade industrial da fábrica, e nunca inclui períodos \"sem produção\" nesse cálculo."
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 3,
+    "url": "/producao-real/paradas?dataInicial=2026-09-01&dataFinal=2026-12-01"
+  },
+  "url:detalhado": {
+    "textos": [
+      "Paradas",
+      "Filtros",
+      "Data inicial",
+      "Data final",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Operação",
+      "Funcionário",
+      "Origem da parada",
+      "Filtrar",
+      "Limpar",
+      "Resumo",
+      "Pareto",
+      "Evolução e tendência",
+      "Recorrência",
+      "Por máquina/operação/produto",
+      "Sem produção",
+      "Detalhado",
+      "Detalhado",
+      "Data",
+      "Período",
+      "Máquina",
+      "Produto",
+      "Motivo",
+      "Origem",
+      "Minutos",
+      "Custo ocioso",
+      "Cap. perdida",
+      "Valor não realizado (estimativa)",
+      "28/10",
+      "—",
+      "Rosqueadeira 3",
+      "—",
+      "Manutenção",
+      "Ocorrência",
+      "· c/ estimativa",
+      "1534,7 min",
+      "R$ 52,67",
+      "6.866",
+      "R$ 385,95",
+      "28/10",
+      "—",
+      "Rosqueadeira 7",
+      "—",
+      "Manutenção",
+      "Ocorrência",
+      "· c/ estimativa",
+      "1236,9 min",
+      "R$ 51,08",
+      "1.599",
+      "R$ 272,35",
+      "22/09",
+      "—",
+      "Maquina Automatica 8",
+      "—",
+      "Manutenção",
+      "Ocorrência",
+      "· c/ estimativa",
+      "273,4 min",
+      "R$ 42,45",
+      "2.886",
+      "R$ 325,62",
+      "27/10",
+      "—",
+      "Maquina Automatica 8",
+      "—",
+      "Manutenção",
+      "Ocorrência",
+      "· c/ estimativa",
+      "140,4 min",
+      "N/A",
+      "1.926",
+      "R$ 216,45",
+      "15/09",
+      "—",
+      "Rosqueadeira 4",
+      "—",
+      "Manutenção",
+      "Ocorrência",
+      "· c/ estimativa",
+      "135,2 min",
+      "R$ 48,42",
+      "2.233",
+      "R$ 145,63",
+      "03/09",
+      "—",
+      "Rosqueadeira 4",
+      "—",
+      "Quebra",
+      "Ocorrência",
+      "· c/ estimativa",
+      "119,9 min",
+      "N/A",
+      "N/A",
+      "N/A",
+      "09/09",
+      "—",
+      "Rosqueadeira 3",
+      "—",
+      "Quebra",
+      "Ocorrência",
+      "35,6 min",
+      "R$ 18,62",
+      "583",
+      "R$ 38,04",
+      "13/10/2026",
+      "M1",
+      "Etiquetadora 16",
+      "Caixa Amarela 4x2",
+      "Outros",
+      "Manual",
+      "20 min",
+      "R$ 10,23",
+      "521",
+      "R$ 24,72",
+      "24/11/2026",
+      "M2",
+      "Etiquetadora 15",
+      "Luva 1.1/2\"",
+      "Falta de material",
+      "Manual",
+      "20 min",
+      "R$ 10,88",
+      "333",
+      "R$ 17,74",
+      "24/11/2026",
+      "M1",
+      "Montagem 18B",
+      "Caixa Amarela 4x2",
+      "Manutenção",
+      "Manual",
+      "15 min",
+      "R$ 8,16",
+      "109",
+      "R$ 18,54",
+      "03/09",
+      "—",
+      "Etiquetadora 15",
+      "—",
+      "Manutenção",
+      "Ocorrência",
+      "· c/ estimativa",
+      "2,1 min",
+      "N/A",
+      "N/A",
+      "N/A",
+      "04/09",
+      "—",
+      "Rosqueadeira 3",
+      "—",
+      "Quebra",
+      "Ocorrência",
+      "· c/ estimativa",
+      "1,2 min",
+      "N/A",
+      "N/A",
+      "N/A",
+      "08/09",
+      "—",
+      "Rosqueadeira 3",
+      "—",
+      "Quebra",
+      "Ocorrência",
+      "0,9 min",
+      "R$ 0,53",
+      "16",
+      "R$ 1,13",
+      "10/09",
+      "—",
+      "Parafusadeira 9",
+      "—",
+      "Quebra",
+      "Ocorrência",
+      "0,6 min",
+      "N/A",
+      "N/A",
+      "N/A"
+    ],
+    "botoes": [
+      {
+        "texto": "Filtros",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Filtrar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Limpar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Resumo",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Pareto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Evolução e tendência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recorrência",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Por máquina/operação/produto",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Sem produção",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Detalhado",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [
+      {
+        "rotulo": "Período",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "M1",
+          "M2",
+          "M3",
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      {
+        "rotulo": "Máquina",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Rosqueadeira 3",
+          "Parafusadeira 10",
+          "Rosqueadeira 4",
+          "Etiquetadora 15",
+          "Parafusadeira 12",
+          "Parafusadeira 11",
+          "Montagem 18",
+          "Rosqueadeira 5",
+          "Maquina Automatica 8",
+          "Parafusadeira 9",
+          "Etiquetadora 16",
+          "Montagem 19",
+          "Embalagem 17",
+          "Parafusadeira Dupla",
+          "Montagem 20",
+          "Rosqueadeira 6",
+          "Parafusadeira Pino 2",
+          "Montagem 18B",
+          "Montagem 19B",
+          "Rosqueadeira 7",
+          "Montagem 14 (Plug)",
+          "Embalagem 17B"
+        ]
+      },
+      {
+        "rotulo": "Produto",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Luva 3\"",
+          "Luva 1.1/4\"",
+          "Pino",
+          "Conector 3/4\" - Maquina Automatica",
+          "Conector 3/4\"",
+          "Caixa Amarela 4x2",
+          "Luva 3/4\"",
+          "Plug Macho",
+          "Conector 2\"",
+          "Embalar Macho",
+          "Conector 1.1/4\"",
+          "Caixa Amarela 4x4",
+          "Conector 1.1/2\"",
+          "Conector 4\"",
+          "Conector 1\"",
+          "Conector 3/4\" (Produto Único)",
+          "Conector 3\"",
+          "Luva 1.1/2\"",
+          "Conector 1\" - Maquina Automatíca",
+          "Conector 1\" (Produto Único)"
+        ]
+      },
+      {
+        "rotulo": "Operação",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Embalar",
+          "Etiquetar",
+          "Fresagem",
+          "Manutenção elétrica",
+          "Montagem",
+          "Montar Presilha",
+          "Parafusar",
+          "Parafusar (Pino)",
+          "Produção",
+          "Programação CNC",
+          "Rosquear",
+          "Rosquear + Parafusar",
+          "Solda",
+          "Torno CNC"
+        ]
+      },
+      {
+        "rotulo": "Funcionário",
+        "valor": "",
+        "opcoes": [
+          "Todos",
+          "Funcionário 01",
+          "Funcionário 02",
+          "Funcionário 03",
+          "Funcionário 04",
+          "Funcionário 05",
+          "Funcionário 06",
+          "Funcionário 07",
+          "Funcionário 08",
+          "Funcionário 09",
+          "Funcionário 10",
+          "Funcionário 11",
+          "Funcionário 12",
+          "Funcionário 13",
+          "Funcionário 14",
+          "Funcionário 15",
+          "Funcionário 16",
+          "Funcionário 17"
+        ]
+      },
+      {
+        "rotulo": "Origem da parada",
+        "valor": "",
+        "opcoes": [
+          "Todas",
+          "Manual",
+          "Ocorrência"
+        ]
+      }
+    ],
+    "temRS00": false,
+    "qtdRS": 19,
+    "url": "/producao-real/paradas?dataInicial=2026-09-01&dataFinal=2026-12-01"
+  }
+}

@@ -1,0 +1,1114 @@
+{
+  "inicial": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "aba:recursos": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Recursos mais pressionados",
+      "Horas restantes por máquina até o fim da semana útil — nunca \"total de peças da fábrica\" somando produtos diferentes.",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Produção não programada",
+      "Produto fora da previsão utilizou recurso compartilhado durante a semana — evidência do que já aconteceu, nunca desconta da capacidade futura (o tempo já passou) e nunca vira item previsto.",
+      "Nenhuma produção fora da previsão observada.",
+      "Sem produção (registros explícitos)",
+      "Nunca inventa minutos/custo — só contagem de registros explícitos. \"Sem programação\" não é tratado automaticamente como perda evitável.",
+      "Rosqueadeira 6 — Falta de operador: 1 registro(s)",
+      "Parafusadeira Dupla — Falta de operador: 7 registro(s)",
+      "Etiquetadora 15 — Falta de operador: 4 registro(s)",
+      "Embalagem 17 — Falta de operador: 7 registro(s)",
+      "Parafusadeira 11 — Falta de operador: 7 registro(s)",
+      "Rosqueadeira 3 — Falta de operador: 7 registro(s)",
+      "Rosqueadeira 7 — Falta de operador: 4 registro(s)",
+      "Rosqueadeira 5 — Falta de operador: 7 registro(s)",
+      "Parafusadeira 12 — Falta de operador: 3 registro(s)",
+      "Parafusadeira Pino 2 — Falta de operador: 5 registro(s)",
+      "Parafusadeira 9 — Falta de operador: 3 registro(s)",
+      "Parafusadeira 10 — Falta de operador: 2 registro(s)",
+      "Montagem 20 — Falta de operador: 3 registro(s)",
+      "Montagem 14 (Plug) — Falta de operador: 4 registro(s)",
+      "Montagem 18 — Falta de operador: 1 registro(s)",
+      "Montagem 14 (Plug) — Falta de material: 1 registro(s)",
+      "Embalagem 17B — Falta de operador: 2 registro(s)",
+      "Rosqueadeira 4 — Falta de operador: 1 registro(s)"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": true
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "aba:produtos": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "detalhe:0": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ocultar",
+      "(previsao_itens, lançamento manual): 0",
+      "Realizado oficial",
+      "(acabado observado − realizado oficial): +18.700 — sinal de conferência, nunca somado ao previsto.",
+      "Divergência",
+      "31.6h",
+      "Tempo restante da semana:",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Projeção:",
+      "(nunca gargalo confirmado)",
+      "Restrições observadas",
+      "Etiquetar concentra 2 sinal(is) de possível restrição neste período (menor produção relativa, Performance baixa e/ou registros de \"sem produção\" na(s) máquina(s) — ver detalhe). Estimativa, não é um gargalo confirmado. — possível restrição operacional, nunca gargalo confirmado. — (detectarPossivelRestricaoOperacional (Motor Econômico V1))",
+      "2 sinal(is) de 3 possíveis",
+      "Ver Previsão",
+      "Ver Produtividade",
+      "Ver Paradas",
+      "Ver Desvios",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Previsão",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Produtividade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Desvios",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "detalhe:1": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ocultar",
+      "(previsao_itens, lançamento manual): 0",
+      "Realizado oficial",
+      "(acabado observado − realizado oficial): +18.700 — sinal de conferência, nunca somado ao previsto.",
+      "Divergência",
+      "31.6h",
+      "Tempo restante da semana:",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Projeção:",
+      "(nunca gargalo confirmado)",
+      "Restrições observadas",
+      "Etiquetar concentra 2 sinal(is) de possível restrição neste período (menor produção relativa, Performance baixa e/ou registros de \"sem produção\" na(s) máquina(s) — ver detalhe). Estimativa, não é um gargalo confirmado. — possível restrição operacional, nunca gargalo confirmado. — (detectarPossivelRestricaoOperacional (Motor Econômico V1))",
+      "2 sinal(is) de 3 possíveis",
+      "Ver Previsão",
+      "Ver Produtividade",
+      "Ver Paradas",
+      "Ver Desvios",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Previsão",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Produtividade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Desvios",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "detalhe:2": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ocultar",
+      "(previsao_itens, lançamento manual): 0",
+      "Realizado oficial",
+      "(acabado observado − realizado oficial): +18.700 — sinal de conferência, nunca somado ao previsto.",
+      "Divergência",
+      "31.6h",
+      "Tempo restante da semana:",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Projeção:",
+      "(nunca gargalo confirmado)",
+      "Restrições observadas",
+      "Etiquetar concentra 2 sinal(is) de possível restrição neste período (menor produção relativa, Performance baixa e/ou registros de \"sem produção\" na(s) máquina(s) — ver detalhe). Estimativa, não é um gargalo confirmado. — possível restrição operacional, nunca gargalo confirmado. — (detectarPossivelRestricaoOperacional (Motor Econômico V1))",
+      "2 sinal(is) de 3 possíveis",
+      "Ver Previsão",
+      "Ver Produtividade",
+      "Ver Paradas",
+      "Ver Desvios",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Previsão",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Produtividade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Desvios",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "detalhe:3": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ocultar",
+      "(previsao_itens, lançamento manual): 0",
+      "Realizado oficial",
+      "(acabado observado − realizado oficial): +18.700 — sinal de conferência, nunca somado ao previsto.",
+      "Divergência",
+      "31.6h",
+      "Tempo restante da semana:",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Projeção:",
+      "(nunca gargalo confirmado)",
+      "Restrições observadas",
+      "Etiquetar concentra 2 sinal(is) de possível restrição neste período (menor produção relativa, Performance baixa e/ou registros de \"sem produção\" na(s) máquina(s) — ver detalhe). Estimativa, não é um gargalo confirmado. — possível restrição operacional, nunca gargalo confirmado. — (detectarPossivelRestricaoOperacional (Motor Econômico V1))",
+      "2 sinal(is) de 3 possíveis",
+      "Ver Previsão",
+      "Ver Produtividade",
+      "Ver Paradas",
+      "Ver Desvios",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Previsão",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Produtividade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Desvios",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "detalhe:4": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ocultar",
+      "(previsao_itens, lançamento manual): 0",
+      "Realizado oficial",
+      "(acabado observado − realizado oficial): +18.700 — sinal de conferência, nunca somado ao previsto.",
+      "Divergência",
+      "31.6h",
+      "Tempo restante da semana:",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Projeção:",
+      "(nunca gargalo confirmado)",
+      "Restrições observadas",
+      "Etiquetar concentra 2 sinal(is) de possível restrição neste período (menor produção relativa, Performance baixa e/ou registros de \"sem produção\" na(s) máquina(s) — ver detalhe). Estimativa, não é um gargalo confirmado. — possível restrição operacional, nunca gargalo confirmado. — (detectarPossivelRestricaoOperacional (Motor Econômico V1))",
+      "2 sinal(is) de 3 possíveis",
+      "Ver Previsão",
+      "Ver Produtividade",
+      "Ver Paradas",
+      "Ver Desvios",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Previsão",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Produtividade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Desvios",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  },
+  "detalhe:5": {
+    "textos": [
+      "Validação da Previsão",
+      "Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.",
+      "Resumo da semana",
+      "Tempo restante desta semana: 31.6h. Falta operacional sempre calculada com a produção acabada observada (Produção Real, última etapa) — nunca com o Realizado oficial manual.",
+      "Concluído",
+      "1",
+      "No ritmo",
+      "0",
+      "Atenção",
+      "0",
+      "Inviável teoricamente",
+      "0",
+      "Sem estimativa",
+      "0",
+      "Indicador indisponível",
+      "5",
+      "Produtos programados",
+      "Recursos e evidências",
+      "Indicador indisponível",
+      "Caixa Amarela 4x2",
+      "Previsto 70.500 · Acabado 18.700 · Falta 51.800",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ocultar",
+      "(previsao_itens, lançamento manual): 0",
+      "Realizado oficial",
+      "(acabado observado − realizado oficial): +18.700 — sinal de conferência, nunca somado ao previsto.",
+      "Divergência",
+      "31.6h",
+      "Tempo restante da semana:",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Projeção:",
+      "(nunca gargalo confirmado)",
+      "Restrições observadas",
+      "Etiquetar concentra 2 sinal(is) de possível restrição neste período (menor produção relativa, Performance baixa e/ou registros de \"sem produção\" na(s) máquina(s) — ver detalhe). Estimativa, não é um gargalo confirmado. — possível restrição operacional, nunca gargalo confirmado. — (detectarPossivelRestricaoOperacional (Motor Econômico V1))",
+      "2 sinal(is) de 3 possíveis",
+      "Ver Previsão",
+      "Ver Produtividade",
+      "Ver Paradas",
+      "Ver Desvios",
+      "Concluído",
+      "Plug Macho",
+      "Previsto 1.700 · Acabado 1.700 · Falta 0",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 3\"",
+      "Previsto 2.000 · Acabado 1.100 · Falta 900",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Pino",
+      "Previsto 54.000 · Acabado 16.078 · Falta 37.922",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Conector 1\" (Produto Único)",
+      "Previsto 89.600 · Acabado 0 · Falta 89.600",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe",
+      "Indicador indisponível",
+      "Luva 1.1/4\"",
+      "Previsto 10.500 · Acabado 0 · Falta 10.500",
+      "INDICADOR TEMPORARIAMENTE INDISPONÍVEL PARA PRODUTO COM ROTAS ALTERNATIVAS.",
+      "Capacidade e projeção:",
+      "Ver detalhe"
+    ],
+    "botoes": [
+      {
+        "texto": "Produtos programados",
+        "desabilitado": false,
+        "ativo": true
+      },
+      {
+        "texto": "Recursos e evidências",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ocultar",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Previsão",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Produtividade",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Paradas",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver Desvios",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      },
+      {
+        "texto": "Ver detalhe",
+        "desabilitado": false,
+        "ativo": false
+      }
+    ],
+    "selects": [],
+    "temRS00": false,
+    "qtdRS": 0,
+    "url": "/producao-real/validacao-previsao"
+  }
+}
