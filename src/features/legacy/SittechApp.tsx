@@ -63,8 +63,6 @@ import FuncionarioSituacaoModal from "@/features/funcionarios/FuncionarioSituaca
 import { filtrarPorSituacao } from "@/features/funcionarios/situacao";
 import { formatarData } from "@/features/funcionarios/exclusao";
 import AccountModal from "@/components/shell/AccountModal";
-import { PrecisionRoot } from "@/components/precision";
-import { archivo } from "@/components/precision/fonts";
 import "@/features/cadastros/cadastros.css";
 import {
   calcularPeriodosComDuracao, filtrarPeriodosValidos, calcularHorasPorDia,
