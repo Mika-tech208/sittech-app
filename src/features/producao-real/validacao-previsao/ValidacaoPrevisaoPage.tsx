@@ -38,6 +38,9 @@ import { temPermissao } from "@/lib/permissoes";
 import { formatBRL, setModoPrivadoAtivo, toNumber } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularMetaFaturamento } from "@/features/custo-hora/calculations";
+import { PrecisionRoot, PageHeader } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/producao-real/analise.css";
 
 const VISOES = [
   { key: "produtos", label: "Produtos programados" },
@@ -187,9 +190,9 @@ export default function ValidacaoPrevisaoPage() {
             abaAtiva="prValidacao"
             onAbrirMenu={shell.abrirGaveta}
           />
-          <div className="stx-header">
-            <div><h1 className="stx-title">Validação da Previsão</h1></div>
-          </div>
+          {/* Precision UI (Fase 7 / Frente B): só o conteúdo da tela fica no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxan-root pxan-validacao">
+          <PageHeader title="Validação da Previsão" />
 
           <p className="stx-panel-sub" style={{ marginBottom: 8 }}>
             Com o que já produzimos e a capacidade que ainda resta, vamos cumprir a previsão desta semana? Nunca altera a Previsão Semanal — só analisa.
@@ -205,7 +208,7 @@ export default function ValidacaoPrevisaoPage() {
 
               <div className="stx-ind-tabs" style={{ marginTop: 12 }}>
                 {VISOES.map((v) => (
-                  <button key={v.key} type="button" className={`stx-ind-tab ${visao === v.key ? "active" : ""}`} onClick={() => setVisao(v.key)}>
+                  <button key={v.key} type="button" className={`stx-ind-tab ${visao === v.key ? "active" : ""}`} aria-pressed={visao === v.key} onClick={() => setVisao(v.key)}>
                     {v.label}
                   </button>
                 ))}
@@ -217,6 +220,7 @@ export default function ValidacaoPrevisaoPage() {
               </div>
             </>
           )}
+          </PrecisionRoot>
         </div>
       </div>
 

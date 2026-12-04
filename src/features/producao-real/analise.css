@@ -42,8 +42,8 @@
   font-family: var(--px-font);
   color: var(--px-ink);
 }
-@media (max-width: 1023px) { [data-ui="precision"].pxan-root { margin: -18px -20px -40px; padding: 6px 20px 40px; } }
-@media (max-width: 599px) { [data-ui="precision"].pxan-root { margin: -14px -14px -32px; padding: 4px 14px 32px; } }
+/* acompanha o padding do .stx-content-wrapper (22/32/48 px; ≤ 767 px: 18/20/40 px) */
+@media (max-width: 767px) { [data-ui="precision"].pxan-root { margin: -18px -20px -40px; padding: 6px 20px 40px; } }
 [data-ui="precision"].pxan-root .px-ph { padding: 10px 0 12px; }
 [data-ui="precision"].pxan-root .px-ph__sub { max-width: 80ch; }
 
@@ -202,6 +202,10 @@
 }
 
 /* ---------- celular ---------- */
+@media (max-width: 767px) {
+  /* abas quebram linha em vez de rolar (nenhuma aba some da vista) */
+  [data-ui="precision"].pxan-root .stx-ind-tabs { flex-wrap: wrap; overflow-x: visible; }
+}
 @media (max-width: 599px) {
   [data-ui="precision"].pxan-root .stx-section { padding: 14px; }
   [data-ui="precision"].pxan-root .stx-pr-filtros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -219,3 +223,13 @@
 [data-ui="precision"].pxan-desvios .stx-performance-badge:is(.informativo, .indisponivel)::before { content: "●"; font-size: 8px; }
 /* detalhe aberto (evidências): bloco recuado em faixa clara, sem 2º marcador */
 [data-ui="precision"].pxan-desvios .stx-queue-item .stx-queue-item { box-shadow: none; padding: 10px 0 4px; }
+
+/* ---------- Validação da previsão: a lista de produtos programados vira placa; marcador lateral pelo estado já calculado ---------- */
+[data-ui="precision"].pxan-validacao > .stx-panel-sub:first-of-type { margin: -4px 0 14px; color: var(--px-ink-2); }
+[data-ui="precision"].pxan-validacao .stx-ind-tabs + div > div:has(> .stx-queue-item) {
+  background: var(--px-plate); border-radius: var(--px-radius-lg); padding: 6px var(--px-plate-pad);
+}
+[data-ui="precision"].pxan-validacao .stx-queue-item:has(> div > div > .stx-performance-badge.critico) { box-shadow: inset 3px 0 0 var(--px-red); padding-left: 12px; }
+[data-ui="precision"].pxan-validacao .stx-queue-item:has(> div > div > .stx-performance-badge.atencao) { box-shadow: inset 3px 0 0 var(--px-amber); padding-left: 12px; }
+[data-ui="precision"].pxan-validacao .stx-queue-item:has(> div > div > .stx-performance-badge.atingido) { box-shadow: inset 3px 0 0 var(--px-green); padding-left: 12px; }
+[data-ui="precision"].pxan-validacao .stx-ind-tabs + div > div > .stx-queue-item { padding-left: 12px; padding-right: 4px; }
