@@ -36,5 +36,7 @@ export default defineConfig({
     // Fase 5b (refino): régua = integração 988cc99 (rodar antes de codar) e testes de teclado/toque/extremos.
     { name: "base", testMatch: /base-integracao\.e2e\.ts$/, use: desktop },
     { name: "refino", testMatch: /refino\.e2e\.ts$/, use: desktop },
+    // 04/12: roteiro extenso recolhível ("Mostrar mais N etapas" / "Mostrar menos").
+    { name: "roteiro", testMatch: /roteiro\.e2e\.ts$/, use: desktop },
   ],
 });
