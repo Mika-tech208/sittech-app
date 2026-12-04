@@ -64,4 +64,26 @@ describe("Cobertura da equipe × resposta 'indisponível' do servidor", () => {
     await waitFor(() => expect(screen.getByText("Falha ao simular a cobertura.")).toBeTruthy());
     expect(screen.queryByTestId("cobertura-indisponivel")).toBeNull();
   });
+
+  // Fase 9: rede caída e resposta 200 que não é simulação (proxy/portal de rede) — erro explicado, botão livre, tela de pé
+  const casosFalha: [string, () => Promise<Response>, RegExp][] = [
+    ["falha de rede (fetch rejeitado)", async () => { throw new TypeError("Failed to fetch"); }, /Sem conexão com o servidor/],
+    ["200 com página HTML", async () => new Response("<html>portal</html>", { status: 200, headers: { "Content-Type": "text/html" } }), /Resposta inesperada do servidor/],
+    ["200 com JSON incompleto", async () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } }), /Resposta inesperada do servidor/],
+  ];
+  for (const modoWip of [false, true]) {
+    for (const [nome, resp, msg] of casosFalha) {
+      it(`${nome} (WIP ${modoWip ? "ativo" : "desligado"}): erro explicado, sem derrubar a tela nem travar em "Analisando…"`, async () => {
+        wip = modoWip;
+        globalThis.fetch = vi.fn(resp) as unknown as typeof fetch;
+        render(<CoberturaEquipe {...props} />);
+        await act(async () => { fireEvent.click(screen.getByText("Analisar cobertura")); });
+        await waitFor(() => expect(screen.getByText(msg)).toBeTruthy());
+        expect(screen.queryByText("Analisando…")).toBeNull();
+        expect(screen.getByText("Analisar cobertura")).toBeTruthy();
+        expect(screen.queryByTestId("cobertura-indisponivel")).toBeNull();
+        expect(screen.queryByText(/100%/)).toBeNull();
+      });
+    }
+  }
 });

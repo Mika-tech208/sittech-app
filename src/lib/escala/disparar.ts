@@ -61,13 +61,24 @@ export async function analisarCoberturaNoServidor(
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) return { ok: false, erro: "Sessão expirada." };
-  const resp = await fetch("/api/escala/simular-cobertura", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ semana_inicio: semanaInicio, sugerir: opcoes.sugerir === true, itens: opcoes.itens }),
-  });
+  // Fase 9 (04/12): falha de rede (fetch rejeitado) vira erro explicado — antes a promessa rejeitava e o botão ficava em "Analisando…".
+  let resp: Response;
+  try {
+    resp = await fetch("/api/escala/simular-cobertura", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ semana_inicio: semanaInicio, sugerir: opcoes.sugerir === true, itens: opcoes.itens }),
+    });
+  } catch {
+    return { ok: false, erro: "Sem conexão com o servidor. Verifique a rede e clique em “Analisar cobertura” de novo." };
+  }
   const json = await resp.json().catch(() => ({}));
   if (!resp.ok) return { ok: false, erro: json?.erro || "Falha ao analisar a cobertura." };
   if (ehIndisponivel(json)) return { ok: true, indisponivel: json.mensagem };
+  // Resposta 200 que não é uma simulação (ex.: página HTML de um proxy/portal de rede, corpo incompleto): erro explicado, nunca
+  // análise vazia — a tela lê `adicional`, `atual` e `atingibilidade` de toda simulação válida (a rota sempre os devolve).
+  if (!json || typeof json !== "object" || !Array.isArray(json.adicional) || !json.atual || !json.atingibilidade) {
+    return { ok: false, erro: "Resposta inesperada do servidor ao analisar a cobertura. Tente de novo." };
+  }
   return { ok: true, dados: json };
 }
