@@ -13,4 +13,10 @@ O que o Gestão já tem hoje foi apurado por leitura do código em 04/12 (o mesm
 | 7 | Instrumentos e calibração | Não existe | — | Vencimento de calibração e alerta |
 | 8 | Integração com o CNC Quote Engine | Não existe; cotação é do projeto separado | Produto canônico, roteiro e custo/hora | Projetos seguem separados; integração por API/contrato definido |
 
+| 9 | Controle de documentos técnicos (Fase 9) | Não existe | Mesmo armazenamento do item 3 | Pode ser unificado com desenhos e revisões |
+| 10 | Relatórios de qualidade (Fase 9) | Não existe (há relatórios de escala com hash e QR) | Padrão de PDF versionado com verificação | Depende dos itens 4 e 6 |
+| 11 | Certificados de matéria-prima (Fase 9) | Não existe | — | Parte do item 5 |
+
+Registrado na Fase 9 (04/12): **nada disso será implementado agora.** Não serão criados cadastros paralelos sem uma arquitetura definida, nem migrações ou módulos novos. O foco é concluir o sistema existente.
+
 Ordem sugerida, a decidir: 1 → 2 → 6 → 3 → 4 → 7 → 5 → 8. Os itens de 1 a 7 sustentam um sistema de qualidade (ISO 9001), e o 8 depende da maturidade do Quote Engine.
