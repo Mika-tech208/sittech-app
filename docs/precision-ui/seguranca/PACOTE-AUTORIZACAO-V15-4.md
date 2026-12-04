@@ -289,13 +289,13 @@ Depois, no git: mover o arquivo de `supabase/pendentes/` para `supabase/migratio
 
 <!-- Preenchido pelo agente principal (09:00, 13:30, 16:30): 04-turno-validacao.sql (ALERTA = 0?), acompanhar-autorizacao.ps1, logs 42501/AUTZ, relato da supervisão. -->
 
-| Horário | 04-turno-validacao (ALERTA) | Lançados × média | Logs 42501/AUTZ | Supervisão | Observação |
+| Horário (real) | 04-turno-validacao (ALERTA) | Lançados × média | Logs 42501/AUTZ/permission denied (última hora) | Supervisão | Observação |
 |---|---|---|---|---|---|
-| 09:00 | | | | | |
-| 13:30 | | | | | |
-| 16:30 | | | | | |
+| 10:36 (prevista 09:00) | todos 0 | 44 até 10:23 (ritmo normal) | 0 / 0 / 1 (escala_wip_modo, preexistente, não V15) | não consultada | 0 edições/exclusões |
+| 15:30 (prevista 13:30) | todos 0 | 88 até 14:23 | 0 / 0 / 0 | não consultada | 0 edições/exclusões |
+| 18:20 (prevista 16:30) | todos 0 | **132 no dia** × média 131,6 | 0 / 0 / 0 (só cobre 17:20–18:20) | não consultada | último lançamento 16:55; 68 com preço congelado = vigente; 0 edições/exclusões; 0 ocorrências em aberto |
 
-Conclusão do turno:
+Conclusão do turno: **sem nenhum alerta ligado à V15-1** durante todo o turno de 04/12. Volume normal (132 × 131,6), preços congelados corretos, nenhum erro de permissão novo. Os horários reais diferiram dos previstos (registrado acima). Relato da supervisão não colhido. Operação encerrada (último lançamento 16:55). **Critério técnico para pedir a autorização da V15-4: atendido.**
 
 ---
 
