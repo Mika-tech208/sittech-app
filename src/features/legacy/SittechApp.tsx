@@ -63,6 +63,9 @@ import FuncionarioSituacaoModal from "@/features/funcionarios/FuncionarioSituaca
 import { filtrarPorSituacao } from "@/features/funcionarios/situacao";
 import { formatarData } from "@/features/funcionarios/exclusao";
 import AccountModal from "@/components/shell/AccountModal";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/cadastros/cadastros.css";
 import {
   calcularPeriodosComDuracao, filtrarPeriodosValidos, calcularHorasPorDia,
 } from "@/lib/calculations/periodos";
@@ -131,6 +134,14 @@ function PainelAguardandoIntegracao({ icone, titulo, pergunta, descricao }) {
       </p>
     </div>
   );
+}
+
+// Precision UI (Fase 7, Frente D): abas do monólito já redesenhadas. Nelas o cabeçalho e o conteúdo entram no escopo do
+// design system (PrecisionRoot .pxcad, só CSS sobre as mesmas classes stx-*); nas demais abas nada muda (fragmento puro).
+const ABAS_PRECISION_D = new Set(["funcionarios", "usuarios", "importar", "prDadosImportados"]);
+function EscopoPrecisionD({ aba, tema, camada = false, children }) {
+  if (!ABAS_PRECISION_D.has(aba)) return <>{children}</>;
+  return <PrecisionRoot theme={tema} fontClassName={archivo.variable} className={camada ? "pxcad pxcad-camada" : "pxcad"}>{children}</PrecisionRoot>;
 }
 
 export default function SittechApp() {
@@ -1064,6 +1075,7 @@ export default function SittechApp() {
       />
       {cadastrosBase.erro && <p className="stx-save-error">{cadastrosBase.erro}</p>}
       {funcionariosHook.erro && <p className="stx-save-error">{funcionariosHook.erro}</p>}
+      <EscopoPrecisionD aba={abaAtiva} tema={tema} camada>
       {funcSituacao && ehAdmin && (
         <FuncionarioSituacaoModal
           funcionarioId={funcSituacao.id}
@@ -1079,11 +1091,13 @@ export default function SittechApp() {
           onConcluido={() => { void funcionariosHook.recarregarFuncionarios(); }}
         />
       )}
+      </EscopoPrecisionD>
       {maquinasHook.erro && <p className="stx-save-error">{maquinasHook.erro}</p>}
       {produtosHook.erro && <p className="stx-save-error">{produtosHook.erro}</p>}
       {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
       {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
       {faturamentosHook.erro && <p className="stx-save-error">{faturamentosHook.erro}</p>}
+      <EscopoPrecisionD aba={abaAtiva} tema={tema}>
       {/* Precision UI (Fase 7): Início, Custos mensais, Faturamento mensal e Análise de faturamento têm cabeçalho próprio
           (título, navegação de mês e total) dentro do escopo do design system. */}
       {!["inicio", "custos", "faturamento", "bi"].includes(abaAtiva) && (
@@ -1575,7 +1589,7 @@ export default function SittechApp() {
               <div className="stx-empty">Nenhum funcionário cadastrado ainda.</div>
             ) : (
               <>
-              <div style={{ display: "flex", gap: 8, margin: "0 0 12px", flexWrap: "wrap" }}>
+              <div className="pxcad-filtros" role="group" aria-label="Situação">
                 {[["ativos", "Ativos"], ["inativos", "Inativos"], ["todos", "Todos"]].map(([k, rotulo]) => (
                   <button key={k} type="button" className={funcFiltro === k ? "stx-btn-primary" : "stx-btn-secondary"} onClick={() => setFuncFiltro(k)}>
                     {rotulo} ({filtrarPorSituacao(funcionariosHook.funcionarios, k).length})
@@ -2280,6 +2294,7 @@ export default function SittechApp() {
       )}
 
         </div>
+      </EscopoPrecisionD>
         </div>
       </div>
 

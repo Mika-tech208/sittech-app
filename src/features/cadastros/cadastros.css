@@ -1,0 +1,284 @@
+/*
+ * Precision UI — Fase 7 / Frente D: Máquinas, Funcionários (cadastro), Usuários, Importar dados, Dados importados, Minha conta.
+ * SÓ apresentação. Tudo escopado em [data-ui="precision"].pxcad (PrecisionRoot com a classe .pxcad): as classes stx-* das telas
+ * continuam as mesmas (marcação, testes e2e e textos iguais), só ganham a aparência do design system.
+ * Marca Sittech: grafite + neutros; verde #30B09B só como acento (CTA principal, item ativo, confirmação); texto sobre o verde = #1D1D1B.
+ * Fora deste escopo (GlobalStyles) nada muda.
+ */
+
+/* ======================= raiz: ponte das variáveis antigas → tokens ======================= */
+[data-ui="precision"].pxcad {
+  /* estilos inline antigos (var(--text), var(--danger), var(--accent)…) passam a ler os tokens do design system */
+  --bg: var(--px-canvas);
+  --surface: var(--px-plate);
+  --surface-hover: var(--px-plate-2);
+  --surface-raised: var(--px-plate);
+  --plane: var(--px-plate-2);
+  --line: var(--px-rule);
+  --border: var(--px-rule);
+  --text: var(--px-ink);
+  --text-2: var(--px-ink-2);
+  --text-3: var(--px-ink-3);
+  --text-muted: var(--px-ink-3);
+  --label: var(--px-ink-3);
+  --faint: var(--px-ink-3);
+  --accent: var(--px-green-ink);
+  --accent-hover: var(--px-green-ink);
+  --accent-deep: var(--px-green-ink);
+  --accent-soft: var(--px-green-wash);
+  --blueprint: var(--px-green-ink);
+  --warning: var(--px-amber);
+  --laranja: var(--px-amber);
+  --danger: var(--px-red);
+  --on-accent: var(--px-on-green);
+  --btn-text: var(--px-on-green);
+  --pill-bg: var(--px-plate-2);
+  --pill-bg-hover: var(--px-selected);
+  --font-display: var(--px-font);
+  --font-body: var(--px-font);
+  --font-mono: var(--px-font);
+  margin: -22px -32px -48px;
+  padding: 8px 32px 48px;
+  min-height: calc(100vh - 90px);
+}
+/* o invólucro do shell (.stx-content-wrapper) só muda o respiro para 18px 20px 40px na gaveta, ≤767 px */
+@media (max-width: 767px) {
+  /* na gaveta a .stx-root ganha 14px de respiro com o fundo antigo: o conteúdo usa fundo transparente para não desenhar faixa */
+  [data-ui="precision"].pxcad { margin: -18px -20px -40px; padding: 6px 20px 40px; background: transparent; }
+}
+/* camada dos modais (fora do conteúdo): sem margem nem fundo próprio */
+[data-ui="precision"].pxcad.pxcad-camada { margin: 0; padding: 0; min-height: 0; background: transparent; }
+
+/* ======================= cabeçalho da página ======================= */
+[data-ui="precision"] .pxcad .stx-header,
+[data-ui="precision"].pxcad .stx-header,
+[data-ui="precision"].pxcad .stx-prod-header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap;
+  margin: 10px 0 18px; padding: 0 0 16px; border-bottom: var(--px-border-hair) solid var(--px-rule);
+}
+[data-ui="precision"].pxcad .stx-title,
+[data-ui="precision"].pxcad .stx-prod-h1 {
+  font-family: var(--px-font); font-size: var(--px-fs-h1); font-weight: var(--px-fw-semibold); font-stretch: 104%;
+  letter-spacing: 0; line-height: var(--px-lh-tight, 1.15); color: var(--px-ink); margin: 0;
+}
+[data-ui="precision"].pxcad .stx-prod-header > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+[data-ui="precision"].pxcad .stx-prod-count { font-size: var(--px-fs-sm); color: var(--px-ink-2); margin: 0; }
+[data-ui="precision"].pxcad .stx-header-right { align-items: flex-end; }
+/* leitura do cabeçalho (antes: caixa com cantoneiras verdes) → placa neutra com o número em destaque */
+[data-ui="precision"].pxcad .stx-total-box {
+  background: var(--px-plate); border: 0; border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule);
+  padding: 10px 18px 12px; text-align: right; min-width: 220px;
+}
+[data-ui="precision"].pxcad .stx-total-box::before, [data-ui="precision"].pxcad .stx-total-box::after { display: none; }
+[data-ui="precision"].pxcad .stx-total-label { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); letter-spacing: 0; text-transform: none; color: var(--px-ink-3); }
+[data-ui="precision"].pxcad .stx-total-value { font-family: var(--px-font); font-size: var(--px-fs-metric-sm); font-weight: var(--px-fw-bold); font-stretch: 104%; color: var(--px-ink); font-variant-numeric: tabular-nums; margin: 2px 0 0; }
+[data-ui="precision"].pxcad .stx-total-split { font-size: var(--px-fs-sm); color: var(--px-ink-2); margin: 2px 0 0; }
+
+/* ======================= placas (seções) ======================= */
+[data-ui="precision"].pxcad .stx-section {
+  background: var(--px-plate); border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule);
+  padding: 16px 18px 18px; margin: 0 0 14px; min-width: 0;
+}
+[data-ui="precision"].pxcad .stx-grid > .stx-section { margin: 0; }
+[data-ui="precision"].pxcad .stx-grid { gap: 14px; }
+[data-ui="precision"].pxcad .stx-section > .stx-panel-title,
+[data-ui="precision"].pxcad .stx-section > .stx-panel-title-row { border-bottom: 0; padding-bottom: 0; margin-bottom: 4px; }
+[data-ui="precision"].pxcad .stx-panel-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+[data-ui="precision"].pxcad .stx-panel-title {
+  font-family: var(--px-font); font-size: var(--px-fs-h3); font-weight: var(--px-fw-semibold); letter-spacing: 0;
+  text-transform: none; color: var(--px-ink); margin: 0;
+}
+[data-ui="precision"].pxcad .stx-panel-sub { font-size: var(--px-fs-sm); line-height: var(--px-lh-body, 1.45); color: var(--px-ink-2); margin: 2px 0 12px; }
+[data-ui="precision"].pxcad .stx-analise-secao-titulo { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); letter-spacing: 0; text-transform: none; color: var(--px-ink-3); }
+
+/* ======================= botões ======================= */
+[data-ui="precision"].pxcad .stx-btn-primary,
+[data-ui="precision"].pxcad .stx-btn-secondary,
+[data-ui="precision"].pxcad .stx-prod-btn-primary,
+[data-ui="precision"].pxcad .stx-add-btn {
+  font-family: var(--px-font); font-size: 13.5px; font-weight: var(--px-fw-semibold); line-height: 1.2;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--px-control-md);
+  padding: 0 14px; border-radius: var(--px-radius-md); cursor: pointer; box-shadow: none; transform: none; text-transform: none; letter-spacing: 0;
+  transition: background-color var(--px-dur-fast) var(--px-easing), border-color var(--px-dur-fast) var(--px-easing);
+}
+[data-ui="precision"].pxcad .stx-btn-primary,
+[data-ui="precision"].pxcad .stx-prod-btn-primary { background: var(--px-green); color: var(--px-on-green); border: var(--px-border-hair) solid var(--px-green); font-weight: var(--px-fw-bold); }
+[data-ui="precision"].pxcad .stx-btn-primary:hover:not(:disabled),
+[data-ui="precision"].pxcad .stx-prod-btn-primary:hover { background: var(--px-green-hover); box-shadow: none; transform: none; }
+[data-ui="precision"].pxcad .stx-btn-primary:active:not(:disabled) { background: var(--px-green-active); }
+[data-ui="precision"].pxcad .stx-btn-secondary,
+[data-ui="precision"].pxcad .stx-add-btn { background: var(--px-plate); color: var(--px-ink); border: var(--px-border-hair) solid var(--px-border-control); }
+[data-ui="precision"].pxcad .stx-btn-secondary:hover:not(:disabled),
+[data-ui="precision"].pxcad .stx-add-btn:hover { background: var(--px-plate-2); border-color: var(--px-ink-3); color: var(--px-ink); }
+[data-ui="precision"].pxcad .stx-add-btn.blueprint { background: var(--px-plate); color: var(--px-ink); }
+[data-ui="precision"].pxcad .stx-add-btn { margin: 0 0 12px; }
+[data-ui="precision"].pxcad .stx-btn-primary:disabled, [data-ui="precision"].pxcad .stx-btn-secondary:disabled { opacity: var(--px-disabled-opacity, 0.45); cursor: not-allowed; }
+[data-ui="precision"].pxcad .stx-form-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* botões de ícone (✎ ✕ ⧉ ⇄ 🔑 ⏸ ▶): alvo 36 px (44 px em toque, pelo token) e cor neutra; perigo só no hover */
+[data-ui="precision"].pxcad .stx-icon-btn {
+  font-family: var(--px-font); min-width: var(--px-control-md); height: var(--px-control-md); padding: 0 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: var(--px-radius-md);
+  background: transparent; border: var(--px-border-hair) solid transparent; color: var(--px-ink-2); font-size: 15px; cursor: pointer;
+}
+[data-ui="precision"].pxcad .stx-icon-btn:hover { background: var(--px-plate-2); border-color: var(--px-rule-2); color: var(--px-ink); }
+[data-ui="precision"].pxcad .stx-icon-btn.danger:hover { color: var(--px-red); border-color: var(--px-red); background: var(--px-red-wash); }
+[data-ui="precision"].pxcad .stx-icon-btn.on { color: var(--px-ink-2); }
+@media (pointer: coarse) {
+  [data-ui="precision"].pxcad .stx-icon-btn, [data-ui="precision"].pxcad .stx-btn-primary, [data-ui="precision"].pxcad .stx-btn-secondary,
+  [data-ui="precision"].pxcad .stx-add-btn, [data-ui="precision"].pxcad .stx-prod-btn-primary { min-height: 44px; min-width: 44px; }
+}
+
+/* ======================= formulários ======================= */
+[data-ui="precision"].pxcad .stx-form,
+[data-ui="precision"].pxcad .stx-form-grid {
+  background: var(--px-plate-2); border: 0; border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule);
+  padding: 16px 18px; gap: 12px 16px; margin: 0 0 14px;
+}
+[data-ui="precision"].pxcad .stx-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+[data-ui="precision"].pxcad .stx-label { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); letter-spacing: 0; text-transform: none; color: var(--px-ink-2); margin: 0 0 5px; display: block; }
+[data-ui="precision"].pxcad .stx-input,
+[data-ui="precision"].pxcad .stx-select,
+[data-ui="precision"].pxcad .stx-textarea {
+  font-family: var(--px-font); font-size: var(--px-fs-body); color: var(--px-ink); background: var(--px-plate);
+  border: var(--px-border-hair) solid var(--px-border-control); border-radius: var(--px-radius-md); box-shadow: none;
+}
+[data-ui="precision"].pxcad .stx-input, [data-ui="precision"].pxcad .stx-select { min-height: var(--px-input-h, 38px); padding: 0 12px; }
+[data-ui="precision"].pxcad .stx-textarea { padding: 10px 12px; line-height: 1.45; }
+[data-ui="precision"].pxcad .stx-input:disabled { opacity: 0.6; background: var(--px-plate-2); }
+[data-ui="precision"].pxcad .stx-input::placeholder, [data-ui="precision"].pxcad .stx-textarea::placeholder { color: var(--px-ink-3); opacity: 1; }
+[data-ui="precision"].pxcad .stx-input:focus, [data-ui="precision"].pxcad .stx-select:focus, [data-ui="precision"].pxcad .stx-textarea:focus {
+  outline: var(--px-focus-width) solid var(--px-focus); outline-offset: 1px; border-color: var(--px-border-control);
+}
+[data-ui="precision"].pxcad .stx-nova-cat-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+[data-ui="precision"].pxcad .stx-nova-cat-row .stx-input { flex: 1; }
+[data-ui="precision"].pxcad .stx-custos-builder { background: var(--px-plate); border: 0; border-radius: var(--px-radius-md); box-shadow: inset 0 0 0 1px var(--px-rule); padding: 12px 14px; }
+[data-ui="precision"].pxcad .stx-custos-builder-title { font-size: var(--px-fs-label); font-weight: var(--px-fw-semibold); text-transform: none; letter-spacing: 0; color: var(--px-ink-2); }
+[data-ui="precision"].pxcad .stx-custos-total { font-size: var(--px-fs-sm); color: var(--px-ink-2); }
+[data-ui="precision"].pxcad .stx-custos-total b { color: var(--px-ink); font-variant-numeric: tabular-nums; }
+
+/* ======================= listas (máquinas, usuários) ======================= */
+[data-ui="precision"].pxcad .stx-entry {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 56px;
+  padding: 10px 12px; margin: 0; border-bottom: var(--px-border-hair) solid var(--px-rule); border-radius: 0;
+}
+[data-ui="precision"].pxcad .stx-entry:last-child { border-bottom: 0; }
+[data-ui="precision"].pxcad .stx-entry-clicavel:hover { background: var(--px-plate-2); border-radius: var(--px-radius-md); }
+/* pausada/inativo: antes só opacidade; agora marca âmbar à esquerda + texto secundário (o selo "pausada"/"inativo" continua) */
+[data-ui="precision"].pxcad .stx-entry.paused { opacity: 1; box-shadow: inset 3px 0 0 var(--px-amber); background: var(--px-plate-2); }
+[data-ui="precision"].pxcad .stx-entry.paused .stx-entry-desc { color: var(--px-ink-2); }
+[data-ui="precision"].pxcad .stx-entry-desc { font-size: 15px; font-weight: var(--px-fw-semibold); color: var(--px-ink); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; overflow-wrap: anywhere; }
+[data-ui="precision"].pxcad .stx-entry-meta { font-size: var(--px-fs-sm); color: var(--px-ink-2); margin: 3px 0 0; font-family: var(--px-font); text-transform: none; letter-spacing: 0; }
+[data-ui="precision"].pxcad .stx-entry-right { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+[data-ui="precision"].pxcad .stx-chevron { color: var(--px-ink-3); font-size: 11px; margin-left: 6px; }
+[data-ui="precision"].pxcad .stx-maquina-usos { background: var(--px-plate-2); border-radius: var(--px-radius-md); margin: 0 0 8px 12px; padding: 10px 14px; border-left: 3px solid var(--px-rule-2); }
+[data-ui="precision"].pxcad .stx-op-func-line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: var(--px-border-hair) solid var(--px-rule); font-size: var(--px-fs-sm); }
+[data-ui="precision"].pxcad .stx-op-func-line:last-child { border-bottom: 0; }
+[data-ui="precision"].pxcad .stx-op-func-line .n { color: var(--px-ink); overflow-wrap: anywhere; }
+[data-ui="precision"].pxcad .stx-op-func-line .v { color: var(--px-ink-2); font-family: var(--px-font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* selos: neutros; verde só no papel Administrador (realce institucional), vermelho só para "inativo" */
+[data-ui="precision"].pxcad .stx-badge {
+  display: inline-flex; align-items: center; font-family: var(--px-font); font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold);
+  letter-spacing: 0.02em; text-transform: none; line-height: 18px; padding: 1px 7px; border-radius: var(--px-radius-xs);
+  background: var(--px-plate-2); color: var(--px-ink-2); margin: 0;
+}
+[data-ui="precision"].pxcad .stx-badge.blueprint { background: var(--px-plate-2); color: var(--px-ink-2); box-shadow: inset 0 0 0 1px var(--px-rule-2); }
+[data-ui="precision"].pxcad .stx-entry.paused .stx-badge:not(.blueprint),
+[data-ui="precision"].pxcad .stx-func-card.paused .stx-badge:not(.blueprint) { background: var(--px-amber-wash); color: var(--px-amber); }
+
+/* estados */
+[data-ui="precision"].pxcad .stx-empty {
+  background: var(--px-plate-2); border: 1px dashed var(--px-rule-2); border-radius: var(--px-radius-lg); color: var(--px-ink-2);
+  font-size: var(--px-fs-body); padding: 22px 18px; text-align: center; margin: 4px 0;
+}
+[data-ui="precision"].pxcad .stx-save-error {
+  background: var(--px-red-wash); color: var(--px-red); border-radius: var(--px-radius-md); box-shadow: inset 3px 0 0 var(--px-red);
+  padding: 10px 14px; font-size: var(--px-fs-sm); font-weight: var(--px-fw-medium); margin: 0 0 12px;
+}
+
+/* ======================= Funcionários ======================= */
+[data-ui="precision"].pxcad .pxcad-filtros { display: flex; gap: 0; margin: 0 0 12px; flex-wrap: wrap; }
+[data-ui="precision"].pxcad .pxcad-filtros > button { border-radius: 0; margin-left: -1px; }
+[data-ui="precision"].pxcad .pxcad-filtros > button:first-child { border-radius: var(--px-radius-md) 0 0 var(--px-radius-md); margin-left: 0; }
+[data-ui="precision"].pxcad .pxcad-filtros > button:last-child { border-radius: 0 var(--px-radius-md) var(--px-radius-md) 0; }
+/* filtro ativo = segmento grafite (o verde fica para o CTA) */
+[data-ui="precision"].pxcad .pxcad-filtros > .stx-btn-primary { background: var(--px-ink); color: var(--px-canvas); border-color: var(--px-ink); position: relative; z-index: 1; }
+[data-ui="precision"].pxcad .pxcad-filtros > .stx-btn-primary:hover { background: var(--px-ink); }
+[data-ui="precision"].pxcad .stx-func-card {
+  background: var(--px-plate); border: 0; border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule);
+  padding: 14px 16px; margin: 0 0 8px;
+}
+[data-ui="precision"].pxcad .stx-func-card:last-child { border-bottom: 0; }
+[data-ui="precision"].pxcad .stx-func-card.paused { opacity: 1; background: var(--px-plate-2); box-shadow: inset 0 0 0 1px var(--px-rule), inset 3px 0 0 var(--px-amber); }
+[data-ui="precision"].pxcad .stx-func-card.paused .stx-func-nome { color: var(--px-ink-2); }
+[data-ui="precision"].pxcad .stx-func-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+[data-ui="precision"].pxcad .stx-func-nome { font-size: 15px; font-weight: var(--px-fw-semibold); color: var(--px-ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+[data-ui="precision"].pxcad .stx-func-itens { font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.45; margin: 4px 0 0; font-family: var(--px-font); }
+[data-ui="precision"].pxcad .stx-func-rates { display: flex; gap: 8px 28px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: var(--px-border-hair) solid var(--px-rule); }
+[data-ui="precision"].pxcad .stx-func-rate { display: flex; flex-direction: column; gap: 2px; }
+[data-ui="precision"].pxcad .stx-func-rate-label { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); letter-spacing: 0; text-transform: none; color: var(--px-ink-3); font-family: var(--px-font); }
+[data-ui="precision"].pxcad .stx-func-rate-value { font-family: var(--px-font); font-size: var(--px-fs-h3); font-weight: var(--px-fw-bold); color: var(--px-ink); font-variant-numeric: tabular-nums; }
+[data-ui="precision"].pxcad .stx-func-rate-value.highlight { color: var(--px-ink); }
+/* ações administrativas do cartão: texto em botão de contorno (mesmo texto de antes) */
+[data-ui="precision"].pxcad .stx-func-card .stx-entry-right .stx-btn-secondary { font-size: var(--px-fs-xs); font-weight: var(--px-fw-bold); letter-spacing: 0.04em; }
+
+/* ======================= Usuários ======================= */
+[data-ui="precision"].pxcad .stx-permissoes-grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 18px; }
+[data-ui="precision"].pxcad .stx-permissoes-grupo-titulo { font-size: var(--px-fs-label); font-weight: var(--px-fw-bold); letter-spacing: 0; text-transform: none; color: var(--px-ink); margin: 0 0 4px; }
+[data-ui="precision"].pxcad .stx-permissoes-item { display: flex; align-items: center; gap: 8px; min-height: 30px; font-size: var(--px-fs-sm); color: var(--px-ink-2); cursor: pointer; }
+[data-ui="precision"].pxcad .stx-permissoes-item input { width: 16px; height: 16px; accent-color: var(--px-green-ink); }
+[data-ui="precision"].pxcad .stx-reset-senha-box { display: flex; gap: 8px; align-items: center; background: var(--px-plate-2); border-radius: var(--px-radius-md); padding: 10px 12px; margin: 0 0 8px 12px; }
+
+/* ======================= Importar dados ======================= */
+[data-ui="precision"].pxcad .stx-import-formato {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 12.5px; line-height: 1.5; color: var(--px-ink-2);
+  background: var(--px-plate-2); border: 0; border-radius: var(--px-radius-md); box-shadow: inset 0 0 0 1px var(--px-rule);
+  padding: 10px 12px; margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+[data-ui="precision"].pxcad .stx-import-resultado { font-size: var(--px-fs-sm); font-weight: var(--px-fw-semibold); color: var(--px-ink); margin: 10px 0 0; }
+
+/* ======================= Dados importados (placeholder "Aguardando integração") ======================= */
+[data-ui="precision"].pxcad .stx-placeholder-pr {
+  background: var(--px-plate); border: 1px dashed var(--px-rule-2); border-radius: var(--px-radius-lg); box-shadow: none;
+  padding: 28px 28px 24px; max-width: 760px; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
+}
+[data-ui="precision"].pxcad .stx-placeholder-pr-icone { color: var(--px-ink-3); background: var(--px-plate-2); border-radius: var(--px-radius-md); width: 48px; height: 48px; display: grid; place-items: center; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-titulo { font-size: var(--px-fs-h2); font-weight: var(--px-fw-semibold); color: var(--px-ink); margin: 0; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-pergunta { font-size: var(--px-fs-body); font-weight: var(--px-fw-medium); font-style: normal; color: var(--px-ink); margin: 0; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-icone { margin: 0 0 4px; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-status svg { flex: none; width: 14px; height: 14px; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-descricao { font-size: var(--px-fs-sm); color: var(--px-ink-2); line-height: 1.5; margin: 0; }
+[data-ui="precision"].pxcad .stx-placeholder-pr-status {
+  display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold);
+  color: var(--px-ink-2); background: var(--px-plate-2); border-radius: var(--px-radius-xs); padding: 5px 9px;
+}
+
+/* ======================= modais (Minha conta, desativar/unificar funcionário) ======================= */
+[data-ui="precision"].pxcad .stx-modal-backdrop { background: var(--px-scrim); }
+[data-ui="precision"].pxcad .stx-modal-card {
+  background: var(--px-plate); color: var(--px-ink); border: 0; border-radius: var(--px-radius-xl);
+  box-shadow: var(--px-elevation-overlay); padding: 22px 24px;
+}
+[data-ui="precision"].pxcad .stx-modal-titulo { font-family: var(--px-font); font-size: var(--px-fs-h2); font-weight: var(--px-fw-semibold); font-stretch: 104%; color: var(--px-ink); margin: 0 0 14px; }
+[data-ui="precision"].pxcad .stx-modal-card .stx-form-actions { justify-content: flex-end; }
+
+/* telas estreitas */
+@media (max-width: 767px) {
+  [data-ui="precision"].pxcad .stx-header, [data-ui="precision"].pxcad .stx-prod-header { align-items: stretch; }
+  [data-ui="precision"].pxcad .stx-total-box { width: 100%; text-align: left; }
+  [data-ui="precision"].pxcad .stx-section { padding: 14px 14px 16px; }
+  [data-ui="precision"].pxcad .stx-entry { flex-wrap: wrap; }
+  [data-ui="precision"].pxcad .stx-entry-right { width: 100%; justify-content: flex-start; }
+  [data-ui="precision"].pxcad .stx-func-top { flex-wrap: wrap; }
+  [data-ui="precision"].pxcad .stx-func-top .stx-entry-right { width: 100%; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ui="precision"].pxcad .stx-btn-primary, [data-ui="precision"].pxcad .stx-btn-secondary, [data-ui="precision"].pxcad .stx-add-btn { transition: none; }
+}
+
+/* ajustes finos */
+[data-ui="precision"].pxcad .stx-icon-btn { font-variant-emoji: text; }
+[data-ui="precision"].pxcad .stx-btn-primary, [data-ui="precision"].pxcad .stx-btn-secondary { white-space: nowrap; }
+[data-ui="precision"].pxcad .stx-func-top .stx-entry-right { flex-wrap: nowrap; flex: none; }
+[data-ui="precision"].pxcad .stx-func-top > div:first-child { min-width: 0; }

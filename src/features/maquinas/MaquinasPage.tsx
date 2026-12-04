@@ -28,6 +28,9 @@ import { ordenarMaquinasPorNome, encontrarProdutosQueUsamMaquina } from "@/featu
 import { EMPTY_MAQUINA_FORM, type MaquinaForm as MaquinaFormState } from "@/features/maquinas/types";
 import MaquinaForm from "@/features/maquinas/components/MaquinaForm";
 import type { Maquina } from "@/types/domain";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/cadastros/cadastros.css";
 
 export default function MaquinasPage() {
   const router = useRouter();
@@ -236,6 +239,8 @@ export default function MaquinasPage() {
             abaAtiva="maquinas"
             onAbrirMenu={shell.abrirGaveta}
           />
+          {/* Precision UI (Fase 7, Frente D): só o conteúdo entra no escopo do design system; o tema é o mesmo do app. */}
+          <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxcad pxcad-maquinas">
           <div className="stx-prod-header">
             <div>
               <p className="stx-prod-count">{maquinasOrdenadas.filter((m) => m.ativo).length} máquinas ativas</p>
@@ -253,7 +258,7 @@ export default function MaquinasPage() {
           {previsoesHook.erro && <p className="stx-save-error">{previsoesHook.erro}</p>}
           {custosHook.erro && <p className="stx-save-error">{custosHook.erro}</p>}
 
-          <div className="stx-section" style={{ marginTop: 28 }}>
+          <div className="stx-section">
               {showMaquinaForm && (
                 <MaquinaForm
                   form={maquinaForm}
@@ -325,6 +330,7 @@ export default function MaquinasPage() {
                 })
               )}
           </div>
+          </PrecisionRoot>
         </div>
       </div>
 

@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { ativarNotificacoes, desativarNotificacoes, permissaoAtual, subscriptionLocalExiste, suportaPush } from "@/lib/push/browserPush";
+import { useTema } from "@/hooks/useTema";
+import { PrecisionRoot } from "@/components/precision";
+import { archivo } from "@/components/precision/fonts";
+import "@/features/cadastros/cadastros.css";
 
 export interface AccountModalProps {
   // Formato do `UsuarioLogado` (useAuthSession.ts) — mesmo componente usado
@@ -33,6 +37,7 @@ export default function AccountModal({
   const [notifAtiva, setNotifAtiva] = useState(false);
   const [notifCarregando, setNotifCarregando] = useState(false);
   const [notifMsg, setNotifMsg] = useState("");
+  const [tema] = useTema(); // Precision UI (Fase 7): só para o tema do envoltório visual, mesmo tema global do app
 
   useEffect(() => {
     if (!aberta) return;
@@ -62,6 +67,7 @@ export default function AccountModal({
 
   if (!aberta || !usuarioLogado) return null;
   return (
+    <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxcad pxcad-camada">
     <div className="stx-modal-backdrop" onClick={onFechar}>
       <div className="stx-modal-card" onClick={(e) => e.stopPropagation()}>
         <p className="stx-modal-titulo">Minha conta</p>
@@ -111,5 +117,6 @@ export default function AccountModal({
         </div>
       </div>
     </div>
+    </PrecisionRoot>
   );
 }
