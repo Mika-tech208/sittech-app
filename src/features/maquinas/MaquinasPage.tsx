@@ -281,7 +281,10 @@ export default function MaquinasPage() {
               ) : maquinasOrdenadas.length === 0 ? (
                 <div className="stx-empty">Nenhuma máquina cadastrada ainda.</div>
               ) : (
-                maquinasOrdenadas.map((m) => {
+                <>
+                {/* Fase 8 (Frente D): cabeçalho das colunas — só visual (os leitores de tela leem cada linha); fora do retrato do e2e. */}
+                <div className="pxcad-maq-cab" aria-hidden="true" data-pxf7-extra=""><span>Máquina</span><span>Operação</span><span>Produtos</span><span>Ações</span></div>
+                {maquinasOrdenadas.map((m) => {
                   const usos = encontrarProdutosQueUsamMaquina(m.id, produtos);
                   const expandida = maquinaExpandidaId === m.id;
                   return (
@@ -289,11 +292,20 @@ export default function MaquinasPage() {
                       <div
                         className={`stx-entry stx-entry-clicavel ${!m.ativo ? "paused" : ""}`}
                         onClick={() => setMaquinaExpandidaId(expandida ? null : m.id)}
+                        tabIndex={0}
+                        aria-expanded={expandida}
+                        onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+                          e.preventDefault();
+                          setMaquinaExpandidaId(expandida ? null : m.id);
+                        }}
                       >
                         <div>
                           <p className="stx-entry-desc">
-                            {m.nome}
-                            {!m.ativo && <span className="stx-badge">pausada</span>}
+                            <span className="pxcad-maq-nome">
+                              {m.nome}
+                              {!m.ativo && <span className="stx-badge">pausada</span>}
+                            </span>
                             <span className="stx-badge blueprint">{usos.length} produto{usos.length !== 1 ? "s" : ""}</span>
                           </p>
                           <p className="stx-entry-meta">{m.operacao}</p>
@@ -327,7 +339,8 @@ export default function MaquinasPage() {
                       )}
                     </div>
                   );
-                })
+                })}
+                </>
               )}
           </div>
           </PrecisionRoot>

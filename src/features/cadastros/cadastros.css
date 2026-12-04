@@ -282,3 +282,84 @@
 [data-ui="precision"].pxcad .stx-btn-primary, [data-ui="precision"].pxcad .stx-btn-secondary { white-space: nowrap; }
 [data-ui="precision"].pxcad .stx-func-top .stx-entry-right { flex-wrap: nowrap; flex: none; }
 [data-ui="precision"].pxcad .stx-func-top > div:first-child { min-width: 0; }
+
+/* ======================= Fase 8 / Frente D — Máquinas: linha em colunas (nome · operação · produtos · ações) ======================= */
+/* Mesma marcação e ordem do DOM; a grade só reposiciona. Abaixo de 720 px de largura útil a linha volta a empilhar. */
+[data-ui="precision"].pxcad-maquinas .stx-section { container-type: inline-size; container-name: pxcad-maq; }
+[data-ui="precision"].pxcad-maquinas .pxcad-maq-nome { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+[data-ui="precision"].pxcad-maquinas .pxcad-maq-cab { display: none; }
+[data-ui="precision"].pxcad-maquinas .stx-entry-clicavel { cursor: pointer; }
+[data-ui="precision"].pxcad-maquinas .stx-entry-clicavel:focus-visible { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: -2px; border-radius: var(--px-radius-md); }
+[data-ui="precision"].pxcad-maquinas .stx-badge.blueprint { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container pxcad-maq (min-width: 720px) {
+  [data-ui="precision"].pxcad-maquinas .pxcad-maq-cab,
+  [data-ui="precision"].pxcad-maquinas .stx-entry {
+    display: grid; grid-template-columns: minmax(180px, 2.2fr) minmax(150px, 2fr) minmax(96px, 0.8fr) auto; column-gap: 20px; align-items: center;
+  }
+  [data-ui="precision"].pxcad-maquinas .pxcad-maq-cab {
+    padding: 0 12px 8px; margin: 2px 0 0; border-bottom: var(--px-border-hair) solid var(--px-rule-2);
+    font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-3);
+  }
+  [data-ui="precision"].pxcad-maquinas .pxcad-maq-cab > span:last-child { text-align: right; padding-right: 26px; }
+  [data-ui="precision"].pxcad-maquinas .stx-entry { min-height: 48px; padding: 5px 12px; }
+  /* o bloco do nome e o parágrafo do nome "desaparecem" como caixa: seus filhos viram células da grade */
+  [data-ui="precision"].pxcad-maquinas .stx-entry > div:first-child,
+  [data-ui="precision"].pxcad-maquinas .stx-entry .stx-entry-desc { display: contents; }
+  [data-ui="precision"].pxcad-maquinas .stx-entry .pxcad-maq-nome { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: var(--px-fw-semibold); color: var(--px-ink); overflow-wrap: anywhere; }
+  [data-ui="precision"].pxcad-maquinas .stx-entry.paused .pxcad-maq-nome { color: var(--px-ink-2); }
+  [data-ui="precision"].pxcad-maquinas .stx-entry .stx-entry-meta { grid-column: 2; grid-row: 1; margin: 0; font-size: var(--px-fs-body); color: var(--px-ink-2); overflow-wrap: anywhere; }
+  [data-ui="precision"].pxcad-maquinas .stx-entry .stx-badge.blueprint { grid-column: 3; grid-row: 1; justify-self: start; }
+  [data-ui="precision"].pxcad-maquinas .stx-entry .stx-entry-right { grid-column: 4; grid-row: 1; flex-wrap: nowrap; }
+  /* produtos que usam a máquina: alinhados à coluna da operação */
+  [data-ui="precision"].pxcad-maquinas .stx-maquina-usos { margin: 0 0 8px 12px; }
+}
+@container pxcad-maq (max-width: 719.98px) {
+  [data-ui="precision"].pxcad-maquinas .stx-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; }
+  [data-ui="precision"].pxcad-maquinas .stx-entry > div:first-child { min-width: 0; }
+  [data-ui="precision"].pxcad-maquinas .stx-entry .stx-entry-right { width: auto; justify-content: flex-end; flex-wrap: wrap; }
+}
+@container pxcad-maq (max-width: 479.98px) {
+  [data-ui="precision"].pxcad-maquinas .stx-entry { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="precision"].pxcad-maquinas .stx-entry .stx-entry-right { justify-content: flex-start; }
+}
+
+/* ======================= Fase 8 / Frente D — Usuários: permissões por domínio ======================= */
+/* Os 4 grupos e as 20 permissões continuam os mesmos, na mesma ordem e com o mesmo texto. O grupo com muitas permissões
+   (Produção) ocupa a largura toda e distribui os itens em colunas; os grupos curtos ficam lado a lado embaixo. */
+[data-ui="precision"].pxcad .stx-permissoes-grupos { container-type: inline-size; container-name: pxcad-perm; display: block; }
+[data-ui="precision"].pxcad .pxcad-perm-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+[data-ui="precision"].pxcad .pxcad-perm-grupo {
+  background: var(--px-plate); border-radius: var(--px-radius-lg); box-shadow: inset 0 0 0 1px var(--px-rule); padding: 12px 12px 10px; min-width: 0; margin: 0;
+}
+[data-ui="precision"].pxcad .pxcad-perm-grupo.pxcad-perm-amplo { grid-column: 1 / -1; }
+[data-ui="precision"].pxcad .pxcad-perm-grupo .stx-permissoes-grupo-titulo { font-size: var(--px-fs-sm); font-weight: var(--px-fw-bold); color: var(--px-ink); margin: 0 0 8px; padding: 0 4px; }
+[data-ui="precision"].pxcad .pxcad-perm-itens { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+/* grupo amplo: colunas que se leem de cima para baixo (a ordem do DOM e do Tab continua a mesma) */
+[data-ui="precision"].pxcad .pxcad-perm-amplo .pxcad-perm-itens { display: block; columns: 3; column-gap: 12px; }
+[data-ui="precision"].pxcad .pxcad-perm-amplo .stx-permissoes-item { break-inside: avoid; margin: 0 0 4px; }
+[data-ui="precision"].pxcad .stx-permissoes-item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 10px; min-height: 40px;
+  padding: 8px 10px; border-radius: var(--px-radius-md); font-size: var(--px-fs-sm); line-height: 1.35; color: var(--px-ink); cursor: pointer;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+[data-ui="precision"].pxcad .stx-permissoes-item:hover { background: var(--px-plate-2); }
+[data-ui="precision"].pxcad .stx-permissoes-item:has(input:checked) { background: var(--px-selected); box-shadow: inset 0 0 0 1px var(--px-rule-2); }
+[data-ui="precision"].pxcad .stx-permissoes-item:has(input:focus-visible) { outline: var(--px-focus-width) solid var(--px-focus); outline-offset: 1px; }
+[data-ui="precision"].pxcad .stx-permissoes-item input { margin: 1px 0 0; width: 18px; height: 18px; accent-color: var(--px-green-ink); }
+[data-ui="precision"].pxcad .pxcad-perm-rotulo { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+[data-ui="precision"].pxcad .pxcad-perm-area { font-size: var(--px-fs-xs); font-weight: var(--px-fw-semibold); color: var(--px-ink-2); }
+[data-ui="precision"].pxcad .pxcad-perm-nome { font-weight: var(--px-fw-medium); color: var(--px-ink); overflow-wrap: anywhere; }
+/* o travessão continua no texto (leitores de tela leem o rótulo inteiro); só não aparece, já que a área fica na linha de cima */
+[data-ui="precision"].pxcad .pxcad-perm-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container pxcad-perm (max-width: 899.98px) {
+  [data-ui="precision"].pxcad .pxcad-perm-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-ui="precision"].pxcad .pxcad-perm-amplo .pxcad-perm-itens { columns: 2; }
+}
+@container pxcad-perm (max-width: 559.98px) {
+  [data-ui="precision"].pxcad .pxcad-perm-grade { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="precision"].pxcad .pxcad-perm-amplo .pxcad-perm-itens { columns: 1; }
+}
+@media (pointer: coarse) {
+  [data-ui="precision"].pxcad .stx-permissoes-item { min-height: 48px; padding: 11px 10px; }
+  [data-ui="precision"].pxcad .stx-permissoes-item input { width: 22px; height: 22px; margin: 0; }
+}
