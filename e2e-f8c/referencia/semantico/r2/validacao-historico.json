@@ -1,0 +1,45 @@
+{
+  "estados": {
+    "acesso-negado": {
+      "acesso": true,
+      "botoes": [],
+      "selects": [],
+      "incerteza": [],
+      "url": "/producao-real/validacao-previsao",
+      "acessoTexto": "Acesso restritoVocê não tem permissão para acessar esta área."
+    }
+  },
+  "rede": [
+    "GET /rest/v1/categorias?select=id,nome&order=nome.asc  → 200 2dffaecd57d4ca7c",
+    "GET /rest/v1/configuracoes_empresa?select=id,dias_uteis,dias_uteis_semana&limit=1  → 200 a93d366512060ee8",
+    "GET /rest/v1/etapa_legado_mapa?select=etapa_legado_id,etapa_canonica_id,produto_legado_id  → 200 ba0d9e1e3baa334f",
+    "GET /rest/v1/fixed_costs?select=id,descricao,valor,ativo,categorias(nome)&order=created_at.asc  → 200 4f53cda18c2baa0c",
+    "GET /rest/v1/funcionarios?select=id,nome,created_at,salario_base,ativo,desligado_em,operacoes(nome),funcionario_custos(id,descricao,valor)&order=created_at.asc  → 200 4f53cda18c2baa0c",
+    "GET /rest/v1/maquinas?select=id,nome,ativo,operacoes(nome)&order=created_at.asc  → 200 3c96a7dec734b400",
+    "GET /rest/v1/operacoes?select=id,nome&order=nome.asc  → 200 53c784ab1e187be7",
+    "GET /rest/v1/periodos?select=id,nome,inicio,fim&order=id.asc  → 200 ea18c60d50c4c69a",
+    "GET /rest/v1/previsao_itens_preco_venda?select=item_id,valor_unitario&previsao_id=in.(64844fff-7b9d-45b6-b0a1-cee70000a9ab,7d5de0fc-2750-48ac-9c68-b86fc0a12d2f,50504f43-29c4-4f34-b7ad-884d0dce7c34,9b3afa79-13a1-4663-b719-3c11dd5dec01,fe1036fb-f20d-4c70-b8e3-14c1ab3cb587,3f0e7878-1eb7-41e6-8486-07a62c355681,5ecec5b3-a804-4953-81f6-9829fa6d4dac,91fe46c3-bc31-432a-acb8-6083a4577560,b845c961-55e7-40de-b9ed-506f5598d5cd,b8252c61-6517-4315-8df8-6024574cb416,6be15af5-9659-4c12-ba33-9c1fae6d4065,0fc0eed9-573c-4b61-a4ff-7659caa6b522,16279472-7909-40d4-9f1e-0ab22865e780,d6e4c468-ba68-4d95-9260-a61a023aa456,41b21387-077d-43d3-8f34-5cbee428988f)&order=item_id.asc&offset=0&limit=1000  → 200 4f53cda18c2baa0c",
+    "GET /rest/v1/previsoes?select=id,semana_inicio,previsao_itens(id,tipo,produto_id,produto_nome,quantidade,quantidade_adicional,adicional_atualizado_em,registrado_em,registrado_por_nome,previsao_item_maquinas(etapa_id,maquina_id),previsao_item_adicional_etapa(etapa_id,quantidade)),previsao_encerramentos(produto_id,quantidade_original,adicional_original,encerrado_em,motivo,reaberto_em),previsao_maquinas_indisponiveis(maquina_id),previsao_dias_produtivos(dia,ativo),previsao_equipe_semana(funcionario_id,produtivo,operacao_id)&order=semana_inicio.asc  → 200 5327ccb77da2d107",
+    "GET /rest/v1/produto_canonico?select=produto_id  → 200 6057b6773dda8828",
+    "GET /rest/v1/produto_canonico?select=produto_id,codigo,nome_exibicao  → 200 edacc79ce60a4bf1",
+    "GET /rest/v1/produto_canonico_arestas?select=origem_etapa_id,destino_etapa_id  → 200 536ba3d5c30cf48d",
+    "GET /rest/v1/produto_canonico_etapas?select=etapa_id,produto_id,rota_id,papel  → 200 58cafe05ef8d6b68",
+    "GET /rest/v1/produto_legado_mapa?select=produto_legado_id,produto_canonico_id,rota_id  → 200 aff1140a68bc79d1",
+    "GET /rest/v1/produto_rotas?select=id,produto_id,codigo,nome,tipo,ordem,ativa,parametros  → 200 24eec6410a5300b6",
+    "GET /rest/v1/produtos?select=id,nome,referencia,ativo,prioridade,roteiro_etapas(id,ordem,meta_m1,meta_m2,meta_m3,meta_t1,meta_t2,meta_t3,operacoes(nome),roteiro_etapa_maquinas(maquina_id))&order=created_at.asc&roteiro_etapas.order=ordem.asc  → 200 3e4b221300fa0083",
+    "GET /rest/v1/produtos_preco_venda?select=produto_id,valor_unitario&order=produto_id.asc&offset=0&limit=1000  → 200 4f53cda18c2baa0c",
+    "GET /rest/v1/roteiro_etapa_maquinas?select=etapa_id,maquina_id  → 200 fefa97a38bc03566",
+    "GET /rest/v1/roteiro_etapas?select=id,operacao_id  → 200 78f39aa28478e25d",
+    "GET /rest/v1/usuario_permissoes?select=permissao&usuario_id=eq.00000000-0000-4000-8000-0000000e2f75  → 200 9e4b2d889cdad5ed",
+    "GET /rest/v1/usuario_permissoes?select=permissao&usuario_id=eq.00000000-0000-4000-8000-0000000e2f75  → 200 9e4b2d889cdad5ed",
+    "GET /rest/v1/usuarios?select=id,auth_user_id,nome,email,papel,ativo&auth_user_id=eq.00000000-0000-4000-8000-0000000e2e75  → 200 7a6519a703d4e91e",
+    "GET /rest/v1/usuarios?select=id,auth_user_id,nome,email,papel,ativo&auth_user_id=eq.00000000-0000-4000-8000-0000000e2e75  → 200 7a6519a703d4e91e",
+    "GET /rest/v1/variable_entries?select=id,mes,descricao,valor,categorias(nome)&order=created_at.asc  → 200 4f53cda18c2baa0c",
+    "POST /rest/v1/rpc/escala_maquinas_indisponiveis_agora {} → 200 4f53cda18c2baa0c",
+    "POST /rest/v1/rpc/produto_unico_cutover {} → 200 74234e98afe7498f",
+    "POST /rest/v1/rpc/produto_unico_cutover {} → 200 74234e98afe7498f",
+    "POST /rest/v1/rpc/produto_unico_planejamento_desde {} → 200 dd627efcb5b4f7a5",
+    "POST /rest/v1/rpc/produto_unico_planejamento_desde {} → 200 dd627efcb5b4f7a5"
+  ],
+  "console": []
+}

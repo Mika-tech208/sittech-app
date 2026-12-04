@@ -2,40 +2,38 @@
 
 // Resumo (§19-A) — contagem por severidade. Nenhuma fórmula aqui, só
 // contagem do que já saiu do motor de detecção.
+// Fase 8 / Frente C: faixa de leituras do Precision UI (glifo + texto, nunca só cor).
+// A frase de abertura ("Fila automática…") passou para o subtítulo do cabeçalho da página.
 
 import type { IncidenteDesvio } from "@/features/producao-real/desvios/types";
+import { Metric, MetricGroup, SeverityIndicator } from "@/components/precision";
+
+const FAIXAS = [
+  { key: "critico", sev: "critical", label: "Crítico", tom: "critical" },
+  { key: "atencao", sev: "warning", label: "Atenção", tom: "warning" },
+  { key: "informativo", sev: "info", label: "Informativo", tom: "neutral" },
+] as const;
 
 export default function ResumoDesviosCards({ incidentes }: { incidentes: IncidenteDesvio[] }) {
-  const criticos = incidentes.filter((i) => i.severidade === "critico").length;
-  const atencao = incidentes.filter((i) => i.severidade === "atencao").length;
-  const informativos = incidentes.filter((i) => i.severidade === "informativo").length;
-
   return (
-    <div className="stx-section">
-      <p className="stx-panel-title">Resumo</p>
-      <p className="stx-panel-sub">
-        Fila automática de situações que saíram do esperado, comparando a semana atual (até agora) e os últimos 28 dias contra suas respectivas referências — nunca um dashboard a mais.
-      </p>
-      <div className="stx-capacidade-reais-grid" style={{ marginTop: 12 }}>
-        <div>
-          <p className="stx-capacidade-reais-label">
-            <span className="stx-performance-badge critico" style={{ marginRight: 6 }}>Crítico</span>
-          </p>
-          <p className="stx-capacidade-reais-valor">{criticos}</p>
-        </div>
-        <div>
-          <p className="stx-capacidade-reais-label">
-            <span className="stx-performance-badge atencao" style={{ marginRight: 6 }}>Atenção</span>
-          </p>
-          <p className="stx-capacidade-reais-valor">{atencao}</p>
-        </div>
-        <div>
-          <p className="stx-capacidade-reais-label">
-            <span className="stx-performance-badge indisponivel" style={{ marginRight: 6 }}>Informativo</span>
-          </p>
-          <p className="stx-capacidade-reais-valor">{informativos}</p>
-        </div>
-      </div>
-    </div>
+    <section className="stx-section pxdv-resumo" aria-labelledby="pxdv-resumo-titulo">
+      <h2 className="stx-panel-title" id="pxdv-resumo-titulo">Resumo</h2>
+      <MetricGroup label="Desvios por severidade" variant="bare" className="pxdv-resumo__faixa">
+        {FAIXAS.map((f) => {
+          const n = incidentes.filter((i) => i.severidade === f.key).length;
+          return (
+            <div key={f.key} data-campo="resumo-sev" data-sev={f.key}>
+              <Metric
+                label={<SeverityIndicator severity={f.sev} label={f.label} />}
+                value={n}
+                valueOverride={<span data-campo="resumo-n">{n.toLocaleString("pt-BR")}</span>}
+                tone={f.tom}
+                size="lg"
+              />
+            </div>
+          );
+        })}
+      </MetricGroup>
+    </section>
   );
 }
