@@ -2213,22 +2213,39 @@ export default function SittechApp() {
                     <p className="stx-panel-sub" style={{ marginTop: -4, marginBottom: 8 }}>
                       O atalho acima só marca um conjunto inicial — pode marcar/desmarcar qualquer item individualmente depois.
                     </p>
+                    {/* Fase 8 (Frente D): mesmos grupos, itens, ordem, textos e handlers; só a disposição muda (grupo extenso em
+                        colunas, grupos curtos lado a lado). O rótulo "Área — Permissão" aparece em duas linhas; o texto é o mesmo. */}
                     <div className="stx-permissoes-grupos">
+                      <div className="pxcad-perm-grade">
                       {GRUPOS_PERMISSOES.map((grupo) => (
-                        <div key={grupo.titulo}>
+                        <div key={grupo.titulo} className={`pxcad-perm-grupo${grupo.itens.length > 4 ? " pxcad-perm-amplo" : ""}`} role="group" aria-label={grupo.titulo}>
                           <p className="stx-permissoes-grupo-titulo">{grupo.titulo}</p>
-                          {grupo.itens.map((item) => (
-                            <label key={item.chave} className="stx-permissoes-item">
-                              <input
-                                type="checkbox"
-                                checked={permissoesForm.includes(item.chave)}
-                                onChange={() => togglePermissaoForm(item.chave)}
-                              />
-                              {item.label}
-                            </label>
-                          ))}
+                          <div className="pxcad-perm-itens">
+                          {grupo.itens.map((item) => {
+                            const corte = item.label.indexOf(" — ");
+                            return (
+                              <label key={item.chave} className="stx-permissoes-item">
+                                <input
+                                  type="checkbox"
+                                  checked={permissoesForm.includes(item.chave)}
+                                  onChange={() => togglePermissaoForm(item.chave)}
+                                />
+                                {corte < 0 ? (
+                                  <span className="pxcad-perm-rotulo"><span className="pxcad-perm-nome">{item.label}</span></span>
+                                ) : (
+                                  <span className="pxcad-perm-rotulo">
+                                    <span className="pxcad-perm-area">{item.label.slice(0, corte)}</span>
+                                    <span className="pxcad-perm-sep">{" — "}</span>
+                                    <span className="pxcad-perm-nome">{item.label.slice(corte + 3)}</span>
+                                  </span>
+                                )}
+                              </label>
+                            );
+                          })}
+                          </div>
                         </div>
                       ))}
+                      </div>
                     </div>
                   </div>
                 )}
