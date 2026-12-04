@@ -18,7 +18,7 @@ const CENAS: Cena[] = [
       const d = m.getByPlaceholder("dd/mm/aaaa"); await d.nth(1).fill("04/12/2026"); await d.nth(1).press("Escape");
     } },
   { nome: "04-relatorios-1366-escuro", rota: "/relatorios", pronto: ".stx-rel-tabela", w: 1366, h: 900, tema: "dark", inteira: false },
-  { nome: "05-relatorios-390-claro", rota: "/relatorios", pronto: ".stx-rel-card, .stx-rel-tabela", w: 390, h: 844, tema: "light", inteira: false },
+  { nome: "05-relatorios-390-claro", rota: "/relatorios", pronto: ".stx-rel-card", w: 390, h: 844, tema: "light", inteira: false },
 ];
 const filtro = (process.env.E2E_CAPTURAS || "").split(",").filter(Boolean);
 
