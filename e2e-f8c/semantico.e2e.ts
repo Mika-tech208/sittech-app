@@ -214,10 +214,10 @@ async function canonico(page: Page, tela: "desvios" | "validacao"): Promise<Esta
 function gravadorRede(page: Page) {
   const reqs: { chave: string; status: number; hash: string }[] = [];
   page.on("response", async (r) => {
-    const u = r.url(); if (!u.includes("127.0.0.1:54323")) return;
+    const u = r.url(); const GW = (process.env.E2E_GATEWAY || "http://127.0.0.1:54323").replace(/^http:\/\//, ""); if (!u.includes(GW)) return; // Fase 9: porta do bloco por variável
     const q = r.request();
     let corpo = ""; try { corpo = (await r.body()).toString("utf8"); } catch { corpo = "<sem corpo>"; }
-    const url = decodeURIComponent(u.replace("http://127.0.0.1:54323", ""));
+    const url = decodeURIComponent(u.replace(`http://${GW}`, ""));
     reqs.push({ chave: `${q.method()} ${url} ${q.postData() ?? ""}`, status: r.status(), hash: crypto.createHash("sha256").update(corpo).digest("hex").slice(0, 16) });
   });
   return reqs;

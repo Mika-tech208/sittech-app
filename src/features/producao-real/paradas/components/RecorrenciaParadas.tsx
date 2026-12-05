@@ -12,7 +12,15 @@ import { formatarMinutos, formatarPercentualIndicador } from "@/features/produca
 const LIMIAR_RECORRENTE_PCT = 40;
 
 export default function RecorrenciaParadas({ paradas, apontamentos }: { paradas: ParadaComContexto[]; apontamentos: ApontamentoIndicador[] }) {
-  const itens = calcularRecorrenciaParadas(paradas, apontamentos);
+  // Fase 9 (F2): desempate final estável só na EXIBIÇÃO (mesmo critério principal; empate → nome → id).
+  // O cálculo já ordena por períodos afetados (sort estável); aqui só se fixa a ordem dos EMPATES. Sem corte (slice) no cálculo.
+  const itens = [...calcularRecorrenciaParadas(paradas, apontamentos)].sort(
+    (a, b) =>
+      b.periodosDistintosAfetados - a.periodosDistintosAfetados ||
+      a.maquinaNome.localeCompare(b.maquinaNome, "pt-BR") ||
+      a.motivoNome.localeCompare(b.motivoNome, "pt-BR") ||
+      `${a.maquinaId}::${a.motivoId}`.localeCompare(`${b.maquinaId}::${b.motivoId}`)
+  );
 
   if (itens.length === 0) return <div className="stx-empty">Nenhuma parada no período/filtro.</div>;
 

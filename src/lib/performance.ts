@@ -29,5 +29,6 @@ export const LABEL_CLASSIFICACAO_PERFORMANCE: Record<ClassificacaoPerformance, s
 
 export function formatarPerformancePct(performancePct: number | null | undefined): string {
   if (performancePct === null || performancePct === undefined || !Number.isFinite(performancePct)) return "N/A";
-  return `${performancePct.toFixed(1)}%`;
+  // Fase 9 (G2): vírgula decimal pt-BR. Mesmo toFixed(1) (mesmos dígitos) — só o separador muda.
+  return `${performancePct.toFixed(1).replace(".", ",")}%`;
 }

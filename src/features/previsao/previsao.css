@@ -633,3 +633,11 @@
   [data-ui="precision"] .pxpv-ti__fora .stx-prev-table-row { grid-template-columns: minmax(0, 1fr) 96px !important; }
   [data-ui="precision"] .pxpv-ti__avisos, [data-ui="precision"] .pxpv-ti__fora, [data-ui="precision"] .pxpv-itens .stx-custos-total { padding-left: 0; padding-right: 0; }
 }
+
+/* Fase 9 (G4): em tela de toque, cabeçalho recolhível (27 px), linhas do histórico semanal (34 px) e chips de dia/equipe/máquina
+   (caixa de seleção dentro do rótulo) com 44 px de altura. Só pointer: coarse. */
+@media (pointer: coarse) {
+  [data-ui="precision"].pxpv-root .stx-rec-cab { min-height: var(--px-touch-target, 44px); }
+  [data-ui="precision"].pxpv-root .stx-hist-row:not(.stx-hist-head) { min-height: var(--px-touch-target, 44px); align-items: center; }
+  [data-ui="precision"].pxpv-root .stx-maquina-chip { min-height: var(--px-touch-target, 44px); }
+}

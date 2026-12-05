@@ -389,7 +389,7 @@ export default function IndicadoresProducaoPage() {
 
           <div className="stx-ind-tabs">
             {VISOES.map((v) => (
-              <button key={v.key} type="button" className={`stx-ind-tab ${visao === v.key ? "active" : ""}`} aria-pressed={visao === v.key} onClick={() => setVisao(v.key)}>
+              <button key={v.key} type="button" data-visao={v.key} className={`stx-ind-tab ${visao === v.key ? "active" : ""}`} aria-pressed={visao === v.key} onClick={() => setVisao(v.key)}>
                 {v.label}
               </button>
             ))}
@@ -401,7 +401,17 @@ export default function IndicadoresProducaoPage() {
             <LoadingState className="stx-empty" label="Carregando…" />
           ) : (
             <>
-              {visao === "resumo" && <ResumoCards resumo={resumoGeral} onAbrirVisao={setVisao} />}
+              {visao === "resumo" && (
+                <ResumoCards
+                  resumo={resumoGeral}
+                  onAbrirVisao={(v) => {
+                    // Fase 9 (G3): o atalho só troca de aba (mesmos filtros, mesma permissão da página); o foco vai para a
+                    // aba aberta, para o teclado/leitor de tela não ficar "perdido" quando o Resumo sai da tela.
+                    setVisao(v);
+                    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`.stx-ind-tab[data-visao="${v}"]`)?.focus());
+                  }}
+                />
+              )}
 
               {visao === "diario" && (
                 <div className="stx-section">

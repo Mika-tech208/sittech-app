@@ -14,7 +14,7 @@ export default function ListaFuncionarios({
 }) {
   const funcionarios = Array.from(resultado.coberturaPorFuncionario.entries())
     .map(([funcionarioId, v]) => ({ funcionarioId, ...v }))
-    .sort((a, b) => a.funcionarioNome.localeCompare(b.funcionarioNome, "pt-BR"));
+    .sort((a, b) => a.funcionarioNome.localeCompare(b.funcionarioNome, "pt-BR") || a.funcionarioId.localeCompare(b.funcionarioId)); // Fase 9 (F2): homônimos → id
 
   if (funcionarios.length === 0) {
     return <div className="stx-empty">Nenhum funcionário com apontamentos no período atual.</div>;

@@ -172,6 +172,7 @@ test.describe("gravação (semana vazia 21/12, dados restaurados ao final)", () 
     await novoItem(page, "Sintético P — Gargalo", "300");
     await expect.poll(async () => (await itensPrevistos()).length).toBe(2);
     await painelItens(page).locator(":is(.stx-entry, [data-pv-linha])", { hasText: "Sintético P — Gargalo" }).getByTitle("Excluir").click();
+    await page.locator("[data-f9-confirmar]").click(); // Fase 9 (G1): confirmação pretendida; mesma gravação
     await expect.poll(async () => (await itensPrevistos()).map((i) => i.produto_nome)).toEqual(["Sintético P — Simples"]);
   });
 

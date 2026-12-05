@@ -21,6 +21,7 @@ import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp } from "lucide-reac
 import type { AnaliseCapacidadeSemanal, CapacidadeMaximaSemana, ObservacaoSetupMaquina } from "@/features/capacidade/types";
 import { ehIndisponivel, type Indisponivel } from "@/features/produto-canonico/indicadores";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
+import { fixoBR } from "@/features/capacidade/apresentacao"; // Fase 9 (G2): mesmo toFixed, vírgula pt-BR
 
 export interface StatusProgramacaoProps {
   /** `Indisponivel` = semana com produto de rotas alternativas: a análise linear não é calculada (mensagem no lugar) */
@@ -86,7 +87,7 @@ function StatusProgramacaoLinear({
               ? (analise.maquinaMaisCarregada
                   ? `Todas as máquinas têm capacidade suficiente. Máquina mais carregada: ${analise.maquinaMaisCarregada.nome} — ${analise.maquinaMaisCarregada.pct.toFixed(0)}%.`
                   : "Marca as máquinas de cada item pra essa análise aparecer.")
-              : `A produção planejada excede a capacidade de ${analise.gargalos.length} máquina${analise.gargalos.length > 1 ? "s" : ""}. Principal gargalo: ${analise.gargalos[0]?.nome} — ${analise.gargalos[0]?.pct.toFixed(0)}%, faltam ${analise.gargalos[0]?.deficit.toFixed(1)}h.`}
+              : `A produção planejada excede a capacidade de ${analise.gargalos.length} máquina${analise.gargalos.length > 1 ? "s" : ""}. Principal gargalo: ${analise.gargalos[0]?.nome} — ${analise.gargalos[0]?.pct.toFixed(0)}%, faltam ${fixoBR(analise.gargalos[0]?.deficit, 1)}h.`}
           </p>
 
           {capacidadeMaximaSemana.temDados && (
@@ -103,8 +104,8 @@ function StatusProgramacaoLinear({
                 <p className="stx-capacidade-reais-label">{capacidadeMaximaSemana.temGargalo ? "Atingível" : "Uso da capacidade"}</p>
                 <p className="stx-capacidade-reais-valor" style={{ color: capacidadeMaximaSemana.temGargalo ? "var(--danger)" : "var(--accent)" }}>
                   {capacidadeMaximaSemana.temGargalo
-                    ? `${((capacidadeMaximaSemana.capacidadeEstimadaReais / capacidadeMaximaSemana.previstoTotalReais) * 100).toFixed(1)}%`
-                    : `${((capacidadeMaximaSemana.previstoTotalReais / capacidadeMaximaSemana.capacidadeEstimadaReais) * 100).toFixed(1)}%`}
+                    ? `${fixoBR(((capacidadeMaximaSemana.capacidadeEstimadaReais / capacidadeMaximaSemana.previstoTotalReais) * 100), 1)}%`
+                    : `${fixoBR(((capacidadeMaximaSemana.previstoTotalReais / capacidadeMaximaSemana.capacidadeEstimadaReais) * 100), 1)}%`}
                 </p>
               </div>
               <div>
@@ -141,14 +142,14 @@ function StatusProgramacaoLinear({
                 <div className="stx-analise-maquina-linha" key={m.maquinaId}>
                   <div className="stx-analise-maquina-topo">
                     <span className="stx-analise-maquina-nome">{m.nome}</span>
-                    <span className={`stx-analise-pct stx-status-${m.status}`}>{m.pct.toFixed(1)}%</span>
+                    <span className={`stx-analise-pct stx-status-${m.status}`}>{fixoBR(m.pct, 1)}%</span>
                   </div>
                   <div className="stx-analise-barra-bg">
                     <div className={`stx-analise-barra-fill stx-status-${m.status}`} style={{ width: `${Math.min(100, m.pct)}%` }} />
                   </div>
                   <p className="stx-analise-maquina-detalhe">
-                    {m.horasNecessarias.toFixed(1)}h necessárias / {m.horasDisponiveis.toFixed(1)}h disponíveis
-                    {m.deficit > 0 && ` · excesso: ${m.deficit.toFixed(1)}h`}
+                    {fixoBR(m.horasNecessarias, 1)}h necessárias / {fixoBR(m.horasDisponiveis, 1)}h disponíveis
+                    {m.deficit > 0 && ` · excesso: ${fixoBR(m.deficit, 1)}h`}
                   </p>
                 </div>
               ))}
@@ -162,11 +163,11 @@ function StatusProgramacaoLinear({
                 <div className="stx-analise-gargalo-card" key={m.maquinaId}>
                   <p className="stx-analise-gargalo-nome">🔴 {m.nome} — {m.pct.toFixed(0)}%</p>
                   <p className="stx-analise-gargalo-detalhe">
-                    Necessário: {m.horasNecessarias.toFixed(1)}h &nbsp;·&nbsp; Disponível: {m.horasDisponiveis.toFixed(1)}h &nbsp;·&nbsp; Déficit: {m.deficit.toFixed(1)}h
+                    Necessário: {fixoBR(m.horasNecessarias, 1)}h &nbsp;·&nbsp; Disponível: {fixoBR(m.horasDisponiveis, 1)}h &nbsp;·&nbsp; Déficit: {fixoBR(m.deficit, 1)}h
                   </p>
                   <p className="stx-analise-gargalo-produtos-titulo">Produtos consumindo essa máquina:</p>
                   {m.produtosConsumidores.map((p) => (
-                    <p className="stx-analise-gargalo-produto" key={p.produtoId}>{p.nome} → {p.horas.toFixed(1)}h</p>
+                    <p className="stx-analise-gargalo-produto" key={p.produtoId}>{p.nome} → {fixoBR(p.horas, 1)}h</p>
                   ))}
                 </div>
               ))}

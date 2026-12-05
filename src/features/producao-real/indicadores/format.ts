@@ -8,7 +8,8 @@ import { formatBRL } from "@/lib/format";
 
 export function formatarPercentualIndicador(pct: number | null | undefined): string {
   if (pct === null || pct === undefined || !Number.isFinite(pct)) return "N/A";
-  return `${pct.toFixed(1)}%`;
+  // Fase 9 (G2): vírgula decimal pt-BR. Mesmo toFixed(1) (mesmo arredondamento, mesmos dígitos) — só o separador muda.
+  return `${pct.toFixed(1).replace(".", ",")}%`;
 }
 
 export function formatarPecas(qtd: number | null | undefined): string {

@@ -134,7 +134,12 @@ export default function DetalheFuncionario({
       </p>
 
       <p className="stx-panel-sub" style={{ marginTop: 10 }}><strong>Contextos trabalhados</strong></p>
-      {cobertura.cobertura.porContexto.map((c) => (
+      {/* Fase 9 (F2): desempate final estável só na exibição (mesmo critério principal; empate → rótulo → ids). */}
+      {[...cobertura.cobertura.porContexto].sort((a, b) =>
+        b.periodos - a.periodos ||
+        rotuloContextoFuncionario(a.contexto).localeCompare(rotuloContextoFuncionario(b.contexto), "pt-BR") ||
+        `${a.contexto.produtoId}-${a.contexto.operacaoId}-${a.contexto.maquinaId}`.localeCompare(`${b.contexto.produtoId}-${b.contexto.operacaoId}-${b.contexto.maquinaId}`)
+      ).map((c) => (
         <p key={`${c.contexto.produtoId}-${c.contexto.operacaoId}-${c.contexto.maquinaId}`} className="stx-panel-sub">
           {rotuloContextoFuncionario(c.contexto)} — {c.periodos} período(s)
         </p>

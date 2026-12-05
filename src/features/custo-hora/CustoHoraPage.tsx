@@ -34,6 +34,7 @@ import { PageHeader, PrecisionRoot, Input } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
 import { Leitura, LinhaValor, Secao } from "@/features/financeiro-ui/componentes";
 import "@/features/financeiro-ui/financeiro.css";
+import { fixoBR } from "@/features/capacidade/apresentacao"; // Fase 9 (G2): mesmo toFixed, vírgula pt-BR
 
 export default function CustoHoraPage() {
   const router = useRouter();
@@ -242,7 +243,7 @@ export default function CustoHoraPage() {
                             onChange={(e) => cadastrosBase.atualizarPeriodo(p.id, "fim", e.target.value)}
                           />
                           <span className="pxf-periodo__duracao" data-f7-v="">
-                            {duracaoPeriodoHorasCalc(p.inicio, p.fim) > 0 ? `${duracaoPeriodoHorasCalc(p.inicio, p.fim).toFixed(2)}h` : "—"}
+                            {duracaoPeriodoHorasCalc(p.inicio, p.fim) > 0 ? `${fixoBR(duracaoPeriodoHorasCalc(p.inicio, p.fim), 2)}h` : "—"}
                           </span>
                         </div>
                       ))}
@@ -261,18 +262,19 @@ export default function CustoHoraPage() {
                     {previsoesHook.erro && <p className="pxf-erro">{previsoesHook.erro}</p>}
                     {custosHook.erro && <p className="pxf-erro">{custosHook.erro}</p>}
                     <div className="pxf-linhas" data-f7="horas">
-                      <LinhaValor label="Horas produtivas por dia (soma dos períodos)" valor={`${horasPorDiaCalc.toFixed(2)}h`} />
-                      <LinhaValor label="Duração média de um período" valor={`${duracaoMediaPeriodo.toFixed(2)}h`} />
-                      <LinhaValor label="Horas produtivas por funcionário/mês" valor={`${horasProdutivasFuncionario.toFixed(1)}h`} />
+                      <LinhaValor label="Horas produtivas por dia (soma dos períodos)" valor={`${fixoBR(horasPorDiaCalc, 2)}h`} />
+                      <LinhaValor label="Duração média de um período" valor={`${fixoBR(duracaoMediaPeriodo, 2)}h`} />
+                      <LinhaValor label="Horas produtivas por funcionário/mês" valor={`${fixoBR(horasProdutivasFuncionario, 1)}h`} />
                       <LinhaValor label="Funcionários ativos" valor={funcionariosAtivos.length} />
-                      <LinhaValor label="Total horas produtivas da empresa/mês" valor={`${totalHorasProdutivasEmpresa.toFixed(1)}h`} destaque />
+                      <LinhaValor label="Total horas produtivas da empresa/mês" valor={`${fixoBR(totalHorasProdutivasEmpresa, 1)}h`} destaque />
                     </div>
                   </Secao>
 
                   <Secao titulo="Indicadores principais" campo="indicadores" id="pxf-ch-indicadores">
                     <div className="pxf-dupla">
-                      <Leitura stat size="lg" label="Custo médio / funcionário" valor={formatBRL(custoMedioFuncionarioMensal)} sub={`por mês, entre os ${funcionariosAtivos.length} ativos`} />
-                      <Leitura stat size="lg" label="Custo/hora empresa" valor={formatBRL(custoHoraEmpresa)} sub="mão de obra + fixos ÷ horas produtivas" />
+                      {/* Fase 9 (H3): sem base = "—" com o motivo, nunca "R$ 0,00". Com base, o valor é exatamente o de antes. (A tela só aparece depois de carregar.) */}
+                      <Leitura stat size="lg" label="Custo médio / funcionário" valor={funcionariosAtivos.length === 0 ? "—" : formatBRL(custoMedioFuncionarioMensal)} sub={funcionariosAtivos.length === 0 ? "sem funcionários ativos" : `por mês, entre os ${funcionariosAtivos.length} ativos`} />
+                      <Leitura stat size="lg" label="Custo/hora empresa" valor={totalHorasProdutivasEmpresa <= 0 ? "—" : formatBRL(custoHoraEmpresa)} sub={totalHorasProdutivasEmpresa <= 0 ? "sem horas produtivas (períodos, dias úteis ou funcionários ativos)" : "mão de obra + fixos ÷ horas produtivas"} />
                     </div>
                   </Secao>
                 </div>

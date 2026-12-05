@@ -157,3 +157,14 @@
   [data-ui="precision"] .pxvg-na--tabela .px-tip { position: static; transform: none; display: none; margin-top: 4px; max-width: 220px; }
   [data-ui="precision"] .pxvg-na--tabela .px-tip[data-open="true"] { display: block; }
 }
+
+/* Fase 9 (G4): em tela de toque, linha da "Situação da semana" com 44 px (o botão da linha cobre a linha inteira pelo ::after)
+   e o selo "Estimativa indisponível" (24 px) com área de toque de 44 px por um ::before transparente — o selo visível não muda.
+   "Ver →" (37 px de largura) ganha largura mínima de 44 px. */
+@media (pointer: coarse) {
+  [data-ui="precision"] .pxvg-sit .px-table tbody td,
+  [data-ui="precision"] .pxvg-sit .px-table tbody th { height: var(--px-touch-target, 44px); }
+  [data-ui="precision"] .pxvg-na__selo { position: relative; }
+  [data-ui="precision"] .pxvg-na__selo::before { content: ""; position: absolute; inset: -10px 0; }
+  [data-ui="precision"] .pxvg-link { min-width: var(--px-touch-target, 44px); }
+}

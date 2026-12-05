@@ -38,10 +38,14 @@ function Linha({ grupo }: { grupo: GrupoParadas }) {
 export default function AnaliseParadasPorRecurso({ paradas, apontamentos }: { paradas: ParadaComContexto[]; apontamentos: ApontamentoIndicador[] }) {
   const [dimensao, setDimensao] = useState<Dimensao>("maquina");
 
-  const grupos =
+  const gruposCalculados =
     dimensao === "maquina" ? agruparParadasPorMaquina(paradas, apontamentos)
     : dimensao === "operacao" ? agruparParadasPorOperacao(paradas, apontamentos)
     : agruparParadasPorProduto(paradas, apontamentos);
+  // Fase 9 (F2): desempate final estável só na EXIBIÇÃO (mesmo critério principal; empate → nome → id).
+  const grupos = [...gruposCalculados].sort(
+    (a, b) => b.resumo.minutosParadosTotal - a.resumo.minutosParadosTotal || a.rotulo.localeCompare(b.rotulo, "pt-BR") || a.chave.localeCompare(b.chave)
+  );
 
   return (
     <div>

@@ -55,9 +55,14 @@ export function conferirRef(nome: string, valor: unknown, aprovadas?: (ref: any)
     fs.writeFileSync(arq, JSON.stringify(valor, null, 2));
     return;
   }
+  // Fase 9: opcionalmente guarda o obtido do DEPOIS (só para classificar diferenças; a comparação abaixo não muda).
+  if (process.env.E2E_PASTA_DEPOIS) { fs.mkdirSync(process.env.E2E_PASTA_DEPOIS, { recursive: true }); fs.writeFileSync(path.join(process.env.E2E_PASTA_DEPOIS, `${nome}.json`), JSON.stringify(valor, null, 2)); }
   if (!fs.existsSync(arq)) throw new Error(`referência ausente: ${arq}`);
   let ref = JSON.parse(fs.readFileSync(arq, "utf8"));
   if (aprovadas) ref = aprovadas(ref);
+  // Fase 9: E2E_TELA_SOFT=1 torna "suave" só a comparação de TELA (o teste continua REPROVADO, mas segue até o fim),
+  // para que as comparações de BANCO seguintes não herdem um roteiro interrompido. Banco continua estrito.
+  if (process.env.E2E_TELA_SOFT && !nome.startsWith("banco-")) { expect.soft(valor, `conteúdo × referência ANTES (${nome})`).toEqual(ref); return; }
   expect(valor, `conteúdo × referência ANTES (${nome})`).toEqual(ref);
 }
 

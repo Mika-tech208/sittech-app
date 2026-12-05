@@ -41,6 +41,9 @@ import { PrecisionRoot } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
 import "./apontamento.css";
 
+// Fase 9 (G2): separador de milhar pt-BR só quando é número (o valor e o texto de não-número ficam iguais).
+const qtdBR = (n: unknown) => (typeof n === "number" && Number.isFinite(n) ? n.toLocaleString("pt-BR") : String(n));
+
 const FILTROS_VAZIOS: FiltrosApontamentos = {};
 
 export default function ApontamentosRealizadosPage() {
@@ -349,7 +352,7 @@ export default function ApontamentosRealizadosPage() {
                     </div>
                     <p className="stx-apr-row-detalhe">
                       {a.status === "produzindo"
-                        ? `${a.produtoNome} · ${a.funcionarioNome} · ${a.quantidadeProduzida} un. (refugo ${a.quantidadeRefugo})`
+                        ? `${a.produtoNome} · ${a.funcionarioNome} · ${qtdBR(a.quantidadeProduzida)} un. (refugo ${qtdBR(a.quantidadeRefugo)})`
                         : LABEL_MOTIVO_SEM_PRODUCAO[a.motivoSemProducao || ""] || a.motivoSemProducao}
                     </p>
                   </div>

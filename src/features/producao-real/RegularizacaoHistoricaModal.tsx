@@ -9,6 +9,9 @@ import { MOTIVOS, LABEL_MOTIVO_SEM_PRODUCAO } from "./SemProducaoModal";
 import { useModoProdutoUnico } from "@/hooks/useModoProdutoUnico";
 import BloqueioPlanoFuturo from "@/features/produto-canonico/components/BloqueioPlanoFuturo";
 
+// Fase 9 (G2): separador de milhar pt-BR só quando é número (o valor e o texto de não-número ficam iguais).
+const qtdBR = (n: unknown) => (typeof n === "number" && Number.isFinite(n) ? n.toLocaleString("pt-BR") : String(n));
+
 interface Periodo { id: string; nome: string; inicio: string; fim: string }
 interface Item { id: string; nome: string }
 interface Combinacao { maquina_id: string; produto_id: string; etapa_id: string; operacao: string | null; metas: Record<string, number | null> }
@@ -173,7 +176,7 @@ export default function RegularizacaoHistoricaModal({ onFechar, dataInicial, per
               <div key={l.id} style={{ border: "1px solid var(--stx-border, #8884)", borderRadius: 8, padding: 8, marginBottom: 6, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 <div style={{ flex: 1, minWidth: 220 }}>
                   <strong>{l.maquina}</strong> · {l.status === "produzindo" ? `${l.produto ?? "—"} (${l.operacao ?? "—"})` : `Sem produção — ${LABEL_MOTIVO_SEM_PRODUCAO[l.motivo_sem_producao ?? ""] ?? "motivo não informado"}`}<br />
-                  <span style={{ fontSize: 13 }}>{l.status === "produzindo" ? `${l.funcionario ?? "—"} · produzido ${l.produzido} · refugo ${l.refugo}` : "máquina parada no período"}{l.regularizado ? " · REGULARIZADO" : ""}</span>
+                  <span style={{ fontSize: 13 }}>{l.status === "produzindo" ? `${l.funcionario ?? "—"} · produzido ${qtdBR(l.produzido)} · refugo ${qtdBR(l.refugo)}` : "máquina parada no período"}{l.regularizado ? " · REGULARIZADO" : ""}</span>
                   {l.planejado && <span style={{ fontSize: 12, display: "block", opacity: 0.7 }}>Planejado: {l.planejado.funcionario ?? "—"} / {l.planejado.produto ?? "—"}</span>}
                 </div>
                 <button type="button" className="stx-apr-pill-btn" onClick={() => editar(l)} disabled={salvando}>Editar</button>
@@ -190,7 +193,7 @@ export default function RegularizacaoHistoricaModal({ onFechar, dataInicial, per
               {estado.maquinas.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
             </select>
             {existenteNaMaquina && !editandoId && (
-              <p className="stx-ap-error" style={{ margin: "0 0 8px" }}>Já existe apontamento desta máquina neste período ({existenteNaMaquina.produto ?? "sem produção"}, produzido {existenteNaMaquina.produzido}). <button type="button" className="stx-apr-pill-btn" onClick={() => editar(existenteNaMaquina)}>Editar o existente</button></p>
+              <p className="stx-ap-error" style={{ margin: "0 0 8px" }}>Já existe apontamento desta máquina neste período ({existenteNaMaquina.produto ?? "sem produção"}, produzido {qtdBR(existenteNaMaquina.produzido)}). <button type="button" className="stx-apr-pill-btn" onClick={() => editar(existenteNaMaquina)}>Editar o existente</button></p>
             )}
             <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "4px 0 10px" }}>
               <input type="checkbox" checked={semProducao} onChange={(e) => setSemProducao(e.target.checked)} /> <span>SEM PRODUÇÃO (a máquina não produziu neste período)</span>

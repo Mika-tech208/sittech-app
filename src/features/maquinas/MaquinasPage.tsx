@@ -29,6 +29,7 @@ import { EMPTY_MAQUINA_FORM, type MaquinaForm as MaquinaFormState } from "@/feat
 import MaquinaForm from "@/features/maquinas/components/MaquinaForm";
 import type { Maquina } from "@/types/domain";
 import { PrecisionRoot } from "@/components/precision";
+import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
 import { archivo } from "@/components/precision/fonts";
 import "@/features/cadastros/cadastros.css";
 
@@ -91,6 +92,8 @@ export default function MaquinasPage() {
 
   // ---- formulário ----
   const [showMaquinaForm, setShowMaquinaForm] = useState(false);
+  // Fase 9 (G1): máquina aguardando confirmação de exclusão (a exclusão em si é a mesma de antes).
+  const [maquinaAExcluir, setMaquinaAExcluir] = useState<Maquina | null>(null);
   const [editingMaquinaId, setEditingMaquinaId] = useState<string | null>(null);
   const [maquinaForm, setMaquinaForm] = useState<MaquinaFormState>(EMPTY_MAQUINA_FORM);
   const [novaOperacaoMaquina, setNovaOperacaoMaquina] = useState(false);
@@ -132,7 +135,7 @@ export default function MaquinasPage() {
   }
 
   function deleteMaquina(id: string) {
-    maquinasHook.removerMaquina(id);
+    return maquinasHook.removerMaquina(id);
   }
 
   if (auth.emModoRecovery) {
@@ -319,7 +322,7 @@ export default function MaquinasPage() {
                             {m.ativo ? "⏸ Pausar" : "▶ Retomar"}
                           </button>
                           <button className="stx-icon-btn" title="Editar" onClick={() => editMaquina(m)}>✎</button>
-                          <button className="stx-icon-btn danger" title="Excluir" onClick={() => deleteMaquina(m.id)}>✕</button>
+                          <button className="stx-icon-btn danger" title="Excluir" aria-label={`Excluir ${m.nome}`} onClick={() => setMaquinaAExcluir(m)}>✕</button>
                           <span className="stx-chevron">{expandida ? "▲" : "▼"}</span>
                         </div>
                       </div>
@@ -343,6 +346,16 @@ export default function MaquinasPage() {
                 </>
               )}
           </div>
+          {maquinaAExcluir && (
+            <ConfirmarAcao
+              titulo={`Excluir a máquina ${maquinaAExcluir.nome}?`}
+              consequencia={<>O cadastro de <b>{maquinaAExcluir.nome}</b> é apagado de vez; não dá para desfazer. Se ela já é usada em algum produto ou previsão, o sistema recusa a exclusão e nada é apagado — nesse caso use <b>Pausar</b>.</>}
+              rotuloConfirmar="Excluir máquina"
+              onConfirmar={() => deleteMaquina(maquinaAExcluir.id)}
+              onFechar={() => setMaquinaAExcluir(null)}
+              mensagemFalha={maquinasHook.erro ? `${maquinasHook.erro} Nada foi excluído.` : "Não foi possível excluir a máquina. Nada foi excluído."}
+            />
+          )}
           </PrecisionRoot>
         </div>
       </div>

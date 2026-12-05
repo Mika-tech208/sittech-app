@@ -72,7 +72,8 @@ export default function DrillDownParadasLista({
     ...paradasManuais.map((p): Linha => ({ tipo: "manual", chave: p.paradaId, minutos: p.minutos, parada: p })),
     ...ocorrenciasAgrupadas.map((g): Linha => ({ tipo: "ocorrencia", chave: g.ocorrenciaId, minutos: g.duracaoTotalMinutos, grupo: g })),
   ];
-  const ordenado = linhas.sort((a, b) => b.minutos - a.minutos).slice(0, LIMITE);
+  // Fase 9 (F2): desempate final estável só na EXIBIÇÃO (mesmo critério principal; empate → nome → id). Cópia: não reordena mais o array original no lugar.
+  const ordenado = [...linhas].sort((a, b) => b.minutos - a.minutos || a.chave.localeCompare(b.chave)).slice(0, LIMITE);
 
   if (linhas.length === 0) return <div className="stx-empty">Nenhuma parada no período/filtro.</div>;
 

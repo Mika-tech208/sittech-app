@@ -3,6 +3,7 @@
 // PASSOS 1 e 2 do fechamento: postos PROGRAMADOS pré-preenchidos pela escala (normalmente só produzido e refugo) + NÃO PRODUZIU + `+ ADICIONAR APONTAMENTO`.
 // TUDO editável (máquina, operador, produto); o planejado aparece ao lado e nunca é sobrescrito. Operador = registro de quem estava no posto, não desempenho.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
 import { MENSAGEM_POSTOS_NAO_CARREGADOS } from "@/features/producao-real/fechamento/textos";
 import { estadoApontamentosApi, salvarApontamentosApi } from "./api";
 import { alteradoDoPlanejado, divergencias, ROTULO_DIVERGENCIA, ROTULO_SELO_ALTERADO } from "./diff";
@@ -38,6 +39,7 @@ export default function PassoApontamentos({ data, periodoId, bloqueado, pendente
   const [erroSalvar, setErroSalvar] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [editando, setEditando] = useState<Set<string>>(new Set());
+  const [extraARemover, setExtraARemover] = useState<{ chave: string; nome: string } | null>(null); // Fase 9 (G1): confirmação antes de remover a linha extra
   const [tentou, setTentou] = useState(false);
   const salvandoRef = useRef(false);
 
@@ -163,7 +165,7 @@ export default function PassoApontamentos({ data, periodoId, bloqueado, pendente
                 <div className="stx-apx-op">Operação: <b>{op?.nome ?? "—"}</b> <span className="stx-apx-dica">(definida pela máquina e produto)</span></div>
               </div>
             )}
-            {l.origem === "POSTO_NAO_PLANEJADO" && <button type="button" className="stx-apx-link" disabled={travada} onClick={() => setLinhas((ls) => removerExtra(ls, l.chave))}>Remover este apontamento extra</button>}
+            {l.origem === "POSTO_NAO_PLANEJADO" && <button type="button" className="stx-apx-link stx-apx-link--perigo" disabled={travada} onClick={() => setExtraARemover({ chave: l.chave, nome: maqNome ?? "Posto fora da escala" })}>Remover este apontamento extra</button>}
           </>
         )}
         {(probs.length > 0 || dup) && <ul className="stx-apx-erros" role="alert">{probs.map((x) => <li key={x.codigo}>{x.mensagem}</li>)}{dup && <li>Duas linhas na mesma máquina.</li>}</ul>}
@@ -188,13 +190,22 @@ export default function PassoApontamentos({ data, periodoId, bloqueado, pendente
         .stx-apx-nao-btn{min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--warning);background:transparent;color:var(--warning);font-weight:700;cursor:pointer}
         .stx-apx-nao-btn:disabled{opacity:.45;cursor:not-allowed}
         .stx-apx-nao{font-size:16px;font-weight:700;color:var(--warning);margin-top:8px}
-        .stx-apx-link{background:none;border:none;color:var(--text-3);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:13px;display:block}
+        .stx-apx-link{background:none;border:none;color:var(--text-3);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:13px;display:block}.stx-apx-link--perigo{color:var(--danger,#e5484d)}
         .stx-apx-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.stx-apx-grade label{display:flex;flex-direction:column;font-size:12px;color:var(--text-3);gap:3px}
         .stx-apx-op{grid-column:1/-1;font-size:13px}.stx-apx-dica{font-size:12px;color:var(--text-3)}.stx-apx-ro{margin-top:8px;font-size:15px}
         .stx-apx-erros{margin:8px 0 0;padding-left:18px;color:var(--danger,#e5484d);font-size:13px}
         .stx-apx-barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.stx-apx-barra button{padding:12px 18px;min-height:48px;font-weight:700;border-radius:10px}
         @media (max-width:640px){.stx-apx-grade{grid-template-columns:1fr}}
       `}</style>
+      {extraARemover && (
+        <ConfirmarAcao
+          titulo={`Remover o apontamento extra (${extraARemover.nome})?`}
+          consequencia={<>A linha extra <b>{extraARemover.nome}</b> e o que foi digitado nela saem desta lista. Os outros postos não mudam.</>}
+          rotuloConfirmar="Remover apontamento extra"
+          onConfirmar={() => { setLinhas((ls) => removerExtra(ls, extraARemover.chave)); }}
+          onFechar={() => setExtraARemover(null)}
+        />
+      )}
       <h3>{execReal > 0 ? `EXECUÇÃO REAL DO ${periodoId.toUpperCase()} — ${execReal} POSTOS` : "Apontamentos do período"}</h3>
       {execReal > 0 && <p className="stx-apx-dica" role="status" data-testid="execucao-real" style={{ margin: "0 0 8px" }}>Programação original alterada durante o período. Estes são os postos que realmente trabalharam (informados pelo supervisor); o plano original fica guardado para auditoria. Informe só o produzido e o refugo.</p>}
       {execReal > 0

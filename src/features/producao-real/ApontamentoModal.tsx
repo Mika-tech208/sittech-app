@@ -21,6 +21,9 @@ import { useMotivosParada } from "@/hooks/useMotivosParada";
 import { calcularPerformance, mensagemErroRegistrarLancamento } from "./calculations";
 import ParadasManuaisEditor, { type ParadaManual } from "./ParadasManuaisEditor";
 
+// Fase 9 (G2): separador de milhar pt-BR só quando é número (o valor e o texto de não-número ficam iguais).
+const qtdBR = (n: unknown) => (typeof n === "number" && Number.isFinite(n) ? n.toLocaleString("pt-BR") : String(n));
+
 interface FuncionarioAtivo {
   id: string;
   nome: string;
@@ -157,7 +160,7 @@ export default function ApontamentoModal({
         {etapa === "confirmado" ? (
           <div className="stx-ap-confirm">
             <p className="stx-ap-confirm-check">✓ Apontamento salvo</p>
-            <p className="stx-ap-confirm-detail">{produtoNomeSalvo} · {quantidadeSalva} un.</p>
+            <p className="stx-ap-confirm-detail">{produtoNomeSalvo} · {qtdBR(quantidadeSalva)} un.</p>
             <p className="stx-ap-confirm-label">Performance</p>
             <p className="stx-ap-confirm-value">{performance == null ? "N/A" : `${performance.toFixed(0)}%`}</p>
             {tempoParadoSalvo > 0 && <p className="stx-ap-confirm-sub">Tempo parado: {tempoParadoSalvo} min</p>}

@@ -15,6 +15,7 @@ import type { AnaliseCapacidadeSemanal } from "@/features/capacidade/types";
 import { ehIndisponivel, type Indisponivel } from "@/features/produto-canonico/indicadores";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
 import ImagemProduto from "@/features/produtos/components/ImagemProduto";
+import { fixoBR } from "@/features/capacidade/apresentacao"; // Fase 9 (G2): mesmo toFixed, vírgula pt-BR
 
 export interface PrevItemFormState {
   produtoId: string;
@@ -356,9 +357,9 @@ export default function ItensPrevistos({
             </p>
           ) : (
             <p className="stx-custos-total" style={{ marginTop: 4 }}>
-              <span title="Leitura baseada na carga produtiva e nas máquinas (horas-máquina demandadas × horas disponíveis da equipe). Não é a Cobertura da equipe: ela vem da simulação da Escala e responde se os funcionários terão posto em cada período." style={{ cursor: "help", borderBottom: "1px dotted var(--text-muted)" }}>Uso estimado em horas-máquina</span>: <b style={{ color: "var(--accent)" }}>{pctEquipe.toFixed(1)}%</b>
+              <span title="Leitura baseada na carga produtiva e nas máquinas (horas-máquina demandadas × horas disponíveis da equipe). Não é a Cobertura da equipe: ela vem da simulação da Escala e responde se os funcionários terão posto em cada período." style={{ cursor: "help", borderBottom: "1px dotted var(--text-muted)" }}>Uso estimado em horas-máquina</span>: <b style={{ color: "var(--accent)" }}>{fixoBR(pctEquipe, 1)}%</b>
               {" "}<span style={{ fontWeight: 400, color: "var(--text-muted)", fontSize: 12 }}>
-                ({horasPessoaDemandadas.toFixed(1)}h demandadas de {horasPessoaDisponiveis.toFixed(1)}h disponíveis nos {equipeProdutivaCount} funcionários produtivos — para saber se a equipe terá posto em cada período, veja a <b>Cobertura da equipe</b>)
+                ({fixoBR(horasPessoaDemandadas, 1)}h demandadas de {fixoBR(horasPessoaDisponiveis, 1)}h disponíveis nos {equipeProdutivaCount} funcionários produtivos — para saber se a equipe terá posto em cada período, veja a <b>Cobertura da equipe</b>)
               </span>
             </p>
           )}

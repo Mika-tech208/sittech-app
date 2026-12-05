@@ -39,7 +39,7 @@ function agruparParadasPorMaquina(paradas: ParadaComContexto[]): { chave: string
   });
   return Array.from(porMaquina.entries())
     .map(([chave, v]) => ({ chave, ...v }))
-    .sort((a, b) => b.minutos - a.minutos);
+    .sort((a, b) => b.minutos - a.minutos || a.rotulo.localeCompare(b.rotulo, "pt-BR") || a.chave.localeCompare(b.chave)); // Fase 9 (F2): desempate final estável só na EXIBIÇÃO (mesmo critério principal; empate → nome → id).
 }
 
 export default function ParetoParadasSeletor({ paradas, tema }: { paradas: ParadaComContexto[]; tema: "dark" | "light" }) {

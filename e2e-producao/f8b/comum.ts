@@ -48,7 +48,7 @@ export async function novaPagina(browser: Browser, perfil: PerfilId, opts: { w?:
   const rede: string[] = [];
   page.on("request", (r) => {
     const u = new URL(r.url());
-    if (!/^(127\.0\.0\.1|localhost)$/.test(u.hostname) || u.port !== "54321" || !u.pathname.startsWith("/rest/v1/")) return;
+    if (!/^(127\.0\.0\.1|localhost)$/.test(u.hostname) || u.port !== new URL(process.env.E2E_GATEWAY || "http://127.0.0.1:54321").port /* Fase 9: porta do bloco por variável */ || !u.pathname.startsWith("/rest/v1/")) return;
     const q = [...u.searchParams.entries()].map(([k, v]) => `${k}=${v}`).sort().join("&");
     rede.push(`${r.method()} ${u.pathname}${q ? "?" + q : ""}${r.postData() ? " " + r.postData() : ""}`);
   });

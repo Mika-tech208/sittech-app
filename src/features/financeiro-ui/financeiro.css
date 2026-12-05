@@ -312,3 +312,11 @@
   content: "em andamento"; margin-left: 8px; padding: 1px 6px; border-radius: var(--px-radius-xs);
   font-size: 11px; font-weight: var(--px-fw-semibold); background: var(--px-amber-wash); color: var(--px-amber);
 }
+
+/* Fase 9 (G4): alvos de toque ≥ 44 px (medidos em 768 e 390 com toque): mês do histórico (19 px), segmentos do período
+   (34 px) e tipo de gráfico Barra/Linha/Área (28 px). Só em pointer: coarse; no mouse nada muda. */
+@media (pointer: coarse) {
+  [data-ui="precision"] .pxf-tabela__mes { display: inline-flex; align-items: center; min-height: var(--px-touch-target, 44px); min-width: var(--px-touch-target, 44px); }
+  [data-ui="precision"] .pxf-segmento { min-height: var(--px-touch-target, 44px); }
+  [data-ui="precision"] .stx-chart-type-toggle button { min-height: var(--px-touch-target, 44px); min-width: var(--px-touch-target, 44px); }
+}

@@ -390,3 +390,8 @@
   [data-ui="precision"] .pxn-fundo,
   [data-ui="precision"].pxn-trilha-raiz { display: none !important; }
 }
+
+/* Fase 9 (G4): botão do Sittech Intelligence na barra superior com 44 px em tela de toque de qualquer largura (media 38×40). */
+@media (pointer: coarse) {
+  [data-ui="precision"] .pxn-intel { min-height: var(--px-touch-target, 44px); min-width: var(--px-touch-target, 44px); }
+}
