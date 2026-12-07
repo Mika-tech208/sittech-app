@@ -71,7 +71,7 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
             <p className="stx-panel-sub">Evolução indisponível: {a.evolucao.motivoIndisponivel}.</p>
           )}
 
-          <p className="stx-panel-sub" style={{ marginTop: 8 }}><strong>Paradas observadas durante os apontamentos</strong> (nunca "causadas pelo funcionário")</p>
+          <p className="stx-panel-sub" style={{ marginTop: 8 }}><strong>Paradas observadas durante os apontamentos</strong> (nunca &quot;causadas pelo funcionário&quot;)</p>
           <p className="stx-panel-sub">
             {formatarMinutos(a.paradas.minutosParados)} em {a.paradas.quantidadeParadas} parada(s)
             {a.paradas.duracaoMediaMinutos !== null && ` · duração média ${formatarMinutos(a.paradas.duracaoMediaMinutos)}`}
@@ -90,7 +90,7 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
             Custo do tempo ocioso: {formatarBRLIndicador(a.paradas.custoTempoOciosoTotal)} · Capacidade local perdida: {formatarPecas(a.paradas.capacidadePerdidaTotal)}
           </p>
 
-          <p className="stx-panel-sub" style={{ marginTop: 8 }}><strong>Resultado econômico observado durante os apontamentos</strong> (nunca "custo causado pelo funcionário")</p>
+          <p className="stx-panel-sub" style={{ marginTop: 8 }}><strong>Resultado econômico observado durante os apontamentos</strong> (nunca &quot;custo causado pelo funcionário&quot;)</p>
           <p className="stx-panel-sub">
             Custo/peça: {formatarBRLIndicador(a.economia.custoMedioPorPecaProduzida)}
             {a.economia.diferencaCustoTeoricoObservadoMedia !== null && ` · Diferença teórico×observado (média): ${formatarBRLIndicador(a.economia.diferencaCustoTeoricoObservadoMedia)}`}

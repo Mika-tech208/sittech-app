@@ -14,7 +14,7 @@ async function main() {
   const r = await m.recalcular(epochMsNoFuso("2026-11-02", "18:00"), true);
   console.log("status", r.status, "ms", Date.now() - t, "linhas", m.alocacoes.length, "com posto", m.alocacoes.filter((a) => a.maquinaId).length, "compartilhadas", m.alocacoes.filter((a) => a.distribuicao).length);
   const reg = m.registrosFluxo[m.registrosFluxo.length - 1];
-  console.log(JSON.stringify((reg.avaliacaoFluxo as any).porProduto), JSON.stringify((reg.avaliacaoFluxo as any).checagens));
-  console.log("tentativas", JSON.stringify((reg.avaliacaoFluxo as any).tentativas));
+  console.log(JSON.stringify((reg.avaliacaoFluxo as Record<string, unknown>).porProduto), JSON.stringify((reg.avaliacaoFluxo as Record<string, unknown>).checagens));
+  console.log("tentativas", JSON.stringify((reg.avaliacaoFluxo as Record<string, unknown>).tentativas));
 }
 main();
