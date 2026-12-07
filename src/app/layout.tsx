@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { SCRIPT_TEMA_INICIAL } from "@/lib/tema";
+import FaixaAmbienteTeste from "@/components/shell/FaixaAmbienteTeste";
 import "./globals.css";
 
 // Redesign visual "Estúdio" — família única (ver design_handoff_sittech_estudio/README.md
@@ -69,7 +70,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             arquivo, mantido de propósito por essa lacuna específica. */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Fase 9: só fora de PROD (URL do Supabase diferente da de produção) */}
+        <FaixaAmbienteTeste />
+      </body>
     </html>
   );
 }
