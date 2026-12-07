@@ -1,5 +1,7 @@
 # Plano de publicação futura — Precision UI (Fase 8)
 
+> **Substituído em 07/12/2026 por `fase9/PLANO-PUBLICACAO-FASE9.md`.** Este documento fica só como histórico. A V15-4 foi publicada em 04/12, às 19:36.
+
 **Não executado.** Cada passo marcado com 🔒 exige autorização explícita do usuário, dada no chat, para aquele passo.
 
 ## 1. Versão candidata
