@@ -350,7 +350,9 @@ export default function ItensPrevistos({
             Funcionários necessários pra essa programação: <b>{calcularFuncionariosTotalSemana(semana.itens)}</b> de {equipeProdutivaCount} produtivos na semana
           </p>
           {ehIndisponivel(analise) ? (
-            <p className="stx-custos-total" style={{ marginTop: 4 }}><IndicadorIndisponivel titulo="Uso estimado em horas-máquina" /></p>
+            // <div> e não <p>: IndicadorIndisponivel já é um <p> (p dentro de p = erro de hidratação). Mesma classe e margem:
+            // posição e altura medidas iguais às do <p> anterior.
+            <div className="stx-custos-total" style={{ marginTop: 4 }}><IndicadorIndisponivel titulo="Uso estimado em horas-máquina" /></div>
           ) : equipeProdutivaCount === 0 ? (
             <p className="stx-custos-total" style={{ marginTop: 4, color: "var(--warning)" }}>
               Nenhum funcionário produtivo marcado nesta semana — o uso da equipe em horas não pode ser calculado.
