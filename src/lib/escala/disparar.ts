@@ -1,6 +1,7 @@
 // Navegador: pede ao servidor que processe os eventos pendentes da Escala.
 // Fire-and-forget (a ação real já aconteceu; nada aqui pode falhar a ação).
 import { supabase } from "@/services/supabase-client";
+import { ehIndisponivel } from "@/features/produto-canonico/indicadores";
 
 export function dispararProcessamentoEscala(): Promise<void> {
   return (async () => {
@@ -51,19 +52,33 @@ export async function reprocessarEventosEsgotados(): Promise<{ ok: boolean; erro
 }
 
 // Cobertura da equipe na Previsão (simulação SOMENTE LEITURA, mesmo motor da Escala).
+// Semana no modo produto único: a rota responde { ok: true, indisponivel: true, mensagem } (SEM números) — isso NÃO é uma
+// SimulacaoCobertura e volta como a variante `indisponivel` (a tela mostra a mensagem; nunca zero nem análise vazia).
 export async function analisarCoberturaNoServidor(
   semanaInicio: string,
   opcoes: { sugerir?: boolean; itens?: { produto_id: string; quantidade?: number; quantidade_adicional?: number; adicional_etapas?: Record<string, number>; valor_unitario?: number; maquinas_por_etapa?: Record<string, string[]> }[] } = {}
-): Promise<{ ok: true; dados: import("./simularCobertura").SimulacaoCobertura } | { ok: false; erro: string }> {
+): Promise<{ ok: true; dados: import("./simularCobertura").SimulacaoCobertura } | { ok: true; indisponivel: string } | { ok: false; erro: string }> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) return { ok: false, erro: "Sessão expirada." };
-  const resp = await fetch("/api/escala/simular-cobertura", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ semana_inicio: semanaInicio, sugerir: opcoes.sugerir === true, itens: opcoes.itens }),
-  });
+  // Fase 9 (04/12): falha de rede (fetch rejeitado) vira erro explicado — antes a promessa rejeitava e o botão ficava em "Analisando…".
+  let resp: Response;
+  try {
+    resp = await fetch("/api/escala/simular-cobertura", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ semana_inicio: semanaInicio, sugerir: opcoes.sugerir === true, itens: opcoes.itens }),
+    });
+  } catch {
+    return { ok: false, erro: "Sem conexão com o servidor. Verifique a rede e clique em “Analisar cobertura” de novo." };
+  }
   const json = await resp.json().catch(() => ({}));
   if (!resp.ok) return { ok: false, erro: json?.erro || "Falha ao analisar a cobertura." };
+  if (ehIndisponivel(json)) return { ok: true, indisponivel: json.mensagem };
+  // Resposta 200 que não é uma simulação (ex.: página HTML de um proxy/portal de rede, corpo incompleto): erro explicado, nunca
+  // análise vazia — a tela lê `adicional`, `atual` e `atingibilidade` de toda simulação válida (a rota sempre os devolve).
+  if (!json || typeof json !== "object" || !Array.isArray(json.adicional) || !json.atual || !json.atingibilidade) {
+    return { ok: false, erro: "Resposta inesperada do servidor ao analisar a cobertura. Tente de novo." };
+  }
   return { ok: true, dados: json };
 }
