@@ -38,6 +38,8 @@ import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
+import { fixoBR, numeroBR } from "@/features/capacidade/apresentacao";
 import { formatBRL, toNumber, monthLabelShort, setModoPrivadoAtivo, corPorMargemPct } from "@/lib/format";
 import { uid } from "@/lib/id";
 import { serializeBackup } from "@/services/backup-service";
@@ -85,9 +87,12 @@ import "@/features/financeiro-ui/financeiro.css";
 const emptyForm = { descricao: "", categoria: CATEGORIAS[0], valor: "" };
 const emptyFuncForm = { nome: "", operacao: OPERACOES[0], salarioBase: "" };
 
+// Fase 9 (G2): percentual pt-BR com o MESMO toFixed(1) de antes (só troca o separador: "106.1%" -> "106,1%").
+const pctBR = (n) => `${fixoBR(Number(n), 1)}%`;
+
 function BITooltip({ active, payload, label, unit }) {
   if (!active || !payload || !payload.length) return null;
-  const fmt = (v) => (unit === "percent" ? `${Number(v).toFixed(1)}%` : unit === "number" ? `${v}` : formatBRL(v));
+  const fmt = (v) => (unit === "percent" ? pctBR(v) : unit === "number" ? `${v}` : formatBRL(v));
   return (
     <div className="stx-chart-tooltip">
       <p className="stx-chart-tooltip-label">{label}</p>
@@ -352,6 +357,9 @@ export default function SittechApp() {
   const [currentMonth, setCurrentMonth] = useState(monthKey(new Date()));
 
   const [showFixedForm, setShowFixedForm] = useState(false);
+  // Fase 9 (G1): exclusão aguardando confirmação (custo fixo, custo pontual ou lançamento de faturamento).
+  // Guarda só o que mostrar e QUAL função chamar — as funções de exclusão são as mesmas de antes.
+  const [exclusaoPendente, setExclusaoPendente] = useState(null);
   const [editingFixedId, setEditingFixedId] = useState(null);
   const [fixedForm, setFixedForm] = useState(emptyForm);
   const [novaCategoriaFixed, setNovaCategoriaFixed] = useState(false);
@@ -453,7 +461,7 @@ export default function SittechApp() {
     custosHook.alternarFixedCostAtivo(id);
   }
   function deleteFixed(id) {
-    custosHook.removerFixedCost(id);
+    return custosHook.removerFixedCost(id);
   }
 
   // ---- custos pontuais ----
@@ -489,7 +497,7 @@ export default function SittechApp() {
     setShowVarForm(true);
   }
   function deleteVar(id) {
-    custosHook.removerVariableEntry(id);
+    return custosHook.removerVariableEntry(id);
   }
 
   // ---- funcionários ----
@@ -658,7 +666,46 @@ export default function SittechApp() {
     setShowReceitaForm(true);
   }
   async function deleteReceita(id) {
-    await faturamentosHook.removerReceita(id);
+    return faturamentosHook.removerReceita(id);
+  }
+  // Fase 9 (G1): confirmação nomeando o registro e a consequência. Valor só aparece para quem já o via (oculto()).
+  function renderConfirmacaoExclusao() {
+    const e = exclusaoPendente;
+    if (!e) return null;
+    const valor = oculto(verPainelFinanceiro, formatBRL(e.valor));
+    const cfg = e.tipo === "fixo"
+      ? {
+          titulo: `Excluir o custo fixo "${e.nome}"?`,
+          consequencia: <>O custo fixo <b>{e.nome}</b> ({valor}) é apagado de vez e deixa de entrar nos totais de custo; não dá para desfazer. Para só parar de contar, use <b>Pausar</b>.</>,
+          rotulo: "Excluir custo fixo",
+          executar: () => deleteFixed(e.id),
+          erro: custosHook.erro,
+        }
+      : e.tipo === "pontual"
+        ? {
+            titulo: `Excluir o custo pontual "${e.nome}"?`,
+            consequencia: <>O custo pontual <b>{e.nome}</b> ({valor}) de {monthLabel(currentMonth)} é apagado de vez e deixa de entrar nos custos do mês; não dá para desfazer.</>,
+            rotulo: "Excluir custo pontual",
+            executar: () => deleteVar(e.id),
+            erro: custosHook.erro,
+          }
+        : {
+            titulo: `Excluir o lançamento "${e.nome}" de ${formatDataBR(e.data)}?`,
+            consequencia: <>O lançamento <b>{e.nome}</b> de {formatDataBR(e.data)} ({valor}) é apagado de vez e sai do faturamento bruto do mês; não dá para desfazer.</>,
+            rotulo: "Excluir lançamento",
+            executar: () => deleteReceita(e.id),
+            erro: faturamentosHook.erro,
+          };
+    return (
+      <ConfirmarAcao
+        titulo={cfg.titulo}
+        consequencia={cfg.consequencia}
+        rotuloConfirmar={cfg.rotulo}
+        onConfirmar={cfg.executar}
+        onFechar={() => setExclusaoPendente(null)}
+        mensagemFalha={cfg.erro ? `${cfg.erro} Nada foi excluído.` : "Não foi possível excluir. Nada foi excluído."}
+      />
+    );
   }
   async function updateFatCampos(campos) {
     await faturamentosHook.atualizarCamposMes(currentMonth, campos);
@@ -786,7 +833,7 @@ export default function SittechApp() {
   function renderLucroChart(tipo) {
     const grid = <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />;
     const xAxis = <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />;
-    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />;
+    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${fixoBR(v / 1000, 0)}k`} />;
     const tooltip = <Tooltip content={<BITooltip unit="currency" />} cursor={tipo === "bar" ? { fill: paletaGrafico(tema).cursor } : { stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />;
     const ref = <ReferenceLine y={0} stroke={paletaGrafico(tema).linhaZero} strokeWidth={1.5} />;
     if (tipo === "line") {
@@ -821,7 +868,7 @@ export default function SittechApp() {
   function renderMargemChart(tipo) {
     const grid = <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />;
     const xAxis = <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />;
-    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${v}%`} />;
+    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${numeroBR(v)}%`} />;
     const tooltip = <Tooltip content={<BITooltip unit="percent" />} cursor={tipo === "bar" ? { fill: paletaGrafico(tema).cursor } : { stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />;
     const faixas = (
       <>
@@ -907,6 +954,18 @@ export default function SittechApp() {
   const previstoSemanaHoje = semanaHojeRec.itens.reduce((s, it) => s + it.quantidade * it.valorUnitario, 0);
   const realizadoSemanaHoje = (semanaHojeRec.itensRealizados || []).reduce((s, it) => s + it.quantidade * it.valorUnitario, 0);
   const metaSemanalUsaPrevisto = previstoSemanaHoje > 0;
+  // Fase 9 (H3): só para EXIBIR — distingue "zero calculado" de "sem base", "carregando" e "erro de carga".
+  // Nenhuma fórmula muda; quando há base, o valor mostrado é exatamente o de antes.
+  const custosCarregando = custosHook.loading || funcionariosHook.loading;
+  // erro só conta quando não há nada carregado (o `erro` dos hooks também guarda falhas de gravação).
+  const custosComErro = Boolean(custosHook.erro || funcionariosHook.erro) && custoTotalMensalAtual === 0;
+  const semCustosCadastrados = !custosCarregando && !custosComErro && custoTotalMensalAtual === 0;
+  const equilibrioSemBase = custosCarregando || custosComErro || semCustosCadastrados;
+  const motivoEquilibrioSemBase = custosCarregando ? "carregando os custos…" : custosComErro ? "não foi possível carregar os custos" : "sem custos cadastrados";
+  const temPrevisaoSemanaHoje = previsoesHook.previsoes.some((p) => p.semanaInicio === semanaHojeISO);
+  const semanaSemBase = previsoesHook.loading || !temPrevisaoSemanaHoje;
+  const motivoSemanaSemBase = previsoesHook.loading ? "carregando a previsão…" : previsoesHook.erro ? "não foi possível carregar a previsão" : "nenhuma previsão lançada nesta semana";
+  const temHorasProdutivas = horasProdutivasFuncionario > 0 && funcionariosAtivos.length > 0;
   const metaSemanalFinal = metaSemanalUsaPrevisto ? previstoSemanaHoje : faturamentoSemanalNecessario;
 
   // ---- backup completo (só exportar — ver painel "Restaurar backup" na
@@ -1130,7 +1189,7 @@ export default function SittechApp() {
             <>
               <p className="stx-total-label">Previsão da semana</p>
               <p className="stx-total-value">{formatBRL(valorPrevistoSemana)}</p>
-              <p className="stx-total-split">realizado {formatBRL(valorRealizadoSemana)} · {percentualConcluidoSemana.toFixed(1)}%</p>
+              <p className="stx-total-split">realizado {formatBRL(valorRealizadoSemana)} · {pctBR(percentualConcluidoSemana)}</p>
             </>
           )}
         </div>
@@ -1188,7 +1247,7 @@ export default function SittechApp() {
                       valor={dadosMesAtual ? formatBRL(dadosMesAtual.lucro) : "—"}
                       tom={dadosMesAtual ? tomDaCor(corPorMargemPct(dadosMesAtual.margem)) : "neutral"}
                       sub={dadosMesAtual
-                        ? `margem de ${dadosMesAtual.margem.toFixed(1)}%${crescimentoLucro !== null ? ` · ${crescimentoLucro >= 0 ? "▲" : "▼"} ${Math.abs(crescimentoLucro).toFixed(1)}% vs mês passado` : ""}`
+                        ? `margem de ${pctBR(dadosMesAtual.margem)} (parcial)${crescimentoLucro !== null ? ` · ${crescimentoLucro >= 0 ? "▲" : "▼"} ${pctBR(Math.abs(crescimentoLucro))} parcial × ${monthLabelShort(mesAnteriorReal)} completo` : ""}`
                         : "sem dados lançados"}
                     />
                     <Leitura
@@ -1198,7 +1257,7 @@ export default function SittechApp() {
                       valor={dadosMesAtual ? formatBRL(dadosMesAtual.bruto) : "—"}
                       sub={crescimentoFaturamento === null
                         ? "receita lançada no mês"
-                        : `${crescimentoFaturamento >= 0 ? "▲" : "▼"} ${Math.abs(crescimentoFaturamento).toFixed(1)}% vs mês passado`}
+                        : `${crescimentoFaturamento >= 0 ? "▲" : "▼"} ${pctBR(Math.abs(crescimentoFaturamento))} parcial × ${monthLabelShort(mesAnteriorReal)} completo`}
                     />
                   </div>
                   <div className="pxf-resumo__stats" data-f7="stats" role="group" aria-label="Imposto, custos, ponto de equilíbrio e meta semanal">
@@ -1207,12 +1266,14 @@ export default function SittechApp() {
                     <Leitura
                       stat
                       label="Ponto de equilíbrio / mês"
-                      valor={formatBRL(faturamentoBreakevenMensal)}
-                      tomSub={dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "positive" : "neutral"}
-                      sub={dadosMesAtual
+                      valor={equilibrioSemBase ? "—" : formatBRL(faturamentoBreakevenMensal)}
+                      tomSub={!equilibrioSemBase && dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "positive" : "neutral"}
+                      sub={equilibrioSemBase
+                        ? motivoEquilibrioSemBase
+                        : dadosMesAtual
                         ? (dadosMesAtual.bruto >= faturamentoBreakevenMensal
                             ? "atingido"
-                            : `faltavam ${formatBRL(faturamentoBreakevenMensal - dadosMesAtual.bruto)}`)
+                            : `faltam ${formatBRL(faturamentoBreakevenMensal - dadosMesAtual.bruto)} no mês em andamento`)
                         : "cobre fixo + funcionários + imposto"}
                     />
                     <Leitura
@@ -1238,7 +1299,7 @@ export default function SittechApp() {
                         <AreaChart data={tendenciaUltimosMeses} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
                           <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />
                           <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />
-                          <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                          <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${fixoBR(v / 1000, 0)}k`} />
                           <Tooltip content={<BITooltip unit="currency" />} cursor={{ stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />
                           <Legend {...legendaProps(tema)} />
                           <ReferenceLine y={0} stroke={paletaGrafico(tema).linhaZero} />
@@ -1256,10 +1317,13 @@ export default function SittechApp() {
 
                   <Secao titulo="Semana atual" descricao={<span data-f7-periodo="">{weekLabel(semanaHojeISO)}</span>} campo="semana" id="pxf-inicio-semana">
                     <div className="pxf-linhas">
-                      <LinhaValor icone={<ClipboardList size={14} />} label="Previsto" valor={formatBRL(previstoSemanaHoje)} dica="Previsão semanal lançada (quantidade × preço de venda)" />
-                      <LinhaValor icone={<TrendingUp size={14} />} label="Realizado" valor={formatBRL(realizadoSemanaHoje)} dica="Realizado lançado na Previsão (quantidade × preço) — não é faturamento" />
-                      <LinhaValor icone={<Scale size={14} />} label="Ponto de equilíbrio" valor={formatBRL(faturamentoBreakevenSemanal)} destaque dica="Custos atuais + imposto, por semana — mínimo sem prejuízo" />
+                      <LinhaValor icone={<ClipboardList size={14} />} label="Previsto" valor={semanaSemBase ? "—" : formatBRL(previstoSemanaHoje)} dica={semanaSemBase ? `Previsão semanal: ${motivoSemanaSemBase}` : "Previsão semanal lançada (quantidade × preço de venda)"} />
+                      <LinhaValor icone={<TrendingUp size={14} />} label="Realizado" valor={semanaSemBase ? "—" : formatBRL(realizadoSemanaHoje)} dica={semanaSemBase ? `Realizado lançado na Previsão: ${motivoSemanaSemBase}` : "Realizado lançado na Previsão (quantidade × preço) — não é faturamento"} />
+                      <LinhaValor icone={<Scale size={14} />} label="Ponto de equilíbrio" valor={equilibrioSemBase ? "—" : formatBRL(faturamentoBreakevenSemanal)} destaque dica={equilibrioSemBase ? `Ponto de equilíbrio: ${motivoEquilibrioSemBase}` : "Custos atuais + imposto, por semana — mínimo sem prejuízo"} />
                     </div>
+                    {equilibrioSemBase ? (
+                      <p data-f7="alerta" data-ok="" className="pxf-alerta">Sem ponto de equilíbrio para comparar ({motivoEquilibrioSemBase}).</p>
+                    ) : (
                     <p
                       data-f7="alerta"
                       data-ok={realizadoSemanaHoje >= faturamentoBreakevenSemanal ? "1" : "0"}
@@ -1269,6 +1333,7 @@ export default function SittechApp() {
                         ? "Essa semana já cobre o ponto de equilíbrio."
                         : `Faltam ${formatBRL(faturamentoBreakevenSemanal - realizadoSemanaHoje)} pra cobrir o ponto de equilíbrio dessa semana.`}
                     </p>
+                    )}
                   </Secao>
                 </div>
 
@@ -1276,7 +1341,7 @@ export default function SittechApp() {
                   <div className="pxf-indicadores">
                     <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={funcionariosAtivos.length} />
                     <LinhaValor icone={<DollarSign size={14} />} label="Custo total funcionários" valor={formatBRL(totalCustoFuncionariosAtivos)} />
-                    <LinhaValor icone={<Clock size={14} />} label="Custo/hora empresa" valor={formatBRL(custoHoraEmpresa)} />
+                    <LinhaValor icone={<Clock size={14} />} label="Custo/hora empresa" valor={custosCarregando ? "—" : temHorasProdutivas ? formatBRL(custoHoraEmpresa) : "—"} dica={custosCarregando ? "carregando…" : temHorasProdutivas ? undefined : "sem horas produtivas cadastradas (períodos, dias úteis ou funcionários ativos)"} />
                     <LinhaValor icone={<Package size={14} />} label="Produtos cadastrados" valor={produtosHook.produtos.filter((p) => p.ativo).length} />
                     <LinhaValor icone={<Layers size={14} />} label="Custos fixos ativos" valor={formatBRL(totalFixo)} />
                   </div>
@@ -1396,7 +1461,7 @@ export default function SittechApp() {
                               data-f7-acao=""
                             />
                             <IconButton label="Editar" icon={<Pencil size={16} />} onClick={() => editFixed(f)} data-f7-acao="" />
-                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => deleteFixed(f.id)} data-f7-acao="" />
+                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => setExclusaoPendente({ tipo: "fixo", id: f.id, nome: f.descricao, valor: f.valor })} data-f7-acao="" />
                           </div>
                         </li>
                       ))}
@@ -1482,7 +1547,7 @@ export default function SittechApp() {
                           <span className="pxf-item__valor" data-f7-v=""><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(entry.valor))} /></span>
                           <div className="pxf-item__acoes">
                             <IconButton label="Editar" icon={<Pencil size={16} />} onClick={() => editVar(entry)} data-f7-acao="" />
-                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => deleteVar(entry.id)} data-f7-acao="" />
+                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => setExclusaoPendente({ tipo: "pontual", id: entry.id, nome: entry.descricao, valor: entry.valor })} data-f7-acao="" />
                           </div>
                         </li>
                       ))}
@@ -1514,6 +1579,7 @@ export default function SittechApp() {
               </Secao>
             </div>
           </div>
+          {renderConfirmacaoExclusao()}
         </PrecisionRoot>
       )}
 
@@ -1682,7 +1748,7 @@ export default function SittechApp() {
                   label="Lucro líquido do mês"
                   valor={oculto(verPainelFinanceiro, formatBRL(lucroLiquidoMes))}
                   tom={verPainelFinanceiro ? tomDaCor(corPorMargemPct(lucroLiquidoPctMes)) : "neutral"}
-                  sub={`${oculto(verPainelFinanceiro, `${lucroLiquidoPctMes.toFixed(1)}%`)} · bruto ${oculto(verPainelFinanceiro, formatBRL(faturamentoBruto))}`}
+                  sub={`${oculto(verPainelFinanceiro, pctBR(lucroLiquidoPctMes))} · bruto ${oculto(verPainelFinanceiro, formatBRL(faturamentoBruto))}`}
                 />
               }
             />
@@ -1749,7 +1815,7 @@ export default function SittechApp() {
                           <span className="pxf-item__valor" data-f7-v=""><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(r.valor))} /></span>
                           <div className="pxf-item__acoes">
                             <IconButton label="Editar" icon={<Pencil size={16} />} onClick={() => editReceita(r)} data-f7-acao="" />
-                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => deleteReceita(r.id)} data-f7-acao="" />
+                            <IconButton label="Excluir" tone="danger" icon={<Trash2 size={16} />} onClick={() => setExclusaoPendente({ tipo: "receita", id: r.id, nome: r.descricao || "Faturamento", data: r.data, valor: r.valor })} data-f7-acao="" />
                           </div>
                         </li>
                       ))}
@@ -1814,7 +1880,7 @@ export default function SittechApp() {
                       valor={oculto(verPainelFinanceiro, formatBRL(lucroLiquidoMes))}
                       tom={verPainelFinanceiro ? tomDaCor(corPorMargemPct(lucroLiquidoPctMes)) : "neutral"}
                       tomSub={verPainelFinanceiro ? tomDaCor(corPorMargemPct(lucroLiquidoPctMes)) : "neutral"}
-                      sub={`${oculto(verPainelFinanceiro, `${lucroLiquidoPctMes.toFixed(1)}%`)} do faturamento bruto`}
+                      sub={`${oculto(verPainelFinanceiro, pctBR(lucroLiquidoPctMes))} do faturamento bruto`}
                     />
                   </div>
                 </Secao>
@@ -1838,7 +1904,7 @@ export default function SittechApp() {
                           <td><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.bruto))} /></td>
                           <td><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.custoTotal))} /></td>
                           <td><span className={verPainelFinanceiro ? `pxf-tom-${tomDaCor(corPorMargemPct(h.pct))}` : undefined} data-tom={verPainelFinanceiro ? rotuloDoTom(tomDaCor(corPorMargemPct(h.pct))) : undefined}><Dinheiro texto={oculto(verPainelFinanceiro, formatBRL(h.lucro))} /></span></td>
-                          <td><span className={verPainelFinanceiro ? `pxf-tom-${tomDaCor(corPorMargemPct(h.pct))}` : undefined} data-tom={verPainelFinanceiro ? rotuloDoTom(tomDaCor(corPorMargemPct(h.pct))) : undefined}>{oculto(verPainelFinanceiro, `${h.pct.toFixed(1)}%`)}</span></td>
+                          <td><span className={verPainelFinanceiro ? `pxf-tom-${tomDaCor(corPorMargemPct(h.pct))}` : undefined} data-tom={verPainelFinanceiro ? rotuloDoTom(tomDaCor(corPorMargemPct(h.pct))) : undefined}>{oculto(verPainelFinanceiro, pctBR(h.pct))}</span></td>
                         </tr>
                       ))}
                     </tbody>
@@ -1847,6 +1913,7 @@ export default function SittechApp() {
               )}
             </Secao>
           </div>
+          {renderConfirmacaoExclusao()}
         </PrecisionRoot>
       )}
 
@@ -1900,9 +1967,9 @@ export default function SittechApp() {
 
             <section className="px-plate pxf-cartoes" aria-label="Resumo do período" data-f7="cards">
               <Leitura stat label="Faturamento acumulado" valor={oculto(verPainelFinanceiro, formatBRL(totalBrutoAcumulado))} sub={`${dadosBI.length} mês(es) lançado(s)`} />
-              <Leitura stat label="Lucro acumulado" valor={oculto(verPainelFinanceiro, formatBRL(totalLucroAcumulado))} tom={verPainelFinanceiro && totalLucroAcumulado < 0 ? "critical" : "neutral"} sub={`margem média ${oculto(verPainelFinanceiro, `${margemMediaBI.toFixed(1)}%`)}`} />
-              <Leitura stat label="Melhor mês" valor={oculto(verPainelFinanceiro, melhorMesBI ? formatBRL(melhorMesBI.lucro) : "—")} sub={melhorMesBI ? melhorMesBI.mesLabel : "sem dados"} />
-              <Leitura stat label="Pior mês" valor={oculto(verPainelFinanceiro, piorMesBI ? formatBRL(piorMesBI.lucro) : "—")} tom={verPainelFinanceiro && piorMesBI && piorMesBI.lucro < 0 ? "critical" : "neutral"} sub={piorMesBI ? piorMesBI.mesLabel : "sem dados"} />
+              <Leitura stat label="Lucro acumulado" valor={oculto(verPainelFinanceiro, formatBRL(totalLucroAcumulado))} tom={verPainelFinanceiro && totalLucroAcumulado < 0 ? "critical" : "neutral"} sub={`margem média ${oculto(verPainelFinanceiro, pctBR(margemMediaBI))}${dadosBI.some((d) => d.mes === mesAtualReal) ? " · inclui o mês parcial" : ""}`} />
+              <Leitura stat label="Melhor mês" valor={oculto(verPainelFinanceiro, melhorMesBI ? formatBRL(melhorMesBI.lucro) : "—")} sub={melhorMesBI ? `${melhorMesBI.mesLabel}${melhorMesBI.mes === mesAtualReal ? " (parcial)" : ""}` : "sem dados"} />
+              <Leitura stat label="Pior mês" valor={oculto(verPainelFinanceiro, piorMesBI ? formatBRL(piorMesBI.lucro) : "—")} tom={verPainelFinanceiro && piorMesBI && piorMesBI.lucro < 0 ? "critical" : "neutral"} sub={piorMesBI ? `${piorMesBI.mesLabel}${piorMesBI.mes === mesAtualReal ? " (parcial)" : ""}` : "sem dados"} />
             </section>
 
             {dadosBI.length === 0 ? (
@@ -1921,7 +1988,7 @@ export default function SittechApp() {
                         { key: "bruto", name: "Faturamento bruto", color: paletaGrafico(tema).serie1 },
                         { key: "custoTotal", name: "Custo total", color: paletaGrafico(tema).serie2 },
                       ],
-                      yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
+                      yTickFormatter: (v) => `${fixoBR(v / 1000, 0)}k`,
                       unit: "currency",
                     })}
                   </ResponsiveContainer>
@@ -1932,20 +1999,27 @@ export default function SittechApp() {
                     {renderLucroChart(tipoGraficoLucro)}
                   </ResponsiveContainer>
                   <p className="pxf-legenda" data-f7-legenda="">
-                    <span><i style={{ background: corEstadoGrafico(tema, cores.danger, cores) }} />prejuízo</span>
-                    <span><i style={{ background: corEstadoGrafico(tema, cores.warning, cores) }} />abaixo de 20% de margem</span>
-                    <span><i style={{ background: corEstadoGrafico(tema, cores.accent, cores) }} />margem saudável (≥20%)</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.danger, cores) }} />prejuízo (margem abaixo de 0%)</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.warning, cores) }} />margem de 0% a menos de 20%</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.accent, cores) }} />margem de 20% ou mais</span>
                   </p>
                 </Secao>
 
                 <Secao grafico titulo="Margem de lucro (%)" id="pxf-bi-margem" className="pxf-grafico" acao={<ChartTypeToggle value={tipoGraficoMargem} onChange={setTipoGraficoMargem} />}>
-                  <ResponsiveContainer width="100%" height={220}>
+                  <ResponsiveContainer width="100%" height={dadosBI.some((d) => Math.abs(d.margem) > 100) ? 300 : 220}>
                     {renderMargemChart(tipoGraficoMargem)}
                   </ResponsiveContainer>
+                  {/* Fase 9 (H2): nenhum valor é cortado nem escondido. Quando um mês tem margem muito fora da faixa usual,
+                      a escala inteira fica ampliada por causa dele — a nota diz qual é, com o valor exato. */}
+                  {dadosBI.some((d) => Math.abs(d.margem) > 100) ? (
+                    <p className="pxf-grafico__nota" data-f9="nota-escala-margem">
+                      Escala ampliada por {dadosBI.filter((d) => Math.abs(d.margem) > 100).map((d) => `${d.mesLabel}${d.mes === mesAtualReal ? " (parcial)" : ""} (${pctBR(d.margem)})`).join(", ")}. Todos os meses continuam no gráfico; passe o mouse ou use as setas para ler cada valor.
+                    </p>
+                  ) : null}
                   <p className="pxf-legenda" data-f7-legenda="">
-                    <span><i style={{ background: corEstadoGrafico(tema, cores.danger, cores) }} />prejuízo</span>
-                    <span><i style={{ background: corEstadoGrafico(tema, cores.warning, cores) }} />abaixo de 20%</span>
-                    <span><i style={{ background: corEstadoGrafico(tema, cores.accent, cores) }} />20% ou mais</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.danger, cores) }} />prejuízo (margem abaixo de 0%)</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.warning, cores) }} />margem de 0% a menos de 20%</span>
+                    <span><i style={{ background: corEstadoGrafico(tema, cores.accent, cores) }} />margem de 20% ou mais</span>
                   </p>
                 </Secao>
 
@@ -1955,10 +2029,10 @@ export default function SittechApp() {
                       tipo: tipoGraficoComposicao,
                       data: dadosBI,
                       series: [
-                        { key: "custoFunc", name: "Custo funcionários", color: paletaGrafico(tema).serie1 },
-                        { key: "custoFixo", name: "Custo fixo", color: paletaGrafico(tema).serie2 },
+                        { key: "custoFunc", name: "Custo funcionários", color: paletaGrafico(tema).serie2 },
+                        { key: "custoFixo", name: "Custo fixo", color: paletaGrafico(tema).neutro },
                       ],
-                      yTickFormatter: (v) => `${(v / 1000).toFixed(0)}k`,
+                      yTickFormatter: (v) => `${fixoBR(v / 1000, 0)}k`,
                       unit: "currency",
                       stacked: true,
                     })}
@@ -1970,7 +2044,7 @@ export default function SittechApp() {
                     {renderTimeSeriesChart({
                       tipo: tipoGraficoFuncionarios,
                       data: dadosBI,
-                      series: [{ key: "numFunc", name: "Funcionários", color: paletaGrafico(tema).serie1 }],
+                      series: [{ key: "numFunc", name: "Funcionários", color: paletaGrafico(tema).neutro }],
                       yTickFormatter: undefined,
                       unit: "number",
                     })}
@@ -1982,8 +2056,8 @@ export default function SittechApp() {
                     {renderTimeSeriesChart({
                       tipo: tipoGraficoCustoMedio,
                       data: dadosBI,
-                      series: [{ key: "custoMedioFunc", name: "Custo médio/func.", color: paletaGrafico(tema).serie1 }],
-                      yTickFormatter: (v) => `${(v / 1000).toFixed(1)}k`,
+                      series: [{ key: "custoMedioFunc", name: "Custo médio/func.", color: paletaGrafico(tema).serie2 }],
+                      yTickFormatter: (v) => `${fixoBR(v / 1000, 1)}k`,
                       unit: "currency",
                     })}
                   </ResponsiveContainer>
@@ -2000,7 +2074,7 @@ export default function SittechApp() {
                           <XAxis type="number" hide domain={[0, "dataMax"]} />
                           <YAxis type="category" dataKey="name" interval={0} width={128} {...eixoProps(tema)} tick={{ fill: paletaGrafico(tema).tinta2, fontSize: 12 }} axisLine={false} />
                           <Tooltip content={<BITooltip unit="currency" />} cursor={{ fill: paletaGrafico(tema).cursor }} />
-                          <Bar dataKey="value" name="Custo no mês" fill={paletaGrafico(tema).serie1} radius={[0, 4, 4, 0]} maxBarSize={22} isAnimationActive={false}>
+                          <Bar dataKey="value" name="Custo no mês" fill={paletaGrafico(tema).serie2} radius={[0, 4, 4, 0]} maxBarSize={22} isAnimationActive={false}>
                             <LabelList dataKey="value" position="right" formatter={(v) => formatBRL(v)} fill={paletaGrafico(tema).tinta} fontSize={12} />
                           </Bar>
                         </BarChart>

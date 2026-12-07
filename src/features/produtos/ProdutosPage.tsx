@@ -24,6 +24,7 @@ import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
 import { algumPrecoOculto } from "@/lib/precoVenda";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
@@ -146,6 +147,8 @@ export default function ProdutosPage() {
 
   // ---- formulário ----
   const [showProdutoForm, setShowProdutoForm] = useState(false);
+  // Fase 9 (G1): produto aguardando confirmação de exclusão (a exclusão em si é a mesma de antes).
+  const [produtoAExcluir, setProdutoAExcluir] = useState<Produto | null>(null);
   const [editingProdutoId, setEditingProdutoId] = useState<string | null>(null);
   const [produtoForm, setProdutoForm] = useState<ProdutoFormState>(EMPTY_PRODUTO_FORM);
   const [produtoRoteiro, setProdutoRoteiro] = useState<RoteiroEtapaForm[]>([]);
@@ -200,7 +203,7 @@ export default function ProdutosPage() {
   }
 
   function deleteProduto(id: string) {
-    produtosHook.removerProduto(id);
+    return produtosHook.removerProduto(id);
   }
 
   if (auth.emModoRecovery) {
@@ -406,7 +409,7 @@ export default function ProdutosPage() {
                         formatarMoeda={formatBRL}
                         onPausar={() => toggleProdutoAtivo(p.id)}
                         onEditar={() => editProduto(p)}
-                        onExcluir={() => deleteProduto(p.id)}
+                        onExcluir={() => setProdutoAExcluir(p)}
                       />
                     </div>
                   );
@@ -420,6 +423,16 @@ export default function ProdutosPage() {
             )}
           </div>
           </div>
+          {produtoAExcluir && (
+            <ConfirmarAcao
+              titulo={`Excluir o produto ${produtoAExcluir.nome}?`}
+              consequencia={<>O cadastro de <b>{produtoAExcluir.nome}</b> e o fluxo de produção dele são apagados de vez; não dá para desfazer. Se ele já foi usado (previsão, apontamento ou escala), o sistema recusa a exclusão e nada é apagado — nesse caso use <b>Pausar</b>.</>}
+              rotuloConfirmar="Excluir produto"
+              onConfirmar={() => deleteProduto(produtoAExcluir.id)}
+              onFechar={() => setProdutoAExcluir(null)}
+              mensagemFalha={produtosHook.erro ? `${produtosHook.erro} Nada foi excluído.` : "Não foi possível excluir o produto. Nada foi excluído."}
+            />
+          )}
           </PrecisionRoot>
         </div>
       </div>

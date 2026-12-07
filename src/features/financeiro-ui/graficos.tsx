@@ -8,6 +8,9 @@
 //   séries  escuro azul-aço #5B87D6 · ocre #C98A2E · verde #30B09B   → todas PASS (pior par normal ΔE 16,9); verde = oficial
 //   estado  claro  crítico #B42318 · atenção #B07A00 · saudável #1A8C76 → todas PASS (pior CVD ΔE 10,4)
 //   estado  escuro crítico #D0483E · atenção #C2952B · saudável #30B09B → todas PASS (pior CVD ΔE 10,7)
+// Fase 9 (H2) — papel fixo de cada cor em TODOS os gráficos financeiros (antes o azul aparecia também em custos):
+//   azul (serie1) = faturamento · ocre (serie2) = custos · verde/estado = lucro e margem · cinza (neutro) = 2ª parcela de
+//   custo empilhada e contagens (nº de funcionários). neutro: claro #6E6E68 (5,0:1 na placa) / escuro #9C9C96 (6,4:1).
 // Eixos e legendas usam a tinta do design system (--px-ink-3 / --px-ink-2), nunca a cor da série (AA ≥ 4,5:1).
 import type { ReactNode } from "react";
 
@@ -15,13 +18,13 @@ export type TemaGrafico = "light" | "dark";
 
 const PALETA = {
   light: {
-    serie1: "#3460A8", serie2: "#A66A00", lucro: "#1A8C76",
+    serie1: "#3460A8", serie2: "#A66A00", lucro: "#1A8C76", neutro: "#6E6E68",
     critico: "#B42318", atencao: "#B07A00", saudavel: "#1A8C76",
     eixo: "#62625C", tinta: "#1D1D1B", tinta2: "#45453F", grade: "#E2E2DD", linhaZero: "#808079", superficie: "#FAFAF8",
     cursor: "rgba(29,29,27,0.06)",
   },
   dark: {
-    serie1: "#5B87D6", serie2: "#C98A2E", lucro: "#30B09B",
+    serie1: "#5B87D6", serie2: "#C98A2E", lucro: "#30B09B", neutro: "#9C9C96",
     critico: "#D0483E", atencao: "#C2952B", saudavel: "#30B09B",
     eixo: "#9C9C96", tinta: "#EDEDEA", tinta2: "#C2C2BC", grade: "#2B2B28", linhaZero: "#6E6E68", superficie: "#181817",
     cursor: "rgba(237,237,234,0.06)",
@@ -63,5 +66,8 @@ export function legendaProps(tema: string | undefined) {
     height: 30,
     wrapperStyle: { fontSize: 12, lineHeight: "16px", paddingBottom: 6 },
     formatter: (valor: ReactNode) => <span style={{ color: p.tinta2 }}>{valor}</span>,
+    // Fase 9 (H2): legenda na ordem das séries (o padrão do recharts reordena por nome: "Custo total" vinha antes de
+    // "Faturamento bruto"). Agora a 1ª série desenhada é a 1ª da legenda, em todos os gráficos.
+    itemSorter: null,
   };
 }

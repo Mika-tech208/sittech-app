@@ -206,3 +206,9 @@
   [data-ui="precision"] .pxcap-tabela td::before { content: attr(data-label); display: block; font-size: var(--px-fs-xs); color: var(--px-ink-3); font-weight: var(--px-fw-semibold); }
   [data-ui="precision"] .pxcap-tabela td[data-label=""] { display: none; }
 }
+
+/* Fase 9 (G4): em tela de toque, linhas de máquina com 44 px — o alvo ampliado do interruptor (::before, 44 px) deixava de
+   ser inteiro porque o da linha seguinte (40 px de altura) o cobria. Só altura mínima da linha; o visual do interruptor não muda. */
+@media (pointer: coarse) {
+  [data-ui="precision"] .pxcap-maq { min-height: var(--px-touch-target, 44px); }
+}

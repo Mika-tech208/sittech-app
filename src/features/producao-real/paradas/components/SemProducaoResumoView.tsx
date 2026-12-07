@@ -13,7 +13,8 @@ function Bloco({ titulo, itens }: { titulo: string; itens: { chave: string; rotu
       {itens.length === 0 ? (
         <p className="stx-panel-sub">Nenhum registro.</p>
       ) : (
-        itens.map((it) => (
+        // Fase 9 (F2): desempate final estável só na EXIBIÇÃO (mesmo critério principal; empate → nome → id).
+        [...itens].sort((a, b) => b.quantidade - a.quantidade || a.rotulo.localeCompare(b.rotulo, "pt-BR") || a.chave.localeCompare(b.chave)).map((it) => (
           <div key={it.chave} className="stx-tabela-producao-linha" style={{ gridTemplateColumns: "2fr 1fr" }}>
             <span>{it.rotulo}</span>
             <span>{it.quantidade}</span>

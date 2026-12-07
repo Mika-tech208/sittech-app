@@ -161,14 +161,19 @@ test("pausar vai para o grupo Pausados; retomar volta — campo ativo gravado", 
   await expect.poll(async () => (await rest<{ ativo: boolean }[]>(`produtos?select=ativo&nome=eq.${encodeURIComponent(NOME_EDITADO)}`))[0].ativo).toBe(true);
 });
 
-test("excluir: sem confirmação (como hoje); produto em previsão mostra a mesma mensagem e continua na lista", async ({ page }) => {
+// Fase 9 (G1): excluir passou a pedir confirmação. Mudança PRETENDIDA: o roteiro confirma no diálogo; a mensagem de recusa
+// (a mesma de antes) aparece no diálogo; a gravação e o resultado no banco continuam os mesmos.
+test("excluir: com confirmação (Fase 9 G1); produto em previsão mostra a mesma mensagem e continua na lista", async ({ page }) => {
   await abrirProdutos(page);
   await linha(page, 'Luva 3/4"').getByRole("button", { name: 'Excluir Luva 3/4"' }).click();
-  await expect(page.getByText("Esse produto está referenciado em uma previsão lançada e não pode ser excluído — pause ele em vez de excluir.")).toBeVisible();
+  await page.locator("[data-f9-confirmar]").click();
+  await expect(page.getByText("Esse produto está referenciado em uma previsão lançada e não pode ser excluído — pause ele em vez de excluir.").first()).toBeVisible();
+  await page.getByRole("button", { name: "Cancelar" }).click();
   await expect(linha(page, 'Luva 3/4"')).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Produtos", level: 1 })).toBeVisible({ timeout: 90_000 });
   await linha(page, NOME_EDITADO).getByRole("button", { name: `Excluir ${NOME_EDITADO}` }).click();
+  await page.locator("[data-f9-confirmar]").click();
   await expect(linha(page, NOME_EDITADO)).toHaveCount(0);
   await expect.poll(async () => (await rest<unknown[]>(`produtos?select=id&nome=eq.${encodeURIComponent(NOME_EDITADO)}`)).length).toBe(0);
 });

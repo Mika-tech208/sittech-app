@@ -40,7 +40,8 @@ export default function RecursosEEvidencias({ resultado }: { resultado: Resultad
             <div className="stx-ind-tabela-header" role="row" style={{ gridTemplateColumns: "2fr 1fr 1fr 1fr" }}>
               <span role="columnheader">Máquina</span><span role="columnheader">Necessário</span><span role="columnheader">Disponível</span><span role="columnheader">% de uso</span>
             </div>
-            {resultado.recursosPressionados.sort((a, b) => b.pctUso - a.pctUso).map((r) => (
+            {/* Fase 9 (F2): desempate final estável só na EXIBIÇÃO (mesmo critério principal; empate → nome → id). Cópia: não muta mais a prop. */}
+            {[...resultado.recursosPressionados].sort((a, b) => b.pctUso - a.pctUso || a.maquinaNome.localeCompare(b.maquinaNome, "pt-BR") || a.maquinaId.localeCompare(b.maquinaId)).map((r) => (
               <div key={r.maquinaId} className="stx-ind-tabela-linha" role="row" style={{ gridTemplateColumns: "2fr 1fr 1fr 1fr", cursor: "default" }}>
                 <span role="cell" style={{ fontFamily: "inherit", color: r.gargalo ? "var(--danger)" : undefined }}>{r.maquinaNome}{r.gargalo ? " (gargalo)" : ""}</span>
                 <span role="cell">{horasPtBR(r.horasNecessariasRestantes) ?? <ValorIndisponivel motivo="sem cálculo" />}</span>

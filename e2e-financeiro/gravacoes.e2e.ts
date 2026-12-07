@@ -6,6 +6,13 @@ import { extrairCustos, extrairFaturamento, extrairCustoHora } from "./extrair";
 
 const linha = (p: Page, texto: string) => p.locator(".stx-entry, [data-f7-item]").filter({ hasText: texto }).first();
 const form = (p: Page) => p.locator("[data-f7-form], .stx-form").first();
+// Fase 9 (G1): as exclusões passaram a pedir confirmação. O roteiro clica em "Excluir" e, SE aparecer a confirmação,
+// confirma — assim o mesmo roteiro roda no ANTES (sem diálogo) e no DEPOIS, e o estado do banco tem de ser idêntico.
+async function confirmarSeHouver(p: Page) {
+  const botao = p.locator("[data-f9-confirmar]");
+  try { await botao.waitFor({ state: "visible", timeout: 2500 }); } catch { return; }
+  await botao.click();
+}
 async function esperarBanco(passo: string, antes: string) {
   // espera a gravação terminar (estado muda e estabiliza)
   let atual = ""; let ultimo = "";
@@ -43,8 +50,8 @@ test("Custos mensais — gravações", async ({ browser }) => {
   await linha(page, "Teste F7 fixo").getByTitle("Retomar").click();
   est = await esperarBanco("04-fixo-retomado", est);
 
-  // 4. excluir (sem confirmação — D7 preservado)
-  await linha(page, "Teste F7 fixo").getByTitle("Excluir").click();
+  // 4. excluir (Fase 9: com confirmação; a gravação tem de ser a mesma)
+  await linha(page, "Teste F7 fixo").getByTitle("Excluir").click(); await confirmarSeHouver(page);
   est = await esperarBanco("05-fixo-excluido", est);
 
   // 5. validação: vazio não grava; clique duplo grava uma vez
@@ -72,7 +79,7 @@ test("Custos mensais — gravações", async ({ browser }) => {
   await page.getByRole("button", { name: "Salvar alterações" }).click();
   est = await esperarBanco("09-pontual-editado", est);
   conferirRef("tela-custos-pontual", await extrairCustos(page));
-  await linha(page, "Pontual F7").getByTitle("Excluir").click();
+  await linha(page, "Pontual F7").getByTitle("Excluir").click(); await confirmarSeHouver(page);
   await esperarBanco("10-pontual-excluido", est);
   await fechar();
 });
@@ -102,7 +109,7 @@ test("Faturamento mensal — gravações", async ({ browser }) => {
   conferirRef("tela-faturamento-apos-mover", await extrairFaturamento(page));
 
   await page.locator(".stx-nav-btn").first().or(page.getByRole("button", { name: "Mês anterior" })).click();
-  await linha(page, "NF F7").getByTitle("Excluir").click();
+  await linha(page, "NF F7").getByTitle("Excluir").click(); await confirmarSeHouver(page);
   est = await esperarBanco("14-receita-excluida", est);
 
   await page.locator(".stx-nav-btn").last().or(page.getByRole("button", { name: "Próximo mês" })).click();

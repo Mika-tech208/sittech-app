@@ -26,6 +26,7 @@ import GlobalStyles from "@/components/shell/GlobalStyles";
 import { podeVerPainelFinanceiro, temPermissao } from "@/lib/permissoes";
 import { algumPrecoOculto, podeVerPrecoVenda } from "@/lib/precoVenda";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
 import { formatBRL, formatQtd, toNumber, setModoPrivadoAtivo } from "@/lib/format";
@@ -69,6 +70,7 @@ import IndicadorIndisponivel from "@/features/produto-canonico/components/Indica
 import UnificarConectorBanner from "@/features/produto-canonico/components/UnificarConectorBanner";
 import { mensagemErroUnificar, ofertasUnificar } from "@/features/produto-canonico/unificarPrevisao";
 import { algumProdutoComRotasAlternativas, ehIndisponivel, indicadorOuIndisponivel } from "@/features/produto-canonico/indicadores";
+import { fixoBR } from "@/features/capacidade/apresentacao"; // Fase 9 (G2): mesmo toFixed, vírgula pt-BR
 
 const emptyPrevItemForm: PrevItemFormState = { produtoId: "", quantidade: "", maquinasPorEtapa: {} };
 
@@ -277,6 +279,8 @@ export default function PrevisaoSemanalPage() {
   const [showPrevItemForm, setShowPrevItemForm] = useState(false);
   const [editingPrevItemId, setEditingPrevItemId] = useState<string | null>(null);
   const [prevItemForm, setPrevItemForm] = useState<PrevItemFormState>(emptyPrevItemForm);
+  // Fase 9 (G1): item previsto aguardando confirmação de exclusão (a exclusão em si é a mesma de antes).
+  const [prevItemAExcluir, setPrevItemAExcluir] = useState<PrevisaoItem | null>(null);
   const [salvandoPrevItem, setSalvandoPrevItem] = useState(false);
 
   function resetPrevItemForm() {
@@ -345,7 +349,11 @@ export default function PrevisaoSemanalPage() {
   }
 
   async function deletePrevItem(id: string) {
-    await upsertSemana({ itens: semanaAtualRec.itens.filter((it) => it.id !== id) });
+    return upsertSemana({ itens: semanaAtualRec.itens.filter((it) => it.id !== id) });
+  }
+  function pedirExclusaoPrevItem(id: string) {
+    const item = semanaAtualRec.itens.find((it) => it.id === id);
+    if (item) setPrevItemAExcluir(item);
   }
 
   // ---- carga adicional (camada separada do previsto) ----
@@ -750,7 +758,7 @@ export default function PrevisaoSemanalPage() {
                 salvando: salvandoPrevItem,
                 onCancelar: resetPrevItemForm,
                 onEditar: editPrevItem,
-                onExcluir: deletePrevItem,
+                onExcluir: pedirExclusaoPrevItem,
                 onEncerrar: temPermissao(auth.usuarioLogado, "previsao") ? encerrarProdutoDaSemana : undefined,
                 analise: analiseCapacidadeSemana,
                 valorPrevistoSemana: resumoSemana.valorPrevisto,
@@ -961,7 +969,7 @@ export default function PrevisaoSemanalPage() {
               </div>
               <div className="stx-destaque-box pxpv-concluido">
                 <p className="stx-destaque-label">Concluído da previsão</p>
-                <p className="stx-destaque-value">{resumoSemana.percentualConcluido.toFixed(1)}%</p>
+                <p className="stx-destaque-value">{fixoBR(resumoSemana.percentualConcluido, 1)}%</p>
                 <p className="stx-destaque-sub">{formatBRL(resumoSemana.valorRealizado)} de {formatBRL(resumoSemana.valorPrevisto)} previstos</p>
               </div>
             </div>
@@ -1029,6 +1037,16 @@ export default function PrevisaoSemanalPage() {
             capacidadeMaximaSemana={capacidadeMaximaSemana}
             formatBRL={formatBRL}
           />
+          {prevItemAExcluir && (
+            <ConfirmarAcao
+              titulo={`Excluir ${prevItemAExcluir.produtoNome} da previsão?`}
+              consequencia={<>O item <b>{prevItemAExcluir.produtoNome}</b> ({prevItemAExcluir.quantidade.toLocaleString("pt-BR")} peças) sai da previsão da semana {weekLabel(semanaAtual)} (não dá para desfazer; para voltar, lance o item de novo). Para guardar a meta original e só parar de programar o restante, existe a ação <b>Encerrar</b>.</>}
+              rotuloConfirmar="Excluir item"
+              onConfirmar={() => deletePrevItem(prevItemAExcluir.id)}
+              onFechar={() => setPrevItemAExcluir(null)}
+              mensagemFalha={previsoesHook.erro ? `${previsoesHook.erro} Nada foi excluído.` : "Não foi possível excluir o item. Nada foi excluído."}
+            />
+          )}
           </div>
           </PrecisionRoot>
         </div>
@@ -1068,6 +1086,8 @@ function ItensRealizados({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [salvando, setSalvando] = useState(false);
+  // Fase 9 (G1): item realizado aguardando confirmação de exclusão (mesma gravação de antes).
+  const [realizadoAExcluir, setRealizadoAExcluir] = useState<PrevisaoItem | null>(null);
 
   function reset() {
     setForm(emptyForm);
@@ -1160,12 +1180,22 @@ function ItensRealizados({
             <div className="stx-entry-right">
               <span className="stx-entry-value">{formatBRL(it.quantidade * it.valorUnitario)}</span>
               <button className="stx-icon-btn" title="Editar" onClick={() => { setForm({ produtoId: it.produtoId, quantidade: String(it.quantidade) }); setEditingId(it.id); setShowForm(true); }}>✎</button>
-              <button className="stx-icon-btn danger" title="Excluir" onClick={() => upsertSemana({ itensRealizados: (semana.itensRealizados || []).filter((x) => x.id !== it.id) })}>✕</button>
+              <button className="stx-icon-btn danger" title="Excluir" aria-label={`Excluir ${it.produtoNome} dos itens realizados`} onClick={() => setRealizadoAExcluir(it)}>✕</button>
             </div>
           </div>
         ))
       )}
       <p className="stx-custos-total" style={{ marginTop: 10 }}>Realizado da semana: <b>{formatBRL(valorRealizadoSemana)}</b></p>
+      {realizadoAExcluir && (
+        <ConfirmarAcao
+          titulo={`Excluir ${realizadoAExcluir.produtoNome} dos itens realizados?`}
+          consequencia={<>O lançamento de <b>{realizadoAExcluir.produtoNome}</b> ({realizadoAExcluir.quantidade.toLocaleString("pt-BR")} peças) sai dos itens realizados desta semana; não dá para desfazer (para voltar, lance de novo). Ele também deixa de contar na Validação da Previsão.</>}
+          rotuloConfirmar="Excluir lançamento"
+          onConfirmar={() => upsertSemana({ itensRealizados: (semana.itensRealizados || []).filter((x) => x.id !== realizadoAExcluir.id) })}
+          onFechar={() => setRealizadoAExcluir(null)}
+          mensagemFalha="Não foi possível excluir o lançamento (veja o aviso no topo da tela). Nada foi excluído."
+        />
+      )}
     </div>
   );
 }

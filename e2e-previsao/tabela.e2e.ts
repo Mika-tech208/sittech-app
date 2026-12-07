@@ -218,6 +218,7 @@ test.describe("gravações (semana vazia 21/12, dados restaurados ao final)", ()
     await esperarEstavel(page);
     await novo("Sintético P — Gargalo", "300");
     await linhaOuEntrada("Sintético P — Gargalo").getByTitle("Excluir").click();
+    await page.locator("[data-f9-confirmar]").click(); // Fase 9 (G1): confirmação pretendida; mesma gravação
     await esperarEstavel(page);
     const norm = normalizar(escritas);
     expect(norm.length).toBeGreaterThanOrEqual(5);

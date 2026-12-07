@@ -24,6 +24,12 @@ async function fluxo(browser: import("@playwright/test").Browser, nome: string, 
   gravarRetrato(`gravacoes/${nome}`, { chamadas: normalizarChamadas(chamadas, conhecidos), banco: diferencaBanco(antes, depois, conhecidos), tela, ...(extra ? { extra } : {}) });
   await ctx.close();
 }
+/** Fase 9 (G1): Excluir pede confirmação. Sem diálogo (ANTES) não faz nada; com diálogo (DEPOIS) confirma. Mesmo roteiro nas duas rodadas. */
+async function confirmarSeHouver(p: Page) {
+  const botao = p.locator("[data-f9-confirmar]");
+  try { await botao.waitFor({ state: "visible", timeout: 2500 }); } catch { return; }
+  await botao.click();
+}
 const linha = (p: Page, sel: string, texto: string) => p.locator(sel).filter({ hasText: texto }).first();
 const titulo = (escopo: ReturnType<Page["locator"]>, t: string) => escopo.locator(`button[title="${t}"]`).first();
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -84,12 +90,14 @@ test("05 máquina pausar (fica pausada) e editar a pausada", async ({ browser })
 test("06 máquina excluir (sem uso)", async ({ browser }) => {
   await fluxo(browser, "06-maquina-excluir", "admin", "/maquinas", ".stx-entry", async (p) => {
     await titulo(linha(p, ".stx-entry", "Fresadora E2E 2"), "Excluir").click();
+    await confirmarSeHouver(p);
     await expect(linha(p, ".stx-entry", "Fresadora E2E 2")).toHaveCount(0);
   });
 });
 test("07 máquina excluir (em uso: recusado)", async ({ browser }) => {
   await fluxo(browser, "07-maquina-excluir-em-uso", "admin", "/maquinas", ".stx-entry", async (p) => {
     await titulo(p.locator(".stx-entry").first(), "Excluir").click();
+    await confirmarSeHouver(p);
   });
 });
 
