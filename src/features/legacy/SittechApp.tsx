@@ -38,6 +38,8 @@ import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import AcessoNegado from "@/components/shell/AcessoNegado";
+import { abaLegadaProtegida, podeAbrirAbaLegada } from "@/features/legacy/abasLegadas";
 import { AVISO_CUSTO_PESSOAL_OCULTO, podeVerCustoPessoal } from "@/lib/precoVenda";
 import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
 import { fixoBR, numeroBR } from "@/features/capacidade/apresentacao";
@@ -224,6 +226,10 @@ export default function SittechApp() {
   // (RLS) => contagem, custo de pessoal e tudo o que depende dele (ponto de equilíbrio, meta pela margem, custo/hora da
   // empresa) ficam "—", nunca 0. Convive com a regra "sem base" da G/H (equilibrioSemBase): permissão é verificada primeiro.
   const verCustoPessoal = podeVerCustoPessoal(usuarioLogado);
+  // PV1 (Fase 9, sec/pv1-telas-legadas portada na rc2): a aba legada aberta pela URL (`/?aba=…`) ou pelo menu só mostra
+  // conteúdo a quem tem a MESMA chave do menu (navegacao/mapa.ts: custos/faturamento/bi = financeiro, funcionarios =
+  // funcionarios, importar/usuarios = admin). A proteção dos dados continua sendo a RLS.
+  const abaPermitida = podeAbrirAbaLegada(usuarioLogado, abaAtiva);
   const produtosHook = useProdutos(autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading, { lerPreco: verPainelFinanceiro });
   const previsoesHook = usePrevisoes(
     autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading,
@@ -1182,7 +1188,7 @@ export default function SittechApp() {
               {TITULOS_ABA[abaAtiva] || abaAtiva}
             </h1>
         </div>
-        <div className="stx-header-right" style={{ display: ["custos", "funcionarios", "faturamento", "bi", "previsao"].includes(abaAtiva) ? undefined : "none" }}>
+        <div className="stx-header-right" style={{ display: ["custos", "funcionarios", "faturamento", "bi", "previsao"].includes(abaAtiva) && abaPermitida ? undefined : "none" }}>
           <div className="stx-total-box">
           {abaAtiva === "funcionarios" && (
             <>
@@ -1363,9 +1369,9 @@ export default function SittechApp() {
         </PrecisionRoot>
       )}
 
-      {abaAtiva === "custos" && (
+      {abaAtiva === "custos" && abaPermitida && (
         // Precision UI (Fase 7, Frente C): Custos mensais. Mesmos handlers, formulários, textos, ordem e regras.
-        // Sem Financeiro (a aba continua abrindo pela URL — PV1, decisão pendente): valores trocados por "—" + aviso (V15).
+        // Sem Financeiro: PV1 (integrada na rc2) mostra "Acesso restrito"; o "—" + aviso (V15) fica como segunda camada.
         <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
           <div className="pxf-page" data-f7-tela="custos">
             <PageHeader
@@ -1594,7 +1600,7 @@ export default function SittechApp() {
         </PrecisionRoot>
       )}
 
-      {abaAtiva === "funcionarios" && (
+      {abaAtiva === "funcionarios" && abaPermitida && (
         <div className="stx-section">
             <p className="stx-panel-title">Funcionários</p>
             <p className="stx-panel-sub">Cadastre o salário base e todos os custos extras do funcionário. O custo por hora é calculado na aba "Custo por hora".</p>
@@ -1743,7 +1749,7 @@ export default function SittechApp() {
       )}
 
 
-      {abaAtiva === "faturamento" && (
+      {abaAtiva === "faturamento" && abaPermitida && (
         // Precision UI (Fase 7, Frente C): Faturamento mensal. Mesmos handlers (idempotência, trava de duplo envio,
         // "cada tecla grava" do snapshot — D5 preservado), textos, ordem e cores por margem.
         <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
@@ -1931,7 +1937,7 @@ export default function SittechApp() {
         </PrecisionRoot>
       )}
 
-      {abaAtiva === "bi" && (
+      {abaAtiva === "bi" && abaPermitida && (
         // Precision UI (Fase 7, Frente C): Análise de faturamento. Mesmos filtros, cartões, gráficos (as mesmas funções
         // de desenho, cores do tema e alternância Barra/Linha/Área), textos e regras. Sem exportação (C37).
         <PrecisionRoot theme={tema} fontClassName={archivo.variable} className="pxf-root">
@@ -2102,7 +2108,7 @@ export default function SittechApp() {
         </PrecisionRoot>
       )}
 
-      {abaAtiva === "importar" && (
+      {abaAtiva === "importar" && abaPermitida && (
         <div className="stx-grid" style={{ gridTemplateColumns: "1fr" }}>
           <div className="stx-section">
             <p className="stx-panel-title">Backup completo (somente leitura)</p>
@@ -2280,6 +2286,8 @@ export default function SittechApp() {
           />
         </div>
       )}
+
+      {abaLegadaProtegida(abaAtiva) && abaAtiva !== "usuarios" && !abaPermitida && <AcessoNegado />}
 
       {abaAtiva === "usuarios" && usuarioLogado?.papel !== "admin" && (
         <div className="stx-section">
