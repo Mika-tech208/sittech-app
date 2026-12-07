@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { temPermissao } from "@/lib/permissoes";
 import { modeloLinha, montarQuery, nomeArquivoPdf, rotuloSemana, SECOES, TAMANHO_PAGINA, urlVerificar, type ItemArquivo } from "../arquivo";
 import { ESTILOS_RELATORIOS } from "../estilos";
@@ -9,7 +11,11 @@ const item = (extra: Partial<ItemArquivo> = {}): ItemArquivo => ({
   id: "00000000-0000-4000-8000-000000000001", semanaInicio: "2026-10-26", tipo: "executada", codigo: "ESC-EXEC-2026-44-0001", versao: 2, nVersoes: 2, status: "final", geradoEm: "2026-10-30T21:07:00Z", consolidadoAte: "2026-10-30T21:00:00Z",
   fechamentoAutomatico: true, geradoPor: null, pdfBytes: 70000, hash: "a".repeat(64), cobertura: "98,7%", conformidade: "SIM_COM_RESSALVAS", alteracoesPosteriores: false, ...extra,
 });
-const fonte = (rel: string) => readFileSync(new URL(rel, import.meta.url), "utf8");
+// Caminhos resolvidos pelo sistema de arquivos (não por new URL com caminho literal + import.meta.url, que o Vite
+// reescreve para http://localhost/... no ambiente jsdom — ver docs/precision-ui/qualidade/testes-corrigidos.md).
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const caminho = (rel: string) => path.resolve(AQUI, rel);
+const fonte = (rel: string) => readFileSync(caminho(rel), "utf8");
 
 describe("aba Relatórios — permissão e navegação", () => {
   it("admin e quem tem escala_relatorios veem a aba; quem não tem (ou não está logado) não vê", () => {
@@ -31,12 +37,12 @@ describe("aba Relatórios — permissão e navegação", () => {
     const pagina = fonte("../RelatoriosPage.tsx");
     expect(pagina).toContain('temPermissao(auth.usuarioLogado, "escala_relatorios")');
     expect(pagina).toMatch(/if \(!permitido\)[\s\S]*AcessoNegado/);
-    expect(existsSync(new URL("../../../app/relatorios/page.tsx", import.meta.url))).toBe(true);
+    expect(existsSync(caminho("../../../app/relatorios/page.tsx"))).toBe(true);
     expect(fonte("../../escala/components/RelatoriosEscalaModal.tsx")).toContain('href="/relatorios"'); // a Escala leva ao arquivo
   });
   it("a API do arquivo exige a mesma permissão e a RPC também (somente leitura)", () => {
     expect(fonte("../../../app/api/escala/relatorios/arquivo/route.ts")).toContain('temPermissao(auth.usuario, "escala_relatorios")');
-    const mig = readFileSync(new URL("../../../../supabase/migrations/20261105100000_relatorio_arquivo.sql", import.meta.url), "utf8");
+    const mig = readFileSync(caminho("../../../../supabase/migrations/20261105100000_relatorio_arquivo.sql"), "utf8");
     expect(mig).toContain("has_permissao('escala_relatorios')");
     expect(/\b(insert|update|delete)\b\s+(into|from)?\s*public\./i.test(mig.replace(/--.*$/gm, ""))).toBe(false);
   });
@@ -63,7 +69,7 @@ describe("aba Relatórios — listagem (modelo único: tabela e cards)", () => {
   });
   it("relatório final automático aparece na lista como qualquer outro (só lê escala_relatorios; sem cópia nem registro extra)", () => {
     expect(modeloLinha(item({ fechamentoAutomatico: true, status: "final" }), true)).toMatchObject({ origem: "Gerado automaticamente", status: "FINAL" });
-    const mig = readFileSync(new URL("../../../../supabase/migrations/20261105100000_relatorio_arquivo.sql", import.meta.url), "utf8");
+    const mig = readFileSync(caminho("../../../../supabase/migrations/20261105100000_relatorio_arquivo.sql"), "utf8");
     expect(mig).toContain("from public.escala_relatorios");
   });
   it("seção inicial RELATÓRIOS DE REVEZAMENTO, estruturada para receber outras; filtros viram query; nomes de arquivo", () => {
@@ -79,7 +85,7 @@ describe("aba Relatórios — listagem (modelo único: tabela e cards)", () => {
 describe("aba Relatórios — verificar, download e mobile", () => {
   it("VERIFICAR abre a página pública correta (a mesma do QR) e ela existe na rota", () => {
     expect(urlVerificar("abc")).toBe("/relatorios/escala/verificar/abc");
-    expect(existsSync(new URL("../../../app/relatorios/escala/verificar/[id]/page.tsx", import.meta.url))).toBe(true);
+    expect(existsSync(caminho("../../../app/relatorios/escala/verificar/[id]/page.tsx"))).toBe(true);
   });
   it("o download chama a rota do PDF ARMAZENADO (que confere o SHA-256) e a tela nunca gera PDF", () => {
     const api = fonte("../../escala/relatoriosApi.ts");
