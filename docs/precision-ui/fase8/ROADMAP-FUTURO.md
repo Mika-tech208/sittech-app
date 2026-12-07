@@ -17,6 +17,8 @@ O que o Gestão já tem hoje foi apurado por leitura do código em 04/12 (o mesm
 | 10 | Relatórios de qualidade (Fase 9) | Não existe (há relatórios de escala com hash e QR) | Padrão de PDF versionado com verificação | Depende dos itens 4 e 6 |
 | 11 | Certificados de matéria-prima (Fase 9) | Não existe | — | Parte do item 5 |
 
+**Escopo do Gestão (informado em 07/12 pela sessão de Marketing, como decisão do Mikael, ADR-037 do marketing-intelligence; a confirmar com ele antes de agir):** o Gestão é exclusivo da operação de terceirização da Tramontina Eletrik. A gestão industrial da usinagem CNC ficará com o Sittech CNC Quote. Com isso, o item 8 e parte dos itens 2–7 e 9–11 deixariam de ser do Gestão. Nada foi alterado no software por causa disso.
+
 Registrado na Fase 9 (04/12): **nada disso será implementado agora.** Não serão criados cadastros paralelos sem uma arquitetura definida, nem migrações ou módulos novos. O foco é concluir o sistema existente.
 
 Ordem sugerida, a decidir: 1 → 2 → 6 → 3 → 4 → 7 → 5 → 8. Os itens de 1 a 7 sustentam um sistema de qualidade (ISO 9001), e o 8 depende da maturidade do Quote Engine.
