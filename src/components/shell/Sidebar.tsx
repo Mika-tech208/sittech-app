@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Moon, Sun, X, PanelLeftClose, PanelLeftOpen, KeyRound, LogOut } from "lucide-react";
 import { podeVerPainelFinanceiro } from "@/lib/permissoes";
+import { podeVerCustoPessoal } from "@/lib/precoVenda";
 import { useTema } from "@/hooks/useTema";
 import { PrecisionRoot } from "@/components/precision";
 import { archivo } from "@/components/precision/fonts";
@@ -321,7 +322,7 @@ export default function Sidebar({
           )}
           {mostrarMeta && (
             <button type="button" className="pxn-meta" onClick={() => { if (aberta) fecharGaveta(); onMetaClick(); }}>
-              <span className="pxn-meta-linha">Meta semanal <b>{metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}</b></span>
+              <span className="pxn-meta-linha">Meta semanal <b>{metaSemanalUsaPrevisto || (!metaInvalida && podeVerCustoPessoal(usuarioLogado)) ? formatBRL(metaSemanalFinal) : "—"}</b></span>
               <span className="pxn-meta-barra" aria-hidden="true"><span /></span>
               <span className="pxn-meta-sub">da previsão já lançada</span>
             </button>

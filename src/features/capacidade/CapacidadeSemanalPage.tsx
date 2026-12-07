@@ -21,7 +21,7 @@ import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
 import { temPermissao } from "@/lib/permissoes";
-import { podeVerPrecoVenda } from "@/lib/precoVenda";
+import { podeVerCustoEMargem, podeVerPrecoVenda } from "@/lib/precoVenda";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
@@ -61,7 +61,10 @@ export default function CapacidadeSemanalPage() {
   const shell = useSidebarState("capacidade");
 
   const auth = useAuthSession();
-  const verPreco = podeVerPrecoVenda(auth.usuarioLogado); // V15: sem autorização, a coluna Lucro/hora fica oculta
+  // V15: sem autorização, a coluna Lucro/hora fica oculta. 04/12: lucro/hora depende também do CUSTO (salários e custos
+  // fixos, RLS de Financeiro/Custo por hora); quem vê o preço sem ver o custo (ex.: Previsão + Capacidade sem Financeiro)
+  // veria receita/hora rotulada de lucro => mesma regra de custo/margem. Admin e Financeiro + Custo por hora: sem mudança.
+  const verPreco = podeVerPrecoVenda(auth.usuarioLogado) && podeVerCustoEMargem(auth.usuarioLogado);
   // periodos/diasUteis/diasUteisSemana/operacoes são cadastro-base — vêm do
   // Supabase, mesma fonte usada em /produtos, /maquinas, /custo-hora, /previsao.
   const cadastrosBase = useCadastrosBase(auth.autenticado);
@@ -104,7 +107,9 @@ export default function CapacidadeSemanalPage() {
   const prioridadeAlocacao = verPreco ? getLucroHora : prioridadeNeutra;
   // Apresentação (integração 03/12): sem Financeiro os custos chegam vazios (RLS) e o lucro/hora exibido seria o preço/hora,
   // sem custo => a COLUNA some com o aviso. A ordem da alocação (motor) não muda.
-  const verMargem = temPermissao(auth.usuarioLogado, "financeiro"); // = podeVerPainelFinanceiro (mesma regra; chamada direta para não exigir mudar o mock do teste protegido paginaRotasAlternativas). PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
+  // Fase 9 (rc2, sec/v15-ajustes integrada): admin ou Financeiro + Custo por hora. podeVerCustoEMargem fica em @/lib/precoVenda
+  // e não depende do mock de @/lib/permissoes do teste protegido paginaRotasAlternativas.
+  const verMargem = podeVerCustoEMargem(auth.usuarioLogado);
 
   const [semanaAtual, setSemanaAtual] = useState(() => toISODate(mondayOf(new Date())));
   const semanaAtualRec = useMemo(() => selecionarSemana(previsoes, semanaAtual), [previsoes, semanaAtual]);

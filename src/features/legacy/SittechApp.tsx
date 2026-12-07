@@ -38,6 +38,7 @@ import { monthKey, monthLabel, shiftMonth, toISODate, mondayOf, weekLabel } from
 import DatePicker from "@/components/shared/DatePicker";
 import MonthPicker from "@/components/shared/MonthPicker";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
+import { AVISO_CUSTO_PESSOAL_OCULTO, podeVerCustoPessoal } from "@/lib/precoVenda";
 import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
 import { fixoBR, numeroBR } from "@/features/capacidade/apresentacao";
 import { formatBRL, toNumber, monthLabelShort, setModoPrivadoAtivo, corPorMargemPct } from "@/lib/format";
@@ -219,6 +220,10 @@ export default function SittechApp() {
   // Segurança 03/12: nesta tela o preço (de produtos e dos itens da previsão) só alimenta o painel financeiro
   // do Início (previsto/realizado em R$, meta semanal) e o backup (admin). Sem Financeiro, nem é pedido ao banco.
   const verPainelFinanceiro = temPermissao(usuarioLogado, "financeiro"); // = podeVerPainelFinanceiro (mesma regra: admin ou "financeiro"); chamada direta, como na Capacidade (988cc99)
+  // Fase 9 (B2/O1, sec/v15-ajustes portada à mão na rc2): sem Funcionários/Custo por hora a lista de funcionários chega vazia
+  // (RLS) => contagem, custo de pessoal e tudo o que depende dele (ponto de equilíbrio, meta pela margem, custo/hora da
+  // empresa) ficam "—", nunca 0. Convive com a regra "sem base" da G/H (equilibrioSemBase): permissão é verificada primeiro.
+  const verCustoPessoal = podeVerCustoPessoal(usuarioLogado);
   const produtosHook = useProdutos(autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading, { lerPreco: verPainelFinanceiro });
   const previsoesHook = usePrevisoes(
     autenticado && !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading,
@@ -711,6 +716,7 @@ export default function SittechApp() {
     await faturamentosHook.atualizarCamposMes(currentMonth, campos);
   }
   async function preencherComDadosAtuais() {
+    if (!verCustoPessoal) return; // nunca grava 0 por falta de permissão (B2/O1)
     await updateFatCampos({
       numFuncionarios: String(funcionariosAtivos.length),
       custoFuncionariosTotal: String(Math.round(totalCustoFuncionariosAtivos * 100) / 100),
@@ -1218,7 +1224,7 @@ export default function SittechApp() {
                 <div className="pxf-aviso"><AvisoPrecoOculto style={{ margin: 0 }} /></div>
                 <Secao titulo="Outros indicadores" campo="outros" id="pxf-inicio-outros">
                   <div className="pxf-indicadores">
-                    <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={funcionariosAtivos.length} />
+                    <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={verCustoPessoal ? funcionariosAtivos.length : "—"} />
                     <LinhaValor icone={<Package size={14} />} label="Produtos cadastrados" valor={produtosHook.produtos.filter((p) => p.ativo).length} />
                   </div>
                 </Secao>
@@ -1266,9 +1272,11 @@ export default function SittechApp() {
                     <Leitura
                       stat
                       label="Ponto de equilíbrio / mês"
-                      valor={equilibrioSemBase ? "—" : formatBRL(faturamentoBreakevenMensal)}
-                      tomSub={!equilibrioSemBase && dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "positive" : "neutral"}
-                      sub={equilibrioSemBase
+                      valor={!verCustoPessoal || equilibrioSemBase ? "—" : formatBRL(faturamentoBreakevenMensal)}
+                      tomSub={verCustoPessoal && !equilibrioSemBase && dadosMesAtual && dadosMesAtual.bruto >= faturamentoBreakevenMensal ? "positive" : "neutral"}
+                      sub={!verCustoPessoal
+                        ? "custo de funcionários oculto"
+                        : equilibrioSemBase
                         ? motivoEquilibrioSemBase
                         : dadosMesAtual
                         ? (dadosMesAtual.bruto >= faturamentoBreakevenMensal
@@ -1279,11 +1287,13 @@ export default function SittechApp() {
                     <Leitura
                       stat
                       label="Meta semanal"
-                      valor={metaSemanalUsaPrevisto || !metaInvalida ? formatBRL(metaSemanalFinal) : "—"}
+                      valor={metaSemanalUsaPrevisto || (!metaInvalida && verCustoPessoal) ? formatBRL(metaSemanalFinal) : "—"}
                       sub={metaSemanalUsaPrevisto ? "da previsão já lançada essa semana" : `pela margem de ${margemDesejada}%`}
                     />
                   </div>
                 </section>
+
+                {!verCustoPessoal && <div className="pxf-aviso"><AvisoPrecoOculto style={{ margin: 0 }} texto={AVISO_CUSTO_PESSOAL_OCULTO} /></div>}
 
                 {!dadosMesAtual && (
                   <p className="pxf-nota" data-f7="nota">Ainda não tem faturamento lançado pra {monthLabel(mesAtualReal)}. Lance na aba &quot;Faturamento mensal&quot; pra essa visão ficar completa.</p>
@@ -1319,9 +1329,10 @@ export default function SittechApp() {
                     <div className="pxf-linhas">
                       <LinhaValor icone={<ClipboardList size={14} />} label="Previsto" valor={semanaSemBase ? "—" : formatBRL(previstoSemanaHoje)} dica={semanaSemBase ? `Previsão semanal: ${motivoSemanaSemBase}` : "Previsão semanal lançada (quantidade × preço de venda)"} />
                       <LinhaValor icone={<TrendingUp size={14} />} label="Realizado" valor={semanaSemBase ? "—" : formatBRL(realizadoSemanaHoje)} dica={semanaSemBase ? `Realizado lançado na Previsão: ${motivoSemanaSemBase}` : "Realizado lançado na Previsão (quantidade × preço) — não é faturamento"} />
-                      <LinhaValor icone={<Scale size={14} />} label="Ponto de equilíbrio" valor={equilibrioSemBase ? "—" : formatBRL(faturamentoBreakevenSemanal)} destaque dica={equilibrioSemBase ? `Ponto de equilíbrio: ${motivoEquilibrioSemBase}` : "Custos atuais + imposto, por semana — mínimo sem prejuízo"} />
+                      <LinhaValor icone={<Scale size={14} />} label="Ponto de equilíbrio" valor={!verCustoPessoal || equilibrioSemBase ? "—" : formatBRL(faturamentoBreakevenSemanal)} destaque dica={!verCustoPessoal ? "Ponto de equilíbrio: custo de funcionários oculto para o seu perfil" : equilibrioSemBase ? `Ponto de equilíbrio: ${motivoEquilibrioSemBase}` : "Custos atuais + imposto, por semana — mínimo sem prejuízo"} />
                     </div>
-                    {equilibrioSemBase ? (
+                    {/* B2/O1: sem custo de pessoal não há conclusão ("já cobre"/"faltam") — nada é exibido no lugar do alerta */}
+                    {!verCustoPessoal ? null : equilibrioSemBase ? (
                       <p data-f7="alerta" data-ok="" className="pxf-alerta">Sem ponto de equilíbrio para comparar ({motivoEquilibrioSemBase}).</p>
                     ) : (
                     <p
@@ -1339,9 +1350,9 @@ export default function SittechApp() {
 
                 <Secao titulo="Outros indicadores" descricao="Cadastro atual (não depende do faturamento lançado)" campo="outros" id="pxf-inicio-outros">
                   <div className="pxf-indicadores">
-                    <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={funcionariosAtivos.length} />
-                    <LinhaValor icone={<DollarSign size={14} />} label="Custo total funcionários" valor={formatBRL(totalCustoFuncionariosAtivos)} />
-                    <LinhaValor icone={<Clock size={14} />} label="Custo/hora empresa" valor={custosCarregando ? "—" : temHorasProdutivas ? formatBRL(custoHoraEmpresa) : "—"} dica={custosCarregando ? "carregando…" : temHorasProdutivas ? undefined : "sem horas produtivas cadastradas (períodos, dias úteis ou funcionários ativos)"} />
+                    <LinhaValor icone={<Users size={14} />} label="Funcionários ativos" valor={verCustoPessoal ? funcionariosAtivos.length : "—"} />
+                    <LinhaValor icone={<DollarSign size={14} />} label="Custo total funcionários" valor={verCustoPessoal ? formatBRL(totalCustoFuncionariosAtivos) : "—"} />
+                    <LinhaValor icone={<Clock size={14} />} label="Custo/hora empresa" valor={!verCustoPessoal || custosCarregando ? "—" : temHorasProdutivas ? formatBRL(custoHoraEmpresa) : "—"} dica={!verCustoPessoal ? "custo de funcionários oculto para o seu perfil" : custosCarregando ? "carregando…" : temHorasProdutivas ? undefined : "sem horas produtivas cadastradas (períodos, dias úteis ou funcionários ativos)"} />
                     <LinhaValor icone={<Package size={14} />} label="Produtos cadastrados" valor={produtosHook.produtos.filter((p) => p.ativo).length} />
                     <LinhaValor icone={<Layers size={14} />} label="Custos fixos ativos" valor={formatBRL(totalFixo)} />
                   </div>
@@ -1831,7 +1842,10 @@ export default function SittechApp() {
                   id="pxf-fat-custos"
                 >
                   <div>
-                    <Button variant="secondary" size="sm" onClick={preencherComDadosAtuais} data-f7-preencher="">↺ Preencher com dados atuais do sistema</Button>
+                    {/* Fase 9 (B2/O1): sem ver o custo de pessoal o botão gravaria 0 funcionários e R$ 0 de custo no mês => desabilitado com explicação */}
+                    <Button variant="secondary" size="sm" onClick={preencherComDadosAtuais} data-f7-preencher="" disabled={!verCustoPessoal}
+                      title={verCustoPessoal ? undefined : "Indisponível para o seu perfil: o custo de funcionários não é visível e o mês ficaria com 0."}>↺ Preencher com dados atuais do sistema</Button>
+                    {!verCustoPessoal && <AvisoPrecoOculto texto="Preencher com dados atuais exige ver o custo de funcionários (permissão Funcionários ou Custo por hora); os campos abaixo continuam editáveis à mão" />}
                   </div>
                   <div className="pxf-form pxf-form--uma">
                     <div data-f7-campo="">

@@ -4,10 +4,8 @@
 // Mesmo markup, mesmos textos, mesmas classes e o mesmo clique/teclado de antes; nenhum cálculo aqui
 // (as linhas chegam prontas de calcularHistoricoSemanal).
 //
-// PONTO DE ENCAIXE (fix/previsao-historico-semanal, 17d1c3d — NÃO mesclada): aquela correção muda
-// useApontadoRealSemanas para devolver { mapas, falhas }. Ao integrá-la, a página troca UMA linha
-// (a chamada do hook) e passa `falhas` para cá; a regra de exibição da correção ("indisponível", nunca zero,
-// com a explicação no title) já está implementada abaixo e fica inerte enquanto `falhas` vier vazio.
+// Correção fix/previsao-historico-semanal (17d1c3d/c772a01) INTEGRADA na rc2: a página passa `falhas` (semanas cujo
+// apontado real não pôde ser carregado) e a célula mostra "indisponível", nunca zero, com a explicação no title.
 
 import { useEffect, useRef } from "react";
 import { weekLabel } from "@/lib/date";

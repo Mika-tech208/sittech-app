@@ -25,10 +25,10 @@ import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
-import { algumPrecoOculto } from "@/lib/precoVenda";
+import { algumPrecoOculto, AVISO_CUSTO_MARGEM_OCULTOS, podeVerCustoEMargem } from "@/lib/precoVenda";
 import { THEMES } from "@/lib/constants";
 import { useTema } from "@/hooks/useTema";
-import { podeVerPainelFinanceiro, temPermissao } from "@/lib/permissoes";
+import { temPermissao } from "@/lib/permissoes";
 import { formatBRL, toNumber, setModoPrivadoAtivo, corPorMargemPct, corPorLucroHora } from "@/lib/format";
 import { toISODate, mondayOf } from "@/lib/date";
 import { calcularPeriodosComDuracao, filtrarPeriodosValidos, calcularHorasPorDia } from "@/lib/calculations/periodos";
@@ -125,15 +125,18 @@ export default function ProdutosPage() {
   const metaSemanalFinal = metaSemanalUsaPrevisto ? resumoSemana.valorPrevisto : faturamentoSemanalNecessario;
 
   // ---- listagem ----
+  // Segurança 04/12: sem Financeiro + Custo por hora o custo chega incompleto (RLS) => custo/margem/lucro-hora ocultos
+  // e a lista fica na ordem carregada (a ordem por lucro/hora seria calculada com custo 0). Quem vê: sem mudança.
+  const verMargem = podeVerCustoEMargem(auth.usuarioLogado);
   // produto único com rotas entra na ordenação pelo lucro/hora da MELHOR rota (o roteiro inteiro em série não é um caminho real)
   const produtosOrdenados = useMemo(
-    () => ordenarProdutosPorLucroHora(produtos, (p) => {
+    () => !verMargem ? produtos : ordenarProdutosPorLucroHora(produtos, (p) => {
       const modelo = modelosCanonicos.find((m) => m.produtoCanonicoId === p.id);
       return modelo
         ? melhorLucroHora(margemPorRota(p, modelo, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao))
         : calcularMargemProduto(p, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao).lucroHora;
     }),
-    [produtos, modelosCanonicos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
+    [verMargem, produtos, modelosCanonicos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
   );
 
   // V15 (apresentação): algum produto veio sem preço (perfil sem autorização) => aviso no lugar dos valores e sem o
@@ -141,7 +144,8 @@ export default function ProdutosPage() {
   const precoOcultoNaLista = algumPrecoOculto(produtos);
   // Sem Financeiro (ex.: perfil só Produtos) os custos chegam vazios pela RLS: custo "R$ 0,00", margem 100% e lucro/hora
   // inflado seriam números falsos => custo, margem e lucro/hora "—" com o aviso (o valor recebido continua: V15 permite).
-  const verMargem = podeVerPainelFinanceiro(auth.usuarioLogado); // PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
+  // Fase 9 (rc2, sec/v15-ajustes integrada): a condição única desta tela é `verMargem` = podeVerCustoEMargem (admin ou
+  // Financeiro + Custo por hora), declarada acima junto da ordenação. Ausência de permissão não é zero.
   const custosOcultos = !verMargem;
   const semRentabilidade = precoOcultoNaLista || custosOcultos;
 
@@ -364,7 +368,7 @@ export default function ProdutosPage() {
               <EmptyState title="Nenhum produto cadastrado ainda." />
             ) : (
               <>
-                {semRentabilidade && <AvisoPrecoOculto style={{ margin: "0 0 10px" }} />}
+                {semRentabilidade && <AvisoPrecoOculto style={{ margin: "0 0 10px" }} texto={custosOcultos && !precoOcultoNaLista ? AVISO_CUSTO_MARGEM_OCULTOS : undefined} />}
                 <CabecalhoLista periodos={periodos} precoOculto={semRentabilidade} />
                 <div className="pxpr-lista">
                 {produtosOrdenados.map((p, i) => {
@@ -415,9 +419,9 @@ export default function ProdutosPage() {
                   );
                 })}
                 </div>
-                <p className="pxpr-rodape">
+                {verMargem && <p className="pxpr-rodape">
                   Valor recebido é cadastrado; custo, margem e lucro/hora são calculados a partir do fluxo de produção e do custo por hora — nenhum dos três é editável aqui.
-                </p>
+                </p>}
                 <p className="pxpr-legenda"><span><b aria-hidden="true">◆</b> margem ou lucro/hora em atenção</span><span><b aria-hidden="true">▼</b> negativo</span><span>M1…T3: meta de peças por período em cada etapa</span></p>
               </>
             )}

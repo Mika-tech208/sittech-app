@@ -9,6 +9,8 @@ export interface RotasDoProdutoProps {
   rotas: MargemRota[];
   maquinas: Pick<Maquina, "id" | "nome">[];
   formatarMoeda: (v: number) => string;
+  /** 04/12: perfil sem custo/margem (podeVerCustoEMargem) — não mostra "custo … · margem …%". */
+  ocultarValores?: boolean;
 }
 
 /** Máquinas das etapas presentes em TODAS as rotas (trecho comum), na ordem do fluxo. */
@@ -19,7 +21,7 @@ function maquinasComuns(rotas: MargemRota[], maquinas: Pick<Maquina, "id" | "nom
   return [...new Set(nomes)];
 }
 
-export default function RotasDoProduto({ rotas, maquinas, formatarMoeda }: RotasDoProdutoProps) {
+export default function RotasDoProduto({ rotas, maquinas, formatarMoeda, ocultarValores }: RotasDoProdutoProps) {
   const comuns = maquinasComuns(rotas, maquinas);
   const listaComuns = comuns.length <= 1 ? comuns.join("") : `${comuns.slice(0, -1).join(", ")} e ${comuns[comuns.length - 1]}`;
   return (
@@ -32,7 +34,7 @@ export default function RotasDoProduto({ rotas, maquinas, formatarMoeda }: Rotas
             const nomes = maquinas.filter((m) => (e.maquinasIds || []).includes(m.id)).map((m) => m.nome);
             return `${e.operacao}${nomes.length ? ` (${nomes.join(", ")})` : ""}`;
           }).join(" → ")}
-          {` · custo ${formatarMoeda(margem.custo)} · margem ${margem.margemPct.toFixed(0)}%`}
+          {ocultarValores ? "" : ` · custo ${formatarMoeda(margem.custo)} · margem ${margem.margemPct.toFixed(0)}%`}
         </p>
       ))}
       <p className="stx-prod-ref">

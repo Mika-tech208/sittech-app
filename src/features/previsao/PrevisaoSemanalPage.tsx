@@ -23,8 +23,8 @@ import TopBarActions from "@/components/shell/TopBarActions";
 import AccountModal from "@/components/shell/AccountModal";
 import AcessoNegado from "@/components/shell/AcessoNegado";
 import GlobalStyles from "@/components/shell/GlobalStyles";
-import { podeVerPainelFinanceiro, temPermissao } from "@/lib/permissoes";
-import { algumPrecoOculto, podeVerPrecoVenda } from "@/lib/precoVenda";
+import { temPermissao } from "@/lib/permissoes";
+import { algumPrecoOculto, AVISO_CUSTO_MARGEM_OCULTOS, podeVerCustoEMargem, podeVerPrecoVenda } from "@/lib/precoVenda";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 import { ConfirmarAcao } from "@/components/shared/ConfirmarAcao";
 import { THEMES } from "@/lib/constants";
@@ -39,7 +39,7 @@ import {
 } from "@/features/custo-hora/calculations";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
 import {
-  calcularAnaliseCapacidadeSemanal, calcularCapacidadeMaximaSemana, calcularObservacoesSetup,
+  calcularAnaliseCapacidadeSemanal, calcularCapacidadeMaximaSemana, calcularObservacoesSetup, prioridadeNeutra,
 } from "@/features/capacidade/calculations";
 import { uid } from "@/lib/id";
 import { type PrevItemFormState } from "@/features/previsao/components/ItensPrevistos";
@@ -129,6 +129,11 @@ export default function PrevisaoSemanalPage() {
     [funcionarios, fixedCosts, horasPorDiaCalc, diasUteis]
   );
   const getLucroHora = (produto: Produto) => calcularMargemProduto(produto, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao).lucroHora;
+  // Segurança 04/12 (sec/v15-ajustes, integrada na rc2): sem Financeiro + Custo por hora o custo chega incompleto (RLS): a
+  // sugestão de setup não ordena por "lucro/hora" (seria receita/hora rotulada de lucro) e a meta de faturamento (custos) fica
+  // oculta. Quem vê: sem mudança.
+  const verMargem = podeVerCustoEMargem(auth.usuarioLogado);
+  const prioridadeSetup = verMargem ? getLucroHora : prioridadeNeutra;
 
   // ---- semana em foco ----
   const [semanaAtual, setSemanaAtual] = useState(() => toISODate(mondayOf(new Date())));
@@ -241,17 +246,17 @@ export default function PrevisaoSemanalPage() {
   );
   const resumoProgramacaoPecasLegado = useMemo(() => calcularResumoProgramacaoPecasLegado(produtosProgramadosLegado), [produtosProgramadosLegado]);
   const observacoesSetup = useMemo(
-    () => (ehIndisponivel(analiseCapacidadeSemana) ? [] : calcularObservacoesSetup(analiseCapacidadeSemana, produtos, getLucroHora)),
-    [analiseCapacidadeSemana, produtos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
+    () => (ehIndisponivel(analiseCapacidadeSemana) ? [] : calcularObservacoesSetup(analiseCapacidadeSemana, produtos, prioridadeSetup)),
+    [verMargem, analiseCapacidadeSemana, produtos, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao]
   );
   // ---- V15 (integração 03/12, SÓ apresentação; motores, hooks e consultas intactos) ----
   // verPrecoTela: o perfil pode ver preço E nenhum produto/item da semana veio com preço oculto. Sem isso, os R$ derivados
   // do preço (simulação, Resultado da semana, colunas R$ do Histórico) ficam AUSENTES com o aviso — nunca "R$ 0,00" — e a
   // observação de setup não cita "maior lucro/hora" (o motor ordena com preço 0 ou, sem Financeiro, com custo 0; o texto é que some).
-  // verMargem: a Meta de faturamento usa custos (Financeiro); sem a permissão a RLS devolve custos vazios e a tela
-  // mostraria "R$ 0,00/mês" => bloco com o aviso (mesma regra do painel financeiro do Início: podeVerPainelFinanceiro).
+  // verMargem (declarado acima; Fase 9 rc2, sec/v15-ajustes integrada): podeVerCustoEMargem = admin ou Financeiro + Custo por
+  // hora. A Meta de faturamento usa custos; sem a permissão a RLS devolve custos incompletos e a tela mostraria "R$ 0,00/mês"
+  // => bloco com o aviso. Também tira "(maior lucro/hora)" da tela e do PDF (prioridade neutra).
   const verPrecoTela = podeVerPrecoVenda(auth.usuarioLogado) && !algumPrecoOculto(produtos) && !algumPrecoOculto(semanaAtualRec.itens);
-  const verMargem = podeVerPainelFinanceiro(auth.usuarioLogado); // PONTO DE ENCAIXE (sec/v15-ajustes): trocar por podeVerCustoEMargem(auth.usuarioLogado) — condição única desta tela
   const observacoesSetupTela = useMemo(
     () => (verPrecoTela && verMargem ? observacoesSetup : observacoesSetup.map((o) => ({ ...o, ordenados: o.ordenados.map((p) => ({ ...p, lucroHora: -Infinity })) }))),
     [observacoesSetup, verPrecoTela, verMargem]
@@ -573,7 +578,7 @@ export default function PrevisaoSemanalPage() {
                   <div className="pxpv-pdf">
                     <Button variant="secondary" icon={<FileDown size={16} aria-hidden="true" />} onClick={() => baixarProgramacaoSemanaPDF({
                       semanaAtual, semanaAtualRec, produtos, maquinas, periodosComDuracao, horasPorMaquinaSemana,
-                      duracaoMediaPeriodo, diasProdutivosSemana: diasProdutivos.length, equipeProdutivaCount, getLucroHora, modelosRotas,
+                      duracaoMediaPeriodo, diasProdutivosSemana: diasProdutivos.length, equipeProdutivaCount, getLucroHora: prioridadeSetup, modelosRotas, mostrarLucroHora: verMargem,
                     })}>Exportar PDF</Button>
                     <p className="pxpv-pdf__dica">Cmd/Ctrl+P → Salvar como PDF</p>
                   </div>
@@ -876,7 +881,7 @@ export default function PrevisaoSemanalPage() {
                 <h2 className="stx-prev-section-title">Meta de faturamento</h2>
               </div>
               {!verMargem ? (
-                <AvisoPrecoOculto />
+                <AvisoPrecoOculto texto={AVISO_CUSTO_MARGEM_OCULTOS} />
               ) : (<>
               <p className="stx-prev-ref pxpv-meta__ref">
                 Com os custos fixos e de funcionários de hoje ({formatBRL(custoTotalMensalAtual)}/mês) e 9% de imposto, quanto precisa faturar pra bater a margem desejada.
