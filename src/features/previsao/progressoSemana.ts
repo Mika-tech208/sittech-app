@@ -189,13 +189,16 @@ export function calcularHistoricoSemanal(previsoes: Previsao[], apontadoPorSeman
     const metodologia = metodologiaDaSemana(h.semanaInicio);
     if (metodologia === "legado") return { ...h, metodologia };
     const mapa = apontadoPorSemana.get(h.semanaInicio);
-    if (!mapa) return { semanaInicio: h.semanaInicio, metodologia, previsto: h.previsto, realizado: null, pct: null };
     const itens = itensDaSemana.get(h.semanaInicio) ?? [];
+    // previsto = ORIGINAL (o que havia sido previsto); % sobre o previsto OPERACIONAL (o saldo cancelado de produto encerrado não é obrigação)
+    // O previsto original só depende dos itens: vale também enquanto o apontado real carrega ou quando a consulta falhou
+    // (antes, nesse caso, a semana com produto encerrado mostrava outro "Previsto" até o apontado chegar).
+    const previstoOriginal = itens.reduce((t, it) => t + previstoOriginalDoItem(it) * it.valorUnitario, 0);
+    const previsto = itens.some(itemEncerrado) ? previstoOriginal : h.previsto;
+    if (!mapa) return { semanaInicio: h.semanaInicio, metodologia, previsto, realizado: null, pct: null };
     const alocado = alocarApontado(itens, mapa);
     const realizado = itens.reduce((t, it) => t + (alocado.get(it.id) ?? 0) * it.valorUnitario, 0);
-    // previsto = ORIGINAL (o que havia sido previsto); % sobre o previsto OPERACIONAL (o saldo cancelado de produto encerrado não é obrigação)
-    const previstoOriginal = itens.reduce((t, it) => t + previstoOriginalDoItem(it) * it.valorUnitario, 0);
     const previstoOperacional = itens.reduce((t, it) => t + (previstoOperacionalDoItem(it, alocado.get(it.id) ?? 0) ?? 0) * it.valorUnitario, 0);
-    return { semanaInicio: h.semanaInicio, metodologia, previsto: itens.some(itemEncerrado) ? previstoOriginal : h.previsto, realizado, pct: previstoOperacional > 0 ? (realizado / previstoOperacional) * 100 : null };
+    return { semanaInicio: h.semanaInicio, metodologia, previsto, realizado, pct: previstoOperacional > 0 ? (realizado / previstoOperacional) * 100 : null };
   });
 }

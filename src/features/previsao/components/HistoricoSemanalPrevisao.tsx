@@ -25,7 +25,7 @@ export interface HistoricoSemanalPrevisaoProps {
   verPrecoTela: boolean;
   onSelecionarSemana: (semanaInicio: string) => void;
   formatBRL: (v: number) => string;
-  /** semanas cujo apontado real não pôde ser carregado (vem da correção 17d1c3d; até lá, vazio) */
+  /** semanas cujo apontado real não pôde ser carregado (correção 17d1c3d/c772a01, integrada na rc2) */
   falhas?: ReadonlySet<string>;
 }
 

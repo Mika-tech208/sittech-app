@@ -159,10 +159,7 @@ export default function PrevisaoSemanalPage() {
   // e só consulta apontado real das semanas em vigência. ----
   const metodologia = metodologiaDaSemana(semanaAtual);
   const semanasHistorico = useMemo(() => previsoes.filter((p) => p.itens.length > 0 && metodologiaDaSemana(p.semanaInicio) === "apontado_real").map((p) => p.semanaInicio), [previsoes]);
-  // PONTO DE ENCAIXE (fix/previsao-historico-semanal, 17d1c3d — não mesclada): esta é a ÚNICA chamada do hook na tela. Com a correção,
-  // trocar por `const { mapas: apontadoHistorico, falhas: falhasHistorico } = useApontadoRealSemanas(...)` e passar
-  // `falhas={falhasHistorico}` ao <HistoricoSemanalPrevisao> (a exibição "indisponível" já está lá, inerte até então).
-  const apontadoHistorico = useApontadoRealSemanas(!!auth.autenticado, semanasHistorico);
+  const { mapas: apontadoHistorico, falhas: falhasHistorico } = useApontadoRealSemanas(!!auth.autenticado, semanasHistorico);
   const historicoSemanas = useMemo(() => calcularHistoricoSemanal(previsoes, apontadoHistorico), [previsoes, apontadoHistorico]);
 
   // Realizado manual da semana (metodologia histórica): Itens realizados da própria Previsão, somados por produto_id.
@@ -1025,6 +1022,7 @@ export default function PrevisaoSemanalPage() {
               verPrecoTela={verPrecoTela}
               onSelecionarSemana={setSemanaAtual}
               formatBRL={formatBRL}
+              falhas={falhasHistorico}
             />
           </section>
           </aside>
