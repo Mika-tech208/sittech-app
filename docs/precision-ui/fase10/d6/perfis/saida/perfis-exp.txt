@@ -1,0 +1,26 @@
+# exp: perfis × admin (15 semanas × fatores 1,2,3,5 = 60 casos por variante; 5 ordens físicas)
+perfil | acessa Capacidade | vê preço | dados lidos (func/custos fixos/produtos c/ preço) | ordem lucro/h = admin | variante | casos ≠ admin (base) | semanas ≠ admin | casos instáveis nas 5 ordens | Previsão ≠ admin (análise/capMax/observ.) | rotas ≠ admin
+admin | sim | sim | 17/14/20 | sim | tela | 0 | 0 | 0 | 0/0/0 | 0
+admin | sim | sim | 17/14/20 | sim | servidor | 0 | 0 | 0 | 0/0/0 | 0
+admin | sim | sim | 17/14/20 | sim | servidorTodos | 0 | 0 | 0 | 0/0/0 | 0
+capac-fin-custohora | sim | sim | 17/14/20 | sim | tela | 0 | 0 | 0 | 0/0/0 | 0
+capac-fin-custohora | sim | sim | 17/14/20 | sim | servidor | 0 | 0 | 0 | 0/0/0 | 0
+capac-fin-custohora | sim | sim | 17/14/20 | sim | servidorTodos | 0 | 0 | 0 | 0/0/0 | 0
+capac-financeiro | sim | sim | 0/14/20 | sim | tela | 0 | 0 | 0 | 0/0/0 | 0
+capac-financeiro | sim | sim | 0/14/20 | sim | servidor | 0 | 0 | 0 | 0/0/0 | 0
+capac-financeiro | sim | sim | 0/14/20 | sim | servidorTodos | 0 | 0 | 0 | 0/0/0 | 0
+capac-previsao | sim | sim | 0/0/20 | sim | tela | 0 | 0 | 0 | 0/0/0 | 0
+capac-previsao | sim | sim | 0/0/20 | sim | servidor | 0 | 0 | 0 | 0/0/0 | 0
+capac-previsao | sim | sim | 0/0/20 | sim | servidorTodos | 0 | 0 | 0 | 0/0/0 | 0
+operador | não | não | 0/0/0 | NÃO | tela | 23 | 6 | 0 | 0/0/10 | 0
+operador | não | não | 0/0/0 | NÃO | servidor | 0 | 0 | 0 | 0/0/10 | 0
+operador | não | não | 0/0/0 | NÃO | servidorTodos | 0 | 0 | 0 | 0/0/10 | 0
+so-capacidade | sim | não | 0/0/0 | NÃO | tela | 23 | 6 | 0 | 0/0/10 | 0
+so-capacidade | sim | não | 0/0/0 | NÃO | servidor | 0 | 0 | 0 | 0/0/10 | 0
+so-capacidade | sim | não | 0/0/0 | NÃO | servidorTodos | 0 | 0 | 0 | 0/0/10 | 0
+so-financeiro | não | sim | 0/14/20 | sim | tela | 0 | 0 | 0 | 0/0/0 | 0
+so-financeiro | não | sim | 0/14/20 | sim | servidor | 0 | 0 | 0 | 0/0/0 | 0
+so-financeiro | não | sim | 0/14/20 | sim | servidorTodos | 0 | 0 | 0 | 0/0/0 | 0
+so-previsao | não | sim | 0/0/20 | sim | tela | 0 | 0 | 0 | 0/0/0 | 0
+so-previsao | não | sim | 0/0/20 | sim | servidor | 0 | 0 | 0 | 0/0/0 | 0
+so-previsao | não | sim | 0/0/20 | sim | servidorTodos | 0 | 0 | 0 | 0/0/0 | 0

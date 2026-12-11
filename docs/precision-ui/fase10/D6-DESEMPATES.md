@@ -253,3 +253,122 @@ Não foram alterados: fórmulas, pesos, lucro/hora, OEE, conceito de produção 
 ## 10. GO / NO-GO
 - **GO** para aprovar o princípio "toda leitura de motor tem ordem total + desempate por identificador" e o critério A para a Capacidade sem preço.
 - **NO-GO** para integrar sem uma branch de integração própria, homologação de tela e autorização explícita. A migration P7 só antes de religar a Escala automática.
+
+---
+
+## 11. Capacidade instável para quem não vê preço: por quê, e dá para igualar ao admin? (11/12)
+
+Pedido: antes de aprovar o critério A em definitivo, entender se a permissão financeira muda o **resultado operacional** da Capacidade. A investigação também avalia se o servidor pode priorizar sem mandar valores ao navegador. Tudo foi feito em cópias locais (`sittech_f10_desemp_*`, apagadas no fim), e `sittech_isolado` não foi alterada. Nada foi feito em PROD, DEV ou Preview, e não houve push.
+
+### 11.1 Resposta curta
+
+- **Hoje existe a situação B**: para quem não vê preço, o **resultado operacional muda**. Muda quanto cada produto recebe, o déficit e o uso das máquinas. Não é só o R$ que fica oculto.
+- **Causa única: a ordem de prioridade da alocação.** As quantidades possíveis (capacidade máxima), a análise de carga, os gargalos por produto e as rotas alternativas **não** dependem da permissão: deram iguais ao admin em todos os perfis.
+- **Isso foi decidido de propósito na V15** (commit `f7e8031`, 03/12; `seguranca/v15-front.md` §6.2):
+  - antes, sem preço, a ordenação usava lucro/hora calculado com preço 0, o que na prática era "menor custo primeiro";
+  - a V15 trocou isso pela "ordem dos itens da previsão" para **não revelar a rentabilidade relativa**;
+  - o próprio documento registrou: "As quantidades alocadas para esses perfis passam a seguir a ordem da previsão. **Precisa de aprovação.**";
+  - a inferência pelas quantidades ficou como **risco aceito** (`v15-publicacao-resultados.md` §7).
+- **A instabilidade** (o resultado mudar sozinho) vinha da ordem do banco. O D6 (critério A) resolve isso: o resultado fica **estável**, mas continua **diferente do admin**.
+- **Dá para ter o mesmo resultado do admin sem mandar valores ao navegador.** O servidor calcula a prioridade. Protótipo: 0 diferenças contra o admin e 0 instabilidade, em 15 semanas × 4 cargas × 5 ordens. O custo é revelar **mais** sobre a rentabilidade relativa (§11.5).
+
+### 11.2 Como cada permissão entra no cálculo (código da main `f10e322`)
+
+| Peça | Depende da permissão? | Como |
+|---|---|---|
+| Ordem de prioridade da alocação | **Sim** | `CapacidadeSemanalPage`: `verPreco ? getLucroHora : prioridadeNeutra`; `verPreco = podeVerPrecoVenda` (admin, `financeiro`, `produtos` ou `previsao`) |
+| Alocação, déficit, uso por operação | **Sim, por causa da ordem** | A alocação é gulosa: quem vem primeiro consome a máquina |
+| Lucro/hora de quem vê preço | Em tese sim | O preço vem das views V15. Os salários só chegam com `funcionarios`/`custo_hora` e os custos fixos só com `financeiro`/`custo_hora` (RLS). Ver o achado em §11.3 |
+| Capacidade máxima, análise de carga, máquina limitante | Não | Não usam preço nem prioridade |
+| Rotas alternativas (produto único) | Não | `capacidadeProdutoUnico` não usa preço. A alocação fica "indisponível" para todos nas semanas 09/11, 16/11 e 30/11 |
+| Escala (servidor) | Não | Roda como service_role e só tira os valores da resposta (`semValoresDeVenda`) |
+
+### 11.3 Comparação por perfil (números reais)
+
+**Como foi medido:**
+- Cópia de `sittech_isolado` com as etapas 1–3, a V15-1 e a V15-4 (o mesmo estado de PROD desde 04/12) e 8 usuários sintéticos (`@e2e.invalid`, só nas cópias).
+- Os **mesmos hooks da tela** rodaram com o JWT `authenticated` de cada usuário, ou seja, com a RLS e as views de preço reais. A prioridade foi escolhida como a tela escolhe.
+- 15 semanas (24/08 a 30/11) × cargas ×1, ×2, ×3 e ×5 = 60 casos por perfil, em 5 ordens físicas do banco (original + 4 embaralhadas).
+- Resultado operacional comparado = quantidade alocada, déficit e gargalo por produto, mais o uso por operação.
+- Scripts: `d6/perfis/`. Saídas: `d6/perfis/saida/` (só contagens e hashes).
+
+| Perfil | Abre a Capacidade? | Vê preço? | Dados que recebe (func./custos fixos/preços) | Hoje (main): casos ≠ admin · instáveis | Com D6 (critério A) | Com prioridade no servidor |
+|---|---|---|---|---|---|---|
+| Administrador | sim | sim | 17/14/20 | referência · 0 | 0 · 0 | 0 · 0 |
+| Capacidade + Financeiro + Custo/hora | sim | sim | 17/14/20 | 0 · 0 | 0 · 0 | 0 · 0 |
+| Capacidade + Financeiro | sim | sim | 0/14/20 | 0 · 0 | 0 · 0 | 0 · 0 |
+| Capacidade + Previsão | sim | sim | 0/0/20 | 0 · 0 | 0 · 0 | 0 · 0 |
+| **Só Capacidade** | sim | **não** | 0/0/0 | **19 (5 semanas) · 32 instáveis** | **23 (6 semanas) · 0 instáveis** | **0 · 0** |
+| Só Financeiro | não (sem a tela) | sim | 0/14/20 | — | — | — |
+| Só Previsão | não (sem a tela) | sim | 0/0/20 | a Previsão (análise, capacidade máxima, rotas) dá igual ao admin | igual | igual |
+| Operador (apontamento etc.) | não (sem a tela) | não | 0/0/0 | — (se tivesse a tela, seria igual ao "só Capacidade") | — | — |
+| Produtos com rotas alternativas | todos os perfis | — | — | iguais ao admin em todos os perfis e ordens | iguais | iguais |
+
+Como ler a tabela:
+- **Só o perfil sem preço diverge do admin.** Na main ele ainda oscila entre as ordens. Com o D6 ele fica estável, mas diferente do admin em 6 das 12 semanas com alocação.
+- **Achado:** os perfis que veem o preço sem ver os salários (Capacidade+Financeiro, Capacidade+Previsão) calculam um lucro/hora **diferente** do admin, porque o custo vem incompleto. Ainda assim, **a ordem dos produtos coincidiu com a do admin** nos dados de hoje: o custo/hora das operações é parecido, então tirar o custo desloca todos quase igualmente. É coincidência dos dados, não garantia. A prioridade no servidor (variante "todos") também elimina esse risco: 0 diferenças para todos os perfis.
+- A main e o D6 diferem do admin em semanas diferentes (5 contra 6) porque a "ordem da previsão" muda de uma para o outro. Nenhuma das duas é a do admin.
+
+### 11.4 Prioridade no servidor: protótipo
+
+- **Branch:** `exp/capacidade-prioridade-servidor`, commit `0d00d21` (sobre `exp/desempate-motores`), worktree `.worktrees/exp-prio-servidor`. É só local e **não deve ser publicada**.
+- **Rota nova `POST /api/capacidade/prioridade`:**
+  - exige a permissão `capacidade`;
+  - lê a previsão **salva** da semana como service_role;
+  - calcula o lucro/hora com os mesmos dados e a mesma fórmula da tela do admin;
+  - devolve **só** `ordem: [produto_id…]`, sem preço, custo, margem ou lucro/hora;
+  - empate: `produto_id`;
+  - o navegador não escolhe os produtos comparados, então não dá para pedir a ordem de dois produtos quaisquer.
+- **Tela:** só para quem não vê preço, a ordem do servidor substitui a `prioridadeNeutra`. Enquanto a ordem não chega, ou se a rota falhar, a tela usa a ordem neutra de hoje. Quem vê preço: nada muda.
+- **Não muda:**
+  - a prioridade por lucro/hora, a regra gulosa e o motor da Escala;
+  - `produtos.prioridade` (não é usada);
+  - nenhum rateio proporcional foi introduzido.
+- **Verificação:**
+  - 3 testes novos;
+  - Capacidade: 80/80 testes;
+  - `tsc`: 0 erros;
+  - eslint: 0 erros. O único aviso já existia na main;
+  - a saída do harness neste worktree é idêntica à da `exp/desempate-motores` (mesmo SHA nas 5 ordens).
+- **Não feito:** `next build`, tela no navegador, e2e. O tempo da rota foi medido só em uso local.
+
+### 11.5 Quanto se pode deduzir da rentabilidade (inferência indireta)
+
+Medição nas 12 semanas com alocação (12 produtos distintos, 66 pares possíveis). O teste rodou o motor com **todas** as ordens possíveis dos itens e contou quantas reproduzem exatamente a alocação do admin.
+
+| O que o perfil sem preço recebe | O que dá para deduzir |
+|---|---|
+| Hoje / D6 (ordem neutra) | Nada sobre a rentabilidade: a ordem não depende do preço |
+| **Só as quantidades** iguais às do admin (o servidor calcula a alocação inteira e devolve só peças, déficit e uso) | 12 dos 66 pares "A rende mais que B" (18%), cerca de 11 bits em 12 semanas. Em 3 semanas, nada (todas as 120 ordens dão o mesmo resultado) |
+| **A ordem** (protótipo atual) | 55 dos 66 pares (83%) com transitividade, cerca de 84 bits. Na prática, quase o ranking inteiro de rentabilidade dos produtos da semana |
+
+Pontos importantes:
+- Nenhuma opção revela **valores** (R$, margem, lucro/hora). Só a posição relativa.
+- Sem `previsao`, o perfil não consegue montar previsões de teste para "sondar" a ordem. A rota só usa a previsão salva.
+- A Escala já expõe o mesmo tipo de informação pelas quantidades (risco aceito O3 da V15).
+
+### 11.6 Opções
+
+| Opção | Resultado do perfil sem preço | Estável? | O que revela | Esforço |
+|---|---|---|---|---|
+| A1. D6 critério A (aprovado como experimental) | **Diferente** do admin (situação B, como a V15 decidiu) | sim | nada | pronto |
+| A2. Servidor devolve a ordem (protótipo) | **igual** ao admin | sim | ~83% do ranking | pequeno (pronto em protótipo) |
+| **A3. Servidor calcula a alocação e devolve só as quantidades**; a tabela aparece por código ou nome do produto | **igual** ao admin | sim | ~18% dos pares, sem valores | médio: a rota precisa montar no servidor as mesmas entradas da tela (máquinas, indisponíveis, dias produtivos) |
+
+### 11.7 Recomendação
+
+**A3: o servidor calcula a alocação e devolve só as quantidades.**
+
+- **Por quê:**
+  - é a única opção que dá ao perfil "só Capacidade" **o mesmo plano do admin** e **estável**;
+  - não manda preço, custo, margem, lucro/hora nem a ordem ao navegador;
+  - revela pouco: cerca de 1 em cada 5 comparações, contra 4 em 5 se a ordem fosse enviada;
+  - é o mesmo nível que a Escala já revela hoje.
+- **Até lá:** manter o **D6 critério A** (estável) e deixar escrito na tela que, sem preço, a alocação segue "a ordem da previsão" (já está assim).
+- **Decisão do Mikael:**
+  1. Aceitar que o perfil sem preço veja o **mesmo plano** do admin, com a inferência de §11.5. Isso revisa o que a V15 decidiu em 03/12.
+  2. Se sim, autorizar a implementação de A3 numa branch própria, com teste de tela.
+- **Hoje em PROD:** 0 contas "só Capacidade". O impacto real agora é nulo; a decisão vale para quando esse perfil existir.
+- **Riscos:**
+  - A2/A3 acrescentam uma chamada de rede à tela. Se ela falhar, a tela volta à ordem neutra, ou seja, ao comportamento de hoje.
+  - Os perfis que veem preço sem ver salário coincidem com o admin só por causa dos dados atuais (§11.3).
