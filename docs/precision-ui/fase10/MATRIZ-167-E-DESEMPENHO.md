@@ -73,7 +73,15 @@ Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `
   - ambiente isolado local;
   - uma conta controlada, apagada no fim;
   - zero contato com PROD.
-- **A criação no DEV via Preview `homolog/precision-ui` NÃO foi feita.** Abrir conta num ambiente hospedado, e digitar nele a senha de teste, exige que o próprio usuário autorize isso diretamente, nomeando o endereço. Uma interpretação repassada por outro agente não basta. Para fechar a D20 com o GoTrue real, o usuário precisa confirmar diretamente o endereço do Preview e a conta `@homologacao.sittech.test`. Também é possível que uma pessoa faça as 5 verificações, que estão listadas acima.
+- **Atualização 11/12 (noite) — D20 com o Auth real, autorizada por escrito pelo Mikael:** uma conta controlada `d20-teste@homologacao.sittech.test` (só permissão Previsão) criada pela tela de Usuários no Preview de homologação (banco DEV). Resultados:
+  - cadastro pela tela OK; auditoria "Criou usuário";
+  - login real OK; Previsão abre; Produtos, Custo por hora e Capacidade mostram "Acesso restrito";
+  - API de administração chamada com o token desse usuário: **403** (bloqueio real, não só visual);
+  - redefinir senha pelo admin: auditoria "Redefiniu senha"; senha antiga recusada ("E-mail ou senha incorretos"), nova aceita;
+  - desativar: marcado "Inativo", auditoria "Desativou usuário"; a sessão aberta foi derrubada ao recarregar;
+  - remoção no fim (DEV, 1 transação): perfil, permissões e conta de autenticação apagados; 0 identidades, 0 tokens, 0 sessões órfãs. Ficaram só as 3 linhas de auditoria (registro legítimo e imutável do teste);
+  - nenhum e-mail enviado (a criação usa confirmação automática, a redefinição é direta).
+  - Observação de UX (sem mudança): ao entrar com conta desativada, a mensagem é "Não encontramos um perfil vinculado a essa conta." — correta no efeito, pouco clara no texto.
 
 ### 1.3 B26
 Fica resolvido pelo R2 (aprovado; aplicação prevista para 15/12, a coordenação avisa). Retestar assim que o R2 for aplicado: o perfil só Histórico não deve ver "Custo ocioso" em Paradas (hoje vê, por exemplo, 1 valor na semana de teste).
@@ -423,7 +431,7 @@ Cada uma exige revisão visual e decisão. Nenhuma muda regra de negócio.
 
 ## 6. O que NÃO foi executado
 - Validação física em tablet: E15, D34 e L08.
-- D20 com o GoTrue real no DEV: precisa de confirmação direta do usuário (a fase era "nada em DEV"). O teste local usou o Auth emulado (§1.2).
+- D20 com o GoTrue real: feito em 11/12 à noite no Preview de homologação (§1.2).
 - B26: retestar depois que o R2 for aplicado.
 - Medição com o banco de volume (+4 %): não repetida. As chamadas de dados são idênticas entre as versões.
 - React Profiler por componente: medido só o total de renderizações (commits) por tela.
