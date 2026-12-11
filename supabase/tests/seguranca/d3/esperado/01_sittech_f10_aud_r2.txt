@@ -5,12 +5,6 @@ PASS: pré: comum/comum2 têm EXATAMENTE as chaves dos 2 operadores de PROD
 PASS: pré: banco no estado de PROD (V15-4 aplicada, UPDATE direto aberto, fechamento físico desligado = modo manual)
 R2_APLICADA|true
 PASS: pré: apontamento antigo (>= 20 dias), 2 apontamentos de 05/11 (data liberada), uma parada e uma ocorrência escolhidos
-trigger "trg_apontamento_historico_ref" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_registro_versoes" for relation "public.apontamento_paradas" does not exist, skipping
-trigger "trg_registro_versoes_exclusao" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_apontamento_historico_imutavel" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_apontamento_historico_imutavel_trunc" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_registro_versoes_imutavel_trunc" for relation "public.registro_versoes" does not exist, skipping
 AUD|ALTERACAO|apontamentos_producao|REGULARIZACAO_HISTORICA|papel=admin|motivo=true|aut=REGULARIZACAO_DATA_LIBERADA|periodo=true|1
 AUD|ALTERACAO|apontamentos_producao|RPC:editar_apontamento_producao|papel=admin|motivo=true|aut=REABERTURA|periodo=true|1
 AUD|ALTERACAO|apontamentos_producao|RPC:editar_apontamento_producao|papel=usuario|motivo=true|aut=-|periodo=true|1
@@ -158,7 +152,7 @@ FLUXO|F10b perfil só Apontamento tenta encerrar|so_apont|A=ok|<nulo>|encerrada=
 FLUXO|F11 admin unifica funcionário|admin|A=ok|true|unificacao|B=ok|true|unificacao
 FLUXO|F11a simulação da unificação (pode executar)|admin|A=ok|true|[][]|B=ok|true|[][]
 FLUXO|F12 fechamento simplificado (flag desligada em PROD)|comum2|A=ERRO[P0001]: APONTAMENTO_SIMPLIFICADO_DESLIGADO: o apontamento simplificado não está ativo|B=ERRO[P0001]: APONTAMENTO_SIMPLIFICADO_DESLIGADO: o apontamento simplificado não está ativo
-FLUXO|F13a service_role: escala_sombra_apontamentos|service_role|A=0990755b85b283e5e1faf77582ccecd9|B=0990755b85b283e5e1faf77582ccecd9
+FLUXO|F13a service_role: escala_sombra_apontamentos|service_role|A=<md5 do dia>|B=<mesmo md5>
 FLUXO|F13b service_role: escala_fechamento_paradas|service_role|A=cd37167b6b7e1e82e60ffb5e3e6d2e04|B=cd37167b6b7e1e82e60ffb5e3e6d2e04
 FLUXO|F13c service_role: wip_producao_boas|service_role|A=d41d8cd98f00b204e9800998ecf8427e|B=d41d8cd98f00b204e9800998ecf8427e
 FLUXO|F13d service_role: escala_apontamento_em (lê o histórico)|service_role|A=1c1056b410eda255a7c0a4fcdbd460ad|B=1c1056b410eda255a7c0a4fcdbd460ad

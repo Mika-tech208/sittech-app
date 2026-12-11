@@ -1,17 +1,5 @@
 PASS: pré: perfis reais admin/comum/comum2 encontrados no backup
-trigger "trg_apontamento_historico_ref" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_registro_versoes" for relation "public.apontamento_paradas" does not exist, skipping
-trigger "trg_registro_versoes_exclusao" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_apontamento_historico_imutavel" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_apontamento_historico_imutavel_trunc" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_registro_versoes_imutavel_trunc" for relation "public.registro_versoes" does not exist, skipping
 PASS: (a) R2 aplica depois da D3 (pré-condições da R2 satisfeitas)
 PASS: (c) reverter a D3 com a R2 aplicada e depois a R2 devolve o catálogo de PROD (2095 itens)
-trigger "trg_apontamento_historico_ref" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_registro_versoes" for relation "public.apontamento_paradas" does not exist, skipping
-trigger "trg_registro_versoes_exclusao" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_apontamento_historico_imutavel" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_apontamento_historico_imutavel_trunc" for relation "public.apontamento_producao_historico" does not exist, skipping
-trigger "trg_registro_versoes_imutavel_trunc" for relation "public.registro_versoes" does not exist, skipping
 PASS: (b) R2 depois D3 = D3 depois R2: catálogo final idêntico nas duas ordens
 PASS: (c2) reverter a D3 sobre a R2 deixa exatamente o catálogo "só R2"

@@ -38,10 +38,15 @@ alter table public.apontamento_regularizacao_historica alter column txid drop de
 drop index if exists public.idx_registro_versoes_txid;
 drop index if exists public.idx_apontamento_producao_historico_txid;
 drop index if exists public.idx_apontamento_regularizacao_historica_txid;
--- a constraint volta à lista original só se não houver versões das tabelas novas (senão fica a ampliada, inofensiva)
+-- a constraint volta à lista original. Se já houver versões das tabelas novas (paradas / exclusão de histórico gravadas
+-- enquanto a D3 esteve no ar), ela volta como NOT VALID: as linhas da trilha ficam intactas e as gravações novas seguem a
+-- regra original. Sem essas linhas, volta idêntica à de antes (validada).
 do $$ begin
-  if not exists (select 1 from public.registro_versoes where tabela in ('apontamento_paradas', 'apontamento_producao_historico')) then
-    alter table public.registro_versoes drop constraint registro_versoes_tabela_check;
+  alter table public.registro_versoes drop constraint registro_versoes_tabela_check;
+  if exists (select 1 from public.registro_versoes where tabela in ('apontamento_paradas', 'apontamento_producao_historico')) then
+    alter table public.registro_versoes add constraint registro_versoes_tabela_check
+      check (tabela = any (array['apontamentos_producao','ausencias_funcionarios','previsao_equipe_semana','previsao_dias_produtivos'])) not valid;
+  else
     alter table public.registro_versoes add constraint registro_versoes_tabela_check
       check (tabela = any (array['apontamentos_producao','ausencias_funcionarios','previsao_equipe_semana','previsao_dias_produtivos']));
   end if;
@@ -80,3 +85,6 @@ grant insert, update, delete on public.apontamentos_producao to authenticated;
 grant insert, update, delete on public.apontamento_paradas to authenticated;
 grant insert, update, delete on public.ocorrencias_maquina to authenticated;
 grant insert on public.apontamento_producao_historico to authenticated;
+
+-- PostgREST: recarrega o cache de funções na hora do COMMIT (volta a assinatura de 1 argumento)
+notify pgrst, 'reload schema';

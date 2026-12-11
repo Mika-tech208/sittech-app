@@ -1,0 +1,47 @@
+PASS: pré: perfis reais admin/comum/comum2 encontrados no backup
+PASS: pré-seg: 17 perfis de teste montados (7 da linha de base + estranho + 9 sintéticos)
+PASS: pré-V15: máquina/produto/data/operador/motivo escolhidos
+R2_APLICADA|false
+HIST_ANTIGO|192|sem_vinculo=100
+PASS: APLICAR: catálogo mudou (D3 no ar)
+PASS: APLICAR: histórico antigo SEM vínculo inventado (apontamento_ref e txid nulos nas 192 linhas antigas)
+PASS: APLICAR: trilha antiga sem origem/txid inventados
+PASS: APLICAR: nenhuma linha criada ou apagada pela migration (6 tabelas)
+GRAVA|comum2|/rpc/editar_apontamento_producao|ok|<id>
+GRAVA|comum|/rpc/registrar_apontamento_producao_retroativo|ok|<id>
+GRAVA|admin|/rpc/regularizar_apontamento_historico|ok|ALTERADO
+GRAVA|comum|/rpc/abrir_ocorrencia_maquina|ok|<id>
+GRAVA|comum|/rpc/encerrar_ocorrencia_maquina|ok|<id>
+GRAVA|admin|/rpc/excluir_apontamento_producao|ok|
+PASS: COM D3: histórico novo gravado (3 linhas), exclusão com motivo e vínculo preservado
+PASS: COM D3: trilha com origem gravada (6 versões; paradas incluídas)
+AUD_COM_D3|ALTERACAO|apontamentos_producao|REGULARIZACAO_HISTORICA|motivo=true=1; ALTERACAO|apontamentos_producao|RPC:editar_apontamento_producao|motivo=true=1; EXCLUSAO|apontamento_paradas|RPC:excluir_apontamento_producao|motivo=true=1; EXCLUSAO|apontamentos_producao|RPC:excluir_apontamento_producao|motivo=true=1; INCLUSAO|apontamento_paradas|RPC:registrar_apontamento_producao_retroativo|motivo=false=1; INCLUSAO|apontamentos_producao|RPC:registrar_apontamento_producao_retroativo|motivo=false=1
+DIF_REVERSAO|+CON|registro_versoes|registro_versoes_tabela_check|df6084d90dfadf6801b2c4cbc315b451
+DIF_REVERSAO|-CON|registro_versoes|registro_versoes_tabela_check|3c336a05551a39f89dfd1ffcb1958940
+PASS: REVERTER: catálogo = o de antes da D3 (2095 itens); única diferença aceita: constraint da trilha NOT VALID
+PASS: REVERTER: constraint volta à lista ORIGINAL (NOT VALID só para manter as linhas de paradas gravadas com a D3)
+PASS: REVERTER: NENHUM dado perdido ou alterado (6 tabelas, linhas inteiras, inclusive a trilha e o histórico gravados com a D3)
+PASS: REVERTER: motivo e vínculo das linhas gravadas com a D3 continuam lá
+GRAVA|comum2|/rpc/editar_apontamento_producao|ok|<id>
+GRAVA|comum|/rpc/registrar_apontamento_producao_retroativo|ok|<id>
+GRAVA|admin|/rpc/excluir_apontamento_producao|ok|
+PASS: REVERTIDO: permissões de hoje de volta (UPDATE direto aberto como hoje)
+column "txid" of relation "registro_versoes" already exists, skipping
+column "origem" of relation "registro_versoes" already exists, skipping
+column "ator_papel" of relation "registro_versoes" already exists, skipping
+column "ator_chaves" of relation "registro_versoes" already exists, skipping
+column "autorizacao" of relation "registro_versoes" already exists, skipping
+column "txid" of relation "apontamento_producao_historico" already exists, skipping
+column "txid" of relation "apontamento_regularizacao_historica" already exists, skipping
+column "apontamento_ref" of relation "apontamento_producao_historico" already exists, skipping
+PASS: REAPLICAR: catálogo idêntico ao da 1ª aplicação (2126 itens)
+PASS: REAPLICAR: NENHUM dado perdido ou alterado (6 tabelas)
+PASS: REAPLICAR: a view volta a mostrar a exclusão gravada na 1ª aplicação, com o motivo
+PASS: REAPLICAR: histórico antigo continua sem vínculo inventado
+GRAVA|comum|/rpc/registrar_apontamento_producao_retroativo|ok|<id>
+GRAVA|admin|/rpc/excluir_apontamento_producao|ERRO[P0001]: MOTIVO_EXCLUSAO_OBRIGATORIO: informe o motivo da exclusão
+PASS: REAPLICADO: exclusão sem motivo recusada
+GRAVA|admin|/rpc/excluir_apontamento_producao|ok|
+PASS: REAPLICADO: exclusão com motivo gravada
+PASS: REAPLICADO: gravação direta pela API fechada de novo (a recusa 42501 com o JWT real está provada no 01 e no 02)
+RESUMO|historico_antigo=192|historico_novo=6|trilha_com_origem=8

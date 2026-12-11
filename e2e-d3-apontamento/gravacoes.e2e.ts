@@ -120,7 +120,9 @@ test("excluir permitido (admin, 01/12 M2, Rosqueadeira 6)", async ({ browser }) 
     const motivo = p.getByPlaceholder(/duplicidade/);
     if (await motivo.count()) await motivo.fill("lançado em duplicidade (teste e2e)");
     const [resp] = await Promise.all([
-      p.waitForResponse((x) => x.url().includes("/rpc/excluir_apontamento_producao")),
+      // D3 (transição): com o banco ainda sem a versão com motivo, o app novo recebe 404 (PGRST202) e repete a chamada de
+      // hoje; vale a resposta final (≠ 404). Com o banco novo há uma chamada só.
+      p.waitForResponse((x) => x.url().includes("/rpc/excluir_apontamento_producao") && x.status() !== 404),
       p.getByRole("button", { name: "Sim, excluir apontamento" }).click(),
     ]);
     expect(resp.ok()).toBe(true);

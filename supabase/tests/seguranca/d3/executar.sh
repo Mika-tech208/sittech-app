@@ -22,3 +22,11 @@ $Q -d postgres -c "drop database if exists $DB with (force)" -c "create database
 $Q -d $DB -v ON_ERROR_STOP=1 -P pager=off -P format=unaligned -t -v migracao=$MIG -v reverter=$REV -v r2=$R2SQL -v r2rev=$R2REV -f 03_ordem_r2.test.sql > saida/03_ordem_r2.log 2>&1; rc=$?
 echo "03_ordem_r2 rc=$rc PASS=$(grep -c 'PASS: ' saida/03_ordem_r2.log)"; grep -E 'FALHOU|ERROR' saida/03_ordem_r2.log | head -5
 $Q -d postgres -c "drop database if exists $DB with (force)" >/dev/null
+# 04: ciclo aplicar → gravar → reverter → gravar → reaplicar → gravar, com dados preservados (nas duas bases)
+for BASE in ${BASES:-sittech_f10_aud_r2 sittech_f10_aud_base}; do
+  DB=${BASE}_c
+  $Q -d postgres -c "drop database if exists $DB with (force)" -c "create database $DB template $BASE" >/dev/null
+  $Q -d $DB -v ON_ERROR_STOP=1 -P pager=off -P format=unaligned -t -v migracao=$MIG -v reverter=$REV -f 04_ciclo_reversao.test.sql > saida/04_ciclo_$BASE.log 2>&1; rc=$?
+  echo "04_ciclo $BASE rc=$rc PASS=$(grep -c 'PASS: ' saida/04_ciclo_$BASE.log)"; grep -E 'FALHOU|ERROR' saida/04_ciclo_$BASE.log | head -5
+  $Q -d postgres -c "drop database if exists $DB with (force)" >/dev/null
+done

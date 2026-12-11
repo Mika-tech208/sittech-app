@@ -326,3 +326,6 @@ revoke all on public.auditoria_apontamentos from public, anon;
 grant select on public.auditoria_apontamentos to authenticated, service_role;
 comment on view public.auditoria_apontamentos is
   'D3: uma linha por inclusão/alteração/exclusão de apontamento, parada ou linha do histórico. Só admin ou chave auditoria.';
+
+-- PostgREST: recarrega o cache de funções na hora do COMMIT (a assinatura nova de excluir_apontamento_producao)
+notify pgrst, 'reload schema';
