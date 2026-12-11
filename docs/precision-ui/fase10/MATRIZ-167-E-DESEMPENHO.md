@@ -7,23 +7,70 @@ Nada foi feito em PROD, DEV ou Preview. Nada foi enviado ao GitHub.
 
 ## 1. Resumo para decisão
 
-**Matriz (item 4):** os 167 itens foram exercidos na tela (ou, em 3 casos, por varredura/teste unitário). Nenhum item falhou na rodada final.
+**Matriz (item 4):** os 167 itens foram exercidos na tela (ou, em 3 casos, por varredura/teste unitário). Nenhum item falhou na rodada final. Revisão de 11/12 (tarde): C35 corrigido, D20 testado, matriz ampliada para 187 itens.
 
-| Classificação | Itens |
+| Classificação (167 itens originais) | Itens |
 |---|---|
-| Testado e aprovado | 150 |
-| Duplicado (com referência) | 7 — B13, B20, B35 (= B1); C21, C31, D8, D23 (= C1) |
+| Testado e aprovado | 152 — inclui C35 (aprovado depois da correção, §1.1) e D20 (Auth emulado, §1.2) |
+| Duplicado (com referência ao teste equivalente) | 7 — B13, B20, B35 (= B1); C21, C31, D8, D23 (= C1). Cada um também foi exercido no seu próprio teste. |
 | Dependente de autorização de negócio | 4 — A15, B12, D7, E23 |
-| Dependente de segurança | 2 — B26 (R2), C35 (eixo "k" no modo privado) |
+| Dependente de segurança | 1 — B26 (resolvido pelo R2; retestar quando o R2 for aplicado) |
 | Dependente de validação física (tablet) | 2 — E15 (medidas de toque), D34 (notificação push real) |
 | Não aplicável | 1 — E30 (fora do redesign por definição; mesmo assim exercida) |
-| Testável e pendente | 1 — D20 (criar usuário de verdade exige o Auth real; só DEV/Preview autorizado) |
+| Testável e pendente | 0 |
 | **Total** | **167** |
 
-Além da matriz, 16 grupos de funcionalidades do inventário ORIGINAL da Fase 0 que não estavam na matriz foram exercidos (seção 3): todos passaram.
+**Matriz atualizada (187 itens):** as 16 funcionalidades do inventário ORIGINAL da Fase 0 que não estavam na matriz foram exercidas e aprovadas. Elas passam a ser os itens 168–183 (§4.1). Os itens 184–187 registram 4 funcionalidades do inventário que não puderam ser executadas aqui: L08 (física), L15 e L17 (negócio) e L20 (segurança).
 
-**Desempenho (item 5):** a rc2 é mais lenta que a main por três motivos medidos — (1) pré-carregamento das ~18 rotas do menu a cada tela, (2) fonte Archivo de 304 KB e 9 arquivos de CSS por tela, (3) telas com muito mais elementos (Produtos: 3.440 contra 499). Banco e servidor **não** são a causa: chamadas de dados idênticas (529 = 529) e tempo de resposta do servidor igual.
-Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `0933deb`): desliga o pré-carregamento automático do menu. Resultado: **−11 % no total com CPU normal e −19 % com CPU 4× mais lenta (simula tablet)**, texto das 23 telas idêntico e mesmas chamadas de dados. Ela recupera cerca de 58 % (CPU 1×) e 84 % (CPU 4×) da diferença para a main. O resto exige mudanças estruturais (seção 5.4), não aplicadas.
+**Desempenho (item 5):** a rc2 é mais lenta que a main por três motivos medidos:
+1. o menu pré-carrega ~18 rotas a cada tela;
+2. a fonte Archivo (304 KB) e o CSS em 9 arquivos são carregados em toda tela;
+3. as telas têm muito mais elementos (Produtos: 3.440 contra 499).
+
+Banco e servidor **não** são a causa: as chamadas de dados são idênticas (529 = 529) e o tempo de resposta do servidor é igual.
+
+Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `0933deb`; aprovada para a rc3, conforme a coordenação): desliga o pré-carregamento automático do menu.
+- Resultado: **−11 % no total com CPU normal e −19 % com CPU 4× mais lenta (simula tablet)**.
+- O texto das 23 telas e as chamadas de dados continuam idênticos.
+- Ela recupera cerca de 58 % (CPU 1×) e 84 % (CPU 4×) da diferença para a main.
+- O resto exige mudanças estruturais, registradas no backlog técnico (§5.5) e não aplicadas.
+
+**Navegação depois do perf (pedido de 11/12):** o clique no menu nos 9 módulos mais usados ficou igual ao da rc2: soma +0,2 % com CPU 1× e +0,6 % com CPU 4×. O Apontamento ficou mais rápido. Não houve piora significativa (§5.4).
+
+### 1.1 C35 — modo privado (corrigido)
+- **Problema (igual na main `f10e322`):** no modo privado ainda apareciam:
+  - os eixos dos gráficos em milhares ("65k", "130k"): 1 gráfico no Início e 3 na Análise de faturamento;
+  - o lucro/hora da Capacidade (texto montado fora do `formatBRL`);
+  - os custos extras no modal de exclusão/unificação de funcionário (mesmo motivo).
+- **Correção:** branch local `fix/modo-privado-eixos` sobre a rc2, commit `2453616`, 4 arquivos.
+  - No modo privado esses pontos mostram "••••" / "R$ ••••".
+  - A escala do gráfico, os dados e as fórmulas não mudam.
+- **Provas:**
+  - Varredura com o modo privado ligado (admin, financeiro e só-financeiro × 24 telas, abas, rótulos SVG e tooltips com o mouse): nenhum valor visível. Na rc2 eram 24 marcas de eixo.
+  - Com o modo privado desligado, o texto das 23 telas é idêntico ao da rc2.
+  - Testes unitários: 2.625 aprovados.
+- **Perfis sem Financeiro:** a varredura de 8 perfis (sem modo privado) não achou valor em gráfico, eixo ou tooltip. Os R$ que aparecem em texto seguem as permissões de cada perfil, iguais às da main:
+  - preço para quem tem Produtos/Previsão;
+  - custos para Custo por hora/Funcionários;
+  - custo ocioso para Histórico (B26/R2).
+- **Observação (igual na main):** depois de ligar o modo privado no Início e navegar pelo menu, os valores continuam ocultos, mas o botão da nova tela volta a dizer "Ocultar valores". O indicador fica incoerente; não há vazamento.
+
+### 1.2 D20 — criação real de usuário
+- **Onde rodou:** ambiente isolado local.
+- **O que é real e o que é emulado:**
+  - Não há GoTrue/Docker no PC.
+  - Por isso o "admin" do Auth foi emulado no gateway local de testes (cria/atualiza/apaga a conta em `auth.users` do banco local).
+  - Todo o resto é a aplicação real: rota `/api/admin/usuarios`, perfil, permissões, auditoria, login e redefinição de senha.
+- **Resultado (5 verificações):**
+  - criação pela tela → HTTP 201, perfil e permissão gravados, conta criada e auditoria "Criou usuário";
+  - e-mail repetido recusado na tela e na API (400);
+  - o novo usuário entra com a senha inicial e só acessa o que a permissão dá;
+  - redefinir senha → 200, e o login com a nova senha funciona;
+  - desativar pela tela funciona; depois a conta foi apagada e as contagens voltaram a 22/22.
+- **Não executado:** o teste com o GoTrue real no DEV (conta `@homologacao.sittech.test`). Criar conta no DEV exige confirmação direta do usuário, e o escopo desta fase era "nada em DEV". Fica para quando o usuário autorizar diretamente.
+
+### 1.3 B26
+Fica resolvido pelo R2 (aprovado). Retestar assim que o R2 for aplicado: o perfil só Histórico não deve ver "Custo ocioso" em Paradas (hoje vê, por exemplo, 1 valor na semana de teste).
 
 ## 2. Como foi testado
 
@@ -35,7 +82,7 @@ Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `
 
 ### Comportamentos encontrados que são iguais na main (não são regressão da rc2)
 - Custo por hora: "Horas produtivas do grupo" aparece sem formatação (ex.: `2684.7333333333336h/mês`).
-- Modo privado: eixos dos gráficos em "k" continuam visíveis (C35).
+- Modo privado: eixos dos gráficos em "k" visíveis (C35) — também na main; **corrigido** na `fix/modo-privado-eixos` (§1.1).
 - Usuário inativo vê "Não encontramos um perfil vinculado a essa conta." (o banco esconde o próprio perfil inativo), não a frase de "usuário desativado".
 - Mensagens de erro do formulário de usuário (senha curta, último administrador) só aparecem com o formulário aberto.
 - Intelligence: Esc com o cursor no campo de pergunta não fecha o painel; com o foco fora, fecha.
@@ -68,7 +115,9 @@ Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `
 | L17 | Antecipação / funcionários necessários com flags ligadas | **não executado** — flags desligadas por decisão; fora desta fase |
 | L20 | Intelligence respondendo com chave real | **não executado** — exige chave externa; não configurada por regra de segurança |
 
-## 4. Tabela completa dos 167 itens
+## 4. Tabela completa da matriz (167 itens originais + 20 acrescentados = 187)
+
+### 4.0 Itens originais (1–167)
 
 Legenda: "Testado e aprovado" = a funcionalidade foi exercida na rc2 e o resultado conferiu (tela e, quando grava, banco). Mudanças já aprovadas da rc2 aparecem na evidência: G1 (confirmação ao excluir), PV1 (páginas antigas bloqueadas sem permissão), B2 ("—" sem custo pessoal), H4 (texto do ponto de equilíbrio), G2 (vírgula decimal).
 
@@ -123,7 +172,7 @@ Legenda: "Testado e aprovado" = a funcionalidade foi exercida na rc2 e o resulta
 | B23 | RPCs obter_indicadores_producao, obter_paradas_producao, obter_trechos_ocorrencia_sem_apontamen… | Testado e aprovado | 1 verificação(ões) ✓ — RPCs obter_indicadores_producao, obter_paradas_producao, obter_trechos_ocorrencia_sem_apontamento |
 | B24 | 7 abas: Resumo · Pareto · Evolução e tendência · Recorrência · Por máquina/operação/produto · S… | Testado e aprovado | 1 verificação(ões) ✓ — 7 abas |
 | B25 | Detalhado: Data, Período, Máquina, Produto, Motivo, Origem, Minutos, Custo ocioso, Cap. perdida… | Testado e aprovado | 1 verificação(ões) ✓ — 0 linhas, minutos em ordem decrescente |
-| B26 | "Custo ocioso" visível a producao_real_historico (R2) | Segurança | 1 verificação(ões) ✓ — comportamento atual) · custo ocioso (R$) visível ao perfil só Histórico — R2 pendente de decisão |
+| B26 | "Custo ocioso" visível a producao_real_historico (R2) | Segurança | 1 verificação(ões) ✓ — comportamento atual) · custo ocioso (R$) visível ao perfil só Histórico — resolvido pelo R2 (aprovado); RETESTAR quando o R2 for aplicado |
 | B27 | "Valor não realizado", "Impacto econômico estimado", valor por trecho e impactoEconomico do Res… | Testado e aprovado | 1 verificação(ões) ✓ — 'Valor não realizado' e impacto econômico só para quem vê preço (admin sim, hist não) |
 | B28 | Impacto econômico estimado separado do resumo; marcado parcial quando faltam dados; nunca apres… | Testado e aprovado | 1 verificação(ões) ✓ — impacto econômico separado, marcado como estimativa/parcial, nunca como faturamento real |
 | B29 | Gate previsao **e** producao_real_historico (menu e página) | Testado e aprovado | 1 verificação(ões) ✓ — gate previsao E producao_real_historico (menu e página): histprev abre; hist e previsão não |
@@ -173,7 +222,7 @@ Legenda: "Testado e aprovado" = a funcionalidade foi exercida na rc2 e o resulta
 | C32 | Filtros "Todo o período" / "Um mês específico" (MonthPicker) / "Intervalo de meses" (inverte se… | Testado e aprovado | 1 verificação(ões) ✓ — filtros Todo o período / Um mês específico / Intervalo de meses (inverte se De > Até) |
 | C33 | Cards: Faturamento acumulado (+ "N mês(es) lançado(s)"), Lucro acumulado (+ margem média **simp… | Testado e aprovado | 1 verificação(ões) ✓ — R$ x |
 | C34 | Gráficos: Bruto × Custo; Lucro por mês (cor por margem); Margem % com faixas 0/20%; Composição … | Testado e aprovado | 1 verificação(ões) ✓ — gráficos: Bruto × Custo, Lucro por mês, Margem %, Composição, Nº de funcionários, Custo médio, pizza por categoria; alternância Barra/Linha/Área |
-| C35 | Eixos em "k" não mascaram no modo privado (comportamento atual) | Segurança | 1 verificação(ões) ✓ — eixos em 'k' não mascaram no modo privado · eixo do gráfico em 'k' (ex.: 65k) aparece no modo privado — igual à main; decidir se mascara |
+| C35 | Eixos em "k" não mascaram no modo privado (comportamento atual) | Testado e aprovado (após correção) | 1 verificação(ões) ✓ · na rc2 o eixo 'k' aparecia no modo privado (igual à main); corrigido na branch local fix/modo-privado-eixos (2453616): eixos '••••'; varredura de todos os gráficos/tooltips/rótulos sem nenhum valor |
 | C36 | Estados: "Lance alguns meses na aba "Faturamento mensal" pra ver os gráficos aqui." / "Nenhum m… | Testado e aprovado | 1 verificação(ões) ✓ — estado vazio do filtro: 'Nenhum mês lançado dentro do período selecionado.' (relógio 2016, mês sem dados) |
 | C37 | Sem exportação (não adicionar sem pedido) | Testado e aprovado | 1 verificação(ões) ✓ — sem exportação (nenhum botão Exportar/CSV/Baixar) |
 | D1 | Gate maquinas | Testado e aprovado | 1 verificação(ões) ✓ — gate maquinas: perfil só Máquinas abre; sem permissão bloqueado |
@@ -195,7 +244,7 @@ Legenda: "Testado e aprovado" = a funcionalidade foi exercida na rc2 e o resulta
 | D17 | Campos Nome, E-mail (desabilitado na edição), Papel, Senha inicial (só criação, ≥ 6), permissõe… | Testado e aprovado | 1 verificação(ões) ✓ — campos Nome, E-mail (desabilitado na edição), Papel, permissões por grupo + atalho 'Supervisão de Produção' (oculto para admin) |
 | D18 | "+ Novo usuário", "Criar usuário"/"Salvar alterações", "Cancelar"; por linha Redefinir senha (�… | Testado e aprovado | 1 verificação(ões) ✓ — editar permissões grava usuario_permissoes; Desativar/Ativar; Redefinir senha (🔑 + Confirmar) |
 | D19 | Mensagens exatas: "Preenche nome e e-mail.", "Já existe um usuário com esse e-mail.", "Não é po… | Testado e aprovado | 1 verificação(ões) ✓ — guardas OK (admin1 continua ativo e admin); mensagens visíveis com o formulário fechado: reset senha curta 0, desativar último admin 0 (o erro só é de |
-| D20 | APIs POST /api/admin/usuarios e /reset-senha (Bearer + admin); auditoria "Criou/Editou/Ativou/D… | Testável e pendente | 1 verificação(ões) ✓ — sem token 403, admin corpo vazio 400, reset senha curta 404; criação real depende do Auth admin (não emulado localmente) · recusas (403/400/404) OK; criação real de usuário precisa do Auth admin (não emulado localmente) — testar em DEV/Preview autorizado |
+| D20 | APIs POST /api/admin/usuarios e /reset-senha (Bearer + admin); auditoria "Criou/Editou/Ativou/D… | Testado e aprovado (Auth emulado) | 6 verificação(ões) ✓ · criação real pela tela no ambiente isolado: HTTP 201, perfil+permissão+conta, auditoria 'Criou', e-mail repetido recusado (400), login do novo usuário, redefinir senha (200) e login com a nova, desativar e apagar (22→22). O admin do Auth foi emulado no gateway local (sem GoTrue/Docker no PC); GoTrue real não exercido |
 | D21 | Lista por nome; badges papel/"inativo"; e-mail, "criado em", "último acesso" | Testado e aprovado | 1 verificação(ões) ✓ — 22 usuários em ordem; 'último acesso 30/11/2026' aparece quando o banco tem a data (o login local não grava ultimo_acesso) |
 | D22 | Registro de atividade: últimos 30 de auditoria "{quem} — {ação} ({afetado})" + data/hora; vazio… | Testado e aprovado | 1 verificação(ões) ✓ — {ação} ({afetado})' — 16 linhas na auditoria |
 | D23 | Menu só admin; página sem gate (D8) — idem C1 | Duplicado | 1 verificação(ões) ✓ — menu só admin; rc2 (PV1) bloqueia página sem permissão · idem C1; exercido também |
@@ -241,6 +290,31 @@ Legenda: "Testado e aprovado" = a funcionalidade foi exercida na rc2 e o resulta
 | E28 | "Gerar nova versão" com window.confirm "Gerar uma NOVA versão … A vN atual não é alterada." e d… | Testado e aprovado | 1 verificação(ões) ✓ — SITTECH_Revezamento_2026-11-23_a_2026-11-29_v2.pdf |
 | E29 | Baixar PDF com nome SITTECH_{Revezamento | Testado e aprovado | 1 verificação(ões) ✓ — "SITTECH_Revezamento_2026-11-23_a_2026-11-29_v2.pdf"; hash confere; relatório da semente sem arquivo no storage local (em memória) → HTTP 500 (limite  |
 | E30 | Página pública de verificação e conferência local do SHA-256 **não** fazem parte do redesign (m… | Não aplicável | 1 verificação(ões) ✓ — Relatório válido · fora do redesign por definição (página pública e conferência local mantidas); mesmo assim exercida |
+
+### 4.1 Itens acrescentados à matriz (168–187) — funcionalidades do inventário original da Fase 0
+
+| Item | Funcionalidade (inventário original da Fase 0) | Classificação | Evidência na rc2 |
+|---|---|---|---|
+| 168 (L01) | Produtos (lista por lucro/hora, aviso de custo oculto, formulário, criar/pausar/excluir) | Testado e aprovado | 3 verificação(ões) ✓ — 16 ativos; admin ordenado por lucro/hora; perfil Produtos com aviso, vê só o preço (18 valores 'Valor recebido'), sem custo/margem |
+| 169 (L02) | Previsão semanal (cards, semana, meta de faturamento, itens, simulação, exportar, WIP/cobertura) | Testado e aprovado | 7 verificação(ões) ✓ —  |
+| 170 (L03) | Capacidade semanal (máquinas da semana, Parada trava interruptor, navegação, gravação) | Testado e aprovado | 3 verificação(ões) ✓ — sem R$; cards de capacidade/alocação: indisponíveis (há produto único com rotas alternativas — regra atual) |
+| 171 (L04) | Escala de Produção (estado vazio, gerar = 409 no modo manual, recursos, GERAR PDF) | Testado e aprovado | 4 verificação(ões) ✓ — Nenhuma escala gerada para esta semana. Use “Gerar escala” — ela distribui a equipe produtiva entre os postos selecionados na Prev |
+| 172 (L05) | Modo TV (sem R$; mensagem sem acesso) | Testado e aprovado | 1 verificação(ões) ✓ —  |
+| 173 (L06) | Apontamento (grade, outro período, registrar, sem produção, paradas) | Testado e aprovado | 5 verificação(ões) ✓ — 22 máquinas |
+| 174 (L07) | Visão geral industrial (atalhos com datas; nada grava) | Testado e aprovado | 1 verificação(ões) ✓ — 6 atalhos (Ver produtividade → / Ir para apontamento → / Ver validação da previsão → / Ver → / Ver → / Ver desvios →); 'Ver produt |
+| 175 (L09) | Sittech Intelligence (gatilho, Ctrl+K, sugestões, sem chave) | Testado e aprovado | 1 verificação(ões) ✓ — resposta sem chave OpenAI: A Intelligence está temporariamente indisponível.; Esc com foco no campo deixa o painel aberto (1) — ig |
+| 176 (L10) | Menu lateral (recolher/expandir; gaveta no celular) | Testado e aprovado | 1 verificação(ões) ✓ —  |
+| 177 (L11) | Endereços antigos ?aba= | Testado e aprovado | 1 verificação(ões) ✓ — prVisaoGeral: placeholder; prParadas: placeholder; xyz: outro; previsao: outro |
+| 178 (L12) | Páginas /dev/* = 404 em produção | Testado e aprovado | 1 verificação(ões) ✓ — 404,404,404,404,404 |
+| 179 (L13) | PWA (manifest, service worker) | Testado e aprovado | 1 verificação(ões) ✓ —  |
+| 180 (L14) | Sair | Testado e aprovado | 1 verificação(ões) ✓ —  |
+| 181 (L16) | Fechamento físico ausente no modo manual | Testado e aprovado | 1 verificação(ões) ✓ —  |
+| 182 (L18) | Página pública de verificação do PDF | Testado e aprovado | 1 verificação(ões) ✓ — idêntico'; arquivo alterado → 'DIFERENTE' — SITTECH_Revezamento_2026-11-23_a_2026-11-29_v2.pdf (v2) |
+| 183 (L19) | APIs recusam sem login (push, Escala, Intelligence) | Testado e aprovado | 1 verificação(ões) ✓ — /api/push/notify-ocorrencia 403; /api/escala/gerar 403; /api/escala/reprocessar 403; /api/escala/relatorios 403; /api/escala/wip 4 |
+| 184 (L08) | Notificação push real de ocorrência no aparelho | Validação física | não executado (ver §3) |
+| 185 (L15) | Escala com grade gerada pelo motor | Autorização de negócio | não executado (ver §3) |
+| 186 (L17) | Antecipação / funcionários necessários com flags ligadas | Autorização de negócio | não executado (ver §3) |
+| 187 (L20) | Intelligence respondendo com chave real | Segurança | não executado (ver §3) |
 
 ## 5. Investigação de desempenho (main × rc2)
 
@@ -299,18 +373,57 @@ Comparando com a main: CPU 1× 5.313 contra 4.871 ms (+9 %); CPU 4× 18.933 cont
 
 Não aplicado por não ser comprovadamente seguro sem decisão: `preload: false` na fonte Archivo (pode trocar a fonte depois do primeiro desenho da tela — muda o visual por instantes).
 
-### 5.4 Otimizações estruturais (só proposta, nada aplicado)
-1. **Fonte Archivo**: hoje é um TTF variável de 658 KB (304 KB comprimido) carregado em toda tela. Gerar uma versão WOFF2 só com os caracteres do português e só os eixos usados reduziria para algo perto de 40–80 KB. Exige ferramenta de subconjunto de fonte (não instalada — instalar precisa de autorização).
-2. **Produtos com menos elementos**: as metas por período de cada etapa (402 + 402 nós) e os 575 textos de leitor de tela poderiam ser montados só ao abrir a etapa. Mexe na tela redesenhada — precisa de revisão visual e de acessibilidade.
-3. **CSS em 9 arquivos por tela**: juntar as folhas de estilo do Precision UI num pacote único reduziria pedidos; mexe na organização de estilos de várias telas.
-4. **Layout 2× mais caro**: revisar efeitos de CSS caros (sombras, filtros, `font-stretch`) nas listas longas; exige medição por componente e aprovação visual.
+
+### 5.4 Navegação pelo menu depois do `perf/rc2-seguro` (pedido de 11/12)
+- **Pergunta:** tirar o pré-carregamento piorou a troca de módulo pelo menu?
+- **Método:**
+  - Clique no menu, sem recarregar a página, nos 9 módulos mais usados.
+  - n = 5, CPU 1× e 4×, mesmo banco.
+  - "Pronto" = endereço novo e última resposta de dados recebida (ou fim do "Carregando…", o que vier depois).
+  - Na rc2/perf, quando o módulo está em outro contexto (Gestão, Planejamento, Operação), o clique medido é o do botão de contexto, que abre o módulo: é o caminho real do usuário.
+  - Foram 2 rodadas, porque só há 2 portas no bloco: rc2 × main e rc2 × perf, alternando a ordem a cada repetição. Compare cada coluna com a rc2 da MESMA rodada (a máquina variou um pouco entre as rodadas).
+
+| Módulo | CPU 1×: rc2 / main | CPU 1×: rc2 / perf | CPU 4×: rc2 / main | CPU 4×: rc2 / perf |
+|---|---|---|---|---|
+| Início | 475 / 492 | 459 / 468 | 982 / 901 | 797 / 829 |
+| Apontamento | 126 / 98 | 117 / **95** | 402 / 240 | 308 / **226** |
+| Apontamentos realizados | 88 / 101 | 79 / 78 | 148 / 167 | 131 / 154 |
+| Escala | 98 / 116 | 90 / 95 | 223 / 224 | 179 / 196 |
+| Previsão | 125 / 145 | 115 / 116 | 323 / 372 | 268 / 269 |
+| Capacidade | 85 / 98 | 79 / 86 | 165 / 184 | 137 / 157 |
+| Produtos | 86 / 99 | 82 / 80 | 179 / 185 | 145 / 161 |
+| Relatórios | 114 / 128 | 108 / 112 | 182 / 199 | 160 / 159 |
+| Visão geral | 127 / 141 | 117 / 118 | 235 / 251 | 209 / 198 |
+| **Soma** | **1.324 / 1.418** | **1.246 / 1.248** | **2.839 / 2.723** | **2.334 / 2.349** |
+
+(milissegundos, medianas de 5; faixas mínimo–máximo nos arquivos de resultado)
+
+**Conclusão:**
+- **Sem piora significativa.** Na soma dos 9 módulos, rc2 × perf ficou igual: +0,2 % com CPU 1× e +0,6 % com CPU 4×.
+- A maior diferença por módulo foi +23 ms (Apontamentos realizados, CPU 4×), dentro da variação entre repetições.
+- O Apontamento ficou **mais rápido** (−22 ms com CPU 1× e −82 ms com CPU 4×), porque o navegador deixa de baixar rotas que não serão usadas.
+- Em relação à main, a navegação da rc2/perf é equivalente: mais rápida com CPU 1× e 4 % mais lenta com CPU 4×, por causa do Início e do Apontamento.
+
+### 5.5 Backlog técnico — melhorias estruturais (registradas, NÃO aplicadas)
+Cada uma exige revisão visual e decisão. Nenhuma muda regra de negócio.
+
+| # | Melhoria | O que se mediu | Ganho esperado | Por que não foi aplicada |
+|---|---|---|---|---|
+| BT-1 | **Fonte Archivo**: trocar o TTF variável (658 KB; 304 KB comprimido por tela) por WOFF2 com subconjunto (português) e só os eixos usados | fonte ×6,5 em bytes por tela contra a main | ~250 KB a menos por primeira visita | precisa de ferramenta de subconjunto de fonte (instalação exige autorização) e conferência visual |
+| BT-2 | **CSS**: juntar as 9 folhas de estilo por tela do Precision UI num pacote único (ou por contexto) | 201 arquivos CSS contra 23 (soma das 23 telas) | menos pedidos e menos recálculo de estilo (+44 % na rc2) | mexe na organização de estilos de várias telas |
+| BT-3 | **DOM de Produtos**: montar as metas por período (402 + 402 nós) e os textos para leitor de tela (575) só ao abrir a etapa ou o produto | 3.440 nós contra 499; layout 90 ms contra 27 ms | Produtos perto da main (~190 ms com CPU 1×) | muda a estrutura da tela redesenhada; precisa de revisão de acessibilidade |
+| BT-4 | **Efeitos de layout**: revisar sombras, filtros e `font-stretch` em listas longas; usar `content-visibility` em listas fora da tela | tempo de layout ×2 (600 → 1.245 ms na soma) | redução do layout nas telas longas | exige medição por componente e aprovação visual |
+| BT-5 | Fonte com `preload: false` | — | pequeno | pode trocar a fonte depois do primeiro desenho da tela (muda o visual por instantes) |
 
 ## 6. O que NÃO foi executado
-- Validação física em tablet (E15, D34, L08).
-- Medição com o banco de volume (+4 %): não repetida nesta fase; as chamadas de dados são idênticas entre as versões, então o volume afeta as duas igualmente.
-- React Profiler por componente: medido só o total de renderizações (commits) por tela, não o tempo por componente.
-- Criação real de usuário (D20), motor da Escala gerando grade (L15), Intelligence com chave real (L20).
+- Validação física em tablet: E15, D34 e L08.
+- D20 com o GoTrue real no DEV: precisa de confirmação direta do usuário (a fase era "nada em DEV"). O teste local usou o Auth emulado (§1.2).
+- B26: retestar depois que o R2 for aplicado.
+- Medição com o banco de volume (+4 %): não repetida. As chamadas de dados são idênticas entre as versões.
+- React Profiler por componente: medido só o total de renderizações (commits) por tela.
+- Motor da Escala gerando grade (L15), antecipação com flags ligadas (L17) e Intelligence com chave real (L20).
 
 ## 7. Onde está cada coisa (local)
-- Branch com a otimização: `perf/rc2-seguro` (commit `0933deb`, a partir da rc2 `7126828`), sem push.
-- Testes e medições: `.worktrees/f10-mat/e2e-f10/` (não versionado): `matriz-*.e2e.ts`, `lacunas.e2e.ts`, `desempenho.mjs`, `navegacao.mjs`, `comparar-texto.mjs`, `analisar.mjs`; resultados em `resultados/` (`itens-consolidado.json`, `perf/rc2-main.jsonl`, `perf/rc2-perf.jsonl`, `perf/nav-rc2-perf.jsonl`).
+- Branch com a otimização (aprovada para a rc3, conforme a coordenação): `perf/rc2-seguro` (commit `0933deb`, a partir da rc2 `7126828`), sem push.
+- Branch com a correção do modo privado: `fix/modo-privado-eixos` (commit `2453616`, a partir da rc2 `7126828`), sem push. Fica separada da de desempenho (regra de não misturar). As duas não mexem nos mesmos arquivos.
+- Testes e medições: `.worktrees/f10-mat/e2e-f10/` (não versionado): `matriz-*.e2e.ts`, `lacunas.e2e.ts`, `desempenho.mjs`, `navegacao.mjs`, `navegacao2.mjs`, `privado.mjs`, `d20.e2e.ts`, `comparar-texto.mjs`, `analisar.mjs`, `analisar-nav.mjs`; resultados em `resultados/` (`itens-consolidado.json`, `perf/rc2-main.jsonl`, `perf/rc2-perf.jsonl`, `perf/nav2-rc2-main.jsonl`, `perf/nav2-rc2-perf.jsonl`, `privado-on-*.json`).
