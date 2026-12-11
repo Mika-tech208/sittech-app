@@ -238,7 +238,10 @@ describe("Paradas e Economia como evidência contextual (§11/§12)", () => {
     expect(["performance", "qualidade"]).not.toContain("economia");
   });
 
-  it("caso 17: margem só disponível quando o funcionário trabalhou a última etapa", () => {
+  // Fase 10 (opção A aprovada pelo Mikael): o caso 17 antigo ("margem só disponível na última etapa") deixou de valer de
+  // propósito — a margem por funcionário/etapa foi retirada (receita inteira da peça × custo de uma etapa). Custos da
+  // etapa continuam. A margem fica só por produto (economico.ts / Economia por produto).
+  it("caso 17 (Fase 10): nenhuma margem por funcionário, nem na última etapa; custos da etapa preservados", () => {
     const grupoComUltimaEtapa = {
       contexto: { produtoId: "prod-1", produtoNome: "P1", operacaoId: "op-1", operacaoNome: "O1", maquinaId: "maq-1", maquinaNome: "M1" },
       chave: "c", funcionarioId: "func-A", funcionarioNome: "Ana",
@@ -251,9 +254,12 @@ describe("Paradas e Economia como evidência contextual (§11/§12)", () => {
     };
     const analiseCom = analisarContextoFuncionario(grupoComUltimaEtapa, [], JANELA_ATUAL, [], JANELA_ANTERIOR);
     const analiseSem = analisarContextoFuncionario(grupoSemUltimaEtapa, [], JANELA_ATUAL, [], JANELA_ANTERIOR);
-    expect(analiseCom.economia.margemDisponivel).toBe(true);
-    expect(analiseSem.economia.margemDisponivel).toBe(false);
-    expect(analiseSem.economia.margemPct).toBeNull();
+    for (const a of [analiseCom, analiseSem]) {
+      expect(a.economia).not.toHaveProperty("margemPct");
+      expect(a.economia).not.toHaveProperty("margemDisponivel");
+      expect(Object.keys(a.economia).sort()).toEqual(["custoMedioPorPecaProduzida", "custoTempoParadoTotal", "diferencaCustoTeoricoObservadoMedia", "impactoRefugoTotal"]);
+      expect(a.economia.custoMedioPorPecaProduzida).not.toBeNull();
+    }
   });
 });
 

@@ -95,11 +95,10 @@ function blocoContexto(a: AnaliseFuncionarioContexto, router: ReturnType<typeof 
             Custo/peça: {formatarBRLIndicador(a.economia.custoMedioPorPecaProduzida)}
             {a.economia.diferencaCustoTeoricoObservadoMedia !== null && ` · Diferença teórico×observado (média): ${formatarBRLIndicador(a.economia.diferencaCustoTeoricoObservadoMedia)}`}
           </p>
-          {/* V15 (02/12): a margem vem do preço de venda; sem autorização a linha não aparece */}
-          {verPreco && <p className="stx-panel-sub">
-            {a.economia.margemDisponivel
-              ? `Margem de processamento: ${formatarPercentualBR(a.economia.margemPct)}`
-              : "Margem de processamento: não aplicável (funcionário não trabalhou a última etapa do roteiro neste contexto/janela)."}
+          {/* V15 (02/12): a margem vem do preço de venda; sem autorização a linha não aparece.
+              Fase 10 (opção A): não há margem por funcionário/etapa; a linha explica onde ela está (nenhum número novo). */}
+          {verPreco && <p className="stx-panel-sub" data-testid="func-margem-por-produto">
+            Margem de processamento: acompanhada só por produto, com o processo completo (Indicadores › Economia por produto). Não é atribuída a funcionário nem a uma etapa.
           </p>}
 
           <Button variant="secondary" style={{ marginTop: 8 }} onClick={verEmParadas}>Ver em Paradas</Button>

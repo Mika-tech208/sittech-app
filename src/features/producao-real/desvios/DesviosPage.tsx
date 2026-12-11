@@ -124,6 +124,7 @@ export default function DesviosPage() {
   const resultado = useMemo(() => gerarFilaDesvios(desviosHook.apontamentos, desviosHook.paradas, undefined, idsComRotasAlternativas(modelosRotas)), [desviosHook.apontamentos, desviosHook.paradas, modelosRotas]);
 
   // V15 (02/12): a margem de processamento vem do preço de venda; sem autorização, o desvio de margem não aparece.
+  // Fase 10 (opção A): o motor não gera mais "margem_deteriorou"; o filtro abaixo fica como defesa (sem efeito).
   const verPreco = podeVerPrecoVenda(auth.usuarioLogado);
   const incidentesFiltrados = useMemo(() => {
     const visiveis = verPreco ? resultado.incidentes : resultado.incidentes
@@ -250,6 +251,12 @@ export default function DesviosPage() {
             <p className="stx-panel-sub" style={{ marginTop: 8 }}>
               Janelas automáticas: semana atual até agora vs. mesmo trecho da semana anterior (operacional), e últimos 28 dias vs. 28 dias anteriores (estrutural).
             </p>
+            {/* Fase 10 (opção A): Desvios não compara margem por etapa; diz onde ela está (só para quem vê preço, como antes). */}
+            {verPreco && (
+              <p className="stx-panel-sub" data-testid="desvios-margem-por-produto">
+                Margem de processamento: acompanhada por produto, com o processo completo, em Indicadores › Economia por produto. Desvios não compara margem por etapa ou máquina.
+              </p>
+            )}
           </div>
 
           {desviosHook.erro && (

@@ -10,7 +10,7 @@ import {
   calcularPerformanceAgregada, calcularResumoIndicadores, calcularQuantidadeBoaApontamento, agruparPorProduto,
 } from "@/features/producao-real/indicadores/calculations";
 import {
-  calcularResumoEconomico, calcularMargemProcessamento, calcularDiferencaCustoTeoricoObservadoApontamento,
+  calcularResumoEconomico, calcularDiferencaCustoTeoricoObservadoApontamento,
   detectarPossivelRestricaoOperacional,
 } from "@/features/producao-real/indicadores/economico";
 import {
@@ -509,27 +509,10 @@ export function detectarDesviosEconomia(
       }
     }
 
-    const margemAtual = calcularMargemProcessamento(c.apontamentosAtual);
-    const margemReferencia = calcularMargemProcessamento(c.apontamentosReferencia);
-    if (margemAtual.margemPct !== null && margemReferencia.margemPct !== null) {
-      const delta = calcularDelta(margemAtual.margemPct, margemReferencia.margemPct, "reducao_e_pior");
-      if (delta.houvePiora) {
-        const severidade = avaliarSeveridadeGenerica(delta.magnitude, false, false);
-        desvios.push({
-          id: idDesvio("economia", "margem_deteriorou", c.contexto, janelas.atual),
-          dominio: "economia", tipo: "margem_deteriorou",
-          titulo: `Margem de processamento de ${rotuloContexto(c.contexto)} deteriorou`,
-          contexto: c.contexto, janelaAtual: janelas.atual, janelaReferencia: janelas.referencia,
-          metrica: "Margem de processamento (aproximação)", unidade: "%",
-          valorAtual: margemAtual.margemPct, valorReferencia: margemReferencia.margemPct,
-          deltaAbsoluto: delta.deltaAbsoluto, deltaPercentual: delta.deltaPercentual,
-          magnitude: severidade.magnitude, severidade: severidade.severidade, justificativaSeveridade: severidade.justificativa,
-          persistente: severidade.persistente, percentualPeriodosAfetados: null,
-          evidencias, impactos: [], possiveisFatores: fatores, confianca: "estimativa", amostra,
-          filtrosDrillDown: filtrosDrillDown(c.contexto, janelas.atual), linkSugerido: "produtividade",
-        });
-      }
-    }
+    // Fase 10 (opção A aprovada): "margem deteriorou" NÃO é mais detectada aqui. O contexto de Desvios é uma etapa
+    // (produto+operação+máquina) e a margem comparava a receita INTEIRA da peça acabada com o custo só dessa etapa —
+    // sem significado econômico. A margem é acompanhada por produto, com o processo completo (Indicadores › Economia
+    // por produto). O tipo "margem_deteriorou" continua no union (types.ts) para não quebrar filtros e telas.
   });
 
   return desvios.map((d) => ({ ...d, origemJanela }));

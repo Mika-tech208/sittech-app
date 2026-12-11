@@ -71,8 +71,7 @@ export interface EvidenciaEconomicaContexto {
   diferencaCustoTeoricoObservadoMedia: number | null;
   custoTempoParadoTotal: number | null;
   impactoRefugoTotal: number | null;
-  margemPct: number | null; // null quando o contexto não é a última etapa do roteiro
-  margemDisponivel: boolean;
+  // Fase 10 (opção A): margemPct/margemDisponivel retirados — margem só por produto (Economia por produto).
 }
 
 // Evolução (§13) — SOMENTE mesmo contexto entre as duas janelas; nunca
