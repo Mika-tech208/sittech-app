@@ -63,6 +63,9 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
   const [erro, setErro] = useState<string | null>(null);
   const [excluindo, setExcluindo] = useState(false);
   const [erroExclusao, setErroExclusao] = useState<string | null>(null);
+  // "Motivo da exclusão" — obrigatório (auditoria: o banco recusa a exclusão sem motivo e o grava no histórico).
+  const [motivoExclusao, setMotivoExclusao] = useState("");
+  const motivoExclusaoPreenchido = motivoExclusao.trim().length > 0;
   // edição/exclusão recusada porque o período já está CONFIRMADO → oferece REABRIR PERÍODO (janela de correção auditada)
   const [periodoConfirmado, setPeriodoConfirmado] = useState(false);
 
@@ -238,8 +241,10 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
   async function excluirApontamento() {
     setExcluindo(true);
     setErroExclusao(null);
+    if (!motivoExclusaoPreenchido) return;
     const { error } = await supabase.rpc("excluir_apontamento_producao", {
       p_apontamento_id: apontamento.id,
+      p_motivo: motivoExclusao.trim(),
     });
     if (error) {
       if (erroDePeriodoConfirmado(error.message)) setPeriodoConfirmado(true);
@@ -320,10 +325,23 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
               Tem certeza que deseja excluir este apontamento? Esta ação removerá os dados de produção e paradas vinculados a ele.
             </p>
             <p className="stx-ap-modal-eyebrow" style={{ marginTop: 8 }}>Essa ação não pode ser desfeita.</p>
+            <div className="stx-ap-field">
+              <label className="stx-ap-field-label">Motivo da exclusão (obrigatório)</label>
+              <input
+                type="text"
+                className="stx-ap-input"
+                value={motivoExclusao}
+                onChange={(e) => setMotivoExclusao(e.target.value)}
+                placeholder="Ex: apontamento lançado em duplicidade"
+              />
+            </div>
+            {!motivoExclusaoPreenchido && !excluindo && (
+              <p className="stx-ap-modal-eyebrow">Preencha &quot;Motivo da exclusão&quot; para poder excluir.</p>
+            )}
             {erroExclusao && <p className="stx-ap-error">{erroExclusao}</p>}
             {periodoConfirmado && (podeReabrirPeriodo ? <ReabrirPeriodo data={apontamento.data} periodoId={apontamento.periodoId} rotuloPeriodo={apontamento.periodoNome} onReaberto={() => { setPeriodoConfirmado(false); setErro(null); setErroExclusao(null); }} /> : <p className="stx-ap-error">Este período já está confirmado. Para corrigir, peça a quem faz o fechamento do período (ou a um administrador) para reabri-lo.</p>)}
             <div className="stx-ap-actions">
-              <button type="button" className="stx-ap-btn-danger solido" disabled={excluindo} onClick={excluirApontamento}>
+              <button type="button" className="stx-ap-btn-danger solido" disabled={excluindo || !motivoExclusaoPreenchido} onClick={excluirApontamento}>
                 {excluindo ? "Excluindo…" : "Sim, excluir apontamento"}
               </button>
               <button type="button" className="stx-ap-btn-secondary" disabled={excluindo} onClick={() => { setErroExclusao(null); setModo("resumo"); }}>Cancelar</button>

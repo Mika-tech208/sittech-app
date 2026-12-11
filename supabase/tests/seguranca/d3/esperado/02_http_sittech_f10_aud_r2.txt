@@ -1,0 +1,42 @@
+A|H1 PATCH /apontamentos_producao (quantidade, apontamento de 20+ dias)|204|
+A|H2 PATCH /apontamentos_producao (preço congelado)|204|
+A|H3 POST /apontamento_producao_historico (forjado)|201|
+A|H4 POST /rpc/set_config (marcador da regularização)|404|{"code":"PGRST202","details":"Searched for the function public.set_config with parameters is_local, new_value,
+A|H5 POST /apontamento_paradas (parada forjada)|201|
+A|H6 PATCH /apontamento_paradas|204|
+A|H7 PATCH /ocorrencias_maquina|204|
+A|H8 GET /registro_versoes (operador)|200|*/0
+A|H9 GET /apontamento_producao_historico (operador)|206|0-0/193
+A|H10 GET /apontamento_paradas (operador, leitura da tela)|206|0-0/15
+A|H11 POST /rpc/editar_apontamento_producao (tela)|200|{"id":"<id>","produto_id":"<id>","etapa_id":"f
+A|H12 DELETE /apontamentos_producao (operador)|204|
+A|H13 POST /rpc/excluir_apontamento_producao sem motivo (operador)|400|{"code":"P0001","details":null,"hint":null,"message":"Usuário não tem permissão para excluir apontamentos"}
+A|H14 GET /apontamento_producao_historico (admin)|206|0-0/194
+A|H15 POST /rpc/excluir_apontamento_producao sem motivo (admin, chamada da tela antiga)|204|
+A|H18 POST /rpc/escala_sombra_apontamentos (service_role, motor da Escala)|200|
+A|H19 POST /rpc/fechar_atrasos_vencidos (service_role, cron)|200|
+A|H20 PATCH /apontamentos_producao (service_role)|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamentos_producao"}
+A|versões novas no registro automático para o apontamento|2
+B|H1 PATCH /apontamentos_producao (quantidade, apontamento de 20+ dias)|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamentos_producao"}
+B|H2 PATCH /apontamentos_producao (preço congelado)|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamentos_producao"}
+B|H3 POST /apontamento_producao_historico (forjado)|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamento_producao_histori
+B|H4 POST /rpc/set_config (marcador da regularização)|404|{"code":"PGRST202","details":"Searched for the function public.set_config with parameters is_local, new_value,
+B|H5 POST /apontamento_paradas (parada forjada)|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamento_paradas"}
+B|H6 PATCH /apontamento_paradas|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamento_paradas"}
+B|H7 PATCH /ocorrencias_maquina|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table ocorrencias_maquina"}
+B|H8 GET /registro_versoes (operador)|200|*/0
+B|H9 GET /apontamento_producao_historico (operador)|200|*/0
+B|H10 GET /apontamento_paradas (operador, leitura da tela)|206|0-0/14
+B|H11 POST /rpc/editar_apontamento_producao (tela)|200|{"id":"<id>","produto_id":"<id>","etapa_id":"f
+B|H12 DELETE /apontamentos_producao (operador)|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamentos_producao"}
+B|H13 POST /rpc/excluir_apontamento_producao sem motivo (operador)|400|{"code":"P0001","details":null,"hint":null,"message":"Usuário não tem permissão para excluir apontamentos"}
+B|H14 GET /apontamento_producao_historico (admin)|206|0-0/193
+B|H15 POST /rpc/excluir_apontamento_producao sem motivo (admin, chamada da tela antiga)|400|{"code":"P0001","details":null,"hint":null,"message":"MOTIVO_EXCLUSAO_OBRIGATORIO: informe o motivo da exclus�
+B|H16 POST /rpc/excluir_apontamento_producao com motivo (admin, tela nova)|204|
+B|H17 GET /auditoria_apontamentos (admin)|206|0-0/2901
+B|H18 POST /rpc/escala_sombra_apontamentos (service_role, motor da Escala)|200|
+B|H19 POST /rpc/fechar_atrasos_vencidos (service_role, cron)|200|
+B|H20 PATCH /apontamentos_producao (service_role)|403|{"code":"42501","details":null,"hint":null,"message":"permission denied for table apontamentos_producao"}
+B|versões novas no registro automático para o apontamento|1
+B|origens gravadas (edição pela tela)|POST /rpc/editar_apontamento_producao papel=usuario
+B|view: edição e exclusão (origem + motivo)|ALTERACAO RPC:editar_apontamento_producao motivo=d3 http papel=usuario; EXCLUSAO RPC:excluir_apontamento_producao motivo=d3 http exclusão papel=admin
