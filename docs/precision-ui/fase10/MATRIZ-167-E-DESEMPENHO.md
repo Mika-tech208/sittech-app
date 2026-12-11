@@ -38,6 +38,7 @@ Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `
 **Navegação depois do perf (pedido de 11/12):** o clique no menu nos 9 módulos mais usados ficou igual ao da rc2: soma +0,2 % com CPU 1× e +0,6 % com CPU 4×. O Apontamento ficou mais rápido. Não houve piora significativa (§5.4).
 
 ### 1.1 C35 — modo privado (corrigido)
+**Decisão (11/12):** a `fix/modo-privado-eixos` (`2453616`) foi aprovada como correção de segurança e entra na rc3. A branch está pronta, local e sem push.
 - **Problema (igual na main `f10e322`):** no modo privado ainda apareciam:
   - os eixos dos gráficos em milhares ("65k", "130k"): 1 gráfico no Início e 3 na Análise de faturamento;
   - o lucro/hora da Capacidade (texto montado fora do `formatBRL`);
@@ -68,9 +69,14 @@ Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `
   - redefinir senha → 200, e o login com a nova senha funciona;
   - desativar pela tela funciona; depois a conta foi apagada e as contagens voltaram a 22/22.
 - **Não executado:** o teste com o GoTrue real no DEV (conta `@homologacao.sittech.test`). Criar conta no DEV exige confirmação direta do usuário, e o escopo desta fase era "nada em DEV". Fica para quando o usuário autorizar diretamente.
+- **Atualização 11/12 (noite):** a instrução do usuário, repassada pela coordenação, foi "testar a criação real de usuário exclusivamente no ambiente isolado, utilizando uma conta controlada. Não criar usuários de teste em produção." O teste acima já cumpre isso:
+  - ambiente isolado local;
+  - uma conta controlada, apagada no fim;
+  - zero contato com PROD.
+- **A criação no DEV via Preview `homolog/precision-ui` NÃO foi feita.** Abrir conta num ambiente hospedado, e digitar nele a senha de teste, exige que o próprio usuário autorize isso diretamente, nomeando o endereço. Uma interpretação repassada por outro agente não basta. Para fechar a D20 com o GoTrue real, o usuário precisa confirmar diretamente o endereço do Preview e a conta `@homologacao.sittech.test`. Também é possível que uma pessoa faça as 5 verificações, que estão listadas acima.
 
 ### 1.3 B26
-Fica resolvido pelo R2 (aprovado). Retestar assim que o R2 for aplicado: o perfil só Histórico não deve ver "Custo ocioso" em Paradas (hoje vê, por exemplo, 1 valor na semana de teste).
+Fica resolvido pelo R2 (aprovado; aplicação prevista para 15/12, a coordenação avisa). Retestar assim que o R2 for aplicado: o perfil só Histórico não deve ver "Custo ocioso" em Paradas (hoje vê, por exemplo, 1 valor na semana de teste).
 
 ## 2. Como foi testado
 
