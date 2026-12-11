@@ -5,17 +5,22 @@ Base: análise da Fase 9, `fase9/FRENTE-F-CALCULOS.md` (F1 e F3).
 - **Rodada 2:** 11/12/2026, depois das respostas do Mikael. Mudou duas coisas:
   - D4: a análise econômica por contexto foi refeita e há uma correção da rodada 1 (§D4.3);
   - D5: aprovada, com teste visual e porte para a rc3.
+- **Rodada 3:** 11/12/2026. D4 aprovada e margem só por produto (opção A), com os portes para a rc3 e o teste visual (§Rodada 3).
 
 **Nada foi feito em PROD, DEV ou Preview.** Não houve push, PR nem migration. Todas as branches são locais.
 
 | Decisão | Branch local | Base | Commit | Worktree |
 |---|---|---|---|---|
-| D4 | `feat/receita-por-peca-ponderada` | `origin/main` f10e322 | `ae4a0dd` | `.worktrees/f10-d4` |
+| D4 | `feat/receita-por-peca-ponderada` | `origin/main` f10e322 | `ae4a0dd` + `16187de` (nota quebra linha) | `.worktrees/f10-d4` |
+| D4 (rc3) | `feat/receita-por-peca-ponderada-rc` | `release/precision-ui-rc2` 7126828 | `bade98e` + `52416a1` | `.worktrees/f10-d4-rc` |
+| Opção A (main) | `fix/margem-por-produto` | `origin/main` f10e322 | `9fbfdd4` | `.worktrees/f10-margem` |
+| Opção A (rc3) | `fix/margem-por-produto-rc` | `release/precision-ui-rc2` 7126828 | `6aeaaeb` | `.worktrees/f10-margem-rc` |
 | D5 (main) | `fix/capacidade-limite-100` | `origin/main` f10e322 | `02d7699` | `.worktrees/f10-d5` |
 | D5 (rc3) | `fix/capacidade-limite-100-rc` | `release/precision-ui-rc2` 7126828 | `8708942` | `.worktrees/f10-d5-rc` |
 
 **Estado das decisões:**
-- **D4:** a metodologia foi aprovada. A publicação depende da aprovação do Mikael sobre os resultados consolidados (§D4.6) e da escolha sobre o significado econômico por contexto (§D4.4).
+- **D4:** aprovada na rodada 3, metodologia e resultados. Entra na rc3. A publicação depende da aprovação da versão consolidada.
+- **§D4.4:** decidida, opção A, margem só por produto (§Rodada 3).
 - **D5:** aprovada.
 
 ---
@@ -257,6 +262,116 @@ export function capacidadeNoLimite(u: UsoPorOperacao, limiteResiduo = 0): boolea
 
 ---
 
+## Rodada 3: D4 aprovada e margem só por produto (opção A)
+
+Decisões do Mikael (rodada 3):
+- **D4:** aprovada. Vale a metodologia e valem os resultados corrigidos da rodada 2. Entra na rc3 depois da validação completa. A publicação depende da aprovação da versão consolidada.
+- **Opção A:** aprovada. A diretriz é: *a margem econômica é apresentada por produto, considerando o processo completo.* É uma mudança funcional pontual, separada do redesign.
+
+### R3.1 Garantias exigidas para a D4 e a evidência de cada uma
+
+| Garantia | Como está garantida | Evidência (testes em `receitaPorPecaPonderada.test.ts`) |
+|---|---|---|
+| Mesmos dados → mesmo resultado | A média ponderada não depende da ordem das linhas. Quando não há peça acabada, o desempate é fixo: (data, período, apontamento), sempre o maior. | Teste "a ordem das linhas não muda nada (24 permutações…)" e o desempate por maior id. Na cópia anonimizada, o código antigo mudava com a ordem em 40 de 2.235 contextos; o novo, em 0 (§D4.5). |
+| Sem receita inventada para produto sem peça acabada | Sem peça acabada, a receita total é 0 peça × preço = 0. A tela mostra só a **referência** de preço, com a nota "último preço congelado (sem peça acabada)". Margem/peça e margem % ficam "N/A". | Tela de Economia (captura 1): 4 produtos sem peça acabada, todos com "N/A" na margem/peça e na margem %, e com a nota. |
+| Ausência nunca vira zero | Sem preço congelado nas peças acabadas, a receita/peça é `null` (cobertura 0) e a tela mostra "N/A", nunca "R$ 0,00". | Testes "snapshot ausente em TODAS as peças acabadas: indisponível (null)…" e "preço oculto (V15)…"; formatação `formatarBRLIndicador(null)` = "N/A". |
+| Refugo pelas regras atuais | Peças boas = produzida − refugo, a mesma regra (e a mesma CHECK do banco). A D4 não mexe nisso. | Teste "refugo: pesa só as peças BOAS (produzida − refugo)…". |
+| Produção processada ≠ produção acabada | A receita só considera as peças boas da **última** etapa do roteiro (`is_ultima_etapa`). Etapa intermediária nunca gera receita. | Testes "etapa intermediária nunca entra no preço…" e "…custo industrial, resumo, produção acabada e horas idênticos"; coluna "Prod. acabada" inalterada na tela. |
+| Receita estimada ≠ faturamento contábil | A coluna passou a se chamar "Receita estimada/peça". O texto da seção diz "…não é faturamento". O assistente usa o mesmo texto. | Captura 1; `getEconomicSummary.ts`. |
+
+### R3.2 Opção A: o que foi feito
+
+| Branch local | Base | Commit |
+|---|---|---|
+| `fix/margem-por-produto` | `origin/main` f10e322 | `9fbfdd4` |
+| `fix/margem-por-produto-rc` | `release/precision-ui-rc2` 7126828 | `6aeaaeb` |
+
+Na rc houve um conflito no `DetalheFuncionario.tsx`, porque a rc2 já usava `formatarPercentualBR`. Ficou a versão nova, porque a linha que usava o percentual deixou de existir.
+
+### R3.3 Matriz exata: retirado / preservado / reposicionado
+
+| Indicador | Tela | Arquivo(s) | Situação | Motivo | O que o usuário passa a ver |
+|---|---|---|---|---|---|
+| Margem de processamento por funcionário (contexto produto+operação+máquina+funcionário) | Funcionários (produção) › detalhe | `funcionarios/analise.ts`, `funcionarios/types.ts`, `funcionarios/components/DetalheFuncionario.tsx` | **Retirado do funcionário e reposicionado** para Economia por produto | Comparava a receita **integral** da peça acabada com o custo de **uma** etapa (a final). Na cópia, essa margem ficava 35 a 76 pp acima da margem real do produto (§D4.4). | No lugar do percentual: "Margem de processamento: acompanhada só por produto, com o processo completo (Indicadores › Economia por produto). Não é atribuída a funcionário nem a uma etapa." Aparece só para quem já via preço (V15). |
+| Margem "não aplicável" das etapas intermediárias | Funcionários › detalhe | idem | **Substituída** pela mesma nota | Mesma diretriz: a frase "não aplicável" sugeria que a margem existiria na última etapa | A mesma nota acima, em todos os contextos |
+| Desvio "Margem de processamento de X deteriorou" (produto+operação+máquina) | Desvios | `desvios/deteccao.ts` (detecção), `desvios/DesviosPage.tsx` (nota) | **Retirado** | Usava a mesma conta: receita integral da peça − custo da etapa final. Mesmo a **tendência** vinha de um nível sem significado econômico. Se a margem do produto piorar, isso aparece por produto em Economia. | A fila não traz mais esse tipo. A nota diz: "Margem de processamento: acompanhada por produto, com o processo completo, em Indicadores › Economia por produto. Desvios não compara margem por etapa ou máquina." O tipo continua na lista do código e o filtro V15 continua como defesa. |
+| Margem no assistente para funcionário (`getEmployeeAnalysis`) | Sittech Intelligence | sem alteração própria (a tool devolve o objeto da análise) | **Retirado** automaticamente | Os campos deixaram de existir na análise | O assistente não recebe mais margem por funcionário. A margem por produto continua (`getEconomicSummary`). |
+| Custo/peça, Diferença teórico×observado, Custo do tempo ocioso, Capacidade local perdida (na tela) e impacto do refugo (no dado da análise) | Funcionários › detalhe | — | **Preservado** | São custo e operação do próprio contexto, sem receita | Os mesmos valores (conferido linha a linha na tela) |
+| Performance, Qualidade, Evolução, Paradas observadas, Cobertura operacional | Funcionários | — | **Preservado** | São operacionais | Igual |
+| Desvios "custo por peça aumentou" e "diferença custo teórico×observado aumentou" | Desvios | — | **Preservado** | São custo, sem receita | Igual |
+| Desvios de produtividade, paradas, qualidade, sem produção e fluxo | Desvios | — | **Preservado** | São operacionais | Igual (5.023 desvios idênticos, ver R3.4) |
+| Receita estimada/peça, Margem/peça, Margem %, Margem total, Margem/hora, Custo industrial/peça | Indicadores › Economia por produto | (D4 só muda a receita/peça) | **Preservado** (é o lugar certo) | O produto inteiro, com o custo de todas as etapas | A tabela por produto, com "Receita estimada/peça" |
+| Resumo econômico por produto no assistente (`getEconomicSummary`) | Sittech Intelligence | — | **Preservado** | É por produto | Igual, com o texto "preços congelados; não é faturamento" |
+| "Valor de produção não realizada" das paradas | Paradas, Visão geral | `paradas/calculations.ts` | **Preservado, sem mudança** | Não usa a receita integral da peça. É um **rateio já existente**: preço × peso de esforço (tempo padrão) da etapa, migration 36. Não é margem nem lucro. | Igual. **Marcado para revisão no backlog de 2027** (mesma família de pergunta: quanto de uma peça "vale" uma etapa). |
+
+**Busca de outros casos:** procurei margem por máquina, por operação ou por etapa em todo o código da main (`calcularMargemProcessamento` e qualquer receita × contexto). Os únicos usos fora de produto eram os dois retirados acima. Não existe margem por máquina ou por operação em outra tela.
+
+**Nada foi removido além disso:**
+- nenhum módulo, histórico, registro ou funcionalidade;
+- nenhum indicador substituto foi inventado;
+- nenhuma receita ou lucro foi distribuído entre etapas ou pessoas.
+
+### R3.4 Medição: nenhum valor some sem explicação
+**Desvios**, comparando a main com a opção A, com `gerarFilaDesvios` rodado em cada dia de 01/10 a 01/12 (62 dias) na cópia anonimizada:
+- incidentes: 2.869 → 2.812;
+- desvios "margem deteriorou" retirados: 249;
+- incidentes que só tinham esse desvio e saíram da fila: 57;
+- outros desvios: 5.023, idênticos, nenhum sumiu;
+- incidentes com o desvio principal trocado: 0;
+- mudanças de severidade: 0.
+
+**Funcionários:**
+- todos os 12 funcionários com análise foram abertos;
+- antes, 7 tinham ao menos um contexto com amostra suficiente e mostravam "Margem de processamento: 59,0% a 68,7%";
+- depois, os mesmos 7 mostram a nota;
+- as outras 11 linhas econômicas/operacionais desses detalhes são idênticas, texto a texto (18 linhas antes, 18 depois);
+- nenhum espaço ficou vazio e nenhum valor virou zero.
+
+### R3.5 Teste visual
+**Como foi feito:**
+- tudo local: Postgres 16 do WSL, cópia anonimizada `sittech_f10_calc_vis`, PostgREST e gateway locais e `next start` na porta 3102;
+- admin sintético; relógio do navegador fixado em 28/11/2026 17:00, para a semana corrente ter amostra suficiente em Funcionários;
+- dois builds: "antes" = rc2 7126828; "depois" = rc2 + D4 + opção A;
+- requisições externas: 0; erros de console: 0.
+
+| Tela | Antes | Depois |
+|---|---|---|
+| Economia por produto (02/11 a 01/12) | Coluna "Receita/peça". Texto citando `produtos.valor_unitario`. | Coluna "Receita estimada/peça" e texto "preços congelados… não é faturamento". 10 dos 13 produtos estão idênticos. Mudam 3, como na §D4.5: Conector 1.1/4" e Luva 1.1/2" (a média ponderada substitui o primeiro preço; na Luva 1.1/2" a margem % passa de negativa para positiva) e Luva 1.1/4" (sem peça acabada; a referência passa a ser o último preço congelado). 4 produtos sem peça acabada mostram a nota "último preço congelado (sem peça acabada)". Margem "N/A" é mantida; nenhum zero. |
+| Funcionários › detalhe | "Margem de processamento: 64,6%" (por exemplo) | A nota de reposicionamento. O resto é igual. |
+| Desvios | 68 situações (Informativo: 20). Inclui 2 "Margem de processamento de … deteriorou". | 66 situações (Informativo: 18). Os 2 saíram e a nota aparece no topo. O resto é igual. |
+
+**Problema achado no teste visual e corrigido:**
+- A nota da receita, numa linha sem quebra (`white-space: nowrap` da tabela), alargava a coluna e desalinhava as 4 linhas com nota.
+- Correção: só a nota quebra linha (`whiteSpace: "normal"`). Os commits são `16187de` (D4 main) e `52416a1` (D4 rc).
+- Foi reconferido: o texto da tela é idêntico e as colunas estão alinhadas.
+- O desalinhamento que sobra na linha "Conector 3/4" - Maquina Automatica" já existia antes (o nome é longo) e não foi mexido.
+
+**Capturas** (dados fictícios, ficam fora do repositório) em `C:\dev\Sittech-Fase10\d4-a\`:
+1. `1-economia-por-produto-depois.png`
+2. `2-funcionario-detalhe-antes.png`
+3. `3-funcionario-detalhe-depois.png`
+4. `4-desvios-depois.png`
+
+### R3.6 Verificações (rodada 3)
+
+| Branch | Commit | tsc | vitest | Golden (`golden.test.ts`) | build `--webpack` |
+|---|---|---|---|---|---|
+| `fix/margem-por-produto` (main) | `9fbfdd4` | 0 | 2.317 testes; 2.303 passam; 14 falhas, as mesmas preexistentes da main | 31/31 | exit 0 |
+| `fix/margem-por-produto-rc` | `6aeaaeb` | 0 | 2.626; 2.624 passam; 1 falha (`reprodutibilidade`, a mesma da rc2); 1 pulado | 31/31 | exit 0, 43/43 |
+| `feat/receita-por-peca-ponderada-rc` | `bade98e` | 0 | 2.641; 2.639 passam; 1 falha (a mesma); 1 pulado | 31/31 | exit 0, 43/43 |
+| D4 main + rc depois da correção da nota | `16187de` / `52416a1` | 0 / 0 | testes de indicadores 54/54 e 57/57 | — | exit 0 / exit 0 |
+
+**Notas:**
+- Na margem (main), o primeiro build rodou junto com outros dois e falhou com um erro passageiro do `next/font`. Rodado sozinho, terminou com exit 0.
+- O número de testes não muda na opção A, porque os dois testes alterados foram reescritos no lugar. Cada um traz a justificativa no próprio teste:
+  - funcionários caso 17 passa a exigir que **não** exista margem;
+  - desvios caso 11 passa a exigir que **não** exista "margem deteriorou" e que "custo por peça aumentou" continue.
+
+### R3.7 Backlog estratégico 2027 (registro, nada implementado)
+**Metodologia de contribuição individual.** Como atribuir a uma etapa, máquina ou pessoa uma parte do resultado econômico da peça (custeio por atividade, valor adicionado por etapa ou outro). Até haver uma metodologia aprovada, a margem fica só por produto. Na mesma revisão, reavaliar o rateio do "valor de produção não realizada" das paradas (R3.3).
+
+---
+
 ## Verificações das branches da main (rodada 1)
 
 | Verificação | main f10e322 | D4 `ae4a0dd` | D5 `02d7699` |
@@ -270,28 +385,40 @@ export function capacidadeNoLimite(u: UsoPorOperacao, limiteResiduo = 0): boolea
 O build precisa de `NEXT_PUBLIC_SUPABASE_*`. Usei valores locais fictícios, só na linha de comando.
 
 ## Pacote de publicação (quando o Mikael autorizar)
-- **D4 (1 commit, 4 arquivos):**
+- **D4 (main):**
+  - commits `ae4a0dd` e `16187de`;
   - sem migration e sem flag;
-  - rollback = reverter o commit;
-  - pré-requisitos: aprovação dos resultados (§D4.5/§D4.6) e decisão da §D4.4 (que, se for A, B ou D, é outra branch);
-  - conferir a tela "Economia por produto" logado como admin/Financeiro;
-  - na rc, levar o rótulo "Receita estimada/peça" e a nota de cobertura.
-- **D5 (main) (1 commit, 3 arquivos):**
+  - rollback = reverter os dois commits.
+- **D4 (rc3):** `bade98e` e `52416a1` sobre a rc2.
+- **Opção A (main):**
+  - commit `9fbfdd4`, 7 arquivos;
+  - sem migration, sem flag, sem mudança de banco nem de API;
+  - rollback = reverter o commit.
+- **Opção A (rc3):** `6aeaaeb` sobre a rc2.
+- **D5 (main):**
+  - 1 commit, `02d7699`, 3 arquivos;
   - sem migration e sem flag;
   - rollback = reverter o commit.
-- **D5 (rc3):** `8708942` sobre a rc2. Se a rc3 for montada da rc2 + main publicada, aplicar **só** o commit da rc, que já contém o da main, adaptado à tela redesenhada. Não aplicar os dois.
+- **D5 (rc3):** `8708942` sobre a rc2.
+- **Regra para a rc3:** se a rc3 for montada da rc2 + main publicada, aplicar **só** os commits `-rc`, que já contêm os da main adaptados à tela redesenhada. Não aplicar os dois.
+- **Depois de publicar:** conferir logado como admin ou Financeiro:
+  - Economia por produto;
+  - o detalhe de um funcionário que trabalha a última etapa;
+  - Desvios.
 
 ## Riscos
-- **D4:** o maior risco é o significado da margem por contexto (§D4.4), anterior à D4 e ainda aberto.
-- **D4:** os números da D4 mudam pouco e só em 3 produtos (14 contextos de funcionário).
+- **Opção A:** quem usava "margem deteriorou" em Desvios como alerta deixa de recebê-lo. A piora de margem passa a ser vista por produto em Economia. Na cópia anonimizada, isso tira 57 itens que só tinham margem, em 62 dias.
+- **D4:** os números mudam só em 3 produtos. Na cópia, numa janela de 30 dias, um deles (Luva 1.1/2") passa de margem negativa para positiva, porque o primeiro registro tinha um preço antigo.
 - **D5:** tempos por peça minúsculos (< ~10⁻⁵ h) poderiam ainda mostrar sobrecarga por resíduo. É o lado seguro.
 
 ## Não executado
-- Leitura de PROD (usada a cópia anonimizada).
-- Teste visual da tela de Economia da D4.
-- Captura dos excessos de 0,72 s e 72 s (não existem nos dados sintéticos; cobertos por teste).
-- Teste visual da branch rc (coberta por teste de renderização do componente).
+- Leitura de PROD. Foi usada a cópia anonimizada.
+- Teste visual em tablet ou celular: só desktop, 1440×900.
+- Golden de cenários (170) não foi rodado de novo na rodada 3. Rodaram o `golden.test.ts` (31/31) e o vitest completo.
+- Teste visual das branches da main: o visual foi feito na base da rc3 (rc2 + D4 + A). As branches da main têm a mesma lógica e passaram por tsc, vitest e build.
+- Teste visual da D5 na branch rc (coberta por teste de renderização do componente).
 
 ## GO/NO-GO
-- **D4:** GO na metodologia. **NO-GO para publicar** até: (1) o Mikael aprovar os resultados da §D4.5/§D4.6; e (2) decidir a §D4.4.
+- **D4:** GO para entrar na rc3 com `bade98e` + `52416a1`. Publicar só com a aprovação da versão consolidada.
+- **Opção A:** GO para entrar na rc3 com `6aeaaeb`. Publicar com a mesma aprovação.
 - **D5:** GO para entrar na rc3 com `8708942`.
