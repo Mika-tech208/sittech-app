@@ -7,6 +7,7 @@
 // O caminho destrutivo "excluir sem unificar" não existe mais na interface. Nunca há DELETE no navegador.
 
 import { useEffect, useState } from "react";
+import { formatBRL } from "@/lib/format"; // Fase 10 (C35): mesmo formato, respeita o modo privado
 import { executarExclusao, carregarResumo, removerCadastroVazio, simularExclusao, type Decisoes } from "./exclusaoApi";
 import {
   descreverFuncionario, formatarData, linhasConsolidacao, linhasDeVinculos, linhasDescarte,
@@ -294,7 +295,7 @@ export default function ExcluirFuncionarioModal({ funcionarioId, onFechar, onCon
                     <h4>Custos diferentes — decisão necessária</h4>
                     {plano.pendencias.filter((p) => p.custo_id).map((p) => (
                       <div key={p.custo_id} style={{ marginBottom: 8 }}>
-                        <div style={{ fontSize: 13 }}><b>{p.descricao}</b> · {(p.valor ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</div>
+                        <div style={{ fontSize: 13 }}><b>{p.descricao}</b> · {formatBRL(p.valor ?? 0)}</div>
                         <div className="stx-ex-decisao">
                           <label><input type="radio" name={`c-${p.custo_id}`} onChange={() => void decidir(p.custo_id as string, "copiar")} disabled={ocupado} /> Copiar para o funcionário mantido</label>
                           <label><input type="radio" name={`c-${p.custo_id}`} onChange={() => void decidir(p.custo_id as string, "descartar")} disabled={ocupado} /> Descartar</label>
