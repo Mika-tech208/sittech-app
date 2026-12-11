@@ -264,3 +264,32 @@ O DEV tem a mesma linha porque veio da cópia.
   - `C:\dev\backups-dev\19-proposta-encerrar-evento-0611.sql` (proposta, não aplicada);
   - `C:\dev\Sittech-Homologacao\VAPID-HOMOLOGACAO.txt` (chaves de teste).
 - Gravações no DEV nesta etapa: 3 relatórios novos (com PDF). Nada mais. Os relatórios novos podem ser mantidos (são imutáveis por desenho do app).
+
+## E5b. Push LIGADO no Preview de homologação (11/12/2026, ~10:40, autorizado pelo usuário via agente principal)
+
+**O que foi feito:**
+- 3 variáveis adicionadas **só no Preview do branch `homolog/precision-ui`**, com os valores passados por stdin, sem eco. Os valores vêm de `C:\dev\Sittech-Homologacao\VAPID-HOMOLOGACAO.txt`, chaves **de teste**:
+  - `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (Config);
+  - `VAPID_PRIVATE_KEY` (**Secret**);
+  - `PUSH_VAPID_SUBJECT` (Config).
+- Nada mudou em Production nem nos outros Previews. A listagem mostra as variáveis de Production com as datas antigas (92 dias).
+- **Redeploy** do Preview desse branch: `dpl_5uhVhwjTbEjrr6exW8rSGzPrc7Q7`, Ready em 2 min, refeito a partir do deploy anterior (`dpl_6CkUrmhwr95ZPrARCb5MgKVTtGTd`, rc2 `7126828`). O alias `sittech-app-git-homolog-precision-ui-sittech.vercel.app` aponta para ele. O último deploy de Production continua o de 8 dias atrás.
+
+**Conferência:**
+
+| Verificação | Resultado |
+|---|---|
+| Valor das variáveis Config contra o arquivo de teste (comparação local, sem exibir) | iguais |
+| `POST /api/push/notify-ocorrencia` (admin de teste, ocorrência de teste de 11/12) | **200** `{"enviados":0,"ja_processados":0,"falhas":0}`: **não** responde mais "Push não configurado". Enviou 0 porque o DEV ainda não tem nenhum aparelho inscrito |
+| Chave pública no bundle | SHA-256 (16 primeiros) `b3dc8109ab9f6e89`, igual à chave de **teste** do arquivo |
+| Isolamento depois do redeploy | Requisições: Preview 61, DEV 21, vercel.live 3, **PROD 0**. Bundles: 21, dos quais 1 com o ref do DEV e **0 com o ref de PROD**. Faixa presente |
+| Vercel Authentication | Sem login: `302 → vercel.com/sso-api`, inclusive em `/api/push/notify-ocorrencia` |
+
+**Como desfazer (só homologação):**
+1. Remover as variáveis:
+   `npx vercel env rm NEXT_PUBLIC_VAPID_PUBLIC_KEY preview homolog/precision-ui --scope sittech --project sittech-app --yes`
+   Repetir para `VAPID_PRIVATE_KEY` e `PUSH_VAPID_SUBJECT`.
+2. Redeploy do Preview do branch: `npx vercel redeploy <url do deploy atual do branch> --target preview --scope sittech`.
+3. Opcional: apagar as inscrições de teste em `push_subscriptions` do DEV, depois de um backup, e apagar `C:\dev\Sittech-Homologacao\VAPID-HOMOLOGACAO.txt`.
+
+**Evento de 06/11:** conforme a instrução, **nada foi aplicado** em PROD nem no DEV. A decisão (opção B ou manter) está com o usuário.

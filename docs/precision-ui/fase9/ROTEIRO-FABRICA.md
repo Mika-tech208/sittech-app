@@ -35,7 +35,7 @@ Cada teste diz na coluna **"Entrar como"** qual usuário usar. Para trocar de us
 - A semana de 16 pessoas passou a ser 28/12. A de 07/12 já estava quase toda no passado.
 - O C4 usa as datas liberadas 05/11 e 06/11.
 - Há relatórios de teste prontos e válidos para baixar e verificar (parte F).
-- Há uma parte nova, **G**, sobre a notificação no tablet. Ela só vale se o Mikael confirmar que a notificação foi ligada no ambiente de teste.
+- Há uma parte nova, **G**, sobre a notificação no tablet. A notificação já foi ligada no ambiente de teste, com chaves só de teste.
 
 ## Avisos que podem aparecer e são esperados (não marque como PROBLEMA)
 - Na Escala:
@@ -118,7 +118,7 @@ Relatórios de teste prontos, todos válidos para baixar e verificar:
 | F2 | **Administrador** | Toque em "Baixar PDF" em **um dos códigos acima** (ou no que você gerou no E4) | O PDF abre ou baixa | |
 | F3 | **Administrador** | Toque em "Verificar" no mesmo relatório | Mostra "Relatório válido" e "ÍNTEGRO" | |
 
-## G. Notificação no tablet (só se o Mikael confirmar que foi ligada)
+## G. Notificação no tablet (ligada no ambiente de teste em 11/12/2026)
 Precisa de **dois aparelhos**: o tablet, que recebe, e outro aparelho ou computador, que registra a parada. Use o Chrome no Android. No iPhone e no iPad, a notificação só funciona com o site adicionado à Tela de Início.
 
 | # | Entrar como | Faça | Esperado | OK / PROBLEMA |
