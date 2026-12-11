@@ -293,3 +293,5 @@ O DEV tem a mesma linha porque veio da cópia.
 3. Opcional: apagar as inscrições de teste em `push_subscriptions` do DEV, depois de um backup, e apagar `C:\dev\Sittech-Homologacao\VAPID-HOMOLOGACAO.txt`.
 
 **Evento de 06/11:** conforme a instrução, **nada foi aplicado** em PROD nem no DEV. A decisão (opção B ou manter) está com o usuário.
+
+> **Atualização (11/12/2026, tarde):** o usuário autorizou a opção B. O encerramento foi **aplicado no DEV** e o pacote de PROD está pronto, sem execução. Detalhes, evidências e arquivos: `docs/precision-ui/fase10/EVENTO-0611.md`.

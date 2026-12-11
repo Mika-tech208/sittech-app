@@ -40,7 +40,7 @@ Cada teste diz na coluna **"Entrar como"** qual usuário usar. Para trocar de us
 ## Avisos que podem aparecer e são esperados (não marque como PROBLEMA)
 - Na Escala:
   - "PLANO FUTURO / AINDA NÃO LIBERADO PARA PRODUÇÃO";
-  - "Uma atualização automática da escala não pôde ser processada": é um registro antigo, de 06/11, que existe igual no sistema real e está em análise à parte.
+  - O aviso vermelho "Uma atualização automática da escala não pôde ser processada" **não deve mais aparecer** no ambiente de teste: o registro antigo de 06/11 foi encerrado administrativamente em 11/12/2026, com autorização do Mikael (ver `docs/precision-ui/fase10/EVENTO-0611.md`). Se ele voltar a aparecer, anote e avise; não toque em "Tentar novamente".
 - **Não toque** em "Regerar a partir do próximo período" nem em "Tentar novamente". A cópia de teste está em modo manual, como a fábrica.
 - Na lista de Relatórios, os relatórios **antigos** (códigos terminados em 0001 a 0005 com "Gerado automaticamente") vieram da cópia **sem** o arquivo PDF, de propósito, porque tinham nomes reais. O "Baixar PDF" deles dá erro, mas o "Verificar" funciona.
 

@@ -1,0 +1,9 @@
+ambiente: postgres / agora SP 11/12/2026 16:07
+evento: 37d19647-f947-4cb7-a3f3-513e8a7cc777 | fechamento_fisico | status=erro | tentativas=3 | criado_em=2026-11-06 17:26:36.046872+00 | iniciado_em=2026-11-06 17:34:03.6988+00 | processado_em=2026-11-06 17:34:13.911871+00 | md5(erro)=a0fcf840c3f5850dbdb955f639647018 | payload={"data": "2026-11-06", "revisao": 1, "periodo_id": "t1", "fechamento_id": "7f0ebbf0-e4be-4617-9626-cb0ee309ede6"}
+OK linhas que serão afetadas (deve ser 1): 1
+OK semana do fechamento encerrada: semana 2026-11-02, dia 2026-11-06, período t1, fechado_em 2026-11-06 17:26:36.046872+00
+OK modo manual (escala automática desligada): true
+modos: escala_fechamento_fisico_modo="desligado", producao_real_modo="desligado", replanejamento_modo="desligado", wip_modo="desligado"
+OK outros eventos pendentes/processando ligados a este fechamento: 0
+OK avisos vermelhos (esgotados) hoje: 1 -> 37d19647-f947-4cb7-a3f3-513e8a7cc777
+contagem por status: erro=1, ignorado=10, processado=341

@@ -1,0 +1,2 @@
+psql:22-aplicar.sql:50: NOTICE:  OK: 1 evento encerrado (erro -> ignorado), erro original preservado.
+DO
