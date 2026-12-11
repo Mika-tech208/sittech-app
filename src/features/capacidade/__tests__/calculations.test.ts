@@ -143,15 +143,15 @@ describe("Caso 4 — dois produtos disputando a mesma máquina", () => {
     expect([resA.quantidadeAlocada, resB.quantidadeAlocada]).not.toEqual([27, 36]);
   });
 
-  it("V15: prioridadeNeutra (perfil sem preço) segue a ORDEM DA PREVISÃO, sem usar lucro/hora nem preço 0", () => {
-    // A antes de B na previsão -> A atendido primeiro, mesmo com B 'mais lucrativo'
+  it("A3: empate efetivo de prioridade => menor produto_id, qualquer que seja a ordem da previsão; preço não entra", () => {
+    // Antes (V15) o empate seguia a ordem dos itens da previsão, que vinha do banco e mudava sozinha (D6).
+    // prioridadeNeutra força o empate de todos: a ordem passa a ser produto_id (produtoA antes de produtoB), nas duas ordens da previsão.
     const ab = calcularAlocacaoSemanal(calcularItensSemanaAgregados([itA, itB]), [itA, itB], produtos, { maq1: 40 }, PERIODOS, [maq1], ["Corte"], HORAS_MAQUINA_SEMANA, DURACAO_MEDIA_PERIODO, prioridadeNeutra);
     expect(ab.resultados.map((r) => r.produtoId)).toEqual(["produtoA", "produtoB"]);
     expect(ab.resultados.map((r) => r.quantidadeAlocada)).toEqual([30, 32]);
-    // invertendo a previsão, inverte a prioridade (prova de que nada do preço/custo entra na ordem)
     const ba = calcularAlocacaoSemanal(calcularItensSemanaAgregados([itB, itA]), [itB, itA], produtos, { maq1: 40 }, PERIODOS, [maq1], ["Corte"], HORAS_MAQUINA_SEMANA, DURACAO_MEDIA_PERIODO, prioridadeNeutra);
-    expect(ba.resultados.map((r) => r.produtoId)).toEqual(["produtoB", "produtoA"]);
-    // o resultado é o mesmo com os preços zerados (o que o perfil sem preço recebe) e com os preços reais
+    expect(ba.resultados.map((r) => [r.produtoId, r.quantidadeAlocada])).toEqual(ab.resultados.map((r) => [r.produtoId, r.quantidadeAlocada]));
+    // o resultado é o mesmo com os preços zerados e com os preços reais (o desempate não usa preço)
     const zerados = produtos.map((p) => ({ ...p, valorUnitario: 0, precoOculto: true as const }));
     const abZ = calcularAlocacaoSemanal(calcularItensSemanaAgregados([itA, itB]), [itA, itB], zerados, { maq1: 40 }, PERIODOS, [maq1], ["Corte"], HORAS_MAQUINA_SEMANA, DURACAO_MEDIA_PERIODO, prioridadeNeutra);
     expect(abZ.resultados.map((r) => [r.produtoId, r.quantidadeAlocada])).toEqual(ab.resultados.map((r) => [r.produtoId, r.quantidadeAlocada]));

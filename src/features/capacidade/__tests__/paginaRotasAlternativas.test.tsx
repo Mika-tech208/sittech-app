@@ -21,7 +21,7 @@ vi.mock("@/components/shell/GlobalStyles", () => ({ default: () => null }));
 vi.mock("@/components/shell/LoginScreen", () => ({ default: () => <div>login</div> }));
 vi.mock("@/hooks/useTema", () => ({ useTema: () => ["light", () => undefined] }));
 vi.mock("@/hooks/useSidebarState", () => ({ useSidebarState: () => ({ gruposAbertos: {}, toggleGrupo: () => undefined, recolhida: false, toggleRecolhida: () => undefined, gavetaAberta: false, fecharGaveta: () => undefined, abrirGaveta: () => undefined }) }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => ({ autenticado: true, emModoRecovery: false, restaurandoSessao: false, usuarioLogado: { admin: true }, abrirMinhaConta: () => undefined, handleLogout: () => undefined }) }));
+vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => ({ autenticado: true, emModoRecovery: false, restaurandoSessao: false, usuarioLogado: { papel: "admin" } /* A3: forma real do usuário (antes { admin: true }, que não é do tipo) */, abrirMinhaConta: () => undefined, handleLogout: () => undefined }) }));
 vi.mock("@/lib/permissoes", () => ({ temPermissao: () => true }));
 vi.mock("@/hooks/useCadastrosBase", () => ({
   useCadastrosBase: () => ({ loading: false, erro: null, periodos: [{ id: "m1", nome: "M1", inicio: "07:00", fim: "08:30" }, { id: "t1", nome: "T1", inicio: "13:00", fim: "14:30" }], diasUteis: "5", diasUteisSemana: "5", operacoes: ["Rosquear"], atualizarConfiguracoesEmpresa: () => undefined }),

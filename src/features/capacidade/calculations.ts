@@ -474,10 +474,9 @@ export function calcularMaquinasSelecionadasPorProdutoEtapa(itens: PrevisaoItem[
 // não existe nenhuma seleção específica pra aquela etapa — dado legado ou
 // item ainda não configurado.
 //
-// V15 (03/12): quem NÃO pode ver o preço de venda recebe preço 0 (oculto) — ordenar por lucro/hora com esse 0
-// seria uma ordem falsa (na prática, "menor custo primeiro") e, com o preço real, a ordem revelaria a
-// rentabilidade relativa. Para esses perfis a tela passa `prioridadeNeutra`: todos com a mesma prioridade, e
-// o sort estável mantém a ORDEM DOS ITENS DA PREVISÃO. Para quem vê o preço nada muda (continua getLucroHora).
+// V15 (03/12): `prioridadeNeutra` = todos com a mesma prioridade (usada onde o critério financeiro não pode entrar).
+// A3 (11/12): a Capacidade NÃO usa mais a prioridade neutra — quem não vê preço recebe do servidor o resultado da
+// MESMA alocação do administrador (por lucro/hora). Com prioridade neutra, o empate cai no desempate por produto_id.
 export const prioridadeNeutra: (produto: Produto) => number = () => 0;
 
 export function calcularAlocacaoSemanal(
@@ -500,7 +499,9 @@ export function calcularAlocacaoSemanal(
       if (!produto) return { ...item, produto: null, lucroHora: -Infinity };
       return { ...item, produto, lucroHora: getLucroHora(produto) };
     })
-    .sort((a, b) => b.lucroHora - a.lucroHora);
+    // A3/D6: prioridade por lucro/hora (maior primeiro), sem mudança. Desempate SÓ no empate efetivo (mesmo lucro/hora,
+    // ou dois sem cadastro): menor produto_id. Antes o empate seguia a ordem em que o banco devolvia os itens.
+    .sort((a, b) => b.lucroHora - a.lucroHora || (a.produtoId < b.produtoId ? -1 : a.produtoId > b.produtoId ? 1 : 0));
 
   const resultados: AlocacaoItemResultado[] = comDados.map((item) => {
     if (!item.produto) {
