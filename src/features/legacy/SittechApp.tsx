@@ -174,6 +174,9 @@ export default function SittechApp() {
     setModoPrivadoAtivo(next);
     setModoPrivado(next);
   }
+  // Fase 10 (C35): eixos monetários em milhares ("65k") também obedecem ao modo privado — mesmo "••••" do formatBRL.
+  // Só muda o rótulo do eixo; a escala, os dados e as fórmulas são os mesmos.
+  const eixoMilharesBRL = (casas: number) => (v: number) => (modoPrivado ? "••••" : `${fixoBR(v / 1000, casas)}k`);
   const shell = useSidebarState(abaAtiva);
 
   // Autenticação unificada — Supabase Auth + public.usuarios, mesmo hook
@@ -845,7 +848,7 @@ export default function SittechApp() {
   function renderLucroChart(tipo) {
     const grid = <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />;
     const xAxis = <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />;
-    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${fixoBR(v / 1000, 0)}k`} />;
+    const yAxis = <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={eixoMilharesBRL(0)} />;
     const tooltip = <Tooltip content={<BITooltip unit="currency" />} cursor={tipo === "bar" ? { fill: paletaGrafico(tema).cursor } : { stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />;
     const ref = <ReferenceLine y={0} stroke={paletaGrafico(tema).linhaZero} strokeWidth={1.5} />;
     if (tipo === "line") {
@@ -1315,7 +1318,7 @@ export default function SittechApp() {
                         <AreaChart data={tendenciaUltimosMeses} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
                           <CartesianGrid strokeDasharray="3 3" stroke={paletaGrafico(tema).grade} vertical={false} />
                           <XAxis dataKey="mesLabel" {...eixoProps(tema)} minTickGap={8} padding={{ left: 6, right: 18 }} />
-                          <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={(v) => `${fixoBR(v / 1000, 0)}k`} />
+                          <YAxis {...eixoProps(tema)} axisLine={false} width={52} tickFormatter={eixoMilharesBRL(0)} />
                           <Tooltip content={<BITooltip unit="currency" />} cursor={{ stroke: paletaGrafico(tema).linhaZero, strokeDasharray: "3 3" }} />
                           <Legend {...legendaProps(tema)} />
                           <ReferenceLine y={0} stroke={paletaGrafico(tema).linhaZero} />
@@ -2008,7 +2011,7 @@ export default function SittechApp() {
                         { key: "bruto", name: "Faturamento bruto", color: paletaGrafico(tema).serie1 },
                         { key: "custoTotal", name: "Custo total", color: paletaGrafico(tema).serie2 },
                       ],
-                      yTickFormatter: (v) => `${fixoBR(v / 1000, 0)}k`,
+                      yTickFormatter: eixoMilharesBRL(0),
                       unit: "currency",
                     })}
                   </ResponsiveContainer>
@@ -2052,7 +2055,7 @@ export default function SittechApp() {
                         { key: "custoFunc", name: "Custo funcionários", color: paletaGrafico(tema).serie2 },
                         { key: "custoFixo", name: "Custo fixo", color: paletaGrafico(tema).neutro },
                       ],
-                      yTickFormatter: (v) => `${fixoBR(v / 1000, 0)}k`,
+                      yTickFormatter: eixoMilharesBRL(0),
                       unit: "currency",
                       stacked: true,
                     })}
@@ -2077,7 +2080,7 @@ export default function SittechApp() {
                       tipo: tipoGraficoCustoMedio,
                       data: dadosBI,
                       series: [{ key: "custoMedioFunc", name: "Custo médio/func.", color: paletaGrafico(tema).serie2 }],
-                      yTickFormatter: (v) => `${fixoBR(v / 1000, 1)}k`,
+                      yTickFormatter: eixoMilharesBRL(1),
                       unit: "currency",
                     })}
                   </ResponsiveContainer>

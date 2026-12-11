@@ -323,7 +323,7 @@ export default function CapacidadeSemanalPage() {
                     resultados={alocacaoSemanal.resultados}
                     refOrdenacao={verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}
                     rotuloLucroHora={verPreco && verMargem ? "Lucro/hora" : ""}
-                    lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? `R$ ${fixoBR(getLucroHora(r.produto), 0)}` : "—")}
+                    lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? (modoPrivado ? "R$ ••••" : `R$ ${fixoBR(getLucroHora(r.produto), 0)}`) : "—")}
                     aviso={!verPreco || !verMargem ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
                   />
                   <CapacidadePorOperacao usoPorOperacao={alocacaoSemanal.usoPorOperacao} />

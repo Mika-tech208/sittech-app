@@ -2,6 +2,8 @@
 // Tudo que decide está no backend (funções funcionario_resumo / funcionario_exclusao_simular /
 // funcionario_exclusao_executar). Aqui só ficam os tipos, os textos e regras de apresentação.
 
+import { formatBRL } from "@/lib/format";
+
 export interface VinculosFuncionario {
   apontamentos: number;
   ocorrencias: number;
@@ -183,7 +185,7 @@ export function linhasDescarte(p: PlanoExclusao): string[] {
   if (d.alocacoes_passadas.length) l.push(plural(d.alocacoes_passadas.length, "alocação de escala já realizada", "alocações de escala já realizadas"));
   if (d.ausencias) l.push(plural(d.ausencias, "ausência", "ausências"));
   if (d.semanas_equipe) l.push(plural(d.semanas_equipe, "semana na equipe", "semanas na equipe"));
-  d.custos.forEach((c) => l.push(`custo extra "${c.descricao}" (${c.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })})`));
+  d.custos.forEach((c) => l.push(`custo extra "${c.descricao}" (${formatBRL(c.valor)})`));
   return l;
 }
 
@@ -218,7 +220,7 @@ export function mensagemDeErro(erro: string | null | undefined): string {
   return achou ? achou[1] : "Não foi possível concluir. Nada foi alterado.";
 }
 
-const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const brl = (v: number) => formatBRL(v); // Fase 10 (C35): mesmo formato, respeita o modo privado
 const num = (v: number) => v.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 
 // EXCLUSÃO SEM UNIFICAÇÃO — "o que será apagado permanentemente", tabela por tabela
