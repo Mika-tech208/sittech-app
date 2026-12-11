@@ -26,7 +26,7 @@ function NotaReceitaPorPeca({ margem }: { margem: MargemProcessamento }) {
   if (margem.origemReceitaPorPeca === "ultimo_preco_congelado") nota = "último preço congelado (sem peça acabada)";
   else if (margem.coberturaPrecoPct !== null && margem.coberturaPrecoPct < 100) nota = `preço em ${formatarPercentualIndicador(margem.coberturaPrecoPct)} das peças acabadas`;
   if (!nota) return null;
-  return <small style={{ display: "block", fontFamily: "inherit", opacity: 0.75 }}>{nota}</small>;
+  return <small style={{ display: "block", fontFamily: "inherit", opacity: 0.75, whiteSpace: "normal" }}>{nota}</small>;
 }
 
 export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: EconomicoProduto[]; verPreco?: boolean }) {
