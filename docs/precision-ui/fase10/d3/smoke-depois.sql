@@ -1,0 +1,9 @@
+-- D3 — smoke depois de aplicar (SOMENTE LEITURA; papel simulado dentro da trava read-only). Sem valores, só contagens/booleans.
+select 'D3_APLICADA|' || (to_regclass('public.auditoria_apontamentos') is not null)
+union all select 'EXCLUIR_2_ARGS|' || (to_regprocedure('public.excluir_apontamento_producao(uuid,text)') is not null) || '|1_ARG|' || (to_regprocedure('public.excluir_apontamento_producao(uuid)') is not null)
+union all select 'GRANT_DIRETO_AUTH|' || has_table_privilege('authenticated', 'public.apontamentos_producao', 'update') || ',' || has_table_privilege('authenticated', 'public.apontamento_paradas', 'insert') || ',' || has_table_privilege('authenticated', 'public.ocorrencias_maquina', 'update') || ',' || has_table_privilege('authenticated', 'public.apontamento_producao_historico', 'insert')
+union all select 'LEITURA_TELA_AUTH|' || has_table_privilege('authenticated', 'public.apontamento_paradas', 'select') || ',' || has_table_privilege('authenticated', 'public.ocorrencias_maquina', 'select') || ',' || has_column_privilege('authenticated', 'public.apontamentos_producao', 'quantidade_produzida', 'select')
+union all select 'RPCS_TELA|' || has_function_privilege('authenticated', 'public.editar_apontamento_producao(uuid,uuid,uuid,numeric,numeric,text,text,jsonb)', 'execute') || ',' || has_function_privilege('authenticated', 'public.encerrar_ocorrencia_maquina(uuid,text)', 'execute') || ',' || has_function_privilege('authenticated', 'public.excluir_apontamento_producao(uuid,text)', 'execute')
+union all select 'HIST_ANTIGO_SEM_VINCULO_INVENTADO|' || count(*) filter (where apontamento_ref is not null and txid is null) from public.apontamento_producao_historico
+union all select 'TRILHA_COM_ORIGEM|' || count(*) from public.registro_versoes where origem is not null
+order by 1;
