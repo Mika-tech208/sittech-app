@@ -230,7 +230,9 @@ export default function Sidebar({
     );
     if (item.href) {
       return (
-        <Link key={item.id} href={item.href} {...props} onClick={() => { if (aberta) fecharGaveta(); }}>
+        // Fase 10 (desempenho): sem pré-carregamento automático das ~18 rotas do menu a cada tela aberta (a main fazia 2–8).
+        // A navegação continua a mesma (Link do Next); só deixa de baixar as rotas que o usuário não abriu.
+        <Link key={item.id} href={item.href} prefetch={false} {...props} onClick={() => { if (aberta) fecharGaveta(); }}>
           {conteudo}
         </Link>
       );
