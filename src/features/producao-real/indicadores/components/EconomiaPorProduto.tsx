@@ -12,13 +12,22 @@
 
 import { useState } from "react";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
-import type { EconomicoProduto } from "@/features/producao-real/indicadores/economico";
+import type { EconomicoProduto, MargemProcessamento } from "@/features/producao-real/indicadores/economico";
 import { formatarBRLIndicador, formatarPecas, formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 
 const TEMPLATE_COLUNAS = "1.6fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr";
 // V15 (02/12): sem autorização de preço, receita e margem (derivadas do preço de venda) saem da tabela.
 const TEMPLATE_COLUNAS_SEM_PRECO = "1.6fr 1fr 1fr";
+
+// D4 (Fase 10): diz de onde veio a receita estimada por peça quando não é a média completa dos preços congelados.
+function NotaReceitaPorPeca({ margem }: { margem: MargemProcessamento }) {
+  let nota: string | null = null;
+  if (margem.origemReceitaPorPeca === "ultimo_preco_congelado") nota = "último preço congelado (sem peça acabada)";
+  else if (margem.coberturaPrecoPct !== null && margem.coberturaPrecoPct < 100) nota = `preço em ${formatarPercentualIndicador(margem.coberturaPrecoPct)} das peças acabadas`;
+  if (!nota) return null;
+  return <small style={{ display: "block", fontFamily: "inherit", opacity: 0.75, whiteSpace: "normal" }}>{nota}</small>;
+}
 
 export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: EconomicoProduto[]; verPreco?: boolean }) {
   const colunas = verPreco ? TEMPLATE_COLUNAS : TEMPLATE_COLUNAS_SEM_PRECO;
@@ -30,7 +39,7 @@ export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: 
     <div className="stx-section">
       <p className="stx-panel-title">Economia por produto</p>
       <p className="stx-panel-sub">
-        Custo industrial e margem são aproximações agregadas do período (sem rastreamento de lote/WIP) — não são custo contábil exato. Receita reconhecida só na última etapa do roteiro (produtos.valor_unitario), nunca em etapa intermediária. Clique num produto para ver a possível restrição operacional (estimativa).
+        Custo industrial e margem são aproximações agregadas do período (sem rastreamento de lote/WIP) — não são custo contábil exato. Receita estimada pelos preços congelados nos apontamentos (média ponderada pelas peças boas da última etapa do roteiro), nunca em etapa intermediária; não é faturamento. Clique num produto para ver a possível restrição operacional (estimativa).
       </p>
       {!verPreco && <AvisoPrecoOculto />}
       <div className="stx-ind-tabela-wrap" style={{ marginTop: 8 }}>
@@ -40,7 +49,7 @@ export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: 
           <span>Custo industrial/peça</span>
           {verPreco && (
             <>
-              <span>Receita/peça</span>
+              <span>Receita estimada/peça</span>
               <span>Margem/peça</span>
               <span>Margem %</span>
               <span>Margem total</span>
@@ -62,7 +71,10 @@ export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: 
                 <span>{formatarBRLIndicador(item.custoIndustrial.custoIndustrialPorPecaAcabada)}</span>
                 {verPreco && (
                   <>
-                    <span>{formatarBRLIndicador(item.margem.receitaPorPeca)}</span>
+                    <span>
+                      {formatarBRLIndicador(item.margem.receitaPorPeca)}
+                      <NotaReceitaPorPeca margem={item.margem} />
+                    </span>
                     <span>{formatarBRLIndicador(item.margem.margemPorPecaAcabada)}</span>
                     <span>{formatarPercentualIndicador(item.margem.margemPct)}</span>
                     <span>{formatarBRLIndicador(item.margem.margemTotalAproximada)}</span>

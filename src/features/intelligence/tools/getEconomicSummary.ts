@@ -64,7 +64,7 @@ async function handler(ctx: IntelligenceToolContext, params: Params): Promise<In
     margem = calcularMargemProcessamento(apontamentos);
     evidences.push(
       { id: "econ-custo-industrial", domain: "economia", metric: "custo_industrial_por_peca_acabada", value: custoIndustrial.custoIndustrialPorPecaAcabada ?? undefined, unit: "R$", period: { start: janelaResolvida.dataInicial, end: janelaResolvida.dataFinal, label: janelaResolvida.rotulo }, context: contexto, confidence: "APROXIMACAO", source: "calcularCustoIndustrialAproximado" },
-      { id: "econ-margem", domain: "economia", metric: "margem_pct", value: margem.margemPct ?? undefined, unit: "%", period: { start: janelaResolvida.dataInicial, end: janelaResolvida.dataFinal, label: janelaResolvida.rotulo }, context: contexto, confidence: "APROXIMACAO", source: "calcularMargemProcessamento (preço atual, não snapshot)" }
+      { id: "econ-margem", domain: "economia", metric: "margem_pct", value: margem.margemPct ?? undefined, unit: "%", period: { start: janelaResolvida.dataInicial, end: janelaResolvida.dataFinal, label: janelaResolvida.rotulo }, context: contexto, confidence: "APROXIMACAO", source: "calcularMargemProcessamento (receita estimada pelos preços congelados: média ponderada das peças boas da última etapa; não é faturamento)" }
     );
   }
 
@@ -73,7 +73,7 @@ async function handler(ctx: IntelligenceToolContext, params: Params): Promise<In
 
 export const getEconomicSummaryTool: IntelligenceTool<Params> = {
   name: "get_economic_summary",
-  description: "Custo operacional observado, custo por peça, custo de tempo ocioso (sempre CALCULADO) e, quando filtrado por um produto, custo industrial aproximado e margem de processamento (sempre APROXIMACAO, preço atual não é snapshot histórico). NUNCA suporta faturamento perdido, lucro perdido, ROI ou margem recuperável — não pergunte por essas métricas, elas não existem.",
+  description: "Custo operacional observado, custo por peça, custo de tempo ocioso (sempre CALCULADO) e, quando filtrado por um produto, custo industrial aproximado e margem de processamento (sempre APROXIMACAO; receita estimada pelos preços congelados nos apontamentos, não é faturamento). NUNCA suporta faturamento perdido, lucro perdido, ROI ou margem recuperável — não pergunte por essas métricas, elas não existem.",
   parameters: {
     type: "object",
     properties: {
