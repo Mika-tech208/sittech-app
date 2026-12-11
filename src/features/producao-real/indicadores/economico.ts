@@ -19,13 +19,13 @@
 //     rastreamento de lote/WIP) — nunca apresentar como custo contábil
 //     exato. Ver comentário em calcularCustoIndustrialAproximado.
 //
-// ⚠️ LIMITAÇÃO IMPORTANTE (documentar também no relatório final):
-// `produtoValorUnitario` vem de um JOIN AO VIVO com produtos.valor_unitario
-// (não é um snapshot gravado no apontamento, ao contrário dos campos de
-// custo). Isso significa que uma análise de margem sobre apontamentos
-// antigos usa o PREÇO ATUAL do produto, não o preço vigente na época —
-// mesma limitação já documentada em Indicadores V1 para nomes de produto/
-// máquina/operação, só que aqui afeta um número financeiro diretamente.
+// PREÇO: desde a migration 20260903190000, `produtoValorUnitario` é o
+// preço CONGELADO no apontamento (apontamentos_producao.
+// valor_unitario_produto_vigente), não o preço atual do produto. Um
+// apontamento antigo guarda o preço da época; nada aqui recalcula o
+// passado com o preço atual. A receita daqui é ESTIMADA por esses preços
+// congelados: não é receita contábil nem faturamento (ver
+// calcularReceitaPorPecaEstimada).
 //
 // ESCOPO DESTA ETAPA (não implementado de propósito, ver relatório):
 // throughput final recuperável, faturamento/margem potencial bloqueados,
@@ -159,8 +159,97 @@ export function calcularCustoIndustrialAproximado(apontamentosDoProduto: Apontam
 // confirmada — não é preço de matéria-prima, que é da Tramontina).
 // ---------------------------------------------------------------------
 
-export interface MargemProcessamento {
+// ---------------------------------------------------------------------
+// Receita estimada por peça (Fase 10, D4) — preços CONGELADOS nos
+// apontamentos, nunca o preço atual e nunca "o primeiro registro que o
+// banco devolveu" (a RPC não tem ORDER BY; antes o número mudava com a
+// ordem das linhas).
+//
+//   receitaPorPeca = Σ(boas_i × preço_i) / Σ(boas_i)
+//
+// sobre as linhas `produzindo` da ÚLTIMA etapa (isUltimaEtapa=true) com
+// peças boas > 0 e preço congelado não nulo (boas = produzida − refugo).
+// Como é uma soma, o resultado NÃO depende da ordem das linhas, e
+// producaoBoaAcabada × receitaPorPeca = Σ(boas_i × preço_i) quando todas
+// as peças acabadas têm preço (cobertura 100%).
+//
+// Reservas, nesta ordem:
+//   * peças acabadas existem, mas nenhuma tem preço congelado → null
+//     (indisponível; não inventa preço), cobertura 0%;
+//   * não há peça boa acabada no período → receita do período continua 0
+//     (fato) e a receita POR PEÇA exibida é o ÚLTIMO preço congelado do
+//     produto no período (maior data, depois maior período, depois maior
+//     id — total e determinístico), só como referência; cobertura null.
+//
+// coberturaPrecoPct = peças boas acabadas COM preço ÷ peças boas
+// acabadas × 100 (null quando não há peça boa acabada).
+// ---------------------------------------------------------------------
+
+export type OrigemReceitaPorPeca =
+  | "media_ponderada_ultima_etapa"
+  | "ultimo_preco_congelado"
+  | "indisponivel";
+
+export interface ReceitaPorPecaEstimada {
   receitaPorPeca: number | null;
+  origem: OrigemReceitaPorPeca;
+  coberturaPrecoPct: number | null;
+}
+
+function compararUltimoApontamento(a: ApontamentoIndicador, b: ApontamentoIndicador): number {
+  if (a.data !== b.data) return a.data < b.data ? -1 : 1;
+  if (a.periodoId !== b.periodoId) return a.periodoId < b.periodoId ? -1 : 1;
+  if (a.apontamentoId !== b.apontamentoId) return a.apontamentoId < b.apontamentoId ? -1 : 1;
+  return 0;
+}
+
+export function calcularReceitaPorPecaEstimada(apontamentos: ApontamentoIndicador[]): ReceitaPorPecaEstimada {
+  const produzindo = apontamentos.filter((ap) => ap.status === "produzindo");
+  const acabadas = produzindo.filter((ap) => ap.isUltimaEtapa === true && calcularQuantidadeBoaApontamento(ap) > 0);
+
+  let pecasAcabadas = 0;
+  let pecasComPreco = 0;
+  let receita = 0;
+  const precos = new Set<number>();
+  for (const ap of acabadas) {
+    const boas = calcularQuantidadeBoaApontamento(ap);
+    pecasAcabadas += boas;
+    if (ap.produtoValorUnitario !== null) {
+      pecasComPreco += boas;
+      receita += boas * ap.produtoValorUnitario;
+      precos.add(ap.produtoValorUnitario);
+    }
+  }
+
+  if (pecasAcabadas > 0) {
+    const coberturaPrecoPct = (pecasComPreco / pecasAcabadas) * 100;
+    if (pecasComPreco > 0) {
+      // Um único preço no período: a média ponderada é esse preço (matematicamente); devolvê-lo direto evita
+      // resíduo de ponto flutuante (ex.: (3×0,1 + 7×0,1)/10 = 0,10000000000000002) e mantém o número de antes.
+      const receitaPorPeca = precos.size === 1 ? [...precos][0] : receita / pecasComPreco;
+      return { receitaPorPeca, origem: "media_ponderada_ultima_etapa", coberturaPrecoPct };
+    }
+    return { receitaPorPeca: null, origem: "indisponivel", coberturaPrecoPct };
+  }
+
+  let ultimo: ApontamentoIndicador | null = null;
+  for (const ap of produzindo) {
+    if (ap.produtoValorUnitario === null) continue;
+    if (ultimo === null || compararUltimoApontamento(ap, ultimo) > 0) ultimo = ap;
+  }
+  if (ultimo !== null) {
+    return { receitaPorPeca: ultimo.produtoValorUnitario, origem: "ultimo_preco_congelado", coberturaPrecoPct: null };
+  }
+  return { receitaPorPeca: null, origem: "indisponivel", coberturaPrecoPct: null };
+}
+
+export interface MargemProcessamento {
+  /** receita ESTIMADA por peça pelos preços congelados (ver calcularReceitaPorPecaEstimada) — não é faturamento */
+  receitaPorPeca: number | null;
+  /** de onde veio receitaPorPeca */
+  origemReceitaPorPeca: OrigemReceitaPorPeca;
+  /** % das peças boas acabadas que têm preço congelado; null sem peça boa acabada */
+  coberturaPrecoPct: number | null;
   custoIndustrialPorPecaAcabada: number | null;
   margemPorPecaAcabada: number | null;
   margemPct: number | null;
@@ -178,9 +267,10 @@ export function calcularMargemProcessamento(apontamentosDoProduto: ApontamentoIn
   const { custoIndustrialTotal, producaoBoaAcabada, custoIndustrialPorPecaAcabada } =
     calcularCustoIndustrialAproximado(apontamentosDoProduto);
 
-  // valorUnitario é o mesmo pra todos os apontamentos do produto (join
-  // ao vivo com produtos.valor_unitario) — pega do primeiro que tiver.
-  const receitaPorPeca = produzindo.find((ap) => ap.produtoValorUnitario !== null)?.produtoValorUnitario ?? null;
+  // D4 (Fase 10): média ponderada dos preços congelados das peças boas da
+  // última etapa — independe da ordem das linhas. Antes: preço do
+  // primeiro apontamento que o banco devolvia (qualquer etapa).
+  const { receitaPorPeca, origem: origemReceitaPorPeca, coberturaPrecoPct } = calcularReceitaPorPecaEstimada(produzindo);
 
   const margemPorPecaAcabada =
     receitaPorPeca !== null && custoIndustrialPorPecaAcabada !== null ? receitaPorPeca - custoIndustrialPorPecaAcabada : null;
@@ -203,6 +293,8 @@ export function calcularMargemProcessamento(apontamentosDoProduto: ApontamentoIn
 
   return {
     receitaPorPeca,
+    origemReceitaPorPeca,
+    coberturaPrecoPct,
     custoIndustrialPorPecaAcabada,
     margemPorPecaAcabada,
     margemPct,
