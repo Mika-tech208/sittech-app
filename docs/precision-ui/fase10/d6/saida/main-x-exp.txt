@@ -1,0 +1,57 @@
+referência main-base.json; comparações (arquivo×semana): 15
+  cap.comPreco.canon(conteudo): 4
+  cap.comPreco.hashBruto(ordem): 4
+  cap.comPreco.uso(qualquer bit): 3
+  cap.comPreco_x2.canon(conteudo): 2
+  cap.comPreco_x2.hashBruto(ordem): 2
+  cap.comPreco_x2.uso(qualquer bit): 2
+  cap.comPreco_x3.canon(conteudo): 2
+  cap.comPreco_x3.hashBruto(ordem): 2
+  cap.comPreco_x3.uso(qualquer bit): 2
+  cap.comPreco_x5.canon(conteudo): 2
+  cap.comPreco_x5.hashBruto(ordem): 2
+  cap.comPreco_x5.uso(qualquer bit): 2
+  cap.semPreco.canon(conteudo): 11
+  cap.semPreco.deficitTotal: 1
+  cap.semPreco.hashBruto(ordem): 12
+  cap.semPreco.lucro(>1e-6 rel): 4
+  cap.semPreco.lucro(qualquer bit): 5
+  cap.semPreco.porProduto: 4
+  cap.semPreco.uso(>1e-9 h): 4
+  cap.semPreco.uso(qualquer bit): 9
+  cap.semPreco_x2.canon(conteudo): 10
+  cap.semPreco_x2.deficitTotal: 1
+  cap.semPreco_x2.hashBruto(ordem): 12
+  cap.semPreco_x2.lucro(>1e-6 rel): 4
+  cap.semPreco_x2.lucro(qualquer bit): 4
+  cap.semPreco_x2.porProduto: 4
+  cap.semPreco_x2.uso(>1e-9 h): 4
+  cap.semPreco_x2.uso(qualquer bit): 9
+  cap.semPreco_x3.canon(conteudo): 9
+  cap.semPreco_x3.deficitTotal: 1
+  cap.semPreco_x3.hashBruto(ordem): 12
+  cap.semPreco_x3.lucro(>1e-6 rel): 4
+  cap.semPreco_x3.lucro(qualquer bit): 4
+  cap.semPreco_x3.porProduto: 4
+  cap.semPreco_x3.uso(>1e-9 h): 4
+  cap.semPreco_x3.uso(qualquer bit): 8
+  cap.semPreco_x5.canon(conteudo): 10
+  cap.semPreco_x5.deficitTotal: 1
+  cap.semPreco_x5.hashBruto(ordem): 12
+  cap.semPreco_x5.lucro(>1e-6 rel): 4
+  cap.semPreco_x5.lucro(qualquer bit): 4
+  cap.semPreco_x5.porProduto: 4
+  cap.semPreco_x5.uso(>1e-9 h): 4
+  cap.semPreco_x5.uso(qualquer bit): 9
+  esc.hashCobertura: 11
+  esc.hashEntrada: 11
+  esc.hashEstadoItens: 4
+  prev.canonAnalise: 1
+  prev.canonCapMax: 4
+  prev.hashAnalise: 8
+  prev.hashCapMax: 12
+  prev.hashProgramados: 15
+  prev.hashResumo: 2
+  prev.numerosAnalise: 1
+  prev.numerosCapMax: 3
+detalhes:

@@ -1,0 +1,59 @@
+referência main-base.json; comparações (arquivo×semana): 60
+  cap.comPreco.canon(conteudo): 11
+  cap.comPreco.hashBruto(ordem): 11
+  cap.comPreco.uso(qualquer bit): 8
+  cap.comPreco_x2.canon(conteudo): 6
+  cap.comPreco_x2.hashBruto(ordem): 6
+  cap.comPreco_x2.uso(qualquer bit): 6
+  cap.comPreco_x3.canon(conteudo): 6
+  cap.comPreco_x3.hashBruto(ordem): 6
+  cap.comPreco_x3.uso(qualquer bit): 6
+  cap.comPreco_x5.canon(conteudo): 6
+  cap.comPreco_x5.hashBruto(ordem): 6
+  cap.comPreco_x5.uso(qualquer bit): 6
+  cap.semPreco.canon(conteudo): 36
+  cap.semPreco.deficitTotal: 12
+  cap.semPreco.hashBruto(ordem): 47
+  cap.semPreco.lucro(>1e-6 rel): 25
+  cap.semPreco.lucro(qualquer bit): 31
+  cap.semPreco.porProduto: 25
+  cap.semPreco.uso(>1e-9 h): 25
+  cap.semPreco.uso(qualquer bit): 30
+  cap.semPreco_x2.canon(conteudo): 33
+  cap.semPreco_x2.deficitTotal: 13
+  cap.semPreco_x2.hashBruto(ordem): 47
+  cap.semPreco_x2.lucro(>1e-6 rel): 26
+  cap.semPreco_x2.lucro(qualquer bit): 30
+  cap.semPreco_x2.porProduto: 26
+  cap.semPreco_x2.uso(>1e-9 h): 26
+  cap.semPreco_x2.uso(qualquer bit): 31
+  cap.semPreco_x3.canon(conteudo): 33
+  cap.semPreco_x3.deficitTotal: 13
+  cap.semPreco_x3.hashBruto(ordem): 47
+  cap.semPreco_x3.lucro(>1e-6 rel): 26
+  cap.semPreco_x3.lucro(qualquer bit): 29
+  cap.semPreco_x3.porProduto: 26
+  cap.semPreco_x3.uso(>1e-9 h): 26
+  cap.semPreco_x3.uso(qualquer bit): 31
+  cap.semPreco_x5.canon(conteudo): 33
+  cap.semPreco_x5.deficitTotal: 13
+  cap.semPreco_x5.hashBruto(ordem): 47
+  cap.semPreco_x5.lucro(>1e-6 rel): 26
+  cap.semPreco_x5.lucro(qualquer bit): 30
+  cap.semPreco_x5.porProduto: 26
+  cap.semPreco_x5.uso(>1e-9 h): 26
+  cap.semPreco_x5.uso(qualquer bit): 31
+  esc.hashAvisos: 11
+  esc.hashCobertura: 44
+  esc.hashEntrada: 44
+  esc.hashEstadoItens: 16
+  prev.canonAnalise: 7
+  prev.canonCapMax: 18
+  prev.hashAnalise: 30
+  prev.hashCapMax: 47
+  prev.hashProgramados: 59
+  prev.hashResumo: 10
+  prev.maquinaMaisCarregada: 4
+  prev.numerosAnalise: 3
+  prev.numerosCapMax: 17
+detalhes:
