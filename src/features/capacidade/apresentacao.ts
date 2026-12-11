@@ -2,6 +2,7 @@
 // calcularAlocacaoSemanal (calculations.ts, NÃO alterado) já devolveu. Nenhuma fórmula nova: cada expressão abaixo é a cópia
 // literal da expressão que estava inline em CapacidadeSemanalPage.tsx antes da Fase 5 (linhas indicadas), coberta por
 // __tests__/apresentacao.test.ts, que compara com a cópia antiga.
+import { classificarUsoOperacao } from "@/features/capacidade/situacaoCapacidade";
 import type { AlocacaoItemResultado, UsoPorOperacao } from "@/features/capacidade/types";
 import type { Maquina, Previsao } from "@/types/domain";
 
@@ -20,9 +21,18 @@ export function alocadoTexto(r: AlocacaoItemResultado): { texto: string; tom: To
   return { texto: String(Math.floor(r.quantidadeAlocada)), tom: r.deficit > 0 ? "warning" : "" };
 }
 
-/** Operação acima de 100%: a MESMA condição que pintava o número de vermelho (antiga :376/:379, `u.restante < 0`). */
-export function emSobrecarga(u: UsoPorOperacao): boolean {
-  return u.restante < 0;
+/**
+ * Operação acima de 100% (D5, Fase 10): sobrecarga REAL. Excesso até `limiteResiduo` (o resíduo que o arredondamento do
+ * próprio motor pode criar: 1e-9 peça × tempo por peça, ver situacaoCapacidade.ts) é "no limite" (100%), não sobrecarga.
+ * Sem `limiteResiduo` (0), é a condição antiga `u.restante < 0`.
+ */
+export function emSobrecarga(u: UsoPorOperacao, limiteResiduo = 0): boolean {
+  return classificarUsoOperacao(u, limiteResiduo) === "sobrecarga";
+}
+
+/** D5: capacidade totalmente usada (100%), sem excesso real — inclui o resíduo de ponto flutuante do motor. */
+export function capacidadeNoLimite(u: UsoPorOperacao, limiteResiduo = 0): boolean {
+  return u.total > 0 && u.usado > 0 && classificarUsoOperacao(u, limiteResiduo) === "no_limite";
 }
 
 /**
@@ -151,8 +161,8 @@ export function horasExcessoFinas(h: number): string {
   const s = h * 3600;
   return s >= 1 ? `${Math.round(s)} s` : "menos de 1 s";
 }
-export function excessoOperacao(u: UsoPorOperacao): { pontos: string; horas: string; alemDoTeto: boolean; noLimite: boolean } | null {
-  if (!emSobrecarga(u) || !(u.total > 0)) return null;
+export function excessoOperacao(u: UsoPorOperacao, limiteResiduo = 0): { pontos: string; horas: string; alemDoTeto: boolean; noLimite: boolean } | null {
+  if (!emSobrecarga(u, limiteResiduo) || !(u.total > 0)) return null;
   const pctInteiro = Number(((u.usado / u.total) * 100).toFixed(0));
   const excesso = -u.restante;
   const noLimite = excesso < EXCESSO_VISIVEL_H;

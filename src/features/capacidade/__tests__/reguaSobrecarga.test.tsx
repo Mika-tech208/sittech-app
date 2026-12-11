@@ -43,16 +43,38 @@ describe("régua de sobrecarga: valor real e excesso sempre escritos", () => {
     expect(linhas[0]).not.toContain("cap-excesso");
     expect(linhas[0]).not.toContain("Sobrecarga</");
   });
-  it("no limite (Etiquetar 21/12, sobra -2^-49 h): selo continua, mas a linha explica — nunca '100%' + Sobrecarga + '0,0 h' sem explicar", () => {
+  // D5 (Fase 10, aprovado): este caso MUDOU de propósito. Antes: "100%" + selo "Sobrecarga" + "No limite: menos de 1 s".
+  // Agora o excesso de -2^-49 h cabe no resíduo do arredondamento do motor (1e-9 peça × tempo por peça) => capacidade
+  // totalmente usada, sem selo e sem aviso. Excesso real (72 s, 0,72 s) continua sobrecarga, escrito com precisão.
+  const LIMITE = 1e-9 * (4.8 / 300); // TOLERANCIA_PECAS × tempo por peça (0,016 h) — ordem de grandeza do caso real
+  it("no limite (Etiquetar 21/12, sobra -2^-49 h): com o limite do motor, sem selo nem aviso; a linha diz que está cheia", () => {
+    const total = 34.866666666666667;
+    const etiq = { ...op("Etiquetar", total, total), restante: -(2 ** -49) };
+    const h = renderToStaticMarkup(<CapacidadePorOperacao usoPorOperacao={[etiq]} limiteResiduo={LIMITE} />);
+    expect(h).toContain("<b>100%</b>");
+    expect(h).not.toContain("Sobrecarga</");
+    expect(h).toContain('data-sobrecarga="false"');
+    expect(h).toContain("No limite: capacidade da semana totalmente usada, sem excesso.");
+    expect(h).not.toContain("cap-excesso");
+    const aviso = renderToStaticMarkup(<AvisoSobrecarga usoPorOperacao={[etiq, op("Rosquear + Parafusar", 34.9, 58.1)]} limiteResiduo={LIMITE} />);
+    expect(aviso).toContain("<b>Rosquear + Parafusar</b>");
+    expect(aviso).not.toContain("Etiquetar");
+    expect(renderToStaticMarkup(<AvisoSobrecarga usoPorOperacao={[etiq]} limiteResiduo={LIMITE} />)).toBe("");
+  });
+  it("sem o limite (prop ausente = 0): critério antigo restante < 0, e o excesso ínfimo é escrito sem dizer 'no limite'", () => {
     const total = 34.866666666666667;
     const h = renderToStaticMarkup(<CapacidadePorOperacao usoPorOperacao={[{ ...op("Etiquetar", total, total), restante: -(2 ** -49) }]} />);
-    expect(h).toContain("<b>100%</b>");
     expect(h).toContain("Sobrecarga</");
-    expect(h).toContain("No limite: menos de 1 s acima da capacidade. Arredondado, aparece como 100%.");
+    expect(h).toContain("menos de 1 s acima da capacidade. Arredondado, aparece como 100%.");
     expect(h).not.toContain("0,0 h a mais");
-    // aviso do topo: mesmas operações (mesmo critério), com "(no limite)" na que tem excesso desprezível
-    const aviso = renderToStaticMarkup(<AvisoSobrecarga usoPorOperacao={[{ ...op("Etiquetar", total, total), restante: -(2 ** -49) }, op("Rosquear + Parafusar", 34.9, 58.1)]} />);
-    expect(aviso).toContain("<b>Etiquetar (no limite), Rosquear + Parafusar</b>");
+  });
+  it("excesso REAL pequeno continua sobrecarga com o limite do motor: 72 s e 0,72 s", () => {
+    for (const [x, texto] of [[0.02, "0,02 h acima da capacidade"], [0.0002, "menos de 1 s acima da capacidade"]] as const) {
+      const h = renderToStaticMarkup(<CapacidadePorOperacao usoPorOperacao={[{ ...op("Op", 40, 40 + x), restante: -x }]} limiteResiduo={LIMITE} />);
+      expect(h).toContain("Sobrecarga</");
+      expect(h).toContain(texto);
+      expect(h).not.toContain("No limite");
+    }
   });
   it.runIf(!!process.env.E2E_FIXTURE_HTML)("grava o HTML do componente para captura", () => {
     fs.writeFileSync(process.env.E2E_FIXTURE_HTML!, html);

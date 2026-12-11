@@ -10,16 +10,19 @@
 //   3. escreve o excesso de cada operação em sobrecarga ("+67% acima da capacidade · 23,2 h a mais"); excesso menor que 0,05 h
 //      vira "No limite: menos de 1 s acima da capacidade. Arredondado, aparece como 100%." (04/12, nunca "0,0 h" sem explicar);
 //   4. explica a ponta "›" quando alguma operação passa do teto.
+//
+// D5 (Fase 10): `limiteResiduo` = resíduo máximo do arredondamento do próprio motor (situacaoCapacidade.ts). Excesso até
+// ele é "no limite" (100%, capacidade totalmente usada): sem selo, sem vermelho, sem aviso. Excesso real, mesmo < 1 s, é
+// sobrecarga. Sem a prop (0) o critério é o antigo (`restante < 0`).
 import { Alert, Badge, CapacityMeter, SectionHeader } from "@/components/precision";
-import { emSobrecarga, excessoOperacao, percentualUso, textoDetalheOperacaoBR, textoUsoOperacaoBR, TETO_REGUA_PCT } from "@/features/capacidade/apresentacao";
+import { capacidadeNoLimite, emSobrecarga, excessoOperacao, percentualUso, textoDetalheOperacaoBR, textoUsoOperacaoBR, TETO_REGUA_PCT } from "@/features/capacidade/apresentacao";
 import type { UsoPorOperacao } from "@/features/capacidade/types";
 
 /** Aviso de topo: operações acima de 100% (mesma condição da régua vermelha). Só nomes, nenhum número novo. */
-export function AvisoSobrecarga({ usoPorOperacao }: { usoPorOperacao: UsoPorOperacao[] }) {
-  const sobrecarregadas = usoPorOperacao.filter(emSobrecarga);
+export function AvisoSobrecarga({ usoPorOperacao, limiteResiduo = 0 }: { usoPorOperacao: UsoPorOperacao[]; limiteResiduo?: number }) {
+  const sobrecarregadas = usoPorOperacao.filter((u) => emSobrecarga(u, limiteResiduo));
   if (sobrecarregadas.length === 0) return null;
-  // "(no limite)": excesso menor que 0,05 h (mesmo critério do motor; só o rótulo explica que o excesso é desprezível)
-  const nomes = sobrecarregadas.map((u) => (excessoOperacao(u)?.noLimite ? `${u.operacao} (no limite)` : u.operacao));
+  const nomes = sobrecarregadas.map((u) => u.operacao);
   return (
     <Alert tone="critical" live="off" className="pxcap-alerta-sobrecarga" title="Sobrecarga: acima de 100% da capacidade da semana">
       <b>{nomes.join(", ")}</b> {sobrecarregadas.length > 1 ? "precisam" : "precisa"} de mais horas de máquina do que a semana tem. Veja em Capacidade por operação.
@@ -27,8 +30,8 @@ export function AvisoSobrecarga({ usoPorOperacao }: { usoPorOperacao: UsoPorOper
   );
 }
 
-export default function CapacidadePorOperacao({ usoPorOperacao }: { usoPorOperacao: UsoPorOperacao[] }) {
-  const algumAlemDoTeto = usoPorOperacao.some((u) => excessoOperacao(u)?.alemDoTeto);
+export default function CapacidadePorOperacao({ usoPorOperacao, limiteResiduo = 0 }: { usoPorOperacao: UsoPorOperacao[]; limiteResiduo?: number }) {
+  const algumAlemDoTeto = usoPorOperacao.some((u) => excessoOperacao(u, limiteResiduo)?.alemDoTeto);
   return (
     <section className="px-plate pxcap-plate" aria-labelledby="pxcap-op-t">
       <SectionHeader
@@ -52,9 +55,10 @@ export default function CapacidadePorOperacao({ usoPorOperacao }: { usoPorOperac
           </div>
           <ul className="pxcap-ops">
             {usoPorOperacao.map((u) => {
-              const over = emSobrecarga(u);
+              const over = emSobrecarga(u, limiteResiduo);
+              const cheia = capacidadeNoLimite(u, limiteResiduo);
               const uso = textoUsoOperacaoBR(u);
-              const exc = excessoOperacao(u);
+              const exc = excessoOperacao(u, limiteResiduo);
               return (
                 <li key={u.operacao} className={over ? "pxcap-op pxcap-op--over" : "pxcap-op"} data-testid="cap-operacao" data-sobrecarga={over}>
                   <span className="pxcap-op__nome" data-testid="operacao">{u.operacao}</span>
@@ -81,9 +85,15 @@ export default function CapacidadePorOperacao({ usoPorOperacao }: { usoPorOperac
                     </p>
                   ) : null}
                   {exc && exc.noLimite ? (
-                    // excesso menor que "0,0 h": a tela não pode mostrar 100% + Sobrecarga + 0,0 h sem explicar (critério do motor intacto)
-                    <p className="pxcap-op__exc" data-no-limite="true" data-testid="cap-excesso">
-                      No limite: {exc.horas} acima da capacidade. Arredondado, aparece como {uso.pct}.
+                    // excesso REAL menor que "0,0 h" (ex.: 72 s, 0,72 s): continua sobrecarga, escrito com a precisão necessária
+                    <p className="pxcap-op__exc" data-testid="cap-excesso">
+                      {exc.horas} acima da capacidade. Arredondado, aparece como {uso.pct}.
+                    </p>
+                  ) : null}
+                  {cheia ? (
+                    // D5: exatamente 100% (ou só o resíduo de ponto flutuante do motor) = capacidade totalmente usada
+                    <p className="pxcap-op__exc" data-no-limite="true" data-testid="cap-no-limite">
+                      No limite: capacidade da semana totalmente usada, sem excesso.
                     </p>
                   ) : null}
                 </li>
