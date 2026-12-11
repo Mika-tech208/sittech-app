@@ -372,3 +372,103 @@ Pontos importantes:
 - **Riscos:**
   - A2/A3 acrescentam uma chamada de rede à tela. Se ela falhar, a tela volta à ordem neutra, ou seja, ao comportamento de hoje.
   - Os perfis que veem preço sem ver salário coincidem com o admin só por causa dos dados atuais (§11.3).
+
+## 12. A3 implementada: o mesmo plano para todos os perfis, sem dado financeiro (11/12)
+
+**Decisão do Mikael:** A3 aprovada, com o cálculo protegido no servidor. Implementação e homologação feitas **só localmente**. Nada em PROD, nada publicado, sem push. A publicação depende da aprovação final dele.
+
+**Princípio:** as permissões decidem **o que** a pessoa vê. Elas não mudam **o resultado** do planejamento. O admin e quem tem só Capacidade recebem o mesmo plano.
+
+### 12.1 Como ficou
+
+- **Admin:** calcula na própria tela, como sempre. Vê lucro/hora e a tabela na ordem de prioridade.
+- **Qualquer outro perfil com Capacidade:** a tela pede o resultado ao servidor (`POST /api/capacidade/alocacao`).
+  - O servidor lê os mesmos dados que o admin vê e roda **a mesma função** da tela (`calcularAlocacaoDaSemana`, que chama o `calcularAlocacaoSemanal` de sempre, com prioridade por lucro/hora). **Não existe um segundo motor.**
+  - Ele devolve só o operacional, por uma lista fechada de campos: previsto, alocado, déficit, gargalo, situação, uso e sobra das operações.
+  - Não devolve preço, custo, margem, lucro/hora, receita, posição no ranking nem a ordem de prioridade. A tabela vem **por código do produto**.
+- **As leituras do banco são as mesmas** para a tela e para o servidor (`src/lib/planejamento/leituras.ts`). Assim os dois não "divergem" com o tempo.
+- **Desempate:** quando dois produtos têm exatamente o mesmo lucro/hora, vence o menor id do produto. Isso só vale no empate. **A prioridade por lucro/hora não mudou.**
+- **Proteções da rota:**
+  - sem login ou sem a permissão Capacidade: 403;
+  - semana inválida: 400;
+  - qualquer falha: mensagem genérica ("Não foi possível calcular a alocação agora."), e o log guarda só o tipo do erro;
+  - toda resposta sai com `Cache-Control: private, no-store, max-age=0` e `Vary: Authorization`, ou seja, nada fica em cache compartilhado.
+- **Se o servidor falhar,** a tela mostra o aviso "Não foi possível calcular a alocação agora. Tente novamente em instantes." **Ela não mostra um plano diferente.** Isso substitui o "volta à ordem neutra" previsto em §11.7.
+- **Não mudou:**
+  - motor da Escala, fórmulas de capacidade, critérios econômicos e regras de alocação;
+  - revezamento, WIP, rotas alternativas e `produtos.prioridade`;
+  - as permissões e o banco: nenhuma migration.
+
+### 12.2 Achados de PROD (somente leitura, 11/12)
+
+A chave de servidor (service_role) não pode chamar a função de "máquinas paradas agora". A visão de preço dos itens da previsão também falha para ela, por causa de `is_usuario_ativo`. Por isso:
+
+- o servidor consulta as máquinas paradas **com o login da própria pessoa**;
+- o servidor lê a previsão **sem o preço do item**, que não entra na alocação;
+- o servidor dá erro se algum produto vier com o preço escondido. Isso impede que ele calcule uma prioridade errada sem perceber.
+
+### 12.3 Homologação (cópias locais, 5 ordens físicas do banco)
+
+- **Motor:** 15 semanas × cargas 1, 2, 3 e 5 = 60 casos por perfil, em 5 ordens diferentes (300 por perfil).
+  - Os perfis com Capacidade (admin, Financeiro+Custo/hora, Financeiro, Previsão e só Capacidade) deram **0 casos diferentes do admin** e **0 instáveis**.
+  - Rotas alternativas: 12 casos "indisponível", iguais aos do admin.
+  - A tabela do perfil restrito coincidiu com a ordem de prioridade em **0** casos.
+- **Admin da A3 × admin da main:** 300 casos, **0 diferenças**. A priorização foi preservada.
+- **Porte para a rc2 × main:** 1.500 resultados, 0 diferenças. Mesmos resultados nas duas branches.
+- **Sem acesso:** Operador, só Financeiro e só Previsão. A tela nega o acesso e a rota responde 403, conferido via HTTP de verdade. Sem login: 403.
+- **Rede da rota:** só os campos operacionais e nenhum campo financeiro.
+- **Tela, no navegador** (Playwright, semanas 02/11, 26/10 e 31/08, mais 30/11 com rotas alternativas):
+  - nas duas telas (atual e redesenhada), os perfis restritos mostraram as **mesmas quantidades e situações** do admin em 4 de 4 semanas;
+  - a tabela veio "por código do produto";
+  - o perfil só Capacidade teve 0 "R$" e 0 "lucro" na tela, e 0 respostas de rede com campo financeiro;
+  - as 28 chamadas à rota saíram com `no-store`;
+  - o log do servidor não trouxe nenhum erro nem dado de negócio;
+  - tempo da rota: mediana de 46 ms e máximo de 137 ms (uso local).
+- **Acesso direto ao banco como só Capacidade:**
+  - produtos, itens da previsão, apontamentos e versões do plano: **negado** (403);
+  - visões de preço, funcionários, custos fixos e variáveis: **0 linhas**.
+- **Verificações:**
+  - `tsc`: 0 erros;
+  - eslint dos arquivos alterados: 0 erros e 0 avisos;
+  - golden: 74/74 iguais à base, nas duas branches;
+  - `next build`: ok nas duas branches;
+  - vitest:
+    - main+A3: 2.313 testes ok e 14 falhas. As mesmas 14 falham na main sem a A3, em 6 arquivos fora da Capacidade;
+    - rc2+A3: 2.635 testes ok e 0 falhas.
+- Detalhes em `d6/a3/saida/` (só contagens).
+
+### 12.4 Referências de teste alteradas (com justificativa)
+
+1. **"prioridadeNeutra segue a ordem da previsão" (V15)** foi reescrito como "empate efetivo => menor id do produto".
+   - **Motivo:** a A3 tirou da Capacidade a ordem neutra. O perfil restrito passa a receber o plano do admin.
+   - No empate, o critério agora é o id, e não a ordem que o banco devolve.
+   - A função `prioridadeNeutra` continua existindo: a rc2 ainda a usa na Previsão.
+2. **Fixture do usuário em `paginaRotasAlternativas`:** `{ admin: true }` passou a `{ papel: "admin" }`.
+   - **Motivo:** a forma antiga não existe no tipo real.
+   - Com a A3, a tela usa o papel para decidir quem calcula localmente.
+3. **Testes novos:**
+   - resposta reduzida: 6 testes;
+   - rota: 4 testes;
+   - na rc2, os textos neutros da tela foram ajustados para "pela regra de prioridade do planejamento" e "por código do produto".
+
+### 12.5 Risco aceito
+
+- Comparando as quantidades com o previsto, dá para deduzir parte do ranking de rentabilidade. No cenário testado foram **12 de 66 pares (18%)** (§11.5).
+- **É uma medida do cenário testado, não uma garantia.** Outras semanas podem revelar mais ou menos.
+- Nenhum valor (R$, margem, lucro/hora) é revelado.
+
+### 12.6 Branches (locais)
+
+- `feat/capacidade-a3` (a partir de `origin/main`): commit `702cec6`.
+- `feat/capacidade-a3-rc` (sobre `release/precision-ui-rc2` `7126828`): commit `12a019a`. Mesmo código. A página redesenhada foi adaptada à mão.
+- Os demais pontos do D6 (Escala, Previsão) continuam só na `exp/desempate-motores`.
+
+### 12.7 Pendências e observações
+
+- **Na main (tela antiga), quem tem Previsão ou Financeiro mas não tem custo** ainda vê a coluna "Lucro/hora" calculada sem custo.
+  - Isso já existia antes da A3 e a A3 não mexe nisso.
+  - A rc2 já corrige: nela, 0 células apareceram para esses perfis.
+  - Se a A3 for publicada pela main sem a rc2, vale aplicar essa correção junto.
+- **Escala e Previsão:** o desempate do D6 continua experimental.
+- **Não testado:** em tablet, contra o DEV ou contra PROD.
+- **Publicação:** aguarda a aprovação do Mikael.
