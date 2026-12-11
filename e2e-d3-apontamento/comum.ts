@@ -9,10 +9,10 @@ export const FASE0 = "C:/dev/sittech-app/.worktrees/precision-ui-fase0";
 export const PASTA_AUTH = path.join(__dirname, ".auth");
 export const ROTULO = process.env.E2E_ROTULO || "depois"; // antes (988cc99) | depois (redesign)
 export const PASTA_RETRATOS = path.join(__dirname, "retratos");
-export const PASTA_IMAGENS = process.env.E2E_PASTA_IMAGENS || "C:/dev/sittech-app/.worktrees/d3-auditoria/e2e-d3-apontamento/resultados/imagens";
+export const PASTA_IMAGENS = process.env.E2E_PASTA_IMAGENS || "C:/dev/sittech-app/.worktrees/d3-sim/e2e-d3-apontamento/resultados/imagens";
 export const BASE = process.env.E2E_BASE || "http://127.0.0.1:3101";
 export const GATEWAY = process.env.E2E_GATEWAY || "http://127.0.0.1:54323";
-const AQUI_WSL = "/mnt/c/dev/sittech-app/.worktrees/d3-auditoria/e2e-d3-apontamento";
+const AQUI_WSL = "/mnt/c/dev/sittech-app/.worktrees/d3-sim/e2e-d3-apontamento";
 
 /** Relógio do NAVEGADOR fixo (terça 01/12/2026 10:30, São Paulo) — o mesmo das Fases 0–5. Período atual da tela = 01/12 M2 (a RPC resolve 10:30 como M2). */
 export const AGORA_E2E = new Date("2026-12-01T10:30:00-03:00");

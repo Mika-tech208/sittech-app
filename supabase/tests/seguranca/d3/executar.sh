@@ -6,8 +6,8 @@ set -e
 D=$(cd "$(dirname "$0")" && pwd); S=$D/../../..
 MIG=$S/pendentes/20261211100000_seguranca_d3_auditoria_apontamentos.sql
 REV=$S/rollbacks/20261211100000_seguranca_d3_auditoria_apontamentos.sql
-R2SQL=${R2SQL:-/mnt/c/dev/sittech-app/.worktrees/sec-r2/supabase/pendentes/20261203120200_seguranca_r2_custos_so_financeiro.sql}
-R2REV=${R2REV:-/mnt/c/dev/sittech-app/.worktrees/sec-r2/supabase/rollbacks/20261203120200_seguranca_r2_custos_so_financeiro.sql}
+R2SQL=${R2SQL:-$S/pendentes/20261203120200_seguranca_r2_custos_so_financeiro.sql}
+R2REV=${R2REV:-$S/rollbacks/20261203120200_seguranca_r2_custos_so_financeiro.sql}
 Q="psql -X -q -h /tmp -p 55432 -U postgres"
 cd "$D"; mkdir -p saida; set +e
 for BASE in ${BASES:-sittech_f10_aud_base sittech_f10_aud_r2}; do
