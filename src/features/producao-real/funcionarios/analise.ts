@@ -10,7 +10,7 @@
 
 import type { ApontamentoIndicador } from "@/features/producao-real/indicadores/calculations";
 import { calcularPerformanceAgregada, calcularResumoIndicadores, calcularQuantidadeBoaApontamento } from "@/features/producao-real/indicadores/calculations";
-import { calcularResumoEconomico, calcularMargemProcessamento, calcularDiferencaCustoTeoricoObservadoApontamento } from "@/features/producao-real/indicadores/economico";
+import { calcularResumoEconomico, calcularDiferencaCustoTeoricoObservadoApontamento } from "@/features/producao-real/indicadores/economico";
 import { calcularResumoParadas, calcularParetoParadasPorMetrica, calcularRecorrenciaParadas, type ParadaComContexto } from "@/features/producao-real/paradas/calculations";
 import { classificarMagnitudePercentual, calcularPersistencia } from "@/features/producao-real/desvios/severidade";
 import { avaliarAmostraSimples, avaliarAmostraQualidade } from "@/features/producao-real/funcionarios/amostra";
@@ -159,16 +159,15 @@ export function analisarContextoFuncionario(
   const resumoEcon = calcularResumoEconomico(apontamentosFuncionario);
   const diferencas = apontamentosFuncionario.map(calcularDiferencaCustoTeoricoObservadoApontamento).filter((v): v is number => v !== null);
   const diferencaMedia = diferencas.length > 0 ? diferencas.reduce((s, v) => s + v, 0) / diferencas.length : null;
-  const margem = calcularMargemProcessamento(apontamentosFuncionario);
-  const trabalhouUltimaEtapa = apontamentosFuncionario.some((ap) => ap.isUltimaEtapa === true);
+  // Fase 10 (opção A aprovada): SEM margem por funcionário. O contexto é uma única etapa (produto+operação+máquina); a
+  // margem daqui comparava a receita INTEIRA da peça acabada com o custo só dessa etapa. A margem econômica é apresentada
+  // por produto, com o processo completo (Indicadores › Economia por produto). Custos da etapa continuam abaixo.
 
   const economia = {
     custoMedioPorPecaProduzida: resumoEcon.custoMedioPorPecaProduzida,
     diferencaCustoTeoricoObservadoMedia: diferencaMedia,
     custoTempoParadoTotal: resumoEcon.custoTempoParadoTotal,
     impactoRefugoTotal: resumoEcon.impactoRefugoTotal,
-    margemPct: trabalhouUltimaEtapa ? margem.margemPct : null,
-    margemDisponivel: trabalhouUltimaEtapa && margem.margemPct !== null,
   };
 
   // ---- Evolução (§13): SOMENTE mesmo contexto, funcionário vs si mesmo ----

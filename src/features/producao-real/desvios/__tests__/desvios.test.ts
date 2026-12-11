@@ -182,11 +182,14 @@ describe("Economia", () => {
     expect(desvios.some((d) => d.tipo === "custo_peca_aumentou")).toBe(true);
   });
 
-  it("caso 11: margem de processamento deteriorando gera desvio", () => {
+  // Fase 10 (opção A aprovada): o caso 11 antigo esperava "margem_deteriorou" por contexto de etapa. Ele deixou de ser
+  // gerado de propósito (receita inteira da peça × custo de uma etapa). O custo/peça da etapa continua sendo detectado.
+  it("caso 11 (Fase 10): margem por contexto de etapa NÃO gera desvio; o aumento de custo/peça continua gerando", () => {
     const atual = tresPeriodos({ quantidadeProduzida: 100, quantidadeRefugo: 0, custoOperacionalPeriodoVigente: 180, produtoValorUnitario: 2, isUltimaEtapa: true }, JANELA_ATUAL);
     const referencia = tresPeriodos({ quantidadeProduzida: 100, quantidadeRefugo: 0, custoOperacionalPeriodoVigente: 60, produtoValorUnitario: 2, isUltimaEtapa: true }, JANELA_REF);
     const desvios = detectarDesviosEconomia(atual, referencia, [], [], JANELAS, "operacional");
-    expect(desvios.some((d) => d.tipo === "margem_deteriorou")).toBe(true);
+    expect(desvios.some((d) => d.tipo === "margem_deteriorou")).toBe(false);
+    expect(desvios.some((d) => d.tipo === "custo_peca_aumentou")).toBe(true);
   });
 });
 
