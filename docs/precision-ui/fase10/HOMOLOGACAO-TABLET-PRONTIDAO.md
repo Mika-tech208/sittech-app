@@ -155,3 +155,112 @@ Telas testadas no Preview, no Chrome. Os tamanhos de tablet e celular foram simu
 ## 8. GO/NO-GO
 
 **GO** para o teste no tablet físico com o roteiro atualizado. A publicação dos módulos 11, 13, 14, 15 e 22 continua **NO-GO até o resultado do tablet**.
+
+---
+
+# Etapa 2 (11/12/2026, 10:14–10:30): ajustes aprovados pelo usuário
+
+Backup antes das gravações desta etapa: `C:\dev\backups-dev\dev-antes-fase10-etapa2-20261211-1014\public.dump` (4,8 MB, saída 0). Mesmas exceções e proibições de antes. Nada foi feito em PROD.
+
+## E1. Cenários
+As semanas **28/12 (16)**, **14/12 (25)** e **21/12 (50)** continuam geradas e disponíveis. O DEV segue em modo manual.
+
+## E2. Perfis no roteiro
+O `ROTEIRO-FABRICA.md` agora tem a coluna **"Entrar como"** em cada teste, mais uma tabela "Qual usuário usar, e por quê". Base: as permissões reais de PROD, lidas em 11/12 sem nomes. Em PROD:
+- há 3 administradores;
+- há 2 usuários não-admin, com as mesmas chaves de `operador1` e `operador2`;
+- **ninguém além do admin** tem Escala, Relatórios ou Regularização.
+
+| Parte | Perfil | Motivo |
+|---|---|---|
+| A, B, C1–C3, C5, D1–D2 | Operador | uso diário do tablet |
+| C6, D3 | Supervisão | confere que a supervisora vê os registros |
+| C4, E, F | Administrador | só o admin tem essas telas em produção |
+| G | Administrador recebe; Operador dispara | Paradas exige `producao_real_historico` (só o admin tem); disparar a notificação exige `producao_real_ocorrencias` (o Operador tem) |
+
+Nenhuma permissão foi alterada.
+
+## E3. Relatórios de teste válidos
+Foram gerados pelo fluxo normal do app (`POST /api/escala/relatorios` do Preview, com o admin de teste), sem mexer no motor:
+
+| Código | Tipo | Semana | PDF (download) | Verificar |
+|---|---|---|---|---|
+| `ESC-PLAN-2026-51-0001` | planejada | 14/12 | 200, 133.189 bytes, SHA-256 confere | válido, ÍNTEGRO |
+| `ESC-PLAN-2026-52-0003` | planejada | 21/12 | 200, 233.525 bytes, confere | válido, ÍNTEGRO |
+| `ESC-PLAN-2026-53-0002` | planejada | 28/12 | 200, 96.297 bytes, confere | válido, ÍNTEGRO |
+| `ESC-EXEC-2026-50-0006` | executado | 07/12 | 200, 57.877 bytes, confere | válido, ÍNTEGRO |
+
+O "executado" saiu **PARCIAL**, porque a semana 07/12 só fecha na sexta, **11/12 às 18:00**. Um executado **FINAL** só pode ser gerado depois desse horário: em Relatórios → "Gerar nova versão" na linha `ESC-EXEC-2026-50`. O fechamento automático não roda no DEV, que está sem cron e sem `CRON_SECRET`. O roteiro (parte F) lista os 4 códigos.
+
+## E4. Aviso vermelho "atualização automática não pôde ser processada" (investigação, nada executado)
+
+**O que é:**
+- Evento `37d19647…` de **06/11/2026 14:26 (BRT)**, tipo `fechamento_fisico`, semana 02/11, **período T1**, fechamento `7f0ebbf0…`.
+- Situação: `status = erro`, `tentativas = 3` (esgotado).
+- A tela soma os eventos com `erro` e `tentativas ≥ 3`, de **qualquer semana**, e mostra o aviso enquanto houver ao menos um.
+
+**Por que falhou:** o fechamento físico de 06/11 T1 gravou a contagem e pediu um novo plano. O planejador de corte reprovou todas as tentativas com "sem plano executável com as pessoas disponíveis (revezamento)". Pela regra do motor, nesse caso **o plano vigente é mantido**. O fechamento ficou como `ERRO_RECALCULO` em `escala_fechamento_estado`. Foi o mesmo dia em que o usuário decidiu ir para o modo manual, aplicado em 08/11.
+
+**Existe igual em PROD?** **Sim.** Leitura em PROD, só de leitura, em 11/12:
+- mesmo id, mesmo payload, `tentativas = 3`;
+- md5 do texto de erro `a0fcf840…`;
+- é o **único** evento com erro em PROD (contagem: erro 1, ignorado 6, processado 333);
+- os fechamentos de 05/11 M1/M2 e 06/11 M3 foram processados normalmente; só o T1 de 06/11 falhou.
+O DEV tem a mesma linha porque veio da cópia.
+
+**Impacto real:** **nenhum impacto operacional hoje.**
+- A semana 02/11 já passou.
+- O plano daquela tarde foi mantido na época.
+- Desde 08/11, PROD está em modo manual, e o motor não publica nada.
+- O impacto é só visual e de monitoramento:
+  - o aviso vermelho fica fixo na tela Escala;
+  - o workflow `escala-drenar` do GitHub aparece vermelho (já registrado na memória do projeto).
+- Risco de deixar como está: o aviso "fixo" acostuma as pessoas a ignorar avisos vermelhos de verdade.
+
+**O que o botão "Tentar novamente" faria hoje (análise do código, sem executar):**
+- Ele chama `escala_reativar_eventos_esgotados()`, que devolve à fila **todos** os eventos esgotados (hoje, só este), e depois drena a fila.
+- Para `fechamento_fisico`, com o modo de fechamento **desligado**, o código conclui o evento como `processado` e **apaga o texto do erro** (`erro = null`). Nada é recalculado.
+- Resultado: o aviso some, mas a auditoria fica enganosa ("processado" sem ter processado) e o motivo original se perde no evento. Ele só continua em `escala_fechamento_estado`.
+
+**Opções:**
+
+| Opção | O que faz | Avaliação |
+|---|---|---|
+| A. Reprocessar ("Tentar novamente") | Fluxo normal do app; zera o aviso | Não recomendada: grava "processado" e apaga o erro original |
+| **B. Encerrar com auditoria (recomendada)** | Um comando marca **só este evento** como `ignorado`, com um texto que diz quem decidiu, quando e por quê, **e copia o erro original**. Não mexe no fechamento, no plano nem nos apontamentos | Correta e mínima; o histórico fica completo |
+| C. Corrigir código | Por exemplo, o aviso só considerar eventos de semanas não encerradas, ou "Tentar novamente" preservar o erro anterior | É melhoria de produto e não é necessária para resolver este caso. Avaliar depois, em branch própria |
+
+- Script pronto: `C:\dev\backups-dev\19-proposta-encerrar-evento-0611.sql`.
+- Foi **ensaiado no DEV com ROLLBACK**: o evento virou `ignorado` com o texto de auditoria, e o número de esgotados ficou em 0. Depois do ROLLBACK, o evento voltou a `erro|3`.
+- **O aviso não foi ocultado**: ele continua no DEV e em PROD.
+- **Decisão pendente do usuário:** aplicar a opção B em PROD (e, depois, no DEV para manter a paridade), ou manter como está.
+
+## E5. Notificação push real (D34)
+
+**Situação atual:**
+- O Preview (`homolog/precision-ui`) **não tem** `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` nem `PUSH_VAPID_SUBJECT`. Hoje a rota responde "Push não configurado." e não envia nada.
+- `PUSH_WEBHOOK_SECRET` (a "assinatura") **não é usado** pelo código da rc2: a v1 é chamada pelo navegador, com o login do usuário, sem webhook do banco.
+- O DEV tem **0** inscrições (`push_subscriptions`) e 0 envios, então nenhum aparelho real recebe nada.
+
+**O que foi preparado (sem alterar a Vercel):**
+- Um **par de chaves VAPID só de teste**, gerado localmente com a biblioteca `web-push` já instalada. Está em `C:\dev\Sittech-Homologacao\VAPID-HOMOLOGACAO.txt`, fora do repositório, e os valores não foram exibidos. **Não são as chaves de produção**, e as de produção não foram lidas.
+- O roteiro ganhou a parte **G** (G1–G5), que só deve ser usada depois de ligar a notificação.
+
+**Para ligar** (precisa do OK do agente principal ou do usuário; **não foi feito**):
+1. Adicionar as 3 variáveis **só no Preview do branch `homolog/precision-ui`**, passando os valores por stdin, com os nomes `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` e `PUSH_VAPID_SUBJECT`.
+2. Fazer um **novo deploy do Preview desse branch**, porque a chave pública entra no build. Production e os outros Previews não mudam.
+3. Testar no tablet com o G1–G5.
+
+**Para desligar depois:** `vercel env rm` das 3 variáveis do branch, um novo deploy do Preview e, opcionalmente, apagar as inscrições de teste em `push_subscriptions` do DEV.
+
+**Limitações:**
+- Toda inscrição recebe todas as paradas (regra atual do app).
+- No iPhone e no iPad, só funciona com o site instalado na Tela de Início.
+
+## Arquivos desta etapa
+- Atualizados: `docs/precision-ui/fase9/ROTEIRO-FABRICA.md` e este documento (commit local em `chore/precision-ui-fase0`).
+- Fora do repositório:
+  - `C:\dev\backups-dev\dev-antes-fase10-etapa2-20261211-1014\`;
+  - `C:\dev\backups-dev\19-proposta-encerrar-evento-0611.sql` (proposta, não aplicada);
+  - `C:\dev\Sittech-Homologacao\VAPID-HOMOLOGACAO.txt` (chaves de teste).
+- Gravações no DEV nesta etapa: 3 relatórios novos (com PDF). Nada mais. Os relatórios novos podem ser mantidos (são imutáveis por desenho do app).
