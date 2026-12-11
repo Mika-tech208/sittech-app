@@ -38,6 +38,7 @@ import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/se
 import {
   calcularItensSemanaAgregados, calcularCapacidadeInicialPorMaquina, calcularAlocacaoSemanal, prioridadeNeutra,
 } from "@/features/capacidade/calculations";
+import { limiteResiduoArredondamento } from "@/features/capacidade/situacaoCapacidade";
 import { fixoBR, maquinasDaSemanaPorOperacao } from "@/features/capacidade/apresentacao";
 import { NumerosDaSemana, ResumoDaSemana } from "@/features/capacidade/components/LeituraDaSemana";
 import AlocacaoPorProduto from "@/features/capacidade/components/AlocacaoPorProduto";
@@ -155,6 +156,11 @@ export default function CapacidadeSemanalPage() {
   const capForaDaAlocacaoCount = useMemo(
     () => (ehIndisponivel(alocacaoSemanal) ? 0 : alocacaoSemanal.resultados.filter((r) => r.quantidade > 0 && r.quantidadeAlocada === 0).length),
     [alocacaoSemanal]
+  );
+  // D5 (Fase 10): limite do resíduo de arredondamento do próprio motor (1e-9 peça × tempo por peça) — só apresentação.
+  const limiteResiduo = useMemo(
+    () => (ehIndisponivel(alocacaoSemanal) ? 0 : limiteResiduoArredondamento(alocacaoSemanal.resultados, periodosComDuracao)),
+    [alocacaoSemanal, periodosComDuracao]
   );
   const capHorasOciosas = useMemo(
     () => (ehIndisponivel(alocacaoSemanal) ? 0 : alocacaoSemanal.usoPorOperacao.reduce((s, u) => s + Math.max(0, u.restante), 0)),
@@ -304,7 +310,7 @@ export default function CapacidadeSemanalPage() {
                 </div>
               ) : (
                 <>
-                <AvisoSobrecarga usoPorOperacao={alocacaoSemanal.usoPorOperacao} />
+                <AvisoSobrecarga usoPorOperacao={alocacaoSemanal.usoPorOperacao} limiteResiduo={limiteResiduo} />
                 <div className="pxcap-topo">
                   <ResumoDaSemana resumo={alocacaoSemanal.resumo} verPreco={verPreco} />
                   <NumerosDaSemana atendidos={capAtendidosCount} comDeficit={capComDeficitCount} foraDaAlocacao={capForaDaAlocacaoCount} horasOciosas={capHorasOciosas} />
@@ -326,7 +332,7 @@ export default function CapacidadeSemanalPage() {
                     lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? (modoPrivado ? "R$ ••••" : `R$ ${fixoBR(getLucroHora(r.produto), 0)}`) : "—")}
                     aviso={!verPreco || !verMargem ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
                   />
-                  <CapacidadePorOperacao usoPorOperacao={alocacaoSemanal.usoPorOperacao} />
+                  <CapacidadePorOperacao usoPorOperacao={alocacaoSemanal.usoPorOperacao} limiteResiduo={limiteResiduo} />
                 </div>
                 )}
 

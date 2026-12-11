@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { AlocacaoItemResultado, UsoPorOperacao } from "@/features/capacidade/types";
 import {
-  alocadoTexto, alocadoTextoBR, emSobrecarga, excessoOperacao, fixoBR, horasExcessoFinas, horasBR, numeroBR, repontuar, situacaoAlocacao, situacaoAlocacaoBR,
+  alocadoTexto, alocadoTextoBR, capacidadeNoLimite, emSobrecarga, excessoOperacao, fixoBR, horasExcessoFinas, horasBR, numeroBR, repontuar, situacaoAlocacao, situacaoAlocacaoBR,
   textoDetalheOperacao, textoDetalheOperacaoBR, textoUsoOperacao, textoUsoOperacaoBR,
 } from "../apresentacao";
 
@@ -114,5 +114,20 @@ describe("excesso escrito da sobrecarga (régua com teto de 125%)", () => {
   it("critério de sobrecarga intacto: continua sendo restante < 0 (o do motor), mesmo no limite", () => {
     expect(emSobrecarga(u({ total: 10, usado: 10, restante: -(2 ** -49) }))).toBe(true);
     expect(emSobrecarga(u({ total: 10, usado: 10, restante: 0 }))).toBe(false);
+  });
+  it("D5: com o limite do resíduo do motor, -2^-49 h é 'no limite' (100%), e excesso real (0,72 s, 72 s) segue sobrecarga", () => {
+    const limite = 1e-9 * 0.016; // TOLERANCIA_PECAS × tempo por peça
+    const cheio = u({ total: 10, usado: 10, restante: -(2 ** -49) });
+    expect(emSobrecarga(cheio, limite)).toBe(false);
+    expect(capacidadeNoLimite(cheio, limite)).toBe(true);
+    expect(excessoOperacao(cheio, limite)).toBeNull();
+    expect(capacidadeNoLimite(u({ total: 10, usado: 10, restante: 0 }), limite)).toBe(true);
+    expect(capacidadeNoLimite(u({ total: 10, usado: 0, restante: 10 }), limite)).toBe(false);
+    for (const x of [0.0002, 0.02]) {
+      const r = u({ total: 40, usado: 40 + x, restante: -x });
+      expect(emSobrecarga(r, limite)).toBe(true);
+      expect(capacidadeNoLimite(r, limite)).toBe(false);
+      expect(excessoOperacao(r, limite)).not.toBeNull();
+    }
   });
 });
