@@ -1,12 +1,39 @@
-# Teste no tablet da fábrica — checklist (Fase 9)
+# Teste no tablet da fábrica — checklist (Fase 9, atualizado na Fase 10 em 11/12/2026)
 
 **Para quem vai testar:** não precisa saber nada técnico. Faça cada passo e marque **OK** ou **PROBLEMA**. Se der problema, tire uma foto da tela e anote o número do passo.
 
 **Importante**
-- O teste usa a **cópia de teste**. O endereço e o usuário de teste estão em `C:\dev\Sittech-Homologacao\` (entregues à parte).
-- Na tela aparece o aviso de ambiente de teste.
-- Se o endereço for `sittech-app.vercel.app`, **pare**: esse é o sistema real.
+- **Link de teste:** https://sittech-app-git-homolog-precision-ui-sittech.vercel.app
+  - Primeiro aparece a tela da Vercel: entre com a conta da Vercel do Mikael (uma vez por aparelho).
+  - Depois aparece o login do Sittech: use os e-mails de teste.
+- **Usuários e senhas de teste:** só no arquivo `C:\dev\Sittech-Homologacao\ACESSO-HOMOLOGACAO.txt` (entregue à parte; não copie as senhas para outro lugar).
+- **Qual usuário em cada parte:**
+  - A, B, C1–C3 e D: "Operador" (ou "Supervisão");
+  - C4, E e F: "Administrador". Na fábrica real, só administradores têm Escala, Relatórios e Regularização.
+- **Semanas da Escala:**
+
+  | Cenário | Semana |
+  |---|---|
+  | 16 pessoas | **28/12/2026** |
+  | 25 pessoas | **14/12/2026** |
+  | 50 pessoas | **21/12/2026** |
+
+  Use as setas ‹ › ao lado da semana.
+- No topo de toda tela aparece a faixa **"AMBIENTE DE TESTE · dados fictícios"**. Se ela não aparecer, ou se o endereço for `sittech-app.vercel.app`, **pare**: esse é o sistema real.
 - Nada do que você fizer aqui afeta a fábrica. Pode lançar, errar e excluir à vontade.
+
+**O que mudou desde a Fase 9 (11/12/2026)**
+- As escalas das 3 semanas agora estão geradas e completas.
+- O passo E agora é feito com o "Administrador", e não mais com a "Supervisão", que não tem a tela Escala nem na fábrica real.
+- A semana de 16 pessoas passou a ser 28/12. A de 07/12 já estava quase toda no passado.
+- O C4 usa as datas liberadas 05/11 e 06/11.
+- No F, use o relatório gerado no teste (código `ESC-PLAN-2026-51-…`) ou gere um novo. Os relatórios antigos da lista vieram da cópia sem o arquivo PDF, então o "Baixar PDF" deles dá erro de propósito. O "Verificar" funciona em todos.
+
+**Avisos que podem aparecer e são esperados (não marque como PROBLEMA)**
+- Na Escala:
+  - "PLANO FUTURO / AINDA NÃO LIBERADO PARA PRODUÇÃO";
+  - "Uma atualização automática da escala não pôde ser processada": é um registro antigo, de 06/11, que veio da cópia.
+- **Não toque** em "Regerar a partir do próximo período". A cópia de teste está em modo manual, como a fábrica, e o botão só mostra um aviso.
 
 Anote antes de começar:
 - data: ____
@@ -43,7 +70,7 @@ Anote antes de começar:
 | C1 | Abra a lista | Aparecem os lançamentos de B3–B9 (um só do B6) | |
 | C2 | Use os filtros (data, máquina) | A lista muda certo; dá para rolar até o fim | |
 | C3 | Edite um lançamento seu de hoje, se o perfil permitir | Pede confirmação, grava e mostra a mudança | |
-| C4 | Toque em "REGULARIZAR APONTAMENTOS ANTERIORES" e lance um dia anterior | Janela fácil de usar; pede confirmação; grava uma vez | |
+| C4 | Como **Administrador**: toque em "REGULARIZAR APONTAMENTOS ANTERIORES" e lance na data **05/11 ou 06/11** | Janela fácil de usar; pede confirmação; grava uma vez | |
 | C5 | Abra e feche as janelas (botão fechar e fora da janela) | Abrem e fecham sem travar | |
 
 ## D. Faltas e Ausências
@@ -52,21 +79,21 @@ Anote antes de começar:
 | D1 | Registre uma falta de teste | Aparece na lista | |
 | D2 | Registre um atraso e encerre | Aparece como encerrado | |
 
-## E. Escala de Produção (entre como "Supervisão")
+## E. Escala de Produção (entre como "Administrador")
 | # | Faça | Esperado | OK / PROBLEMA |
 |---|---|---|---|
-| E1 | Abra a semana com **16 funcionários** | A escala aparece completa e o cabeçalho fica fixo ao rolar | |
-| E2 | Abra a semana com **25 funcionários** | Idem; a primeira coluna fica fixa ao rolar para o lado | |
-| E3 | Abra a semana com **50 funcionários** | Idem; rolagem suave, sem travar | |
+| E1 | Abra a semana de **28/12** (**16 funcionários**) | A escala aparece completa e o cabeçalho fica fixo ao rolar | |
+| E2 | Abra a semana de **14/12** (**25 funcionários**) | Idem; a primeira coluna fica fixa ao rolar para o lado | |
+| E3 | Abra a semana de **21/12** (**50 funcionários**) | Idem; rolagem suave, sem travar | |
 | E4 | Gere o PDF da escala | O PDF abre ou baixa no tablet | |
 
-As semanas de cada cenário estão indicadas no arquivo de acesso.
+As semanas também estão no arquivo de acesso. Na semana de 50 pessoas, muita gente aparece "Sem posto": é o esperado, porque há mais pessoas do que máquinas.
 
 ## F. Relatórios
 | # | Faça | Esperado | OK / PROBLEMA |
 |---|---|---|---|
 | F1 | Abra Relatórios | Lista legível, linhas compactas | |
-| F2 | Toque em "Baixar PDF" | O PDF abre ou baixa | |
+| F2 | Toque em "Baixar PDF" no relatório gerado no teste (código `ESC-PLAN-2026-51-…`, ou o que você gerou no E4) | O PDF abre ou baixa | |
 | F3 | Toque em "Verificar" | Mostra que o relatório é autêntico | |
 
 ## Resultado
