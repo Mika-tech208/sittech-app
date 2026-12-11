@@ -151,7 +151,7 @@ export default function PrevisaoSemanalPage() {
   // e só consulta apontado real das semanas em vigência. ----
   const metodologia = metodologiaDaSemana(semanaAtual);
   const semanasHistorico = useMemo(() => previsoes.filter((p) => p.itens.length > 0 && metodologiaDaSemana(p.semanaInicio) === "apontado_real").map((p) => p.semanaInicio), [previsoes]);
-  const apontadoHistorico = useApontadoRealSemanas(!!auth.autenticado, semanasHistorico);
+  const { mapas: apontadoHistorico, falhas: falhasHistorico } = useApontadoRealSemanas(!!auth.autenticado, semanasHistorico);
   const historicoSemanas = useMemo(() => calcularHistoricoSemanal(previsoes, apontadoHistorico), [previsoes, apontadoHistorico]);
 
   // Realizado manual da semana (metodologia histórica): Itens realizados da própria Previsão, somados por produto_id.
@@ -803,7 +803,7 @@ export default function PrevisaoSemanalPage() {
                         <div className="stx-hist-row" key={h.semanaInicio} onClick={() => setSemanaAtual(h.semanaInicio)} style={{ gridTemplateColumns: "1.4fr 1fr 1fr 0.7fr" }}>
                           <span>{weekLabel(h.semanaInicio).replace("Semana de ", "")}</span>
                           <span>{formatBRL(h.previsto)}</span>
-                          <span title={h.metodologia === "apontado_real" ? "Apontado real × preço congelado da Previsão" : "Realizado manual (metodologia histórica)"}>{h.realizado === null ? "—" : formatBRL(h.realizado)}{h.metodologia === "apontado_real" ? " *" : ""}</span>
+                          <span title={h.realizado === null && falhasHistorico.has(h.semanaInicio) ? "Não foi possível carregar o apontado real desta semana. Nova tentativa automática em até 60 s." : h.metodologia === "apontado_real" ? "Apontado real × preço congelado da Previsão" : "Realizado manual (metodologia histórica)"}>{h.realizado === null ? (falhasHistorico.has(h.semanaInicio) ? "indisponível" : "—") : formatBRL(h.realizado)}{h.metodologia === "apontado_real" ? " *" : ""}</span>
                           <span className={h.pct === null ? "" : h.pct >= 100 ? "positivo" : h.pct >= 70 ? "" : "negativo"}>{h.pct === null ? "—" : `${h.pct.toFixed(0)}%`}</span>
                         </div>
                       ))}
