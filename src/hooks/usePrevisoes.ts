@@ -29,98 +29,9 @@ import type { Previsao, PrevisaoItem } from "@/types/domain";
 import { dispararProcessamentoEscala } from "@/lib/escala/disparar";
 import { useMaquinasIndisponiveisAgora } from "@/hooks/useMaquinasIndisponiveisAgora";
 import { aplicarIndisponibilidadeEfetiva } from "@/features/capacidade/indisponibilidadeEfetiva";
-import { aplicarEncerramentosAosItens, lerEncerramentos } from "@/features/previsao/encerramento";
-import { comPreco, lerPrecosItensPrevisao, temPrecoOculto } from "@/lib/precoVenda";
+import { temPrecoOculto } from "@/lib/precoVenda";
+import { lerPrevisoes } from "@/lib/planejamento/leituras";
 
-type TipoItem = "previsto" | "realizado";
-
-interface PrevisaoItemRow {
-  id: string;
-  tipo: TipoItem;
-  produto_id: string;
-  produto_nome: string;
-  quantidade: number;
-  quantidade_adicional: number | null;
-  adicional_atualizado_em: string | null;
-  registrado_em: string | null;
-  registrado_por_nome: string | null;
-  previsao_item_maquinas: { etapa_id: string; maquina_id: string }[] | null;
-  previsao_item_adicional_etapa: { etapa_id: string; quantidade: number }[] | null;
-}
-
-interface PrevisaoRow {
-  id: string;
-  semana_inicio: string;
-  previsao_itens: PrevisaoItemRow[] | null;
-  previsao_encerramentos: { produto_id: string; quantidade_original: number; adicional_original: number; encerrado_em: string; motivo: string | null; reaberto_em: string | null }[] | null;
-  previsao_maquinas_indisponiveis: { maquina_id: string }[] | null;
-  previsao_dias_produtivos: { dia: string; ativo: boolean }[] | null;
-  previsao_equipe_semana: { funcionario_id: string; produtivo: boolean; operacao_id: string | null }[] | null;
-}
-
-// V15: o preço do item NÃO vem nesta leitura (a coluna será revogada do papel
-// do navegador); vem de previsao_itens_preco_venda via lerPrecosItensPrevisao.
-const PREVISAO_SELECT = `
-  id, semana_inicio,
-  previsao_itens(
-    id, tipo, produto_id, produto_nome, quantidade, quantidade_adicional, adicional_atualizado_em, registrado_em, registrado_por_nome,
-    previsao_item_maquinas(etapa_id, maquina_id),
-    previsao_item_adicional_etapa(etapa_id, quantidade)
-  ),
-  previsao_encerramentos(produto_id, quantidade_original, adicional_original, encerrado_em, motivo, reaberto_em),
-  previsao_maquinas_indisponiveis(maquina_id),
-  previsao_dias_produtivos(dia, ativo),
-  previsao_equipe_semana(funcionario_id, produtivo, operacao_id)
-`;
-
-function agruparMaquinasPorEtapa(linhas: { etapa_id: string; maquina_id: string }[] | null): Record<string, string[]> {
-  const mapa: Record<string, string[]> = {};
-  (linhas || []).forEach((l) => {
-    if (!mapa[l.etapa_id]) mapa[l.etapa_id] = [];
-    mapa[l.etapa_id].push(l.maquina_id);
-  });
-  return mapa;
-}
-
-function linhaParaItem(i: PrevisaoItemRow, precos: Map<string, number>): PrevisaoItem {
-  return comPreco({
-    id: i.id, produtoId: i.produto_id, produtoNome: i.produto_nome,
-    valorUnitario: 0, quantidade: Number(i.quantidade), // preço aplicado por comPreco
-    maquinasPorEtapa: agruparMaquinasPorEtapa(i.previsao_item_maquinas),
-    registradoEm: i.registrado_em,
-    registradoPorNome: i.registrado_por_nome,
-    quantidadeAdicional: Number(i.quantidade_adicional ?? 0),
-    adicionalAtualizadoEm: i.adicional_atualizado_em,
-    ...((i.previsao_item_adicional_etapa || []).length > 0
-      ? { adicionalPorEtapa: Object.fromEntries((i.previsao_item_adicional_etapa || []).map((a) => [a.etapa_id, Number(a.quantidade)])) }
-      : {}),
-  }, precos);
-}
-
-function linhaParaPrevisao(p: PrevisaoRow, precos: Map<string, number>): Previsao {
-  const linhas = p.previsao_itens || [];
-  return {
-    semanaInicio: p.semana_inicio,
-    // PRODUTO ENCERRADO NA SEMANA: o banco mantém quantidade 0 (o motor nunca programa); aqui os itens ganham a meta original para a tela (encerramento.ts)
-    itens: aplicarEncerramentosAosItens(linhas.filter((i) => i.tipo === "previsto").map((i) => linhaParaItem(i, precos)), lerEncerramentos(p.previsao_encerramentos)),
-    itensRealizados: linhas.filter((i) => i.tipo === "realizado").map((i) => linhaParaItem(i, precos)),
-    maquinasIndisponiveis: (p.previsao_maquinas_indisponiveis || []).map((m) => m.maquina_id),
-    // sem nenhuma linha = semana sem snapshot (undefined), diferente de
-    // "snapshot com zero dias ativos" (linhas existem, todas ativo=false).
-    diasProdutivos: (p.previsao_dias_produtivos || []).length > 0
-      ? (p.previsao_dias_produtivos || []).filter((d) => d.ativo).map((d) => d.dia).sort()
-      : undefined,
-    equipeSemana: (p.previsao_equipe_semana || []).length > 0
-      ? (p.previsao_equipe_semana || []).map((m) => ({ funcionarioId: m.funcionario_id, produtivo: m.produtivo, operacaoId: m.operacao_id }))
-      : undefined,
-  };
-}
-
-// Formato aceito pela RPC upsert_previsao_semana pra cada item — mesmos
-// dados de sempre (produto_id só o id que já veio no item, escolhido no
-// <select> a partir de `produtos` já migrado, nunca resolvido/recalculado
-// aqui; produto_nome/valor_unitario como snapshot, nunca relidos de
-// `produtos`), só reempacotados pro formato que a function espera.
 function itemParaPayloadRPC(it: PrevisaoItem) {
   return {
     id: it.id, // só o servidor usa, pra preservar o carimbo de realizados já lançados
@@ -139,13 +50,9 @@ function itemParaPayloadRPC(it: PrevisaoItem) {
 // Lê previsões (sem preço) + o preço dos itens delas pela view de preço.
 // `lerPreco: false` (Início sem painel financeiro, 03/12): não pede o preço ao
 // banco — os itens saem com precoOculto, e a gravação continua recusada.
+// A3: leitura única (lib/planejamento/leituras.ts), a mesma que o servidor da Capacidade usa.
 async function lerPrevisoesComPreco(filtro?: { id: string }, lerPreco = true) {
-  const base = supabase.from("previsoes").select(PREVISAO_SELECT);
-  const { data, error } = filtro ? await base.eq("id", filtro.id) : await base.order("semana_inicio");
-  if (error || !data) return { previsoes: null };
-  const linhas = data as unknown as PrevisaoRow[];
-  const precos = lerPreco ? await lerPrecosItensPrevisao(supabase, linhas.map((p) => p.id)) : new Map<string, number>();
-  return { previsoes: linhas.map((p) => linhaParaPrevisao(p, precos)) };
+  return { previsoes: await lerPrevisoes(supabase, filtro, lerPreco) };
 }
 
 export function usePrevisoes(pronto: boolean, opcoes?: { lerPreco?: boolean }) {

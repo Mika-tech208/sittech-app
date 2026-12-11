@@ -16,9 +16,8 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/services/supabase-client";
 import { dispararProcessamentoEscala } from "@/lib/escala/disparar";
 import type { Produto, RoteiroEtapa, Prioridade } from "@/types/domain";
-import { produtosVisiveis } from "@/features/produto-canonico/guard";
-import { lerParametrosProdutoUnico, primeiraVigencia, type ClienteGuarda } from "@/features/produto-canonico/guardaDb";
 import { comPreco, lerPrecosProdutos } from "@/lib/precoVenda";
+import { linhaParaProduto, lerProdutos, PRODUTO_COM_ROTEIRO_SELECT, type ProdutoRow } from "@/lib/planejamento/leituras";
 
 interface ProdutoPayload {
   nome: string;
@@ -26,24 +25,6 @@ interface ProdutoPayload {
   valorUnitario: number;
   prioridade: Prioridade;
   roteiro: RoteiroEtapa[];
-}
-
-interface RoteiroEtapaRow {
-  id: string;
-  ordem: number;
-  meta_m1: number; meta_m2: number; meta_m3: number;
-  meta_t1: number; meta_t2: number; meta_t3: number;
-  operacoes: { nome: string } | null;
-  roteiro_etapa_maquinas: { maquina_id: string }[] | null;
-}
-
-interface ProdutoRow {
-  id: string;
-  nome: string;
-  referencia: string | null;
-  ativo: boolean;
-  prioridade: Prioridade;
-  roteiro_etapas: RoteiroEtapaRow[] | null;
 }
 
 async function resolverOperacaoId(nome: string): Promise<string | null> {
@@ -59,17 +40,6 @@ async function resolverOperacaoId(nome: string): Promise<string | null> {
 // do payload é "existente" (manda o id, vira UPDATE) ou "nova" (manda
 // null, vira INSERT) na function atualizar_produto_com_roteiro.
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-// V15: o preço NÃO vem nesta leitura (a coluna será revogada do papel do
-// navegador); vem de produtos_preco_venda via lerPrecosProdutos (lib/precoVenda).
-const PRODUTO_COM_ROTEIRO_SELECT = `
-  id, nome, referencia, ativo, prioridade,
-  roteiro_etapas(
-    id, ordem, meta_m1, meta_m2, meta_m3, meta_t1, meta_t2, meta_t3,
-    operacoes(nome),
-    roteiro_etapa_maquinas(maquina_id)
-  )
-`;
 
 // Grava as etapas do roteiro (em ordem) e depois as linhas de máquinas
 // elegíveis — usado tanto na criação quanto na edição (que já apagou o
@@ -102,25 +72,6 @@ async function salvarRoteiro(produtoId: string, roteiro: RoteiroEtapa[]): Promis
   return etapasSalvas;
 }
 
-function linhaParaProduto(p: ProdutoRow): Produto {
-  return {
-    id: p.id, nome: p.nome, referencia: p.referencia || "", valorUnitario: 0, // preço aplicado depois por comPreco
-    ativo: p.ativo, prioridade: p.prioridade,
-    roteiro: (p.roteiro_etapas || [])
-      .slice()
-      .sort((a, b) => a.ordem - b.ordem)
-      .map((e) => ({
-        id: e.id,
-        operacao: e.operacoes?.nome || "",
-        metas: {
-          m1: Number(e.meta_m1), m2: Number(e.meta_m2), m3: Number(e.meta_m3),
-          t1: Number(e.meta_t1), t2: Number(e.meta_t2), t3: Number(e.meta_t3),
-        },
-        maquinasIds: (e.roteiro_etapa_maquinas || []).map((m) => m.maquina_id),
-      })),
-  };
-}
-
 // `lerPreco: false` (Início sem painel financeiro, 03/12): não pede o preço ao banco; os produtos saem com
 // precoOculto (a gravação de preço continua protegida pela marca).
 export function useProdutos(pronto: boolean, opcoes?: { lerPreco?: boolean }) {
@@ -133,37 +84,14 @@ export function useProdutos(pronto: boolean, opcoes?: { lerPreco?: boolean }) {
     if (!pronto) return;
     let montado = true;
     (async () => {
-      const [{ data, error }, precos] = await Promise.all([
-        supabase
-          .from("produtos")
-          .select(PRODUTO_COM_ROTEIRO_SELECT)
-          .order("created_at")
-          .order("ordem", { referencedTable: "roteiro_etapas" }),
-        lerPreco ? lerPrecosProdutos(supabase) : Promise.resolve(new Map<string, number>()),
-      ]);
+      const lista = await lerProdutos(supabase, lerPreco); // A3: leitura única (lib/planejamento/leituras.ts), com o guard do produto canônico
       if (!montado) return;
-      if (error) {
+      if (!lista) {
         setErro("Não foi possível carregar os produtos.");
         setLoading(false);
         return;
       }
-      const lista = ((data || []) as unknown as ProdutoRow[]).map((r) => comPreco(linhaParaProduto(r), precos));
-      // GUARD do produto canônico (Conector 3/4 com rotas): sem NENHUMA vigência (nem planejamento antecipado nem cutover) os produtos canônicos ficam escondidos de todas as listas.
-      // Tabela ausente (migration não aplicada) ou sem canônico => lista idêntica à de antes. Erro ao ler os parâmetros => tratado como "sem vigência" (esconde).
-      let canonicos = new Set<string>();
-      let vigencia: string | null = null;
-      try {
-        const c = await supabase.from("produto_canonico").select("produto_id");
-        if (!c.error && c.data && c.data.length > 0) {
-          canonicos = new Set((c.data as { produto_id: string }[]).map((x) => x.produto_id));
-          const parametros = await lerParametrosProdutoUnico(supabase as unknown as ClienteGuarda);
-          vigencia = primeiraVigencia({ cutover: null, parametros });
-        }
-      } catch {
-        canonicos = new Set();
-      }
-      if (!montado) return;
-      setProdutos(produtosVisiveis(lista, canonicos, vigencia));
+      setProdutos(lista);
       setLoading(false);
     })();
     return () => { montado = false; };

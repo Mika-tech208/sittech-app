@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/services/supabase-client";
 import type { FixedCost, VariableEntry } from "@/types/domain";
+import { lerCustos } from "@/lib/planejamento/leituras";
 
 interface FixedCostPayload {
   descricao: string;
@@ -22,22 +23,6 @@ interface VariableEntryPayload {
   descricao: string;
   categoria: string;
   valor: number;
-}
-
-interface FixedCostRow {
-  id: string;
-  descricao: string;
-  valor: number;
-  ativo: boolean;
-  categorias: { nome: string } | null;
-}
-
-interface VariableEntryRow {
-  id: string;
-  mes: string;
-  descricao: string;
-  valor: number;
-  categorias: { nome: string } | null;
 }
 
 async function resolverCategoriaId(nome: string): Promise<string | null> {
@@ -56,26 +41,15 @@ export function useCustos(pronto: boolean) {
     if (!pronto) return;
     let montado = true;
     (async () => {
-      const [fixosRes, variaveisRes] = await Promise.all([
-        supabase.from("fixed_costs").select("id, descricao, valor, ativo, categorias(nome)").order("created_at"),
-        supabase.from("variable_entries").select("id, mes, descricao, valor, categorias(nome)").order("created_at"),
-      ]);
+      const lidos = await lerCustos(supabase); // A3: leitura única (lib/planejamento/leituras.ts)
       if (!montado) return;
-      if (fixosRes.error || variaveisRes.error) {
+      if (!lidos) {
         setErro("Não foi possível carregar os custos.");
         setLoading(false);
         return;
       }
-      setFixedCosts(
-        ((fixosRes.data || []) as unknown as FixedCostRow[]).map((f) => ({
-          id: f.id, descricao: f.descricao, categoria: f.categorias?.nome || "", valor: Number(f.valor), ativo: f.ativo,
-        }))
-      );
-      setVariableEntries(
-        ((variaveisRes.data || []) as unknown as VariableEntryRow[]).map((e) => ({
-          id: e.id, mes: String(e.mes).slice(0, 7), descricao: e.descricao, categoria: e.categorias?.nome || "", valor: Number(e.valor),
-        }))
-      );
+      setFixedCosts(lidos.fixedCosts);
+      setVariableEntries(lidos.variableEntries);
       setLoading(false);
     })();
     return () => { montado = false; };

@@ -18,8 +18,8 @@ function Linha({ tipo, children }: { tipo: "on" | "danger" | "info"; children: R
 }
 
 /**
- * `verPreco` (V15): sem autorização de preço a alocação segue a ordem dos itens da previsão (prioridadeNeutra na página),
- * então a frase não fala em lucro — mesmo texto neutro da tela da main. Padrão `true` = texto de antes.
+ * `verPreco` (V15): sem autorização de preço a frase não fala em lucro. A3: o plano é o MESMO do administrador (prioridade
+ * do planejamento calculada no servidor); só o critério financeiro não é exibido. Padrão `true` = texto de antes.
  */
 export function ResumoDaSemana({ resumo, verPreco = true }: { resumo: AlocacaoSemanal["resumo"]; verPreco?: boolean }) {
   return (
@@ -28,7 +28,7 @@ export function ResumoDaSemana({ resumo, verPreco = true }: { resumo: AlocacaoSe
       <ul className="pxcap-leitura__lista">
         {resumo.atendidos.length > 0 && (
           <Linha tipo="on">
-            <b>{resumo.atendidos.map((r) => r.produtoNome).join(", ")}</b> {resumo.atendidos.length > 1 ? "foram priorizados" : "foi priorizado"} e saem 100% da previsão — {verPreco ? <>{resumo.atendidos.length > 1 ? "são" : "é"} quem dá mais lucro por hora de máquina usada.</> : "na ordem dos itens da previsão."}
+            <b>{resumo.atendidos.map((r) => r.produtoNome).join(", ")}</b> {resumo.atendidos.length > 1 ? "foram priorizados" : "foi priorizado"} e saem 100% da previsão — {verPreco ? <>{resumo.atendidos.length > 1 ? "são" : "é"} quem dá mais lucro por hora de máquina usada.</> : "pela regra de prioridade do planejamento."}
           </Linha>
         )}
         {resumo.comDeficit.map((r) => (

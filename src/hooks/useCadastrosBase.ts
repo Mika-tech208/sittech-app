@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/services/supabase-client";
 import type { Periodo } from "@/types/domain";
+import { lerCadastrosBase } from "@/lib/planejamento/leituras";
 
 // `pronto` deve ser true só quando já existe uma sessão Supabase Auth
 // válida (auth.autenticado) — o client anon/deslogado não tem GRANT nas
@@ -36,32 +37,23 @@ export function useCadastrosBase(pronto: boolean) {
     if (!pronto) return;
     let montado = true;
     (async () => {
-      const [catRes, opRes, perRes, cfgRes] = await Promise.all([
-        supabase.from("categorias").select("id, nome").order("nome"),
-        supabase.from("operacoes").select("id, nome").order("nome"),
-        // id é a chave natural "m1".."t3" — ordenar por id já dá a ordem
-        // certa de exibição (M1, M2, M3, T1, T2, T3), sem precisar de coluna extra.
-        supabase.from("periodos").select("id, nome, inicio, fim").order("id"),
-        supabase.from("configuracoes_empresa").select("id, dias_uteis, dias_uteis_semana").limit(1).maybeSingle(),
-      ]);
+      // A3: leitura única (a mesma que o servidor da Capacidade usa) — lib/planejamento/leituras.ts
+      const lidos = await lerCadastrosBase(supabase);
       if (!montado) return;
 
-      if (catRes.error || opRes.error || perRes.error || cfgRes.error) {
+      if (!lidos) {
         setErro("Não foi possível carregar categorias, operações, períodos ou configurações da empresa.");
         setLoading(false);
         return;
       }
 
-      setCategorias((catRes.data || []).map((c) => c.nome));
-      setOperacoes((opRes.data || []).map((o) => o.nome));
-      // Postgres `time` volta como "HH:MM:SS" — o frontend sempre trabalhou
-      // com "HH:MM" (ver Periodo.inicio/fim); adaptação de formato só aqui,
-      // na camada de dados, sem mexer em nenhuma fórmula.
-      setPeriodos((perRes.data || []).map((p) => ({ id: p.id, nome: p.nome, inicio: String(p.inicio).slice(0, 5), fim: String(p.fim).slice(0, 5) })));
-      if (cfgRes.data) {
-        setConfigId(cfgRes.data.id);
-        setDiasUteisState(String(cfgRes.data.dias_uteis));
-        setDiasUteisSemanaState(String(cfgRes.data.dias_uteis_semana));
+      setCategorias(lidos.categorias);
+      setOperacoes(lidos.operacoes);
+      setPeriodos(lidos.periodos);
+      if (lidos.config) {
+        setConfigId(lidos.config.id);
+        setDiasUteisState(lidos.config.diasUteis);
+        setDiasUteisSemanaState(lidos.config.diasUteisSemana);
       }
       setLoading(false);
     })();

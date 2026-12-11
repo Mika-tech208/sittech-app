@@ -8,7 +8,7 @@ import { useFuncionarios } from "@/hooks/useFuncionarios";
 import { useMaquinas } from "@/hooks/useMaquinas";
 import { useProdutos } from "@/hooks/useProdutos";
 import { useModelosRotasAlternativas } from "@/hooks/useModelosRotasAlternativas";
-import { ehIndisponivel, indicadorOuIndisponivel } from "@/features/produto-canonico/indicadores";
+import { ehIndisponivel, INDISPONIVEL } from "@/features/produto-canonico/indicadores";
 import IndicadorIndisponivel from "@/features/produto-canonico/components/IndicadorIndisponivel";
 import { usePrevisoes } from "@/hooks/usePrevisoes";
 import { useCustos } from "@/hooks/useCustos";
@@ -28,16 +28,17 @@ import { useTema } from "@/hooks/useTema";
 import { formatBRL, toNumber, setModoPrivadoAtivo } from "@/lib/format";
 import { weekLabel, shiftWeek, toISODate, mondayOf } from "@/lib/date";
 import {
-  calcularPeriodosComDuracao, filtrarPeriodosValidos, calcularHorasPorDia, calcularDuracaoMediaPeriodo, calcularHorasPorMaquinaSemana,
+  calcularPeriodosComDuracao, filtrarPeriodosValidos, calcularHorasPorDia,
 } from "@/lib/calculations/periodos";
 import {
   calcularTotalFixoAtivo, calcularTotalCustoFuncionariosAtivos, calcularCustoHoraEOperacoes, calcularMargemProduto, calcularMetaFaturamento,
 } from "@/features/custo-hora/calculations";
 import { resolverDiasProdutivos } from "@/features/capacidade/diasEEquipe";
 import { selecionarSemana, calcularResumoSemana } from "@/features/capacidade/selectors";
-import {
-  calcularItensSemanaAgregados, calcularCapacidadeInicialPorMaquina, calcularAlocacaoSemanal, prioridadeNeutra,
-} from "@/features/capacidade/calculations";
+import { calcularItensSemanaAgregados } from "@/features/capacidade/calculations";
+import { calcularAlocacaoDaSemana } from "@/features/capacidade/planoAlocacao";
+import { remontarAlocacao } from "@/features/capacidade/alocacaoProtegida";
+import { useAlocacaoProtegida } from "@/features/capacidade/useAlocacaoProtegida";
 import { limiteResiduoArredondamento } from "@/features/capacidade/situacaoCapacidade";
 import { fixoBR, maquinasDaSemanaPorOperacao } from "@/features/capacidade/apresentacao";
 import { NumerosDaSemana, ResumoDaSemana } from "@/features/capacidade/components/LeituraDaSemana";
@@ -90,7 +91,6 @@ export default function CapacidadeSemanalPage() {
   const periodosComDuracao = useMemo(() => calcularPeriodosComDuracao(periodos), [periodos]);
   const periodosValidos = useMemo(() => filtrarPeriodosValidos(periodosComDuracao), [periodosComDuracao]);
   const horasPorDiaCalc = useMemo(() => calcularHorasPorDia(periodosValidos), [periodosValidos]);
-  const duracaoMediaPeriodo = calcularDuracaoMediaPeriodo(periodosValidos, horasPorDiaCalc);
 
   const funcionariosAtivos = useMemo(() => funcionarios.filter((f) => f.ativo), [funcionarios]);
   const totalFixo = useMemo(() => calcularTotalFixoAtivo(fixedCosts), [fixedCosts]);
@@ -103,9 +103,6 @@ export default function CapacidadeSemanalPage() {
     [funcionarios, fixedCosts, horasPorDiaCalc, diasUteis]
   );
   const getLucroHora = (produto: Produto) => calcularMargemProduto(produto, custoHoraPorOperacao, custoHoraEmpresa, periodosComDuracao).lucroHora;
-  // V15 (03/12): sem autorização de preço, a alocação NÃO prioriza por lucro/hora (seria calculado com preço 0 e,
-  // com o preço real, revelaria a rentabilidade) — segue a ordem dos itens da previsão. Quem vê preço: sem mudança.
-  const prioridadeAlocacao = verPreco ? getLucroHora : prioridadeNeutra;
   // Apresentação (integração 03/12): sem Financeiro os custos chegam vazios (RLS) e o lucro/hora exibido seria o preço/hora,
   // sem custo => a COLUNA some com o aviso. A ordem da alocação (motor) não muda.
   // Fase 9 (rc2, sec/v15-ajustes integrada): admin ou Financeiro + Custo por hora. podeVerCustoEMargem fica em @/lib/precoVenda
@@ -120,7 +117,6 @@ export default function CapacidadeSemanalPage() {
     () => resolverDiasProdutivos(semanaAtualRec, toNumber(diasUteisSemana)),
     [semanaAtualRec, diasUteisSemana]
   );
-  const horasPorMaquinaSemana = calcularHorasPorMaquinaSemana(horasPorDiaCalc, diasProdutivosSemana.length);
   const resumoSemana = useMemo(() => calcularResumoSemana(semanaAtualRec), [semanaAtualRec]);
 
   const custoTotalMensalAtual = totalFixo + totalCustoFuncionariosAtivos;
@@ -132,18 +128,34 @@ export default function CapacidadeSemanalPage() {
   const metaSemanalFinal = metaSemanalUsaPrevisto ? resumoSemana.valorPrevisto : faturamentoSemanalNecessario;
 
   const itensSemanaAgregados = useMemo(() => calcularItensSemanaAgregados(semanaAtualRec.itens), [semanaAtualRec]);
-  const capacidadeInicialPorMaquina = useMemo(
-    () => calcularCapacidadeInicialPorMaquina(maquinas, semanaAtualRec.maquinasIndisponiveis || [], horasPorMaquinaSemana),
-    [maquinas, horasPorMaquinaSemana, semanaAtualRec]
+  // A3 (Capacidade protegida): "as permissões determinam o que o usuário vê, não o resultado do planejamento".
+  // O administrador calcula aqui, com a função única calcularAlocacaoDaSemana (prioridade por lucro/hora).
+  // Qualquer outro perfil recebe do SERVIDOR o resultado dessa MESMA função sobre os MESMOS dados, só com a parte
+  // operacional (sem preço, custo, margem, lucro/hora e sem a ordem de prioridade: linhas por código do produto).
+  const calculoLocal = auth.usuarioLogado?.papel === "admin";
+  const alocacaoLocal = useMemo(
+    () => (calculoLocal
+      ? calcularAlocacaoDaSemana({ operacoes, periodos, diasUteis, diasUteisSemana, maquinas, funcionarios, fixedCosts, produtos, previsoes, modelosRotas }, semanaAtual)
+      : null),
+    [calculoLocal, operacoes, periodos, diasUteis, diasUteisSemana, maquinas, funcionarios, fixedCosts, produtos, previsoes, modelosRotas, semanaAtual]
   );
-  // Produto com rotas alternativas: a alocação (greedy por lucro/hora, cadeia linear por ordem, custo de TODAS as etapas em série) daria números errados => indicador indisponível (sentinela).
-  const alocacaoSemanal = useMemo(
-    () => indicadorOuIndisponivel(semanaAtualRec.itens.map((i) => i.produtoId), modelosRotas, () => calcularAlocacaoSemanal(
-      itensSemanaAgregados, semanaAtualRec.itens, produtos, capacidadeInicialPorMaquina, periodosComDuracao, maquinas, operacoes,
-      horasPorMaquinaSemana, duracaoMediaPeriodo, prioridadeAlocacao
-    )),
-    [itensSemanaAgregados, semanaAtualRec, produtos, capacidadeInicialPorMaquina, periodosComDuracao, custoHoraPorOperacao, custoHoraEmpresa, maquinas, operacoes, horasPorMaquinaSemana, duracaoMediaPeriodo, modelosRotas, verPreco]
+  const dadosCarregados = !cadastrosBase.loading && !funcionariosHook.loading && !maquinasHook.loading && !produtosHook.loading && !previsoesHook.loading && !custosHook.loading;
+  // muda sempre que o planejamento da semana muda nesta tela => o servidor recalcula
+  const chaveSemana = useMemo(
+    () => JSON.stringify([semanaAtualRec.itens.map((i) => [i.id, i.produtoId, i.quantidade, i.maquinasPorEtapa]), semanaAtualRec.maquinasIndisponiveis ?? [], semanaAtualRec.diasProdutivos ?? null, diasUteisSemana]),
+    [semanaAtualRec, diasUteisSemana]
   );
+  const protegida = useAlocacaoProtegida(
+    auth.autenticado && !calculoLocal && dadosCarregados && temPermissao(auth.usuarioLogado, "capacidade"),
+    semanaAtual, chaveSemana
+  );
+  const alocacaoPendente = !calculoLocal && protegida.estado !== "ok";
+  const alocacaoSemanal = useMemo(() => {
+    if (alocacaoLocal) return alocacaoLocal;
+    if (protegida.estado !== "ok") return INDISPONIVEL; // não exibido: a tela mostra "calculando"/erro (alocacaoPendente)
+    return protegida.resposta.indisponivel ? INDISPONIVEL : remontarAlocacao(protegida.resposta, produtos);
+  }, [alocacaoLocal, protegida, produtos]);
+  const avisoAlocacao = protegida.estado === "erro" ? "Não foi possível calcular a alocação agora. Tente novamente em instantes." : "Calculando a alocação…";
 
   // ---- estatísticas do resumo — puras contagens/somas sobre alocacaoSemanal
   // já calculada acima (calcularAlocacaoSemanal), nenhuma fórmula nova.
@@ -304,7 +316,11 @@ export default function CapacidadeSemanalPage() {
             </div>
           ) : (
             <>
-              {ehIndisponivel(alocacaoSemanal) ? (
+              {alocacaoPendente ? (
+                <div className="px-plate pxcap-plate pxcap-indisp">
+                  <p role="status" data-testid="capacidade-alocacao-status">{avisoAlocacao}</p>
+                </div>
+              ) : ehIndisponivel(alocacaoSemanal) ? (
                 <div className="px-plate pxcap-plate pxcap-indisp">
                   <IndicadorIndisponivel titulo="Capacidade semanal" />
                 </div>
@@ -319,15 +335,17 @@ export default function CapacidadeSemanalPage() {
               )}
 
               <div className="pxcap-grid">
-                {ehIndisponivel(alocacaoSemanal) ? (
+                {alocacaoPendente ? (
+                  <div className="pxcap-primary px-plate pxcap-plate pxcap-indisp"><p role="status">{avisoAlocacao}</p></div>
+                ) : ehIndisponivel(alocacaoSemanal) ? (
                   <div className="pxcap-primary px-plate pxcap-plate pxcap-indisp" data-testid="capacidade-indisponivel"><IndicadorIndisponivel titulo="Alocação por produto e capacidade por operação" /></div>
                 ) : (
                 <div className="pxcap-primary">
-                  {/* V15: sem autorização de preço, a coluna Lucro/hora fica AUSENTE (nunca "R$ 0"), a referência de ordem é
-                      neutra e o aviso fica acima da tabela; produto com preço oculto (quem vê preço) mostra "—". */}
+                  {/* V15: sem autorização de preço, a coluna Lucro/hora fica AUSENTE (nunca "R$ 0") e o aviso fica acima da tabela;
+                      produto com preço oculto (quem vê preço) mostra "—". A3: fora do admin, as linhas vêm do servidor por código do produto. */}
                   <AlocacaoPorProduto
                     resultados={alocacaoSemanal.resultados}
-                    refOrdenacao={verPreco ? "ordenado pelo maior lucro/hora" : "na ordem da previsão"}
+                    refOrdenacao={calculoLocal ? "ordenado pelo maior lucro/hora" : "por código do produto"}
                     rotuloLucroHora={verPreco && verMargem ? "Lucro/hora" : ""}
                     lucroHoraTexto={(r) => (!verPreco ? "" : r.produto && !r.produto.precoOculto ? (modoPrivado ? "R$ ••••" : `R$ ${fixoBR(getLucroHora(r.produto), 0)}`) : "—")}
                     aviso={!verPreco || !verMargem ? <AvisoPrecoOculto style={{ margin: "0 0 10px" }} /> : undefined}
@@ -342,7 +360,7 @@ export default function CapacidadeSemanalPage() {
                     semMaquinaAtiva={maquinas.filter((m) => m.ativo).length === 0}
                     onAlternar={(id) => { toggleMaquinaIndisponivelSemana(id); }}
                     diasProdutivos={diasProdutivosSemana.length}
-                    explicacao={`Cruza o previsto com as máquinas marcadas em cada etapa dos produtos, ${verPreco ? "priorizando maior lucro/hora" : "na ordem dos itens da previsão"}.`}
+                    explicacao={`Cruza o previsto com as máquinas marcadas em cada etapa dos produtos, ${verPreco ? "priorizando maior lucro/hora" : "pela regra de prioridade do planejamento"}.`}
                   />
                   <CadastroPermanente
                     diasUteisSemana={diasUteisSemana}

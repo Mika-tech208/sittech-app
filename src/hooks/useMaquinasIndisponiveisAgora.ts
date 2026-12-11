@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/services/supabase-client";
 import { dataHoraNoFuso } from "@/features/escala/tempo";
+import { lerMaquinasIndisponiveisAgora } from "@/lib/planejamento/leituras";
 
 export interface MaquinasIndisponiveisAgora {
   ids: ReadonlySet<string>;
@@ -21,9 +22,9 @@ export function useMaquinasIndisponiveisAgora(pronto: boolean): MaquinasIndispon
     if (!pronto) return;
     let vivo = true;
     const ler = async () => {
-      const { data, error } = await supabase.rpc("escala_maquinas_indisponiveis_agora");
-      if (!vivo || error) return;
-      setLeitura({ linhas: (data ?? []) as { maquina_id: string; origem_tipo: string }[], hoje: dataHoraNoFuso(Date.now()).data });
+      const linhas = await lerMaquinasIndisponiveisAgora(supabase); // A3: leitura única (lib/planejamento/leituras.ts)
+      if (!vivo || !linhas) return;
+      setLeitura({ linhas, hoje: dataHoraNoFuso(Date.now()).data });
     };
     void ler();
     const timer = setInterval(() => void ler(), 60_000);

@@ -11,17 +11,11 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/services/supabase-client";
 import { dispararProcessamentoEscala } from "@/lib/escala/disparar";
 import type { Maquina } from "@/types/domain";
+import { lerMaquinas } from "@/lib/planejamento/leituras";
 
 interface MaquinaPayload {
   nome: string;
   operacao: string;
-}
-
-interface MaquinaRow {
-  id: string;
-  nome: string;
-  ativo: boolean;
-  operacoes: { nome: string } | null;
 }
 
 async function resolverOperacaoId(nome: string): Promise<string | null> {
@@ -39,21 +33,14 @@ export function useMaquinas(pronto: boolean) {
     if (!pronto) return;
     let montado = true;
     (async () => {
-      const { data, error } = await supabase
-        .from("maquinas")
-        .select("id, nome, ativo, operacoes(nome)")
-        .order("created_at");
+      const lidas = await lerMaquinas(supabase); // A3: leitura única (lib/planejamento/leituras.ts)
       if (!montado) return;
-      if (error) {
+      if (!lidas) {
         setErro("Não foi possível carregar as máquinas.");
         setLoading(false);
         return;
       }
-      setMaquinas(
-        ((data || []) as unknown as MaquinaRow[]).map((m) => ({
-          id: m.id, nome: m.nome, operacao: m.operacoes?.nome || "", ativo: m.ativo,
-        }))
-      );
+      setMaquinas(lidas);
       setLoading(false);
     })();
     return () => { montado = false; };
