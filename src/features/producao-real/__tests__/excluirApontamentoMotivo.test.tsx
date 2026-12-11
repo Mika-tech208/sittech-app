@@ -43,6 +43,29 @@ describe("Excluir apontamento com motivo obrigatório (D3)", () => {
     await waitFor(() => expect(onExcluido).toHaveBeenCalledWith("ap-1"));
   });
 
+  it("transição: com o banco ainda sem a versão com motivo (PGRST202), exclui como hoje; outros erros não repetem a chamada", async () => {
+    rpc.mockImplementationOnce(async () => ({ data: null, error: { code: "PGRST202", message: "Could not find the function" } }));
+    const onExcluido = vi.fn();
+    render(<ResumoApontamentoModal apontamento={APONTAMENTO} funcionariosAtivos={[]} podeConverterStatus={false} podeExcluir onFechar={() => undefined} onEditado={() => undefined} onExcluido={onExcluido} />);
+    fireEvent.click(screen.getByText("Excluir apontamento"));
+    fireEvent.change(screen.getByPlaceholderText(/duplicidade/i), { target: { value: "duplicado" } });
+    fireEvent.click(screen.getByText("Sim, excluir apontamento"));
+    await waitFor(() => expect(onExcluido).toHaveBeenCalledWith("ap-1"));
+    expect(rpc).toHaveBeenNthCalledWith(1, "excluir_apontamento_producao", { p_apontamento_id: "ap-1", p_motivo: "duplicado" });
+    expect(rpc).toHaveBeenNthCalledWith(2, "excluir_apontamento_producao", { p_apontamento_id: "ap-1" });
+
+    cleanup(); rpc.mockReset();
+    rpc.mockImplementation(async () => ({ data: null, error: { code: "P0001", message: "MOTIVO_EXCLUSAO_OBRIGATORIO: informe o motivo da exclusão" } }));
+    const onExcluido2 = vi.fn();
+    render(<ResumoApontamentoModal apontamento={APONTAMENTO} funcionariosAtivos={[]} podeConverterStatus={false} podeExcluir onFechar={() => undefined} onEditado={() => undefined} onExcluido={onExcluido2} />);
+    fireEvent.click(screen.getByText("Excluir apontamento"));
+    fireEvent.change(screen.getByPlaceholderText(/duplicidade/i), { target: { value: "duplicado" } });
+    fireEvent.click(screen.getByText("Sim, excluir apontamento"));
+    await waitFor(() => expect(screen.getByText("Informe o motivo da exclusão.")).toBeTruthy());
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(onExcluido2).not.toHaveBeenCalled();
+  });
+
   it("traduz a recusa do banco sem motivo", () => {
     expect(mensagemErroExcluirApontamento("MOTIVO_EXCLUSAO_OBRIGATORIO: informe o motivo da exclusão")).toBe("Informe o motivo da exclusão.");
     expect(mensagemErroExcluirApontamento("Usuário não tem permissão para excluir apontamentos")).toBe("Você não tem permissão para excluir apontamentos.");

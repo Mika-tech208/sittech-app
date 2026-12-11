@@ -239,13 +239,18 @@ export default function ResumoApontamentoModal({ apontamento, funcionariosAtivos
   }
 
   async function excluirApontamento() {
+    if (!motivoExclusaoPreenchido) return;
     setExcluindo(true);
     setErroExclusao(null);
-    if (!motivoExclusaoPreenchido) return;
-    const { error } = await supabase.rpc("excluir_apontamento_producao", {
+    let { error } = await supabase.rpc("excluir_apontamento_producao", {
       p_apontamento_id: apontamento.id,
       p_motivo: motivoExclusao.trim(),
     });
+    // Transição da D3: se o banco ainda não tem a versão com motivo (PGRST202 = função com esses parâmetros não existe),
+    // exclui como hoje. Com o banco novo isso nunca ocorre; com o cache antigo do PostgREST, o banco novo recusa sem motivo.
+    if (error?.code === "PGRST202") {
+      ({ error } = await supabase.rpc("excluir_apontamento_producao", { p_apontamento_id: apontamento.id }));
+    }
     if (error) {
       if (erroDePeriodoConfirmado(error.message)) setPeriodoConfirmado(true);
       setErroExclusao(mensagemErroExcluirApontamento(error.message));
