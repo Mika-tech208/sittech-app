@@ -275,3 +275,17 @@ Só sai a frase "agrupado por fator dominante confiável" do detalhe. **Nada foi
   - **não alterei a main.** Ela recebe a correção quando a rc3 for publicada, ou num ajuste separado, se você quiser.
 
 **Não feito:** build da rc3 nova (só `tsc` e vitest), tablet e celular reais (só emulação no navegador Edge local).
+
+## Atualização 14/12 (manhã) — rc3 `99f1c88`
+
+| Entrou | Commit do merge | Observação |
+|---|---|---|
+| Correção da tabela Economia (tablet) | `7e04792` | ver seção acima |
+| Aviso de nova versão (`feat/aviso-nova-versao`) | `a01e0fe` | conflito só no `layout.tsx`: ficaram a faixa "ambiente de teste" e o aviso, um abaixo do outro |
+| Mensagem "Acesso indisponível…" (`fix/mensagem-acesso-indisponivel` feaae1c) | `99f1c88` | sem conflito |
+
+Testes na ponta `99f1c88`:
+- `tsc`: 0 erros. `next build --webpack`: 44/44 páginas.
+- vitest: 2.676 testes — 2.674 ok, 1 pulado, 1 falha.
+  - **Falha:** `reprodutibilidade` (Escala, "20 sequências aleatórias…") estourou o limite de 5 s (5,25 s) com a suíte inteira rodando em paralelo. A sequência é fixa (semente 20261020), o resultado não varia; rodado sozinho, passou 5 de 5. É lentidão sob carga, não erro de lógica. Já aparecia na main (D4-D5-CALCULOS.md). Não alterei o teste.
+  - **Pulado (de propósito):** `reguaSobrecarga` "grava o HTML do componente para captura" — só roda com `E2E_FIXTURE_HTML` definido; serve para gerar o HTML usado nas capturas de zoom 200%. Não é verificação; fica desligado na suíte normal.
