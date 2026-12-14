@@ -316,7 +316,7 @@ Na rc houve um conflito no `DetalheFuncionario.tsx`, porque a rc2 já usava `for
 - incidentes: 2.869 → 2.812;
 - desvios "margem deteriorou" retirados: 249;
 - incidentes que só tinham esse desvio e saíram da fila: 57;
-- outros desvios: 5.023, idênticos, nenhum sumiu;
+- outros desvios: 5.023, idênticos, nenhum sumiu; *(correção em 14/12: método reduzido, sem paradas; o número da tela é 5.203 — ver §Correção 14/12)*
 - incidentes com o desvio principal trocado: 0;
 - mudanças de severidade: 0.
 
@@ -422,3 +422,36 @@ O build precisa de `NEXT_PUBLIC_SUPABASE_*`. Usei valores locais fictícios, só
 - **D4:** GO para entrar na rc3 com `bade98e` + `52416a1`. Publicar só com a aprovação da versão consolidada.
 - **Opção A:** GO para entrar na rc3 com `6aeaaeb`. Publicar com a mesma aprovação.
 - **D5:** GO para entrar na rc3 com `8708942`.
+
+---
+
+## Correção 14/12/2026: 5.023 × 5.203 outros desvios (§R3.4)
+
+**Resumo:** os dois números estão certos para o que cada rodada mediu. Eles **não** mediram a mesma coisa. O número que vale para a tela de Desvios é **5.203** (incidentes 2.893 → 2.849). O texto da §R3.4 foi mantido; esta seção corrige a leitura dele.
+
+**Causa da diferença:** a rodada 3 (D4) chamou `gerarFilaDesvios` **sem as paradas** (lista vazia) e **sem a lista de produtos com rotas alternativas**. A tela (e a reprodução da rc3) passa as duas coisas.
+- As paradas geram 182 desvios de paradas (91 "minutos de parada aumentaram" + 91 "frequência de paradas aumentou") e mudam o agrupamento: +25 incidentes.
+- A lista de rotas alternativas tira 1 "possível restrição operacional" (produto com rotas alternativas): −1 desvio e −1 incidente.
+- 5.022 + 182 − 1 = **5.203** desvios distintos; 2.869 + 25 − 1 = **2.893** incidentes.
+- Diferença de contagem, só de ±1: a D4 contou **ocorrências** (5.023); a rc3 contou **chaves distintas** dia+desvio (5.203). Em 20/10 o mesmo desvio "sem produção recorrente" aparece em dois incidentes com o mesmo id (achado preexistente, backlog). Por isso: 5.023 ocorrências = 5.022 distintos; 5.204 ocorrências = 5.203 distintos.
+- Com as paradas, 13 incidentes que tinham só a margem passam a ter também um desvio de paradas. Por isso saem 44 incidentes (e não 57) quando a margem é retirada.
+
+**As duas rodadas refeitas em 14/12, na mesma base** (scripts em `C:\dev\Sittech-Fase10\rc3\atualizacao-14-12\`):
+
+| Rodada | Base (cópia própria, depois apagada) | Período | Filtros | Tipos contados | Incidentes main → A | Outros desvios (distintos) | Hash da lista ordenada dos outros (dia+id) |
+|---|---|---|---|---|---|---|---|
+| Método D4 | `sittech_t14_e2e` (de `sittech_e2e_integ_modelo`) | 62 dias, 01/10 a 01/12, 12:00 | linhas por SQL (`export.sql`), paradas = [], sem rotas | todos | 2.869 → 2.812 | 5.022 (5.023 ocorrências) | `0b89ec0f130b316d` |
+| Método D4 | `sittech_f10_desemp_t14` (de `sittech_isolado`) | idem | idem | todos | 2.869 → 2.812 | 5.022 | `0b89ec0f130b316d` |
+| Método rc3 (como a tela) | `sittech_f10_desemp_t14` via PostgREST, admin | idem | `useDesviosProducao` (com paradas) + rotas alternativas | todos | **2.893 → 2.849** | **5.203** (5.204 ocorrências) | `2ec65bf91d56aae4` |
+| Método rc3 sem paradas e sem rotas | idem | idem | idem, paradas = [], sem rotas | todos | 2.869 → 2.812 | 5.022 | `0b89ec0f130b316d` (= método D4) |
+| Método rc3 sem paradas | idem | idem | só rotas | todos | 2.868 → 2.811 | 5.021 | `8b2afdc71823718e` |
+| Método rc3 sem rotas | idem | idem | só paradas | todos | 2.894 → 2.850 | 5.204 | `e1c58c36892c5f31` |
+| rc3 de 11/12 (arquivos guardados) | `sittech_f10_desemp_rc3` (de `sittech_isolado`) | idem | como a tela | todos | 2.893 → 2.849 | 5.203 | `2ec65bf91d56aae4` |
+
+- **Data da base:** as duas bases modelo têm os mesmos 6.587 apontamentos (último lançamento em 01/12/2026 08:49) e as mesmas 14 paradas: md5 idênticos, e as linhas exportadas têm o mesmo hash depois de ordenadas (`334fe6faa02accc8`). A base não explica a diferença.
+- **Os 249 retirados são exatamente as margens:** em todas as rodadas, main tem 249 "margem deteriorou" (hash `7f0b0f0fda278cd4`, igual em todas), a opção A tem 0, e nenhum outro desvio sumiu ou apareceu (main − A = 249 em todas).
+- **Os outros desvios são idênticos (id + conteúdo) entre main e A:** 5.203 de 5.203 no método da tela e 5.022 de 5.022 no método D4 (valores, título, evidências, impactos, possíveis fatores e severidade). Severidade e desvio principal: 0 mudanças.
+- **Atenção, preexistente:** a consulta da RPC não tem ordem fixa. Sem fixar a ordem das linhas, duas execuções do **mesmo** código diferem em centenas de valores de custo na última casa decimal (somas em ponto flutuante; vi 375 a 529 diferenças entre execuções, nunca de severidade ou de id). Por isso, a comparação de conteúdo acima ordena as linhas por id **dentro do script de teste** (o app não foi alterado). Com a ordem fixa, duas execuções da main são idênticas. Fica no backlog.
+
+**Número correto:** **5.203 outros desvios distintos** preservados e idênticos; incidentes **2.893 → 2.849**; 249 margens retiradas; 44 incidentes que só tinham margem saem; 20 incidentes perdem o rótulo de agrupamento (ver RC3-CONSOLIDACAO.md, Atualização 14/12).
+

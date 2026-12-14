@@ -205,3 +205,72 @@ Limpeza feita:
 - `.env.local` e `.env.development.local` temporários apagados;
 - `AGENTS.md` restaurado (o `next dev` reescreve esse arquivo);
 - bancos `sittech_rc3_vis` e `sittech_f10_desemp_rc3` apagados.
+
+---
+
+## Atualização 14/12
+
+Tudo local. **Nada foi publicado:** sem push, sem PR, sem deploy, sem mudança no DEV, em PROD ou na Vercel. Bancos modelo não alterados; cópias próprias apagadas no fim.
+
+### 1. Os 20 incidentes que perderam "Mudança de operador": **A (manter a retirada)**
+
+**Como o código funciona:**
+- `deteccao.ts`, `evidenciasEFatoresDoContexto`: a "Mudança de operador" é detectada uma vez **por contexto** (produto + operação + máquina), comparando os operadores da janela atual com os da referência. É uma informação operacional válida.
+- Esse mesmo fator é copiado para **todos** os desvios do contexto: custo por peça, diferença de custo, produtividade, qualidade, paradas e, antes, a margem.
+- `deduplicacao.ts`: um incidente só recebe o "fator dominante" (o rótulo de agrupamento) quando **2 ou mais desvios** do mesmo contexto e janela trazem o mesmo fator.
+
+**O que aconteceu nos 20:** cada um tinha só 2 desvios, "custo por peça aumentou" + "margem deteriorou", com a mesma lista de fatores (a do contexto). A margem era o "segundo voto". Era o mesmo fato contado duas vezes, não uma confirmação independente. Sem a margem, sobra 1 desvio e o rótulo de agrupamento some.
+
+**O que NÃO se perdeu (conferido nos 20, um a um):**
+- o desvio de custo continua igual (valores, evidências e severidade);
+- o fator "Mudança de operador" e a evidência ("houve mudança de operador em relação à janela de referência") continuam no desvio e no incidente;
+- a fila mostra o fator na coluna de fatores, e o detalhe o mostra em "Possíveis fatores";
+- severidade e desvio principal: iguais.
+
+Só sai a frase "agrupado por fator dominante confiável" do detalhe. **Nada foi implementado.** A tabela dos 20 (dia, contexto, antes e depois) está em `C:\dev\Sittech-Fase10\rc3\atualizacao-14-12\t1-20-incidentes.json`.
+
+### 2. 5.023 × 5.203: **o número certo é 5.203**
+
+- **Causa:** a rodada da D4 rodou a fila **sem as paradas** e **sem a lista de rotas alternativas**. A tela passa as duas.
+  - As paradas somam 182 desvios e 25 incidentes.
+  - As rotas tiram 1 desvio e 1 incidente.
+- Além disso, a D4 contou ocorrências e a rc3 contou desvios distintos. Isso dá diferença de só 1, por um id repetido em 20/10 (preexistente).
+- **Base:** as duas bases modelo usadas têm exatamente os mesmos dados (01/12/2026 08:49). Os dois métodos refeitos hoje, na mesma base, reproduzem os dois números.
+- **Conferido de novo:**
+  - os 249 retirados são exatamente as margens;
+  - os outros 5.203 são idênticos em id e conteúdo entre a main e a opção A;
+  - incidentes 2.893 → 2.849.
+- A explicação completa e os hashes estão em `D4-D5-CALCULOS.md`, §Correção 14/12.
+- **Backlog (preexistente):** sem ordem fixa das linhas, o mesmo código pode variar a última casa decimal de valores de custo entre execuções.
+
+### 3. Tabela de Economia desalinhada no tablet: **corrigida na rc3**
+
+- **Causa:**
+  - cada linha da tabela é uma grade separada, com colunas "1fr" e texto sem quebra;
+  - quando um título ("RECEITA ESTIMADA/PEÇA") ou um valor não cabia, a coluna crescia **só naquela linha**;
+  - o desvio chegava a 155 px no tablet e no celular e a 59 px no desktop.
+- **Correção** (só layout, sem mudar cálculo, conteúdo, colunas ou permissões):
+  - colunas `minmax(0, fr)`, iguais em todas as linhas, também no detalhe "possível restrição";
+  - título da coluna e nome do produto quebram linha (`<wbr />` depois da barra; o texto é o mesmo);
+  - com as 8 colunas, a tabela tem largura mínima de 960 px e rola dentro do quadro;
+  - a página não rola na horizontal.
+- **Branch:** `fix/economia-tabela-tablet` (worktree `.worktrees/economia-tablet`), commit **`dffb4d8`**.
+- **Na rc3:** merge `--no-ff`, nova ponta da rc3 **`7e04792`**.
+- **Medição** (deslocamento máximo título × coluna, 0 erros de console, 0 requisições externas):
+
+| Tamanho | Antes | Depois |
+|---|---|---|
+| Desktop 1440×900 | 59 px | 0 |
+| Tablet 1024×768 (escuro) | 155 px | 0 |
+| Tablet 768×1024 (escuro e claro) | 155 px | 0 |
+| Celular 390×844 (escuro e claro) | 155 px | 0 |
+- **Testes:**
+  - branch: `tsc` 0 erros; testes de Indicadores e rotas 76/76; vitest completo 2.664 testes, com 1 falha do teste aleatório `reprodutibilidade` (Escala, sem relação; passou 21/21 ao rodar de novo);
+  - rc3 `7e04792`: `tsc` 0 erros; vitest **207 arquivos, 2.664 testes: 2.663 passam, 0 falham, 1 pulado**.
+- **Capturas:** `C:\dev\Sittech-Fase10\rc3\economia-fix\` (`antes-*` e `depois-*`, 6 tamanhos/temas) e as medidas em `medidas-*.json`.
+- **A main (produção) tem o mesmo defeito:**
+  - 103 px no tablet 1024 e 14 px no desktop (`main-producao-*.png`);
+  - o componente é o mesmo, mas a main usa outra folha de estilo (a do visual antigo), então a correção não é idêntica;
+  - **não alterei a main.** Ela recebe a correção quando a rc3 for publicada, ou num ajuste separado, se você quiser.
+
+**Não feito:** build da rc3 nova (só `tsc` e vitest), tablet e celular reais (só emulação no navegador Edge local).
