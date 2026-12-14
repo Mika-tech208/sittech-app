@@ -73,9 +73,35 @@ export function useApontadoRealSemana(pronto: boolean, semanaInicio: string) {
   return { mapa: atual?.mapa ?? null, erro: atual?.erro ?? null };
 }
 
-// Várias semanas de uma vez (Histórico semanal). Semanas que falharem ficam fora do mapa (a tela mostra "—").
-export function useApontadoRealSemanas(pronto: boolean, semanas: string[]) {
-  const [mapas, setMapas] = useState<Map<string, Map<string, ApontadoRealProduto>>>(new Map());
+// Várias semanas de uma vez (Histórico semanal), em lotes de 6.
+// Correção (03/12): a falha de UMA semana (rede, CORS, erro do banco, exceção) não pode mais sumir em silêncio.
+// - cada semana tem até 2 novas tentativas (após 0,4 s e 1,2 s); exceção conta como falha só daquela semana (não derruba as outras);
+// - semana que ainda falhou vai para `falhas` (a tela diz "indisponível", nunca zero) e é tentada de novo na próxima atualização;
+// - numa atualização que falhe, o valor JÁ carregado daquela semana é mantido (não volta para "—").
+// Semana sem apontamento = mapa vazio (ausência legítima, realizado 0) — não é falha.
+const ESPERA_NOVAS_TENTATIVAS_MS = [400, 1200]; // falha passageira (rede/CORS/pooler) costuma passar em menos de 1 s
+
+async function buscarSemanaComNovaTentativa(semanaInicio: string): Promise<Map<string, ApontadoRealProduto> | null> {
+  for (let t = 0; t <= ESPERA_NOVAS_TENTATIVAS_MS.length; t++) {
+    if (t > 0) await new Promise((ok) => setTimeout(ok, ESPERA_NOVAS_TENTATIVAS_MS[t - 1]));
+    try {
+      const mapa = await buscarSemana(semanaInicio);
+      if (mapa) return mapa;
+    } catch {
+      // tratada como falha desta semana
+    }
+  }
+  return null;
+}
+
+export interface ApontadoRealSemanas {
+  mapas: Map<string, Map<string, ApontadoRealProduto>>;
+  /** semanas cuja última consulta falhou (mesmo após nova tentativa). Sem valor anterior, a tela mostra "indisponível". */
+  falhas: ReadonlySet<string>;
+}
+
+export function useApontadoRealSemanas(pronto: boolean, semanas: string[]): ApontadoRealSemanas {
+  const [estado, setEstado] = useState<ApontadoRealSemanas>(() => ({ mapas: new Map(), falhas: new Set() }));
   const [tick, setTick] = useState(0);
   const chave = semanas.join(",");
 
@@ -87,15 +113,25 @@ export function useApontadoRealSemanas(pronto: boolean, semanas: string[]) {
       const novo = new Map<string, Map<string, ApontadoRealProduto>>();
       for (let i = 0; i < lista.length; i += 6) {
         const lote = lista.slice(i, i + 6);
-        const res = await Promise.all(lote.map((s) => buscarSemana(s)));
+        const res = await Promise.all(lote.map((s) => buscarSemanaComNovaTentativa(s)));
         lote.forEach((s, k) => { const m = res[k]; if (m) novo.set(s, m); });
         if (!montado) return;
       }
-      if (montado) setMapas(novo);
+      if (!montado) return;
+      setEstado((anterior) => {
+        const mapas = new Map<string, Map<string, ApontadoRealProduto>>();
+        const falhas = new Set<string>();
+        for (const s of lista) {
+          const m = novo.get(s) ?? anterior.mapas.get(s); // falhou agora: mantém o que já tinha sido carregado
+          if (m) mapas.set(s, m);
+          if (!novo.has(s)) falhas.add(s);
+        }
+        return { mapas, falhas };
+      });
     })();
     return () => { montado = false; };
   }, [pronto, chave, tick]);
 
   useAtualizacaoPeriodica(pronto && !!chave, () => setTick((t) => t + 1));
-  return mapas;
+  return estado;
 }
