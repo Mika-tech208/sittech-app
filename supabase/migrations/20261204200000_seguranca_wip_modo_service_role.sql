@@ -1,5 +1,5 @@
 -- B3 (Fase 9, Frente B): o servidor (service_role) passa a poder LER o modo do estoque intermediário via escala_wip_modo().
--- NÃO aplicado em PROD. Exige autorização explícita. Ao aplicar, mover para supabase/migrations. Reversão: supabase/rollbacks/ (mesmo nome).
+-- APLICADO EM PROD em 14/12/2026 17:35 (autorização do usuário de 14/12; backup C:\dev\backups-prod\grant-wip-20261214\backup-1735). Reversão: supabase/rollbacks/ (mesmo nome).
 --
 -- Defeito: GET /api/escala/wip (src/app/api/escala/wip/route.ts:37) chama escala_wip_modo() com o cliente service_role.
 -- Desde a criação da função (20261022100000: "revoke all ... from public, anon; grant ... to authenticated") o service_role
