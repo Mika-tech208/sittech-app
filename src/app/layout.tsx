@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { SCRIPT_TEMA_INICIAL } from "@/lib/tema";
 import "./globals.css";
+import AvisoNovaVersao from "@/components/shell/AvisoNovaVersao";
 
 // Redesign visual "Estúdio" — família única (ver design_handoff_sittech_estudio/README.md
 // "Assets"). Carregada via next/font (self-hosted pelo Next, sem @import de
@@ -69,7 +70,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             arquivo, mantido de propósito por essa lacuna específica. */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <AvisoNovaVersao />
+      </body>
     </html>
   );
 }
