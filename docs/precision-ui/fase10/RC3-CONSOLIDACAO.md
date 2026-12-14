@@ -289,3 +289,19 @@ Testes na ponta `99f1c88`:
 - vitest: 2.676 testes — 2.674 ok, 1 pulado, 1 falha.
   - **Falha:** `reprodutibilidade` (Escala, "20 sequências aleatórias…") estourou o limite de 5 s (5,25 s) com a suíte inteira rodando em paralelo. A sequência é fixa (semente 20261020), o resultado não varia; rodado sozinho, passou 5 de 5. É lentidão sob carga, não erro de lógica. Já aparecia na main (D4-D5-CALCULOS.md). Não alterei o teste.
   - **Pulado (de propósito):** `reguaSobrecarga` "grava o HTML do componente para captura" — só roda com `E2E_FIXTURE_HTML` definido; serve para gerar o HTML usado nas capturas de zoom 200%. Não é verificação; fica desligado na suíte normal.
+
+## Investigação do timeout do teste de reprodutibilidade (14/12/2026, 10h30–10h45)
+
+Teste: `src/lib/escala/__tests__/reprodutibilidade.test.ts` — "20 sequências aleatórias de eventos, desfeitas em ordem diferente, sempre voltam ao plano base" (semente fixa 20261020, limite padrão do vitest: 5 s). Nenhum timeout, teste ou expectativa foi alterado.
+
+| Condição | Base | Duração do teste | Resultado |
+|---|---|---|---|
+| Arquivo isolado, 3 rodadas | rc3 99f1c88 | 1.481 / 1.525 / 1.451 ms | passou |
+| Arquivo isolado, 3 rodadas | main (d840cab + mensagem de acesso) | 1.456 / 1.443 / 1.428 ms | passou |
+| Suíte completa paralela, 3 rodadas seguidas, PC sem outra carga | rc3 | 4.498 / 4.549 / 4.620 ms | passou (2.676 testes: 2.675 ok, 1 pulado, 0 falhas) |
+| Suíte completa paralela, 1 rodada | main | **5.215 ms** | **falhou por timeout** (mesma falha já vista) |
+| Suíte completa em série (`--maxWorkers=1`), 1 rodada | rc3 | 1.466 ms | passou (2.676 testes, 0 falhas) |
+
+Conclusão: **não é regressão do software.** O motor da Escala e o banco em memória do teste não mudaram entre main e rc3 (a rc3 só altera telas da Escala); isolado e em série o teste leva ~1,45 s nas duas bases. Na suíte paralela ele divide a CPU com os demais arquivos e fica ~3× mais lento (4,5–5,2 s), encostando no limite de 5 s — por isso falha às vezes, **inclusive na main em produção**. Risco residual: intermitência de infraestrutura de teste (não de cálculo). Tratamento proposto para 2027 (backlog, sem aplicar agora): rodar os testes pesados da Escala num projeto/pool próprio do vitest, sem mudar expectativas. Para a homologação definitiva de 18/12, a suíte será rodada em paralelo e, se houver timeout, repetida em série, registrando as duas.
+
+Teste pulado: `reguaSobrecarga` "grava o HTML do componente para captura" — só roda com `E2E_FIXTURE_HTML`; gera HTML para capturas de zoom 200 %, não verifica comportamento. Aceito pelo usuário em 14/12 com finalidade registrada.
