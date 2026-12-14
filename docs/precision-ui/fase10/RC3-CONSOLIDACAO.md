@@ -264,6 +264,7 @@ Só sai a frase "agrupado por fator dominante confiável" do detalhe. **Nada foi
 | Tablet 1024×768 (escuro) | 155 px | 0 |
 | Tablet 768×1024 (escuro e claro) | 155 px | 0 |
 | Celular 390×844 (escuro e claro) | 155 px | 0 |
+
 - **Testes:**
   - branch: `tsc` 0 erros; testes de Indicadores e rotas 76/76; vitest completo 2.664 testes, com 1 falha do teste aleatório `reprodutibilidade` (Escala, sem relação; passou 21/21 ao rodar de novo);
   - rc3 `7e04792`: `tsc` 0 erros; vitest **207 arquivos, 2.664 testes: 2.663 passam, 0 falham, 1 pulado**.
