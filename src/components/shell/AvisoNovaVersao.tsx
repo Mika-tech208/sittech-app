@@ -109,6 +109,7 @@ export default function AvisoNovaVersao() {
     border: destaque ? 0 : "1px solid rgba(255,255,255,.35)",
     background: destaque ? "#30B09B" : "transparent",
     color: destaque ? "#1D1D1B" : "#FFFFFF",
+    fontFamily: "inherit",
     fontWeight: 600,
     fontSize: 15,
     cursor: "pointer",
@@ -136,6 +137,7 @@ export default function AvisoNovaVersao() {
         background: "#1D1D1B",
         color: "#FFFFFF",
         boxShadow: "0 4px 16px rgba(0,0,0,.35)",
+        fontFamily: "var(--font-schibsted-grotesk), 'Schibsted Grotesk', system-ui, sans-serif",
         fontSize: 15,
         lineHeight: 1.4,
       }}
