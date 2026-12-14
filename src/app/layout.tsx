@@ -3,6 +3,7 @@ import { Schibsted_Grotesk } from "next/font/google";
 import { SCRIPT_TEMA_INICIAL } from "@/lib/tema";
 import FaixaAmbienteTeste from "@/components/shell/FaixaAmbienteTeste";
 import "./globals.css";
+import AvisoNovaVersao from "@/components/shell/AvisoNovaVersao";
 
 // Redesign visual "Estúdio" — família única (ver design_handoff_sittech_estudio/README.md
 // "Assets"). Carregada via next/font (self-hosted pelo Next, sem @import de
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {/* Fase 9: só fora de PROD (URL do Supabase diferente da de produção) */}
         <FaixaAmbienteTeste />
+        <AvisoNovaVersao />
       </body>
     </html>
   );
