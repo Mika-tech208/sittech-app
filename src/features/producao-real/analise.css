@@ -168,6 +168,11 @@
 [data-ui="precision"].pxan-root .stx-ind-drilldown .stx-ind-tabela-linha:hover { background: var(--px-selected); }
 /* tabelas largas rolam dentro da placa (abaixo de ~800 px úteis); a página nunca rola na horizontal */
 [data-ui="precision"].pxan-root .stx-ind-tabela-wrap > * { min-width: 780px; }
+/* Economia por produto: colunas minmax(0, fr) (iguais em todas as linhas); o título da coluna e o nome do produto
+   quebram linha em vez de empurrar a coluna; com as 8 colunas (quem vê preço) a tabela precisa de mais largura e rola
+   dentro da placa */
+[data-ui="precision"].pxan-root .stx-economia-tabela :is(.stx-ind-tabela-header > span, .stx-ind-tabela-linha > span:first-child) { white-space: normal; }
+[data-ui="precision"].pxan-root .stx-economia-tabela--completa > * { min-width: 960px; }
 
 /* ---------- selos (texto + cor; nunca só cor) ---------- */
 [data-ui="precision"].pxan-root .stx-performance-badge {
