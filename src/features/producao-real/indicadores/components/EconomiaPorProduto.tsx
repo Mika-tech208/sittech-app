@@ -16,9 +16,12 @@ import type { EconomicoProduto, MargemProcessamento } from "@/features/producao-
 import { formatarBRLIndicador, formatarPecas, formatarPercentualIndicador } from "@/features/producao-real/indicadores/format";
 import AvisoPrecoOculto from "@/components/shared/AvisoPrecoOculto";
 
-const TEMPLATE_COLUNAS = "1.6fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr";
+// Cada linha é uma grade separada: com "1fr" (mínimo = conteúdo) a largura das colunas mudava de linha para linha
+// e o cabeçalho ficava desalinhado (tablet). minmax(0, …) torna as colunas iguais em todas as linhas.
+const TEMPLATE_COLUNAS = "minmax(0, 1.6fr) repeat(7, minmax(0, 1fr))";
 // V15 (02/12): sem autorização de preço, receita e margem (derivadas do preço de venda) saem da tabela.
-const TEMPLATE_COLUNAS_SEM_PRECO = "1.6fr 1fr 1fr";
+const TEMPLATE_COLUNAS_SEM_PRECO = "minmax(0, 1.6fr) repeat(2, minmax(0, 1fr))";
+const TEMPLATE_COLUNAS_RESTRICAO = "minmax(0, 1.4fr) repeat(4, minmax(0, 1fr))";
 
 // D4 (Fase 10): diz de onde veio a receita estimada por peça quando não é a média completa dos preços congelados.
 function NotaReceitaPorPeca({ margem }: { margem: MargemProcessamento }) {
@@ -42,18 +45,19 @@ export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: 
         Custo industrial e margem são aproximações agregadas do período (sem rastreamento de lote/WIP) — não são custo contábil exato. Receita estimada pelos preços congelados nos apontamentos (média ponderada pelas peças boas da última etapa do roteiro), nunca em etapa intermediária; não é faturamento. Clique num produto para ver a possível restrição operacional (estimativa).
       </p>
       {!verPreco && <AvisoPrecoOculto />}
-      <div className="stx-ind-tabela-wrap" style={{ marginTop: 8 }}>
+      <div className={verPreco ? "stx-ind-tabela-wrap stx-economia-tabela stx-economia-tabela--completa" : "stx-ind-tabela-wrap stx-economia-tabela"} style={{ marginTop: 8 }}>
         <div className="stx-ind-tabela-header" style={{ gridTemplateColumns: colunas }}>
+          {/* <wbr />: o título pode quebrar depois da barra (coluna estreita no tablet); o texto não muda */}
           <span>Produto</span>
           <span>Prod. acabada</span>
-          <span>Custo industrial/peça</span>
+          <span>Custo industrial/<wbr />peça</span>
           {verPreco && (
             <>
-              <span>Receita estimada/peça</span>
-              <span>Margem/peça</span>
+              <span>Receita estimada/<wbr />peça</span>
+              <span>Margem/<wbr />peça</span>
               <span>Margem %</span>
               <span>Margem total</span>
-              <span>Margem/hora</span>
+              <span>Margem/<wbr />hora</span>
             </>
           )}
         </div>
@@ -92,7 +96,7 @@ export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: 
                   ) : (
                     <>
                       <p className="stx-panel-sub" style={{ marginBottom: 8 }}>{item.restricao.observacao}</p>
-                      <div className="stx-ind-tabela-header" style={{ gridTemplateColumns: "1.4fr 1fr 1fr 1fr 1fr" }}>
+                      <div className="stx-ind-tabela-header" style={{ gridTemplateColumns: TEMPLATE_COLUNAS_RESTRICAO }}>
                         <span>Etapa</span>
                         <span>Produção boa</span>
                         <span>Performance</span>
@@ -104,7 +108,7 @@ export default function EconomiaPorProduto({ itens, verPreco = true }: { itens: 
                           key={e.etapaId}
                           className="stx-ind-tabela-linha"
                           style={{
-                            gridTemplateColumns: "1.4fr 1fr 1fr 1fr 1fr",
+                            gridTemplateColumns: TEMPLATE_COLUNAS_RESTRICAO,
                             cursor: "default",
                             color: item.restricao?.etapaSinalizada?.etapaId === e.etapaId ? "var(--warning)" : undefined,
                           }}
