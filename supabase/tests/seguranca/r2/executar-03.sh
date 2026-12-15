@@ -7,6 +7,7 @@ DB=sittech_isolado_f9secr2op; D=$(cd "$(dirname "$0")" && pwd)
 P=${P:-/mnt/c/dev/sittech-app/.worktrees/sec-wip-grant/supabase}   # worktree em f10e322 (= origin/main)
 R=${R:-/mnt/c/dev/sittech-app/.worktrees/sec-r2/supabase}           # sec/r2-custos-historico
 Q="psql -X -q -h /tmp -p 55432 -U postgres"
+export PGOPTIONS="-c app.agora_teste=$(TZ=America/Sao_Paulo date +%F)T10:30:00-03:00"   # relógio das ausências fixo em HOJE 10:30 (ver _cenario_operador.sql)
 $Q -d postgres -c "drop database if exists $DB with (force)" -c "create database $DB"
 pg_dump -h /tmp -p 55432 -U postgres -d sittech_isolado -n public -n auth -n vault -n net -n extensions | $Q -d $DB >/tmp/f9sec-r2op.log 2>&1 || true
 for f in migrations/20261202140000_seguranca_etapa1_privilegios migrations/20261202185000_seguranca_etapa2_rpcs_auditoria migrations/20261202185100_seguranca_etapa3_rls_por_modulo migrations/20261203120000_seguranca_v15_1_preco_protegido pendentes/20261203120100_seguranca_v15_4_revogacao_coluna_preco; do

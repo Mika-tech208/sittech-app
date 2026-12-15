@@ -7,6 +7,8 @@
 -- Deixa em :cap a fotografia do que foi GRAVADO (todas as colunas, inclusive custo/hora e preço congelados, lidas
 -- como superusuário) + o md5 de cada LEITURA feita como o operador, com os ids trocados por rótulos.
 -- now() é o mesmo em todas as execuções (mesma transação): carimbos de hora saem iguais.
+-- Relógio das ausências: public._agora() (= app.agora_teste, se definido). Os executores fixam app.agora_teste = HOJE 10:30 (-03),
+-- para A3/A4 não dependerem da hora real ("A jornada de hoje já terminou" depois das 17:00). Nenhuma regra é alterada.
 truncate cen;
 select pg_temp.cen_rpc('S1 retroativo produção (m1, refugo, parada)', :'op', format(
   '(select ''ok|'' || r.id from public.registrar_apontamento_producao_retroativo(%L,%L,%L,1500,15,%L,%L,''m1'',''r2 cenário'',%L::jsonb) r)',
@@ -29,9 +31,16 @@ select pg_temp.cen_rpc('S6 converter sem produção → produção', :'op', form
 select pg_temp.cen_rpc('S7 editar sem produção', :'op', format(
   '(select ''ok|'' || r.id from public.editar_apontamento_sem_producao(%L,''outro'',''r2 motivo'',''r2 descrição'') r)',
   (select id from cen where rotulo like 'S4 %'))) from esc15 e;
+-- S8: máquina onde o produto tem UMA etapa elegível (regra do roteiro, que a RPC exige). Até 14/12 usava maq2, escolhida sem
+-- olhar o produto: o produto escolhido depende da data real (janela de 21 dias) e, a partir de ~14/12, deixou de ser elegível
+-- na maq2 → recusa legítima "Nenhuma etapa do roteiro ... é elegível". Agora a escolha não depende da data.
 select pg_temp.cen_rpc('S8 abrir ocorrência (parada de máquina)', :'op', format(
   '(select ''ok|'' || r.id from public.abrir_ocorrencia_maquina(%L,%L,%L,%L,''r2 ocorrência'') r)',
-  e.maq2, e.prod, e.func, (select id from motivos_parada where ativo and vinculavel_ocorrencia order by id limit 1))) from esc15 e;
+  coalesce((select m.id from maquinas m where m.ativo and m.id <> e.maq
+              and (select count(*) from roteiro_etapas re join roteiro_etapa_maquinas rem on rem.etapa_id = re.id where re.produto_id = e.prod and rem.maquina_id = m.id) = 1
+              and not exists (select 1 from ocorrencias_maquina o where o.maquina_id = m.id and o.encerrada_em is null)
+            order by m.id limit 1), e.maq),
+  e.prod, e.func, (select id from motivos_parada where ativo and vinculavel_ocorrencia order by id limit 1))) from esc15 e;
 select pg_temp.cen_rpc('S9 encerrar ocorrência', :'op', format(
   '(select ''ok|'' || r.id from public.encerrar_ocorrencia_maquina(%L,''r2 solução'') r)', (select id from cen where rotulo like 'S8 %')));
 -- Ausências: só para quem tem a chave (o outro operador recebe a MESMA recusa antes e depois: comparada também)
@@ -43,7 +52,7 @@ select pg_temp.cen_rpc('A2 editar ausência', :'op', format(
   (select id from cen where rotulo like 'A1 %')));
 select pg_temp.cen_rpc('A3 abrir atraso (hoje)', :'op', format(
   '(select ''ok|'' || r.id from public.abrir_atraso_funcionario(%L,%L,%L::time,''r2 atraso'',%L) r)',
-  e.func, (now() at time zone 'America/Sao_Paulo')::date, (select inicio from periodos where id = 'm1'), '00000000-0000-4000-8000-0000000e0013')) from esc15 e;
+  e.func, (public._agora() at time zone 'America/Sao_Paulo')::date, (select inicio from periodos where id = 'm1'), '00000000-0000-4000-8000-0000000e0013')) from esc15 e;
 select pg_temp.cen_rpc('A4 encerrar atraso', :'op', format(
   '(select ''ok|'' || r.id from public.encerrar_atraso_funcionario(%L,%L::time) r)',
   (select id from cen where rotulo like 'A3 %'), (select inicio + interval '20 minutes' from periodos where id = 'm1')));
