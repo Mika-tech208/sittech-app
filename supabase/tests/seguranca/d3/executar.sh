@@ -4,7 +4,7 @@
 # Uso (WSL): bash executar.sh   (crie as bases antes com criar-base.sh e R2=1 criar-base.sh)
 set -e
 D=$(cd "$(dirname "$0")" && pwd); S=$D/../../..
-MIG=$S/pendentes/20261211100000_seguranca_d3_auditoria_apontamentos.sql
+MIG=$S/migrations/20261211100000_seguranca_d3_auditoria_apontamentos.sql
 REV=$S/rollbacks/20261211100000_seguranca_d3_auditoria_apontamentos.sql
 R2SQL=${R2SQL:-$S/migrations/20261203120200_seguranca_r2_custos_so_financeiro.sql}
 R2REV=${R2REV:-$S/rollbacks/20261203120200_seguranca_r2_custos_so_financeiro.sql}

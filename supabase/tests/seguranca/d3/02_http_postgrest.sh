@@ -5,7 +5,7 @@
 # Uso (WSL): bash 02_http_postgrest.sh   [BASE=sittech_f10_aud_r2 para a base com R2]
 set -e
 D=$(cd "$(dirname "$0")" && pwd); S=$D/../../..
-MIG=$S/pendentes/20261211100000_seguranca_d3_auditoria_apontamentos.sql
+MIG=$S/migrations/20261211100000_seguranca_d3_auditoria_apontamentos.sql
 BASE=${BASE:-sittech_f10_aud_base}; PORTA=54333; PGR=${PGR:-$HOME/pg-isolado-fase0/bin/postgrest}
 Q="psql -X -q -At -h /tmp -p 55432 -U postgres"
 SEG=$(python3 -c 'import secrets;print(secrets.token_hex(32))')
