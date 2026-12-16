@@ -25,6 +25,7 @@ Registrado em 11/12/2026, por decisão do Mikael ("registrar, sem implementar").
 | T-8 | **EXECUTE da `service_role` em `escala_maquinas_indisponiveis_agora()`**: avaliar junto com as próximas proteções da Escala. | Consistência de permissões. | D6-DESEMPATES.md |
 | T-9 | **Atualização controlada para painéis passivos (TV)**: hoje a TV do painel mostra o aviso "O Sittech foi atualizado" no rodapé até alguém recarregá-la (decisão do usuário em 14/12: manter assim, sem recarregamento automático nesta etapa). Avaliar recarregamento controlado só na rota da TV (sem formulário, fora do turno ou entre ciclos de atualização). | TV sempre na versão atual sem intervenção. | PUBLICACOES-14-12.md |
 | T-10 | **Testes pesados da Escala num pool próprio do vitest** (ex.: "20 sequências aleatórias"): isolado ~1,45 s, em paralelo 4,5–5,2 s contra limite de 5 s; intermitente também na main. Sem mudar expectativas nem limite. | Suíte completa sem intermitência. | RC3-CONSOLIDACAO.md |
+| T-11 | **Apontamento fora do horário de turno** fica em "Carregando os postos programados…" porque não existe período atual (comportamento antigo, igual antes da Fase 10). Mostrar uma mensagem do tipo "Fora do horário de turno" com acesso ao histórico. Sem correção nesta semana (sem impacto operacional relevante: o turno não usa a tela fora do horário). | Tela clara fora do turno. | PUBLICACOES-15-12.md (16/12) |
 
 ## 3. Regras para quando o backlog for aberto
 - Cada item vira publicação própria, com a mesma disciplina da Fase 10: teste no DEV, backup, reversão testada, fora do turno.

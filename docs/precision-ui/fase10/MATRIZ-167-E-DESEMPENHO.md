@@ -86,6 +86,8 @@ Uma otimização segura foi aplicada na branch local `perf/rc2-seguro` (commit `
 ### 1.3 B26
 Fica resolvido pelo R2 (aprovado; aplicação prevista para 15/12, a coordenação avisa). Retestar assim que o R2 for aplicado: o perfil só Histórico não deve ver "Custo ocioso" em Paradas (hoje vê, por exemplo, 1 valor na semana de teste).
 
+**Retestado em 16/12/2026 08:58 — CONCLUÍDO.** Banco local = matriz + R2 + B3 (= PROD de 16/12), app = main 5bdcf7f (em PROD). Em Paradas, o perfil só Histórico recebe `custo_hora_operacao_vigente` nulo nas 2 linhas da RPC e o cartão "Custo do tempo ocioso" mostra **N/A** (não zero); o admin continua vendo **R$ 19,03** (2/2 linhas com custo). Capacidade perdida (443 peças) igual nos dois perfis. Teste: `docs/precision-ui/fase10/b26/matriz-b26.e2e.ts` (1/1 aprovado). Em PROD não há usuário só com Histórico; a regra do banco foi conferida no smoke da R2 de 15/12 (não admin: 42501 nas colunas de custo).
+
 ## 2. Como foi testado
 
 - 199 verificações automatizadas (Playwright) em 19 perfis de teste, com banco recriado do zero antes da rodada final; cada verificação grava a evidência em `e2e-f10/resultados/itens-consolidado.json` (pasta de trabalho local, não versionada).
