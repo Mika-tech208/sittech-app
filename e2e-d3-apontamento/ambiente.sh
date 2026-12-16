@@ -18,7 +18,7 @@ case "$1" in
     # PROD de 16/12: + R2 (aplicado em 15/12); SEM_R2=1 simula o R2 adiado
     if [ "$SEM_R2" != "1" ]; then $Q -d sittech_f10_aud_e2e -1 -v ON_ERROR_STOP=1 -f "$AQUI/../supabase/migrations/20261203120200_seguranca_r2_custos_so_financeiro.sql" >/dev/null; echo "R2 aplicada"; fi
     $Q -d sittech_f10_aud_e2e -1 -v ON_ERROR_STOP=1 -f "$AQUI/../supabase/migrations/20261204200000_seguranca_wip_modo_service_role.sql" >/dev/null; echo "B3 aplicada"
-    if [ -f "$AQUI/.aplicar-d3" ]; then $Q -d sittech_f10_aud_e2e -1 -v ON_ERROR_STOP=1 -f "$AQUI/../supabase/pendentes/20261211100000_seguranca_d3_auditoria_apontamentos.sql" >/dev/null; echo "D3 aplicada"; fi
+    if [ -f "$AQUI/.aplicar-d3" ]; then $Q -d sittech_f10_aud_e2e -1 -v ON_ERROR_STOP=1 -f "$AQUI/../supabase/migrations/20261211100000_seguranca_d3_auditoria_apontamentos.sql" >/dev/null; echo "D3 aplicada"; fi
     if [ "$N" != "0" ]; then $Q -d sittech_f10_aud_e2e -v ON_ERROR_STOP=1 -v n=$N -f "$AQUI/dados-sinteticos.sql"; else $Q -d sittech_f10_aud_e2e -c "notify pgrst, 'reload schema'"; fi
     ;;
   postgrest)
