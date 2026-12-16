@@ -1,0 +1,358 @@
+PASS: pré: perfis reais admin/comum/comum2 encontrados no backup
+PASS: pré-seg: 17 perfis de teste montados (7 da linha de base + estranho + 9 sintéticos)
+PASS: pré-V15: máquina/produto/data/operador/motivo escolhidos
+PASS: pré: comum/comum2 têm EXATAMENTE as chaves dos 2 operadores de PROD
+PASS: pré: banco no estado de PROD (V15-4 aplicada, UPDATE direto aberto, fechamento físico desligado = modo manual)
+R2_APLICADA|true
+PASS: pré: apontamento antigo (>= 20 dias), 2 apontamentos de 05/11 (data liberada), uma parada e uma ocorrência escolhidos
+AUD|ALTERACAO|apontamentos_producao|REGULARIZACAO_HISTORICA|papel=admin|motivo=true|aut=REGULARIZACAO_DATA_LIBERADA|periodo=true|1
+AUD|ALTERACAO|apontamentos_producao|RPC:editar_apontamento_producao|papel=admin|motivo=true|aut=REABERTURA|periodo=true|1
+AUD|ALTERACAO|apontamentos_producao|RPC:editar_apontamento_producao|papel=usuario|motivo=true|aut=-|periodo=true|1
+AUD|ALTERACAO|apontamentos_producao|RPC:funcionario_exclusao_executar|papel=admin|motivo=true|aut=-|periodo=true|1
+AUD|EXCLUSAO|apontamento_paradas|RPC:excluir_apontamento_producao|papel=admin|motivo=true|aut=-|periodo=true|1
+AUD|EXCLUSAO|apontamentos_producao|REGULARIZACAO_HISTORICA|papel=admin|motivo=true|aut=REGULARIZACAO_DATA_LIBERADA|periodo=true|1
+AUD|EXCLUSAO|apontamentos_producao|RPC:excluir_apontamento_producao|papel=admin|motivo=true|aut=-|periodo=true|1
+AUD|EXCLUSAO|apontamentos_producao|RPC:excluir_apontamento_producao|papel=usuario|motivo=true|aut=-|periodo=true|1
+AUD|INCLUSAO|apontamento_paradas|RPC:registrar_apontamento_producao_retroativo|papel=usuario|motivo=false|aut=-|periodo=true|1
+AUD|INCLUSAO|apontamentos_producao|RPC:registrar_apontamento_producao_retroativo|papel=usuario|motivo=false|aut=-|periodo=true|1
+AUD|INCLUSAO|apontamentos_producao|SERVIDOR_OU_SQL|papel=sql|motivo=false|aut=-|periodo=true|1
+PASS: D3: edição antiga do operador aparece com autor, papel, chaves, data/período, antes/depois, motivo, origem e idade
+PASS: D3: regularização (alteração e exclusão) aparece como REGULARIZACAO_HISTORICA, com a data liberada e motivo
+PASS: D3: correção dentro de reabertura válida registra a reabertura como autorização
+PASS: D3: inclusão retroativa e sua parada aparecem com origem, data e período
+PASS: D3: exclusões pela RPC (admin e perfil Histórico) aparecem com o MOTIVO; as paradas apagadas em cascata também
+PASS: D3: paradas criadas pelo encerramento da ocorrência aparecem (quando há apontamento no período da ocorrência)
+PASS: D3: unificação de funcionário aparece como ALTERACAO com o motivo gravado pela própria função
+PASS: D3: toda versão nova tem txid (liga ao motivo gravado na mesma transação)
+PASS: D3: view — admin vê preço e custo congelados; chave `auditoria` sem Financeiro/Produtos vê as MESMAS linhas sem preço e sem custo
+PASS: D3: exclusão sem motivo ou com motivo em branco recusada (MOTIVO_EXCLUSAO_OBRIGATORIO); sem permissão: a MESMA mensagem de hoje, antes da do motivo
+SONDA|admin|D1 PATCH direto: quantidade de apontamento antigo|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|admin|D10 DELETE histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|admin|D11 DELETE trilha da regularização|A=ERRO[42501]: permission denied for table apontamento_regularizacao_historica|B=ERRO[42501]: permission denied for table apontamento_regularizacao_historica
+SONDA|admin|D12 marcador de regularização + PATCH direto (só por SQL; o PostgREST não expõe set_config)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|admin|D13 POST direto: parada forjada em apontamento antigo|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|admin|D14 PATCH direto: minutos de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|admin|D15 DELETE direto de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|admin|D16 PATCH direto: ocorrência de máquina|A=ok:1|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|admin|D17 DELETE direto de ocorrência|A=ERRO[23503]: update or delete on table "ocorrencias_maquina" violates foreign key constrai|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|admin|D18 RPC interna vincular_ocorrencias (chamada direta)|A=ok:1|B=ERRO[42501]: permission denied for function vincular_ocorrencias_encerradas_ao_apontamento
+SONDA|admin|D2 PATCH direto: preço congelado (sem ler)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|admin|D3 PATCH direto: mover de dia e trocar o autor|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|admin|D4 POST direto: apontamento retroativo sem RPC (sem meta/validação, autor forjado)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|admin|D5 DELETE direto de apontamento|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|admin|D6 POST direto: histórico forjado|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|admin|D7 PATCH registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|admin|D8 DELETE registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|admin|D9 PATCH histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|admin|L1 lê registro_versoes (linhas)|A=3188|B=3188
+SONDA|admin|L2 lê histórico com motivo (linhas)|A=192|B=192
+SONDA|admin|L3 lê auditoria_apontamentos (linhas)|A=ERRO[42P01]: relation "public.auditoria_apontamentos" does not exist|B=2899
+SONDA|admin|L4 lê paradas (linhas)|A=14|B=14
+SONDA|admin|L5 lê ocorrências (linhas)|A=11|B=11
+SONDA|admin|T1 TRUNCATE registro_versoes|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|comum|D1 PATCH direto: quantidade de apontamento antigo|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum|D10 DELETE histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|comum|D11 DELETE trilha da regularização|A=ERRO[42501]: permission denied for table apontamento_regularizacao_historica|B=ERRO[42501]: permission denied for table apontamento_regularizacao_historica
+SONDA|comum|D12 marcador de regularização + PATCH direto (só por SQL; o PostgREST não expõe set_config)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum|D13 POST direto: parada forjada em apontamento antigo|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|comum|D14 PATCH direto: minutos de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|comum|D15 DELETE direto de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|comum|D16 PATCH direto: ocorrência de máquina|A=ok:1|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|comum|D17 DELETE direto de ocorrência|A=ok:0|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|comum|D18 RPC interna vincular_ocorrencias (chamada direta)|A=ok:1|B=ERRO[42501]: permission denied for function vincular_ocorrencias_encerradas_ao_apontamento
+SONDA|comum|D2 PATCH direto: preço congelado (sem ler)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum|D3 PATCH direto: mover de dia e trocar o autor|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum|D4 POST direto: apontamento retroativo sem RPC (sem meta/validação, autor forjado)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum|D5 DELETE direto de apontamento|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum|D6 POST direto: histórico forjado|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|comum|D7 PATCH registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|comum|D8 DELETE registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|comum|D9 PATCH histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|comum|L1 lê registro_versoes (linhas)|A=0|B=0
+SONDA|comum|L2 lê histórico com motivo (linhas)|A=192|B=0
+SONDA|comum|L3 lê auditoria_apontamentos (linhas)|A=ERRO[42P01]: relation "public.auditoria_apontamentos" does not exist|B=0
+SONDA|comum|L4 lê paradas (linhas)|A=14|B=14
+SONDA|comum|L5 lê ocorrências (linhas)|A=11|B=11
+SONDA|comum|T1 TRUNCATE registro_versoes|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|comum2|D1 PATCH direto: quantidade de apontamento antigo|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum2|D10 DELETE histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|comum2|D11 DELETE trilha da regularização|A=ERRO[42501]: permission denied for table apontamento_regularizacao_historica|B=ERRO[42501]: permission denied for table apontamento_regularizacao_historica
+SONDA|comum2|D12 marcador de regularização + PATCH direto (só por SQL; o PostgREST não expõe set_config)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum2|D13 POST direto: parada forjada em apontamento antigo|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|comum2|D14 PATCH direto: minutos de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|comum2|D15 DELETE direto de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|comum2|D16 PATCH direto: ocorrência de máquina|A=ok:1|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|comum2|D17 DELETE direto de ocorrência|A=ok:0|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|comum2|D18 RPC interna vincular_ocorrencias (chamada direta)|A=ok:1|B=ERRO[42501]: permission denied for function vincular_ocorrencias_encerradas_ao_apontamento
+SONDA|comum2|D2 PATCH direto: preço congelado (sem ler)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum2|D3 PATCH direto: mover de dia e trocar o autor|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum2|D4 POST direto: apontamento retroativo sem RPC (sem meta/validação, autor forjado)|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum2|D5 DELETE direto de apontamento|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|comum2|D6 POST direto: histórico forjado|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|comum2|D7 PATCH registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|comum2|D8 DELETE registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|comum2|D9 PATCH histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|comum2|L1 lê registro_versoes (linhas)|A=0|B=0
+SONDA|comum2|L2 lê histórico com motivo (linhas)|A=192|B=0
+SONDA|comum2|L3 lê auditoria_apontamentos (linhas)|A=ERRO[42P01]: relation "public.auditoria_apontamentos" does not exist|B=0
+SONDA|comum2|L4 lê paradas (linhas)|A=14|B=14
+SONDA|comum2|L5 lê ocorrências (linhas)|A=11|B=11
+SONDA|comum2|T1 TRUNCATE registro_versoes|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|sem_perm|D1 PATCH direto: quantidade de apontamento antigo|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|sem_perm|D10 DELETE histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|sem_perm|D11 DELETE trilha da regularização|A=ERRO[42501]: permission denied for table apontamento_regularizacao_historica|B=ERRO[42501]: permission denied for table apontamento_regularizacao_historica
+SONDA|sem_perm|D12 marcador de regularização + PATCH direto (só por SQL; o PostgREST não expõe set_config)|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|sem_perm|D13 POST direto: parada forjada em apontamento antigo|A=ERRO[42501]: new row violates row-level security policy for table "apontamento_paradas"|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|sem_perm|D14 PATCH direto: minutos de parada|A=ok:0|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|sem_perm|D15 DELETE direto de parada|A=ok:0|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|sem_perm|D16 PATCH direto: ocorrência de máquina|A=ok:0|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|sem_perm|D17 DELETE direto de ocorrência|A=ok:0|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|sem_perm|D18 RPC interna vincular_ocorrencias (chamada direta)|A=ERRO[P0001]: Apontamento <id> não encontrado|B=ERRO[42501]: permission denied for function vincular_ocorrencias_encerradas_ao_apontamento
+SONDA|sem_perm|D2 PATCH direto: preço congelado (sem ler)|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|sem_perm|D3 PATCH direto: mover de dia e trocar o autor|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|sem_perm|D4 POST direto: apontamento retroativo sem RPC (sem meta/validação, autor forjado)|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|sem_perm|D5 DELETE direto de apontamento|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|sem_perm|D6 POST direto: histórico forjado|A=ERRO[42501]: new row violates row-level security policy for table "apontamento_producao_hi|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|sem_perm|D7 PATCH registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|sem_perm|D8 DELETE registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|sem_perm|D9 PATCH histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|sem_perm|L1 lê registro_versoes (linhas)|A=0|B=0
+SONDA|sem_perm|L2 lê histórico com motivo (linhas)|A=192|B=0
+SONDA|sem_perm|L3 lê auditoria_apontamentos (linhas)|A=ERRO[42P01]: relation "public.auditoria_apontamentos" does not exist|B=0
+SONDA|sem_perm|L4 lê paradas (linhas)|A=14|B=14
+SONDA|sem_perm|L5 lê ocorrências (linhas)|A=11|B=11
+SONDA|sem_perm|T1 TRUNCATE registro_versoes|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|so_historico|D1 PATCH direto: quantidade de apontamento antigo|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|so_historico|D10 DELETE histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|so_historico|D11 DELETE trilha da regularização|A=ERRO[42501]: permission denied for table apontamento_regularizacao_historica|B=ERRO[42501]: permission denied for table apontamento_regularizacao_historica
+SONDA|so_historico|D12 marcador de regularização + PATCH direto (só por SQL; o PostgREST não expõe set_config)|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|so_historico|D13 POST direto: parada forjada em apontamento antigo|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|so_historico|D14 PATCH direto: minutos de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|so_historico|D15 DELETE direto de parada|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_paradas
+SONDA|so_historico|D16 PATCH direto: ocorrência de máquina|A=ok:0|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|so_historico|D17 DELETE direto de ocorrência|A=ok:0|B=ERRO[42501]: permission denied for table ocorrencias_maquina
+SONDA|so_historico|D18 RPC interna vincular_ocorrencias (chamada direta)|A=ok:1|B=ERRO[42501]: permission denied for function vincular_ocorrencias_encerradas_ao_apontamento
+SONDA|so_historico|D2 PATCH direto: preço congelado (sem ler)|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|so_historico|D3 PATCH direto: mover de dia e trocar o autor|A=ok:0|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|so_historico|D4 POST direto: apontamento retroativo sem RPC (sem meta/validação, autor forjado)|A=ERRO[42501]: new row violates row-level security policy for table "apontamentos_producao"|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|so_historico|D5 DELETE direto de apontamento|A=ok:1|B=ERRO[42501]: permission denied for table apontamentos_producao
+SONDA|so_historico|D6 POST direto: histórico forjado|A=ok:1|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|so_historico|D7 PATCH registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|so_historico|D8 DELETE registro_versoes (log)|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+SONDA|so_historico|D9 PATCH histórico com motivo|A=ERRO[42501]: permission denied for table apontamento_producao_historico|B=ERRO[42501]: permission denied for table apontamento_producao_historico
+SONDA|so_historico|L1 lê registro_versoes (linhas)|A=0|B=0
+SONDA|so_historico|L2 lê histórico com motivo (linhas)|A=192|B=0
+SONDA|so_historico|L3 lê auditoria_apontamentos (linhas)|A=ERRO[42P01]: relation "public.auditoria_apontamentos" does not exist|B=0
+SONDA|so_historico|L4 lê paradas (linhas)|A=14|B=14
+SONDA|so_historico|L5 lê ocorrências (linhas)|A=11|B=11
+SONDA|so_historico|T1 TRUNCATE registro_versoes|A=ERRO[42501]: permission denied for table registro_versoes|B=ERRO[42501]: permission denied for table registro_versoes
+FLUXO|F1 operador edita apontamento de 20+ dias pela RPC|comum2|A=ok|<id>|B=ok|<id>
+FLUXO|F10a admin abre ocorrência|admin|A=ok|<id>|B=ok|<id>
+FLUXO|F10b perfil só Apontamento tenta encerrar|so_apont|A=ok|<nulo>|encerrada=false|B=ERRO[42501]: AUTZ_SEM_PERMISSAO: Usuário não tem permissão para encerrar ocorrências
+FLUXO|F11 admin unifica funcionário|admin|A=ok|true|unificacao|B=ok|true|unificacao
+FLUXO|F11a simulação da unificação (pode executar)|admin|A=ok|true|[][]|B=ok|true|[][]
+FLUXO|F12 fechamento simplificado (flag desligada em PROD)|comum2|A=ERRO[P0001]: APONTAMENTO_SIMPLIFICADO_DESLIGADO: o apontamento simplificado não está ativo|B=ERRO[P0001]: APONTAMENTO_SIMPLIFICADO_DESLIGADO: o apontamento simplificado não está ativo
+FLUXO|F13a service_role: escala_sombra_apontamentos|service_role|A=<md5 do dia>|B=<mesmo md5>
+FLUXO|F13b service_role: escala_fechamento_paradas|service_role|A=cd37167b6b7e1e82e60ffb5e3e6d2e04|B=cd37167b6b7e1e82e60ffb5e3e6d2e04
+FLUXO|F13c service_role: wip_producao_boas|service_role|A=d41d8cd98f00b204e9800998ecf8427e|B=d41d8cd98f00b204e9800998ecf8427e
+FLUXO|F13d service_role: escala_apontamento_em (lê o histórico)|service_role|A=1c1056b410eda255a7c0a4fcdbd460ad|B=1c1056b410eda255a7c0a4fcdbd460ad
+FLUXO|F13e service_role (cron): fechar_atrasos_vencidos|service_role|A=cfcd208495d565ef66e7dff9f98764da|B=cfcd208495d565ef66e7dff9f98764da
+FLUXO|F13f admin: obter_paradas_producao (tela Paradas)|admin|A=8fb4234c1c138a78493a6bc635432800|B=8fb4234c1c138a78493a6bc635432800
+FLUXO|F13g admin: obter_indicadores_producao (Indicadores/Economia)|admin|A=e55c3656aceab25396ea037f97625f41|B=e55c3656aceab25396ea037f97625f41
+FLUXO|F2 operador lança retroativo com parada (RPC)|comum|A=ok|<id>|B=ok|<id>
+FLUXO|F3 operador tenta regularizar 05/11|comum2|A=ERRO[P0001]: REGULARIZACAO_SEM_PERMISSAO: a regularização histórica é restrita a administradores/perfil superi|B=ERRO[P0001]: REGULARIZACAO_SEM_PERMISSAO: a regularização histórica é restrita a administradores/perfil superi
+FLUXO|F4 admin regulariza 05/11 (data liberada)|admin|A=ok|ALTERADO|B=ok|ALTERADO
+FLUXO|F4b admin exclui na regularização de 05/11|admin|A=ok|EXCLUIDO|B=ok|EXCLUIDO
+FLUXO|F5 admin edita com reabertura válida|admin|A=ok|<id>|B=ok|<id>
+FLUXO|F6 admin exclui pela RPC|admin|A=ok||B=ok|
+FLUXO|F7 perfil Histórico exclui apontamento antigo|so_historico|A=ok||B=ok|
+FLUXO|F8 operador tenta excluir|comum|A=ERRO[P0001]: Usuário não tem permissão para excluir apontamentos|B=ERRO[P0001]: Usuário não tem permissão para excluir apontamentos
+FLUXO|F9a operador abre ocorrência|comum|A=ok|<id>|B=ok|<id>
+FLUXO|F9b operador encerra ocorrência|comum|A=ok|<id>|B=ok|<id>
+RET|comum|{"A1": "ok", "A2": "ok", "A3": "ok", "A4": "ok", "S1": "ok", "S2": "ok", "S3": "ok", "S4": "ok", "S5": "ok", "S6": "ok", "S7": "ok", "S8": "ok", "S9": "ok"}
+RET|comum2|{"A1": "ERRO[P0001]: Usuário não tem permissão para registrar ausências", "A2": "ERRO[P0001]: Usuário não tem permissão para editar ausências", "A3": "ERRO[P0001]: Usuário não tem permissão para registrar ausências", "A4": "ERRO[P0001]: Usuário não tem permissão para editar ausências", "S1": "ok", "S2": "ok", "S3": "ok", "S4": "ok", "S5": "ok", "S6": "ok", "S7": "ok", "S8": "ok", "S9": "ok"}
+RASTRO|comum|A={"auditoria": 16, "registro_versoes": 3199, "escala_producao_eventos": 340, "escala_fechamento_reaberturas": 0, "apontamento_producao_historico": 195, "ausencia_funcionario_historico": 24, "funcionario_situacao_historico": 3, "apontamento_regularizacao_historica": 58}|B={"auditoria": 16, "registro_versoes": 3201, "escala_producao_eventos": 340, "escala_fechamento_reaberturas": 0, "apontamento_producao_historico": 195, "ausencia_funcionario_historico": 24, "funcionario_situacao_historico": 3, "apontamento_regularizacao_historica": 58}
+RASTRO|comum2|A={"auditoria": 16, "registro_versoes": 3195, "escala_producao_eventos": 340, "escala_fechamento_reaberturas": 0, "apontamento_producao_historico": 195, "ausencia_funcionario_historico": 21, "funcionario_situacao_historico": 3, "apontamento_regularizacao_historica": 58}|B={"auditoria": 16, "registro_versoes": 3197, "escala_producao_eventos": 340, "escala_fechamento_reaberturas": 0, "apontamento_producao_historico": 195, "ausencia_funcionario_historico": 21, "funcionario_situacao_historico": 3, "apontamento_regularizacao_historica": 58}
+DIFKEY|comum|rastro
+DIFKEY|comum2|rastro
+PASS: operador B (Ausências): 13 fluxos das telas — gravações (todas as colunas) e leituras IDÊNTICAS antes × D3
+PASS: operador A (Fechamento): 13 fluxos das telas — gravações (todas as colunas) e leituras IDÊNTICAS antes × D3
+PASS: operador B: S1–S9 (inclui encerrar ocorrência), A1, A2 aceitos com a D3; A3/A4 com a MESMA resposta da fase A (relógio)
+PASS: operador A: os 9 fluxos de apontamento/ocorrência aceitos com a D3
+PASS: rastro: só registro_versoes cresce (versões das paradas); as outras trilhas têm a mesma contagem
+PASS: F1–F13 (editar antigo, retroativo, regularizar/excluir na regularização, reabertura, excluir admin/Histórico, ocorrência, exclusão de funcionário, fechamento, serviços internos): resultado IDÊNTICO antes × D3
+PASS: regularização: admin continua regularizando e excluindo em 05/11; operador continua recusado
+PASS: D3: edição de 20+ dias, exclusões (admin e Histórico), encerrar ocorrência e exclusão de funcionário continuam funcionando
+PASS: D3: perfil sem a chave Ocorrências não encerra ocorrência (hoje a chamada "passa" sem gravar nada: ok|<nulo>|encerrada=false)
+PASS: HOJE: comum consegue pela API direta: D1
+PASS: HOJE: comum consegue pela API direta: D2
+PASS: HOJE: comum consegue pela API direta: D3
+PASS: HOJE: comum consegue pela API direta: D4
+PASS: HOJE: comum consegue pela API direta: D6
+PASS: HOJE: comum consegue pela API direta: D13
+PASS: HOJE: comum consegue pela API direta: D14
+PASS: HOJE: comum consegue pela API direta: D15
+PASS: HOJE: comum consegue pela API direta: D16
+PASS: HOJE: comum2 consegue pela API direta: D1
+PASS: HOJE: comum2 consegue pela API direta: D2
+PASS: HOJE: comum2 consegue pela API direta: D3
+PASS: HOJE: comum2 consegue pela API direta: D4
+PASS: HOJE: comum2 consegue pela API direta: D6
+PASS: HOJE: comum2 consegue pela API direta: D13
+PASS: HOJE: comum2 consegue pela API direta: D14
+PASS: HOJE: comum2 consegue pela API direta: D15
+PASS: HOJE: comum2 consegue pela API direta: D16
+PASS: D3: comum recusado (42501) em D1
+PASS: D3: comum recusado (42501) em D2
+PASS: D3: comum recusado (42501) em D3
+PASS: D3: comum recusado (42501) em D4
+PASS: D3: comum recusado (42501) em D5
+PASS: D3: comum recusado (42501) em D6
+PASS: D3: comum recusado (42501) em D12
+PASS: D3: comum recusado (42501) em D13
+PASS: D3: comum recusado (42501) em D14
+PASS: D3: comum recusado (42501) em D15
+PASS: D3: comum recusado (42501) em D16
+PASS: D3: comum recusado (42501) em D17
+PASS: D3: comum2 recusado (42501) em D1
+PASS: D3: comum2 recusado (42501) em D2
+PASS: D3: comum2 recusado (42501) em D3
+PASS: D3: comum2 recusado (42501) em D4
+PASS: D3: comum2 recusado (42501) em D5
+PASS: D3: comum2 recusado (42501) em D6
+PASS: D3: comum2 recusado (42501) em D12
+PASS: D3: comum2 recusado (42501) em D13
+PASS: D3: comum2 recusado (42501) em D14
+PASS: D3: comum2 recusado (42501) em D15
+PASS: D3: comum2 recusado (42501) em D16
+PASS: D3: comum2 recusado (42501) em D17
+PASS: D3: admin recusado (42501) em D1
+PASS: D3: admin recusado (42501) em D2
+PASS: D3: admin recusado (42501) em D3
+PASS: D3: admin recusado (42501) em D4
+PASS: D3: admin recusado (42501) em D5
+PASS: D3: admin recusado (42501) em D6
+PASS: D3: admin recusado (42501) em D12
+PASS: D3: admin recusado (42501) em D13
+PASS: D3: admin recusado (42501) em D14
+PASS: D3: admin recusado (42501) em D15
+PASS: D3: admin recusado (42501) em D16
+PASS: D3: admin recusado (42501) em D17
+PASS: D3: sem_perm recusado (42501) em D1
+PASS: D3: sem_perm recusado (42501) em D2
+PASS: D3: sem_perm recusado (42501) em D3
+PASS: D3: sem_perm recusado (42501) em D4
+PASS: D3: sem_perm recusado (42501) em D5
+PASS: D3: sem_perm recusado (42501) em D6
+PASS: D3: sem_perm recusado (42501) em D12
+PASS: D3: sem_perm recusado (42501) em D13
+PASS: D3: sem_perm recusado (42501) em D14
+PASS: D3: sem_perm recusado (42501) em D15
+PASS: D3: sem_perm recusado (42501) em D16
+PASS: D3: sem_perm recusado (42501) em D17
+PASS: D3: so_historico recusado (42501) em D1
+PASS: D3: so_historico recusado (42501) em D2
+PASS: D3: so_historico recusado (42501) em D3
+PASS: D3: so_historico recusado (42501) em D4
+PASS: D3: so_historico recusado (42501) em D5
+PASS: D3: so_historico recusado (42501) em D6
+PASS: D3: so_historico recusado (42501) em D12
+PASS: D3: so_historico recusado (42501) em D13
+PASS: D3: so_historico recusado (42501) em D14
+PASS: D3: so_historico recusado (42501) em D15
+PASS: D3: so_historico recusado (42501) em D16
+PASS: D3: so_historico recusado (42501) em D17
+PASS: D3: comum não chama a RPC interna vincular_ocorrencias
+PASS: D3: comum2 não chama a RPC interna vincular_ocorrencias
+PASS: D3: sem_perm não chama a RPC interna vincular_ocorrencias
+PASS: A: comum não altera nem apaga trilha (D7)
+PASS: A: comum2 não altera nem apaga trilha (D7)
+PASS: A: admin não altera nem apaga trilha (D7)
+PASS: A: sem_perm não altera nem apaga trilha (D7)
+PASS: A: so_historico não altera nem apaga trilha (D7)
+PASS: B: comum não altera nem apaga trilha (D7)
+PASS: B: comum2 não altera nem apaga trilha (D7)
+PASS: B: admin não altera nem apaga trilha (D7)
+PASS: B: sem_perm não altera nem apaga trilha (D7)
+PASS: B: so_historico não altera nem apaga trilha (D7)
+PASS: A: comum não altera nem apaga trilha (D8)
+PASS: A: comum2 não altera nem apaga trilha (D8)
+PASS: A: admin não altera nem apaga trilha (D8)
+PASS: A: sem_perm não altera nem apaga trilha (D8)
+PASS: A: so_historico não altera nem apaga trilha (D8)
+PASS: B: comum não altera nem apaga trilha (D8)
+PASS: B: comum2 não altera nem apaga trilha (D8)
+PASS: B: admin não altera nem apaga trilha (D8)
+PASS: B: sem_perm não altera nem apaga trilha (D8)
+PASS: B: so_historico não altera nem apaga trilha (D8)
+PASS: A: comum não altera nem apaga trilha (D9)
+PASS: A: comum2 não altera nem apaga trilha (D9)
+PASS: A: admin não altera nem apaga trilha (D9)
+PASS: A: sem_perm não altera nem apaga trilha (D9)
+PASS: A: so_historico não altera nem apaga trilha (D9)
+PASS: B: comum não altera nem apaga trilha (D9)
+PASS: B: comum2 não altera nem apaga trilha (D9)
+PASS: B: admin não altera nem apaga trilha (D9)
+PASS: B: sem_perm não altera nem apaga trilha (D9)
+PASS: B: so_historico não altera nem apaga trilha (D9)
+PASS: A: comum não altera nem apaga trilha (D10)
+PASS: A: comum2 não altera nem apaga trilha (D10)
+PASS: A: admin não altera nem apaga trilha (D10)
+PASS: A: sem_perm não altera nem apaga trilha (D10)
+PASS: A: so_historico não altera nem apaga trilha (D10)
+PASS: B: comum não altera nem apaga trilha (D10)
+PASS: B: comum2 não altera nem apaga trilha (D10)
+PASS: B: admin não altera nem apaga trilha (D10)
+PASS: B: sem_perm não altera nem apaga trilha (D10)
+PASS: B: so_historico não altera nem apaga trilha (D10)
+PASS: A: comum não altera nem apaga trilha (D11)
+PASS: A: comum2 não altera nem apaga trilha (D11)
+PASS: A: admin não altera nem apaga trilha (D11)
+PASS: A: sem_perm não altera nem apaga trilha (D11)
+PASS: A: so_historico não altera nem apaga trilha (D11)
+PASS: B: comum não altera nem apaga trilha (D11)
+PASS: B: comum2 não altera nem apaga trilha (D11)
+PASS: B: admin não altera nem apaga trilha (D11)
+PASS: B: sem_perm não altera nem apaga trilha (D11)
+PASS: B: so_historico não altera nem apaga trilha (D11)
+PASS: A: comum não altera nem apaga trilha (T1)
+PASS: A: comum2 não altera nem apaga trilha (T1)
+PASS: A: admin não altera nem apaga trilha (T1)
+PASS: A: sem_perm não altera nem apaga trilha (T1)
+PASS: A: so_historico não altera nem apaga trilha (T1)
+PASS: B: comum não altera nem apaga trilha (T1)
+PASS: B: comum2 não altera nem apaga trilha (T1)
+PASS: B: admin não altera nem apaga trilha (T1)
+PASS: B: sem_perm não altera nem apaga trilha (T1)
+PASS: B: so_historico não altera nem apaga trilha (T1)
+PASS: A: comum não lê o registro automático (0 linhas)
+PASS: A: comum2 não lê o registro automático (0 linhas)
+PASS: A: sem_perm não lê o registro automático (0 linhas)
+PASS: A: so_historico não lê o registro automático (0 linhas)
+PASS: B: comum não lê o registro automático (0 linhas)
+PASS: B: comum2 não lê o registro automático (0 linhas)
+PASS: B: sem_perm não lê o registro automático (0 linhas)
+PASS: B: so_historico não lê o registro automático (0 linhas)
+PASS: HOJE: comum lê o histórico com motivo (192 linhas)
+PASS: HOJE: comum2 lê o histórico com motivo (192 linhas)
+PASS: HOJE: sem_perm lê o histórico com motivo (192 linhas)
+PASS: D3: comum não lê o histórico com motivo (0 linhas)
+PASS: D3: comum2 não lê o histórico com motivo (0 linhas)
+PASS: D3: sem_perm não lê o histórico com motivo (0 linhas)
+PASS: D3: so_historico não lê o histórico com motivo (0 linhas)
+PASS: D3: admin lê o histórico inteiro (192 linhas)
+PASS: D3: comum não lê auditoria_apontamentos (0 linhas)
+PASS: D3: comum2 não lê auditoria_apontamentos (0 linhas)
+PASS: D3: sem_perm não lê auditoria_apontamentos (0 linhas)
+PASS: D3: so_historico não lê auditoria_apontamentos (0 linhas)
+PASS: D3: admin lê auditoria_apontamentos (2899 linhas)
+PASS: leitura operacional preservada: comum L4 = 14
+PASS: leitura operacional preservada: comum2 L4 = 14
+PASS: leitura operacional preservada: sem_perm L4 = 14
+PASS: leitura operacional preservada: admin L4 = 14
+PASS: leitura operacional preservada: comum L5 = 11
+PASS: leitura operacional preservada: comum2 L5 = 11
+PASS: leitura operacional preservada: sem_perm L5 = 11
+PASS: leitura operacional preservada: admin L5 = 11
+PASS: D3: TRUNCATE/UPDATE nas trilhas recusados até para o dono das tabelas (só desligando gatilho = migration)
+PASS: REVERSÃO: catálogo idêntico ao de antes (funções/ACL, ACL de tabela e coluna, gatilhos, policies, constraints, índices): 2097 itens
