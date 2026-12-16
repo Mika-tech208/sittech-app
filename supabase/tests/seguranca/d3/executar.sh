@@ -6,9 +6,10 @@ set -e
 D=$(cd "$(dirname "$0")" && pwd); S=$D/../../..
 MIG=$S/pendentes/20261211100000_seguranca_d3_auditoria_apontamentos.sql
 REV=$S/rollbacks/20261211100000_seguranca_d3_auditoria_apontamentos.sql
-R2SQL=${R2SQL:-$S/pendentes/20261203120200_seguranca_r2_custos_so_financeiro.sql}
+R2SQL=${R2SQL:-$S/migrations/20261203120200_seguranca_r2_custos_so_financeiro.sql}
 R2REV=${R2REV:-$S/rollbacks/20261203120200_seguranca_r2_custos_so_financeiro.sql}
 Q="psql -X -q -h /tmp -p 55432 -U postgres"
+export PGOPTIONS="-c app.agora_teste=$(TZ=America/Sao_Paulo date +%F)T10:30:00-03:00"   # relógio das ausências (A3/A4) fixo em HOJE 10:30, via public._agora(); ver r2/_cenario_operador.sql
 cd "$D"; mkdir -p saida; set +e
 for BASE in ${BASES:-sittech_f10_aud_base sittech_f10_aud_r2}; do
   DB=${BASE}_t

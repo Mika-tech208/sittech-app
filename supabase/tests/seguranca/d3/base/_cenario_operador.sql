@@ -44,7 +44,7 @@ select pg_temp.cen_rpc('A2 editar ausência', :'op', format(
   (select id from cen where rotulo like 'A1 %')));
 select pg_temp.cen_rpc('A3 abrir atraso (hoje)', :'op', format(
   '(select ''ok|'' || r.id from public.abrir_atraso_funcionario(%L,%L,%L::time,''r2 atraso'',%L) r)',
-  e.func, (now() at time zone 'America/Sao_Paulo')::date, (select inicio from periodos where id = 'm1'), '00000000-0000-4000-8000-0000000e0013')) from esc15 e;
+  e.func, (public._agora() at time zone 'America/Sao_Paulo')::date, (select inicio from periodos where id = 'm1'), '00000000-0000-4000-8000-0000000e0013')) from esc15 e;
 select pg_temp.cen_rpc('A4 encerrar atraso', :'op', format(
   '(select ''ok|'' || r.id from public.encerrar_atraso_funcionario(%L,%L::time) r)',
   (select id from cen where rotulo like 'A3 %'), (select inicio + interval '20 minutes' from periodos where id = 'm1')));

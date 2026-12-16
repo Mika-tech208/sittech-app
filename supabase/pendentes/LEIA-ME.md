@@ -1,4 +1,4 @@
-# Migrations pendentes
+﻿# Migrations pendentes
 
 Arquivos aqui NÃO estão aplicados em PROD e não devem ser aplicados sem autorização explícita.
 
