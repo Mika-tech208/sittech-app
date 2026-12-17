@@ -20,7 +20,7 @@ Tudo o que o plano da Fase 9 listava como pré-requisito (V15-4, telas V15/PV1, 
 | Bateria automática da rc4 (unitários, golden, motores, tsc, lint, build, segurança do banco, e2e, permissões, 187 itens) | ✅ 17/12 (`RC4-FINAL-17-12.md`) |
 | Homologação hospedada da correção F1 (admin e Só Capacidade; resultado idêntico; 0 vazamento; 0 chamadas a PROD) | ✅ 17/12 |
 | Reversão da F1 testada (banco local e Supabase hospedado) | ✅ 17/12 |
-| **Teste físico no tablet** (E15, D34, L08 e Escala, Apontamento, Apontamentos realizados, Faltas e Ausências, Relatórios) | ⏸ usuário (`fase9/ROTEIRO-FABRICA.md`, `HOMOLOGACAO-TABLET-PRONTIDAO.md`), na homologação, que já está na rc4 |
+| **Teste físico no tablet** (Escala, Apontamento, Apontamentos realizados, Faltas e Ausências, Relatórios) | ⏸ usuário: rodada única de 20 passos em `ROTEIRO-TABLET-17-12.md`, na homologação (rc4) |
 | **Autorização final do usuário** para a migration F1 em PROD e para a rc4 | ⏸ usuário |
 | Fora do turno (fábrica sem lançamento em andamento) e sem gravações em curso | conferir no dia |
 
@@ -30,14 +30,16 @@ Tudo o que o plano da Fase 9 listava como pré-requisito (V15-4, telas V15/PV1, 
 - [ ] Autorização do usuário no chat, citando a F1 e a rc4.
 - [ ] Fora do turno; `04-turno-validacao.sql` com todos os alertas = 0; nenhum lançamento nos últimos 30 min.
 - [ ] Anotar o deployment de produção atual (`/api/versao`): é o ponto de reversão do app.
-- [ ] Backup de PROD: `prod-executar.ps1 -Acao backup -Pasta C:\dev\backups-prod\rc4-<data>`.
+- [ ] Backup de PROD: `prod-executar.ps1 -Acao backup -Pasta C:\dev\backups-prod\rc4-<data>` (schema public + migrations + cron) e `backup-auth-leitura.ps1` (usuários de login, somente leitura). Conferir com `pg_restore -l`.
+- [ ] Integridade "antes": `integridade.sql` (contagens + hashes de preços congelados, valores vigentes dos apontamentos, custos e flags). Referência das 11:50: `integridade-1150-referencia.txt`.
 - [ ] Impressão de segurança "antes" (deve dar 1.352 itens, 0 diferenças contra a referência pós-D3).
 - [ ] rc4 atualizada com a main do dia (se a main mudou, refazer a bateria automática antes de seguir).
 
 **Passo 1: migration F1**
 - [ ] `prod-executar.ps1 -Acao arquivo` com o arquivo de `supabase/pendentes/` (transação única; as verificações internas abortam se algo sair do esperado).
-- [ ] Impressão de segurança "depois": **só as 15 colunas** do `service_role` mudam; anon e authenticated iguais.
-- [ ] Alertas = 0; preços e custos congelados idênticos.
+- [ ] Impressão de segurança "depois": **0 diferenças** (ela mede privilégio de tabela inteira; o F1 é por coluna).
+- [ ] `f1-privilegios-colunas.sql`: exatamente as 15 colunas novas do `service_role`; `variable_entries` continua fechada.
+- [ ] Alertas = 0; `integridade.sql` idêntico ao "antes".
 
 **Passo 2: rc4**
 - [ ] PR `release/precision-ui-rc4` → `main`; merge; aguardar o deploy da Vercel ("success").
@@ -48,6 +50,9 @@ Tudo o que o plano da Fase 9 listava como pré-requisito (V15-4, telas V15/PV1, 
 **Depois**
 - [ ] Conferência no turno seguinte (alertas, lançamentos, auditoria).
 - [ ] Registrar em `PUBLICACOES-<data>.md`.
+
+## Kit pronto
+Tudo em `C:\dev\backups-prod\publicacao-rc4-20261217\`: `f1-migration.sql` e `f1-rollback.sql` (SHA-256 em `SHA256.txt`), `impressao-seguranca.sql`, `integridade.sql` + referência, `f1-privilegios-colunas.sql`, `service-role-privilegios.sql`, `backup-auth-leitura.ps1`, `smoke.sh`.
 
 ## 4. Critérios de interrupção e reversão
 
