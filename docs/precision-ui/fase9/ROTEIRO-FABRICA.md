@@ -1,5 +1,7 @@
 # Teste no tablet da fábrica — checklist (Fase 9, atualizado na Fase 10 em 11/12/2026)
 
+> **Versão a testar (17/12/2026): rc4 `536a212`**, já na homologação (`homolog/precision-ui`, deployment `dpl_DLAXDZAz5vhzxUXS2BvGjFXv7dgz`, banco DEV com V15/R2/B3/D3 + F1). As telas de chão de fábrica são as mesmas da rc2/rc3 (a rc4 só corrige a Capacidade para perfis não administradores). O roteiro abaixo vale sem mudança.
+
 **Para quem vai testar:** não precisa saber nada técnico. Faça cada passo e marque **OK** ou **PROBLEMA**. Se der problema, tire uma foto da tela e anote o número do passo.
 
 **Importante**

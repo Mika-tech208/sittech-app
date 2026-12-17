@@ -1,5 +1,7 @@
 # rc3 definitiva: bateria final sobre a versão consolidada (17/12/2026)
 
+> **Atualização (17/12/2026, tarde):** o F1 descrito aqui foi corrigido na **rc4 `536a212`** (`RC4-FINAL-17-12.md`). A causa real tinha uma quarta tabela (`funcionario_custos`), descoberta só no Supabase hospedado; por isso a opção (a) foi aplicada com leitura **por coluna**, não da tabela inteira. Esta rc3 fica preservada sem alteração como referência histórica (tag `precision-ui-rc3`).
+
 **Candidata:** `release/precision-ui-rc3` **`ed160b1`**. É a main de produção `7bbb1f9` (Next 16.4.6, D3, R2, V15, PV1, B3, aviso de nova versão, mensagem de acesso, testes e lint) mais o redesign e as mudanças aprovadas só para a rc (D4, D5, margem opção A, A3, perf, modo privado, tabela de Economia).
 
 **Como foi rodada:**

@@ -1,5 +1,7 @@
 # Plano de publicação: Fase 9 (substitui `fase8/PLANO-PUBLICACAO.md`)
 
+> **17/12/2026: substituído por `fase10/PLANO-PUBLICACAO-RC4.md`.** Os passos 1–10 deste plano já estão em produção; a candidata agora é a rc4 `536a212`, que exige a migration F1. Mantido como histórico.
+
 **Nenhum passo 🔒 foi executado.** Cada um exige autorização expressa do usuário, dada no chat para aquele passo ou grupo. Os procedimentos comuns valem para todos, sem repetição por passo: backup, validação, reversão, smoke e critérios de interrupção (§3–§6).
 
 ## 1. Sequência

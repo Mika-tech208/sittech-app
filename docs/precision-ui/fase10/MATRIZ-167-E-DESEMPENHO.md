@@ -1,5 +1,7 @@
 # Fase 10 — Matriz de preservação (167 itens) e investigação de desempenho
 
+> **Atualização de 17/12/2026:** a matriz (agora 187 itens) foi reexecutada sobre a rc3 `ed160b1` (`RC3-FINAL-17-12.md`) e sobre a **rc4 `536a212`** (`RC4-FINAL-17-12.md`). Esta página guarda a rodada original da rc2 como referência.
+
 Candidata avaliada: `release/precision-ui-rc2` @ `7126828` (sem alteração nela).
 Comparação de desempenho: `main` @ `f10e322`.
 Ambiente: banco local anonimizado (`sittech_f10_mat_a` = modelo + V15-4 + perfis de teste), build de produção (`next start`), portas 3105/3106/54326/54337.

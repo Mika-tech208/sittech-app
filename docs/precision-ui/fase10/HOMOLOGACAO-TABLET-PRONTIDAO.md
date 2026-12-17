@@ -1,5 +1,7 @@
 # Fase 10: homologação e prontidão do tablet (D7 e itens 6 e 7)
 
+> **Atualização de 17/12/2026:** a homologação agora está na **rc4 `536a212`** (não mais na rc2 citada abaixo), com o banco DEV no mesmo nível de segurança de PROD (V15, R2, B3, D3) + a F1. Conferido no Preview: 0 erros de console e 0 chamadas a PROD (`C:\dev\Sittech-Fase10\rc4-1712\homolog\HOMOLOGACAO-HOSPEDADA-F1.md`). O restante deste documento (prontidão, cuidados, itens O1–O3) continua válido.
+
 Data: 11/12/2026, das 07:50 às 08:20 (horário de Brasília).
 
 - Ambiente: Preview `https://sittech-app-git-homolog-precision-ui-sittech.vercel.app`, branch `homolog/precision-ui` = rc2 `7126828`, deploy `dpl_6CkUrmhwr95ZPrARCb5MgKVTtGTd` (Ready).
