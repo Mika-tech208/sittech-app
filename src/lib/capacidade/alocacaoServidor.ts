@@ -15,7 +15,7 @@ export class LeituraPlanejamentoError extends Error {
 }
 
 // `admin` (service_role): dados completos, inclusive preço, salários e custos fixos (F1: só as colunas concedidas pela
-// migration 20261217100000 em categorias, configuracoes_empresa e fixed_costs; custos variáveis não são lidos).
+// migration 20261217100000 em categorias, configuracoes_empresa, fixed_costs e funcionario_custos; custos variáveis não são lidos).
 // `usuario` (cliente do próprio usuário): só a RPC de máquinas indisponíveis AGORA, a mesma que a tela dele chama
 // (em PROD o service_role não tem EXECUTE nela — conferido em leitura de 11/12).
 // O preço dos ITENS da previsão não é lido: a alocação usa só o preço do PRODUTO (lucro/hora).

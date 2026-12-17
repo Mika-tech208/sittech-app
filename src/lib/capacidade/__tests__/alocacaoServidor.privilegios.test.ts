@@ -11,26 +11,41 @@ const CONCEDIDAS: Record<string, string[]> = {
   categorias: ["id", "nome"],
   configuracoes_empresa: ["id", "dias_uteis", "dias_uteis_semana"],
   fixed_costs: ["id", "descricao", "categoria_id", "valor", "ativo", "created_at"],
+  funcionario_custos: ["id", "funcionario_id", "descricao", "valor"],
 };
-const SEM_LEITURA = new Set(["variable_entries"]); // continua fechada ao service_role
+// Relações que o service_role NÃO lê em PROD (leitura só-leitura de 17/12, idêntica no DEV hospedado), fora as da F1.
+// Ler qualquer uma delas — direto OU embutida num select (ex.: funcionarios(..., funcionario_custos(...))) — dá 42501.
+const SEM_LEITURA = new Set([
+  "apontamento_paradas", "apontamento_producao_historico", "apontamento_regularizacao_historica", "apontamentos_producao",
+  "faturamentos", "funcionarios_elegibilidade", "funcionarios_exclusoes_log", "intelligence_audit_log", "jornada_oficial_ausencias",
+  "receitas", "regularizacao_historica_datas", "variable_entries",
+]);
 
 const FIXOS = [
   { id: "f2", descricao: "Aluguel", valor: "3500.50", ativo: true, categorias: { nome: "Estrutura" } },
   { id: "f1", descricao: "Energia", valor: 1200, ativo: false, categorias: null },
 ];
 
-// colunas de primeiro nível do select do PostgREST (ignora embeds "tabela(col)")
-function colunas(sel: string): string[] {
-  let nivel = 0, atual = ""; const out: string[] = [];
-  for (const ch of sel.replace(/\s+/g, "")) {
-    if (ch === "(") { nivel++; continue; }
-    if (ch === ")") { nivel--; continue; }
-    if (nivel > 0) continue;
-    if (ch === ",") { if (atual) out.push(atual); atual = ""; } else atual += ch;
+// select do PostgREST -> [tabela, colunas de primeiro nível] para a tabela principal e cada embed "tabela(col, ...)"
+function leituras(tabela: string, sel: string): [string, string[]][] {
+  const s = sel.replace(/\s+/g, ""); const out: [string, string[]][] = []; const cols: string[] = [];
+  let i = 0, atual = "";
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === "(") { // embed: acha o fechamento e desce
+      let nivel = 1, j = i + 1;
+      while (nivel > 0) { if (s[j] === "(") nivel++; if (s[j] === ")") nivel--; j++; }
+      out.push(...leituras(atual, s.slice(i + 1, j - 1))); atual = ""; i = j; continue;
+    }
+    if (ch === ",") { if (atual) cols.push(atual); atual = ""; } else atual += ch;
+    i++;
   }
-  if (atual) out.push(atual);
-  return out.filter((c) => !sel.replace(/\s+/g, "").includes(`${c}(`)); // embeds (ex.: categorias(nome)) não são colunas
+  if (atual) cols.push(atual);
+  return [[tabela, cols], ...out];
 }
+const negado = (tabela: string, sel: string, ordem: string[]) =>
+  leituras(tabela, sel || "*").some(([t, cols], k) => SEM_LEITURA.has(t)
+    || (CONCEDIDAS[t] && [...cols, ...(k === 0 ? ordem : [])].some((c) => !CONCEDIDAS[t].includes(c))));
 
 function clienteComPrivilegiosF1(registro: { tabela: string; select: string; ordem: string[] }[], dados: Record<string, unknown[]> = {}) {
   const builder = (tabela: string) => {
@@ -42,10 +57,8 @@ function clienteComPrivilegiosF1(registro: { tabela: string; select: string; ord
       order(c: string) { r.ordem.push(c); return b; },
       maybeSingle() { unico = true; return b; }, single() { unico = true; return b; },
       then(ok: (v: unknown) => unknown, falha?: (e: unknown) => unknown) {
-        const negado = SEM_LEITURA.has(tabela)
-          || (CONCEDIDAS[tabela] && [...colunas(r.select), ...r.ordem].some((c) => !CONCEDIDAS[tabela].includes(c)));
         const linhas = dados[tabela] ?? [];
-        const res = negado ? { data: null, error: { code: "42501", message: "permission denied" } } : { data: unico ? (linhas[0] ?? null) : linhas, error: null };
+        const res = negado(tabela, r.select, r.ordem) ? { data: null, error: { code: "42501", message: "permission denied" } } : { data: unico ? (linhas[0] ?? null) : linhas, error: null };
         return Promise.resolve(res).then(ok, falha);
       },
     };
@@ -63,9 +76,8 @@ describe("F1 — Capacidade protegida com os privilégios de PROD", () => {
     const usuario = clienteComPrivilegiosF1([]);
     const entrada = await carregarEntradaPlano(admin, usuario);
     expect(registro.some((r) => r.tabela === "variable_entries")).toBe(false);
-    for (const r of registro.filter((x) => CONCEDIDAS[x.tabela])) {
-      for (const c of [...colunas(r.select), ...r.ordem]) expect(CONCEDIDAS[r.tabela], `${r.tabela}.${c}`).toContain(c);
-    }
+    for (const r of registro) expect(negado(r.tabela, r.select, r.ordem), `${r.tabela}: ${r.select}`).toBe(false);
+    expect(registro.some((r) => r.select.includes("funcionario_custos("))).toBe(true); // custo de pessoal entra no custo/hora
     expect(entrada.fixedCosts).toEqual([
       { id: "f2", descricao: "Aluguel", categoria: "Estrutura", valor: 3500.5, ativo: true },
       { id: "f1", descricao: "Energia", categoria: "", valor: 1200, ativo: false },
@@ -80,6 +92,14 @@ describe("F1 — Capacidade protegida com os privilégios de PROD", () => {
     const viaServidor = await lerCustosFixos(fake);
     expect(viaTela).not.toBeNull();
     expect(viaServidor).toEqual(viaTela!.fixedCosts);
+  });
+
+  it("o modelo de privilégios reconhece embeds proibidos (o que deixou o F1 passar despercebido)", () => {
+    expect(negado("funcionarios", "id, nome, funcionario_custos(id, descricao, valor)", [])).toBe(false);
+    expect(negado("funcionarios", "id, funcionario_custos(id, created_at)", [])).toBe(true);
+    expect(negado("fixed_costs", "id, valor, categorias(nome)", ["created_at", "id"])).toBe(false);
+    expect(negado("fixed_costs", "*", [])).toBe(true);
+    expect(negado("previsoes", "id, apontamentos_producao(id)", [])).toBe(true);
   });
 
   it("se o privilégio faltar (ex.: F1 revertida), a leitura falha — nunca calcula com custo zerado", async () => {

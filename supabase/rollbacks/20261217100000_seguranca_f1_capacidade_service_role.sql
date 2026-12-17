@@ -3,3 +3,4 @@
 revoke select (id, nome) on public.categorias from service_role;
 revoke select (id, dias_uteis, dias_uteis_semana) on public.configuracoes_empresa from service_role;
 revoke select (id, descricao, categoria_id, valor, ativo, created_at) on public.fixed_costs from service_role;
+revoke select (id, funcionario_id, descricao, valor) on public.funcionario_custos from service_role;
