@@ -28,6 +28,8 @@ export interface GerarProgramacaoParams {
   diasProdutivosSemana: number;
   equipeProdutivaCount: number;
   getLucroHora: (produto: Produto) => number;
+  /** 04/12: false para perfil sem custo/margem — sem "(maior lucro/hora)" no PDF (a tela passa a prioridade neutra). */
+  mostrarLucroHora?: boolean;
   /** modelos canônicos vigentes: produto com rotas alternativas NÃO tem análise linear no relatório (mensagem de indicador indisponível no lugar) */
   modelosRotas?: ModeloCanonico[];
 }
@@ -35,7 +37,7 @@ export interface GerarProgramacaoParams {
 export function gerarHtmlProgramacaoSemana(params: GerarProgramacaoParams): string {
   const {
     semanaAtual, semanaAtualRec, produtos, maquinas, periodosComDuracao, horasPorMaquinaSemana,
-    duracaoMediaPeriodo, diasProdutivosSemana, equipeProdutivaCount, getLucroHora, modelosRotas = [],
+    duracaoMediaPeriodo, diasProdutivosSemana, equipeProdutivaCount, getLucroHora, modelosRotas = [], mostrarLucroHora = true,
   } = params;
   // Produto com rotas alternativas: períodos por etapa, atingibilidade, uso por máquina e veredito assumem cadeia linear e ficariam errados => mensagem no lugar. Sem esse produto: relatório idêntico ao de sempre.
   const semanaComRotasAlt = algumProdutoComRotasAlternativas(semanaAtualRec.itens.map((i) => i.produtoId), modelosRotas);
@@ -201,7 +203,7 @@ export function gerarHtmlProgramacaoSemana(params: GerarProgramacaoParams): stri
     const blocosRuimHtml = blocosRuim.map((n) => `<span class="obs-bloco-ruim">${n}</span>`).join("");
     const blocosBoaHtml = obs.ordenados.map((p, i) => {
       const cor = CORES_PRODUTO_PDF[i % CORES_PRODUTO_PDF.length];
-      return `<span class="obs-bloco-boa" style="background:${cor};">${p.nome}${i === 0 ? " (maior lucro/hora)" : ""}</span>`;
+      return `<span class="obs-bloco-boa" style="background:${cor};">${p.nome}${i === 0 && mostrarLucroHora ? " (maior lucro/hora)" : ""}</span>`;
     }).join('<span class="obs-seta">→</span>');
     return `
     <div class="obs-card">
