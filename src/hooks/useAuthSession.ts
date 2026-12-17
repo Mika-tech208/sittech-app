@@ -10,6 +10,11 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/services/supabase-client";
 
+// Mesma mensagem para perfil inexistente e para conta desativada: não revela
+// se a conta existe, está desativada ou quais permissões tem.
+export const MENSAGEM_ACESSO_INDISPONIVEL =
+  "Acesso indisponível. Entre em contato com o administrador do sistema.";
+
 export interface UsuarioLogado {
   id: string;
   authUserId: string;
@@ -47,14 +52,14 @@ export function useAuthSession() {
       .maybeSingle();
 
     if (error || !data) {
-      setLoginErro("Não encontramos um perfil vinculado a essa conta.");
+      setLoginErro(MENSAGEM_ACESSO_INDISPONIVEL);
       await supabase.auth.signOut();
       setAutenticado(false);
       setUsuarioLogado(null);
       return false;
     }
     if (!data.ativo) {
-      setLoginErro("Esse usuário está inativo.");
+      setLoginErro(MENSAGEM_ACESSO_INDISPONIVEL);
       await supabase.auth.signOut();
       setAutenticado(false);
       setUsuarioLogado(null);
