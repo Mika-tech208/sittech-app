@@ -11,4 +11,9 @@ Arquivos aqui NÃO estão aplicados em PROD e não devem ser aplicados sem autor
 
 ## Pendentes (não aplicadas)
 
-Nenhuma.
+- `20261217100000_seguranca_f1_capacidade_service_role.sql` (F1, 17/12/2026): leitura **por coluna**, só para `service_role`, de
+  `categorias (id, nome)`, `configuracoes_empresa (id, dias_uteis, dias_uteis_semana)` e
+  `fixed_costs (id, descricao, categoria_id, valor, ativo, created_at)` — o mínimo que a rota protegida da Capacidade (A3) lê no servidor.
+  Sem ela, a rc4 dá 500 na Capacidade para perfis não administradores. Só faz sentido junto com a publicação da rc (a main atual não usa).
+  anon/authenticated, RLS, funções e dados não mudam. Teste: `supabase/tests/seguranca_f1/` (21/21 no banco local com o estado de PROD).
+  Reversão: `supabase/rollbacks/` (mesmo nome). **Não aplicar em PROD sem autorização específica.**

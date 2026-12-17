@@ -66,20 +66,35 @@ export async function lerFuncionarios(cliente: SupabaseClient): Promise<Funciona
 // ---------------------------------------------------------------- custos (useCustos)
 interface FixedCostRow { id: string; descricao: string; valor: number; ativo: boolean; categorias: { nome: string } | null }
 interface VariableEntryRow { id: string; mes: string; descricao: string; valor: number; categorias: { nome: string } | null }
+// Uma única consulta e uma única conversão dos custos fixos, usadas pela tela (lerCustos) e pelo servidor (lerCustosFixos).
+const consultaCustosFixos = (cliente: SupabaseClient) =>
+  cliente.from("fixed_costs").select("id, descricao, valor, ativo, categorias(nome)").order("created_at").order("id");
+const converterCustosFixos = (linhas: unknown): FixedCost[] =>
+  ((linhas || []) as FixedCostRow[]).map((f) => ({
+    id: f.id, descricao: f.descricao, categoria: f.categorias?.nome || "", valor: Number(f.valor), ativo: f.ativo,
+  }));
+
 export async function lerCustos(cliente: SupabaseClient): Promise<{ fixedCosts: FixedCost[]; variableEntries: VariableEntry[] } | null> {
   const [fixosRes, variaveisRes] = await Promise.all([
-    cliente.from("fixed_costs").select("id, descricao, valor, ativo, categorias(nome)").order("created_at").order("id"),
+    consultaCustosFixos(cliente),
     cliente.from("variable_entries").select("id, mes, descricao, valor, categorias(nome)").order("created_at").order("id"),
   ]);
   if (fixosRes.error || variaveisRes.error) return null;
   return {
-    fixedCosts: ((fixosRes.data || []) as unknown as FixedCostRow[]).map((f) => ({
-      id: f.id, descricao: f.descricao, categoria: f.categorias?.nome || "", valor: Number(f.valor), ativo: f.ativo,
-    })),
+    fixedCosts: converterCustosFixos(fixosRes.data),
     variableEntries: ((variaveisRes.data || []) as unknown as VariableEntryRow[]).map((e) => ({
       id: e.id, mes: String(e.mes).slice(0, 7), descricao: e.descricao, categoria: e.categorias?.nome || "", valor: Number(e.valor),
     })),
   };
+}
+
+// Só os custos fixos — a ÚNICA parte dos custos que a alocação usa (fixedCosts). Usada pela rota protegida da
+// Capacidade (F1): assim o service_role não precisa ler os custos variáveis (menor privilégio). Mesma consulta e
+// mesma conversão de lerCustos, portanto o mesmo resultado que a tela do administrador.
+export async function lerCustosFixos(cliente: SupabaseClient): Promise<FixedCost[] | null> {
+  const res = await consultaCustosFixos(cliente);
+  if (res.error) return null;
+  return converterCustosFixos(res.data);
 }
 
 // ---------------------------------------------------------------- produtos + roteiro (useProdutos)

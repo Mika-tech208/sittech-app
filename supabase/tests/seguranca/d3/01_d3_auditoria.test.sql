@@ -7,6 +7,15 @@
 -- perfil (como o PostgREST faz); service_role com o JWT de serviço (rotas /api, cron). request.method/request.path são
 -- definidos como o PostgREST define (prova HTTP real em 02_http_postgrest.sh).
 -- Saída: só contagens, códigos de erro e md5 (sem nomes, quantidades ou preços).
+-- Data de referência da escolha dos registros de teste (T-12, corrigido em 17/12/2026): a base é uma cópia CONGELADA de PROD,
+-- então o "registro antigo" precisa ser escolhido por uma data fixa, não pela data real do computador (com current_date o
+-- registro escolhido mudava a cada dia e, a partir de 17/12, caía num apontamento que o gatilho de máquina sem produção recusa
+-- na fase A). Padrão = 11/12/2026, a data em que o teste foi escrito e aprovado. Outra data: psql -v d3_data_ref=AAAA-MM-DD.
+-- Só a escolha do registro muda; nenhuma expectativa, regra, permissão ou critério de aprovação.
+\if :{?d3_data_ref}
+\else
+\set d3_data_ref '2026-12-11'
+\endif
 begin;
 \ir base/_v15_comum.sql
 
@@ -29,11 +38,11 @@ select 'R2_APLICADA|' || (to_regprocedure('public.pode_ver_custo_operacional()')
 -- ===== dados de teste (lidos como superusuário; só ids) =====
 create temp table alvo as select
   (select a.id from apontamentos_producao a join produtos p on p.id = a.produto_id and p.ativo
-    where a.status = 'produzindo' and a.data <= current_date - 20 and a.funcionario_id is not null
+    where a.status = 'produzindo' and a.data <= :'d3_data_ref'::date - 20 and a.funcionario_id is not null
       and exists (select 1 from funcionarios f where f.id = a.funcionario_id)
     order by a.data desc, a.id limit 1) velho,
   (select a.id from apontamentos_producao a join produtos p on p.id = a.produto_id and p.ativo
-    where a.status = 'produzindo' and a.data <= current_date - 20 and a.funcionario_id is not null
+    where a.status = 'produzindo' and a.data <= :'d3_data_ref'::date - 20 and a.funcionario_id is not null
     order by a.data desc, a.id offset 1 limit 1) velho2,
   (select a.id from apontamentos_producao a join produtos p on p.id = a.produto_id and p.ativo join maquinas m on m.id = a.maquina_id and m.ativo
      join funcionarios f on f.id = a.funcionario_id and f.ativo
