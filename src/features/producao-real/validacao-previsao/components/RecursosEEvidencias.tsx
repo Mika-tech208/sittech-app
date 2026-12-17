@@ -18,7 +18,7 @@ export default function RecursosEEvidencias({ resultado }: { resultado: Resultad
     <div>
       <div className="stx-section">
         <p className="stx-panel-title">Recursos mais pressionados</p>
-        <p className="stx-panel-sub">Horas restantes por máquina até o fim da semana útil — nunca "total de peças da fábrica" somando produtos diferentes.</p>
+        <p className="stx-panel-sub">Horas restantes por máquina até o fim da semana útil — nunca &quot;total de peças da fábrica&quot; somando produtos diferentes.</p>
         {resultado.recursosPressionadosIndisponivel ? (
           <IndicadorIndisponivel />
         ) : resultado.recursosPressionados.length === 0 ? (
