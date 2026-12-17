@@ -39,9 +39,10 @@ function parada(over: Partial<ParadaComContexto> = {}): ParadaComContexto {
 const JANELA_ATUAL: Janela = { dataInicial: "2026-08-31", dataFinal: "2026-09-03" };
 const JANELA_ANTERIOR: Janela = { dataInicial: "2026-08-24", dataFinal: "2026-08-27" };
 
+// Duração padrão 1 h, mas o override do caso prevalece (antes era sobrescrito depois do ...over).
 function nPeriodos(n: number, over: Partial<ApontamentoIndicador> = {}, dataBase = "2026-08-31"): ApontamentoIndicador[] {
   return Array.from({ length: n }).map((_, i) =>
-    apontamento({ ...over, apontamentoId: `ap-${Math.random()}`, data: dataBase, periodoId: `p${i}`, duracaoPeriodoHorasVigente: 1 })
+    apontamento({ duracaoPeriodoHorasVigente: 1, ...over, apontamentoId: `ap-${Math.random()}`, data: dataBase, periodoId: `p${i}` })
   );
 }
 

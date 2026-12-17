@@ -30,8 +30,9 @@ function apontamento(over: Partial<ApontamentoIndicador> = {}): ApontamentoIndic
   };
 }
 
+// Duração padrão 1 h, mas o override do caso prevalece (antes era sobrescrito depois do ...over).
 function nPeriodos(n: number, over: Partial<ApontamentoIndicador> = {}, dataBase = "2026-08-20"): ApontamentoIndicador[] {
-  return Array.from({ length: n }).map((_, i) => apontamento({ ...over, apontamentoId: `ap-${Math.random()}`, data: dataBase, periodoId: `p${i}`, duracaoPeriodoHorasVigente: 1 }));
+  return Array.from({ length: n }).map((_, i) => apontamento({ duracaoPeriodoHorasVigente: 1, ...over, apontamentoId: `ap-${Math.random()}`, data: dataBase, periodoId: `p${i}` }));
 }
 
 const PRODUTO: Produto = {
@@ -162,8 +163,11 @@ describe("Meta oficial (§14/§23)", () => {
   it("caso 14: capacidade teórica é derivada da meta do roteiro (roteiro_etapas.meta_*)", () => {
     const item: PrevisaoItem = { id: "it-1", produtoId: "prod-1", produtoNome: "Produto 1", valorUnitario: 2, quantidade: 1000, maquinasPorEtapa: { "etapa-1": ["maq-1"], "etapa-2": ["maq-2"] } };
     const r = calcularCapacidadeTeoricaRestante([item], [PRODUTO], MAQUINAS, PERIODOS, 10, []);
-    // meta=100 peças/1h (tempoPorPeca=0.01h) -> 10h de máquina 1 e máquina 2 cada permitem 1000 peças (ambas etapas suportam).
-    expect(r.resultadosPorItem[0].maximoPossivel).toBe(1000);
+    // A meta é POR PERÍODO (100 peças/período) e os PERIODOS desta fixture têm 96 min (3 por dia = 4,8 h):
+    // tempoPorPeca = 4,8 h / 300 = 0,016 h -> 10 h permitem exatamente 625 peças. A expectativa antiga (1000) supunha
+    // períodos de 1 h (defeito do teste). Antes da correção do arredondamento (02/12/2026) o motor dava 624 por erro de
+    // ponto flutuante; agora dá o exato. Ver docs/precision-ui/qualidade/arredondamento-possivel.md.
+    expect(r.resultadosPorItem[0].maximoPossivel).toBe(625);
   });
 });
 
@@ -237,8 +241,9 @@ describe("Performance > 100% — taxa do contexto (§12, bloqueio matemático)",
 
   it("caso 39: Performance 110% / Availability 90% / Quality 98% -> oeePct do contexto ≈ 97,02 (1,10×0,90×0,98)", () => {
     // Availability=90%: 6min parados de 60min. metaAjustada=100×54/60=90.
-    // Performance=110%: boa=90×1,10=99 -> produzida=101,refugo=2 (boa=99, quality=99/101≈98,02%).
-    const aps = nPeriodos(5, { duracaoPeriodoHorasVigente: 1, minutosParados: 6, quantidadeProduzida: 101, quantidadeRefugo: 2, metaPeriodoVigente: 100 });
+    // Performance oficial usa peças PRODUZIDAS (calcularPerformanceAgregada, indicadores/calculations.ts):
+    // Performance=110%: produzida=90×1,10=99; refugo=2 -> boa=97, quality=97/99≈97,98%.
+    const aps = nPeriodos(5, { duracaoPeriodoHorasVigente: 1, minutosParados: 6, quantidadeProduzida: 99, quantidadeRefugo: 2, metaPeriodoVigente: 100 });
     const f = calcularFatorProvavelContexto(contexto, aps);
     expect(f.disponibilidadePct).toBeCloseTo(90, 1);
     expect(f.performancePct).toBeCloseTo(110, 0);
@@ -248,9 +253,10 @@ describe("Performance > 100% — taxa do contexto (§12, bloqueio matemático)",
 
   it("caso 40: Performance 120% / Availability 98% / Quality 99% -> oeePct do contexto ≈ 116,42 (1,20×0,98×0,99)", () => {
     // Availability=98%: 1,2min parados de 60min. metaAjustada=100×58,8/60=98.
-    // Performance=120%: boa=98×1,20=117,6. Quality=99%: produzida=boa/0,99.
-    const boa = 117.6;
-    const produzida = boa / 0.99;
+    // Performance oficial usa peças PRODUZIDAS (calcularPerformanceAgregada, indicadores/calculations.ts):
+    // Performance=120%: produzida=98×1,20=117,6. Quality=99%: boa=produzida×0,99.
+    const produzida = 117.6;
+    const boa = produzida * 0.99;
     const refugo = produzida - boa;
     const aps = nPeriodos(5, { duracaoPeriodoHorasVigente: 1, minutosParados: 1.2, quantidadeProduzida: produzida, quantidadeRefugo: refugo, metaPeriodoVigente: 100 });
     const f = calcularFatorProvavelContexto(contexto, aps);

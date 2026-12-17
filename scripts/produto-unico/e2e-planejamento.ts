@@ -129,7 +129,7 @@ function tvDia(data: string): { alocacoes: number; periodos: string[] } {
   // =============== HARD GATE (1)–(9): plano futuro NÃO é escala liberada ===============
   const blocoGate = async (rotulo: string) => {
     // (7) escala_periodo_liberacao NÃO LIBERADO em todos os 30 períodos de 09–13/11
-    let naoLib = 0, motivos = new Set<string>();
+    let naoLib = 0; const motivos = new Set<string>();
     for (const d of DIAS_S0) for (const p of PERIODOS) { const l = liberacao(d, p); if (l.liberado === false) naoLib++; motivos.add(l.motivo); }
     ok(naoLib === 30 && motivos.size === 1 && motivos.has("PLANO_FUTURO_AGUARDANDO_CUTOVER"), `(7) [${rotulo}] escala_periodo_liberacao = NÃO LIBERADO nos 30 períodos de 09–13/11`, [...motivos].join(","));
     // (1) TV
